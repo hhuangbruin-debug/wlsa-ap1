@@ -1,0 +1,15 @@
+{
+  "id": "q101",
+  "ref": "3.5",
+  "type": "比例推理",
+  "name": "同一段楼梯的平均功率",
+  "ask": "Two students climb the same stairs at constant speed. Student B has twice the mass of A and takes three times as long. What is the ratio of the average rates of increase in gravitational potential energy, B to A?",
+  "hint": "两人上升的高度相同，分别写出平均功率。",
+  "A": "1/3",
+  "B": "2/3",
+  "C": "3/2",
+  "D": "6",
+  "key": "B",
+  "explain": "平均功率为 $P=mgh/t$。质量比为 2，时间比为 3，因此功率比为 2/3。",
+  "pitfall": "比较功率时需要同时考虑能量变化和所用时间。"
+}

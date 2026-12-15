@@ -11,6 +11,192 @@ document.addEventListener('input',e=>{
  const box=r.closest('.scaler'),outs=box.querySelectorAll('output'),y=r.value**Number(r.dataset.scale);
  outs[0].textContent=Number(r.value).toFixed(2)+' ×';outs[1].textContent=y.toFixed(2)+' ×';box.querySelector('meter').value=y
 });
+const paperTopics = {
+ "AAPT PhysicsBowl · 2024 · Div. 1 · Q1–2": [
+  "共用速度–时间图",
+  "Shared velocity–time graph"
+ ],
+ "BPhO · 2024 · Round 1 · Section 1 · Q1(a)": [
+  "落石的分段运动",
+  "Stages of a falling stone’s motion"
+ ],
+ "AAPT PhysicsBowl · 2019 · Div. 1 & 2 · Q38": [
+  "电梯加速度记录",
+  "Elevator accelerometer trace"
+ ],
+ "AAPT PhysicsBowl · 2022 · Div. 1 & 2 · Q37": [
+  "两车制动与反应时间",
+  "Braking and reaction time"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q39": [
+  "平抛与斜面相交",
+  "Horizontal launch onto an incline"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q24": [
+  "杆上两物体的质心",
+  "Center of mass of two connected masses"
+ ],
+ "BPhO · 2025 · Round 1 · Section 1 · Q1(b)": [
+  "绕树绳索的张力",
+  "Tension in a rope around a tree"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 1 · Q5": [
+  "落石与地球的相互作用",
+  "Interaction between Earth and a falling rock"
+ ],
+ "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q15": [
+  "风扇小车与位置图像选项",
+  "Fan cart and position–time graph choices"
+ ],
+ "BPhO · 2023 · Round 1 · Section 1 · Q1(b)": [
+  "汽车牵引拖车",
+  "Car towing a caravan"
+ ],
+ "AAPT PhysicsBowl · 2024 · Div. 2 · Q45": [
+  "月球轨道",
+  "Lunar orbit"
+ ],
+ "AAPT PhysicsBowl · 2019 · Div. 2 · Q43": [
+  "叠放箱子的摩擦力",
+  "Friction between stacked boxes"
+ ],
+ "AAPT PhysicsBowl · 2019 · Div. 1 & 2 · Q12": [
+  "旋转圆盘上的弹簧",
+  "Spring on a rotating disk"
+ ],
+ "BPhO · 2024 · Round 1 · Section 1 · Q1(d)": [
+  "悬挂物体的受力分析",
+  "Forces on a suspended mass"
+ ],
+ "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q21": [
+  "平动动能与动量",
+  "Translational kinetic energy and momentum"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q38": [
+  "粗糙斜面上的功",
+  "Work on a rough incline"
+ ],
+ "BPhO · 2025 · Round 1 · Section 1 · Q1(k)(i)": [
+  "碗内弹簧的弹性势能 · 图 5",
+  "Spring energy in a bowl · Fig. 5"
+ ],
+ "BPhO · 2023 · Round 1 · Section 1 · Q1(a)": [
+  "滑雪者的能量变化",
+  "Energy changes on a ski slope"
+ ],
+ "AAPT PhysicsBowl · 2022 · Div. 1 & 2 · Q29": [
+  "骑行功率计",
+  "Cycling power meter"
+ ],
+ "AAPT PhysicsBowl · 2025 · Div. 2 · Q44": [
+  "平面内的动量",
+  "Momentum in two dimensions"
+ ],
+ "AAPT PhysicsBowl · 2023 · Div. 1 & 2 · Q29": [
+  "粒子撞击秤盘",
+  "Particles striking a balance pan"
+ ],
+ "AAPT PhysicsBowl · 2021 · Div. 1 & 2 · Q38": [
+  "人从船上跳离",
+  "Jumping from a boat"
+ ],
+ "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q18": [
+  "一维弹性碰撞",
+  "Head-on elastic collision"
+ ],
+ "AAPT PhysicsBowl · 2019 · Div. 1 & 2 · Q30": [
+  "自行车轮的转动",
+  "Rotating bicycle wheel"
+ ],
+ "AAPT PhysicsBowl · 2022 · Div. 1 & 2 · Q22": [
+  "圆周运动的运动学",
+  "Kinematics of circular motion"
+ ],
+ "BPhO · 2024 · Round 1 · Section 1 · Q1(e)": [
+  "L 形杠杆的力矩",
+  "Torques on an L-shaped lever"
+ ],
+ "AAPT PhysicsBowl · 2021 · Div. 1 & 2 · Q33": [
+  "悬挂点不同的两根杆",
+  "Two sticks with different pivots"
+ ],
+ "BPhO · 2023 · Round 1 · Section 1 · Q1(k)": [
+  "铰接杆的平衡",
+  "Equilibrium of a hinged rod"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 2 · Q42": [
+  "绕线与转动",
+  "Unwinding string and rotation"
+ ],
+ "AAPT PhysicsBowl · 2024 · Div. 2 · Q47": [
+  "直升机旋翼",
+  "Helicopter rotor blades"
+ ],
+ "AAPT PhysicsBowl · 2018 · Div. 1 & 2 · Q33": [
+  "传动轴的力矩与功",
+  "Torque and work on a driveshaft"
+ ],
+ "AAPT PhysicsBowl · 2023 · Div. 2 · Q46": [
+  "斜向力与车轮转动",
+  "Angled force on a wheel"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q40": [
+  "小球粘在摆杆上",
+  "Ball sticking to a pendulum rod"
+ ],
+ "AAPT PhysicsBowl · 2024 · Div. 1 & 2 · Q23": [
+  "圆盘与球的滚动",
+  "Rolling disk and sphere"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q19": [
+  "椭圆轨道的远日点与近日点",
+  "Aphelion and perihelion"
+ ],
+ "BPhO · 2025 · Round 1 · Section 1 · Q1(r)": [
+  "沿导轨滑动的杆 · 图 7",
+  "Rod sliding on rails · Fig. 7"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 2 · Q44": [
+  "月球上的弹簧振子与单摆",
+  "Spring oscillator and pendulum on the Moon"
+ ],
+ "AAPT PhysicsBowl · 2018 · Div. 1 & 2 · Q39": [
+  "从运动方程分析简谐运动",
+  "Interpreting an oscillation equation"
+ ],
+ "AAPT PhysicsBowl · 2022 · Div. 1 · Q10": [
+  "弹簧的最大作用力",
+  "Maximum spring force"
+ ],
+ "BPhO · 2024 · Round 1 · Section 1 · Q1(o)": [
+  "密度不均匀的圆锥",
+  "Cone with a density gradient"
+ ],
+ "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q28": [
+  "电梯中的漂浮物",
+  "Floating block in an elevator"
+ ],
+ "BPhO · 2023 · Round 1 · Section 1 · Q1(s)": [
+  "浮力、滑轮与弹簧",
+  "Buoyancy, pulley and spring"
+ ],
+ "AAPT PhysicsBowl · 2026 · Div. 2 · Q49": [
+  "变截面水平管道",
+  "Horizontal pipe with a constriction"
+ ]
+};
+function paperReader(cite,p,paper,ms,link){
+ const [zh,en]=paperTopics[cite]||[cite,cite];
+ const target=paper+'#page='+p;
+ const pageLabel=trLevel('PDF page '+p,'PDF 第 '+p+' 页');
+ return `<div class="paperReader">
+ <p class="citation">${cite} · ${pageLabel}</p>
+ <h3>${trLevel(en,zh)}</h3>
+ <div class="sourceLinks">${link(target,trLevel('Open original PDF','新窗口打开原卷'))}</div>
+ <p class="paperHelp">${trLevel('Read the numbered question and any shared material on the original page. If the preview is blank or opens at the cover, open the PDF and go to page '+p+'.','请按上方题号作答，注意共用题干和图表。若预览空白或停在封面，请打开原卷并跳至第 '+p+' 页。')}</p>
+ <iframe loading="lazy" title="${cite} · ${pageLabel}" referrerpolicy="no-referrer" src="${target}&view=FitH&pagemode=none"></iframe>
+ <div class="sourceLinks">${link(ms,trLevel('Official solutions','官方解答'))}</div></div>`
+}
 function ladder(i,selected=-1){
  const [model,easy,ea,med,answer,u,work,[key,cite,p],extra,solution]=paths.data[i], [paper,ms]=paths.refs[key];
  const reveal=s=>`<details><summary>${trLevel('Show reasoning','查看解析')}</summary><p lang="en">${s}</p></details>`;
@@ -19,7 +205,7 @@ function ladder(i,selected=-1){
  const panels=[
  `<p lang="en">${easy}</p>${reveal(ea)}${rate(3)}`,
  `<p lang="en">${med}</p><form data-grade="${i}"><input required type="number" step="any" aria-label="${trLevel('Numerical answer','数值答案')}"> ${u}<button type="submit">${trLevel('Check','核对')}</button><output aria-live="polite"></output></form>${reveal(work+' <b>'+answer+' '+u+'</b>')}`,
- `<p class="citation">${cite}</p><div class="sourceLinks">${link(paper+'#page='+p,trLevel('Original paper','官方原卷'))}${link(ms,trLevel('Official solutions','官方解答'))}</div><p>${trLevel('Attempt the cited problem first. Then try this original extension.','请先打开上方原卷完成指定题目，再尝试以下本站原创追问。')}</p><p lang="en">${extra}</p>${reveal(solution)}${rate(4)}`];
+ `${paperReader(cite,p,paper,ms,link)}<details class="bonus"><summary>${trLevel('Optional follow-up · original practice','选做 · 本站原创追问')}</summary><p lang="en">${extra}</p>${reveal(solution)}</details>${rate(4)}`];
  return `<div class="ladder">${levels.map((name,j)=>`<details class="rung r${j}" ${j===selected?'open':''}><summary>${name} <small>${[trLevel('Concept check','概念确认'),'AP-style · '+trLevel('Original','原创'),cite.split(' · ')[0]][j]}</small></summary>${panels[j]}</details>`).join('')}</div>`
 }
 function pathDirectory(topics,route){

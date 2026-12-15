@@ -345,3 +345,11 @@ html[lang=en] :is(.lesson,.questionGroup,.card,.row,.actions,.filters,.exam){ove
 header .bar .brand img{display:block;width:104px;height:auto}
 @media(max-width:1320px){header .brand span{display:none}}
 @media(max-width:930px){header .bar .brand img{width:86px}}
+
+.paperReader h3{margin:4px 0 12px;color:#162f54;font-size:1.18rem}
+.paperReader .citation{color:#245391;font-size:.9rem}
+.paperReader iframe{display:block;width:100%;height:78vh;height:78svh;border:1px solid #cad6e7;border-radius:10px;background:#f3f6fa;margin:0 0 14px}
+.paperReader .paperHelp{font-size:.88rem;color:#475a73}
+.paperReader .sourceLinks:first-of-type a{color:white;background:#204fa2}
+.rung .bonus{border-top:1px solid #dbe4ef;padding-top:14px}
+@media print{.paperReader iframe,.paperReader .paperHelp{display:none}}

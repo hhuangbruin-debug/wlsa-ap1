@@ -2,6 +2,14 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-15 11:30 · Student Dashboard 与针对性练习
+
+- [学习中心](https://hhuangbruin-debug.github.io/wlsa-ap1/?lang=zh#dashboard) 展示 8 单元自评雷达图、43 考点正确率、35 天日历、活跃时间估算、最近成绩趋势、练习历史和 CSV 导出。前台页面静置约 90 秒暂停计时。
+- MCQ、Medium 和数值变式纳入自动判分，重试也计入。Easy、Hard Extension 和 FRQ 仅计自查。历史 MCQ 按原先保留的最近一次答案导入，不推算日期或用时。
+- 根据最近表现推荐同考点练习，优先未答题。43 套本地英文模板各有 11 个参数取值，按物理关系计算参考答案，允许 1% 相对误差。不调用外部 AI，不上传学习数据。答错后进入复习队列，订正后按 1、3、7 天复习。
+- 记录保存在本浏览器 localStorage（wlsa-study-v1）。公用同一浏览器配置会共享记录，清除站点数据会删除记录。导出为报告，不支持导入恢复。
+- 已验证中英文各 829 个渲染组合、旧答案导入、自动判分与自评隔离、订正排期、JS 语法、离线包完整性。构建后运行 `node tests/dashboard.cjs` 可复测学习中心。
+
 ## 2026-12-15 11:17 · AI 协作提示
 
 在 README 顶部增加中英文协作提示和可复制给 ChatGPT 的开工说明，链接到仓库协作规则和更新日志。核对了 main 版本与两份文档，未修改网站代码或访问权限。
@@ -27,5 +35,6 @@
 ## 2026-12-15 08:41 · [协作版导入](https://github.com/hhuangbruin-debug/wlsa-ap1/commit/3a1a6b8ec8ea692dcddf5af826c90203ffdec7f1)
 
 导入课程资料、题库、图像及字体，配置 GitHub Actions 构建、离线包和 GitHub Pages 发布。
+
 
 

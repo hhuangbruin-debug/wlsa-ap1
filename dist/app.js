@@ -39,7 +39,7 @@ function home(){
  <img src="${img('sat.webp')}" alt=""></div><div class="copy"><div class="edition">${ic('GraduationCap',17)}2027 考纲版</div>
  <h1>AP Physics 1 <span>复习指南</span></h1><div class="meta"><span>8 个单元</span><i></i><span>43 个核心考点</span><i></i><span>24 个重点模型</span><i></i><span>${Q.length+F.length} 道原创练习</span></div>
  <div class="actions">${btn(t?t.id:'concepts',!t?'回顾考点':state.last?'继续复习':'开始复习','BookOpen')}${btn('practice/new','新增 '+additions.length+' 题','NotebookPen','ghost')}${btn('guide','考试指南','CalendarDays','ghost')}</div></div>${stamp}</section>
- <a class="pathEntry" href="#levels/t1/0">${ic("Layers")} ${trLevel("Practice by level","分层练习")} <span>Easy · Medium · Hard Extension →</span></a><div class="titlebar"><h2>单元复习</h2><div class="prog"><span>复习进度</span><progress value="${state.done.length}" max="43" aria-label="已掌握的考点数"></progress><span><b>${state.done.length}</b> / 43</span></div><div class="views">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?'列表':'网格'}视图" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid')}</button>`).join('')}</div></div>
+ <a class="pathEntry studyEntry" href="#dashboard">${ic("ChartPie")} ${study.title} <span>${state.done.length} / 43 →</span></a><a class="pathEntry" href="#levels/t1/0">${ic("Layers")} ${trLevel("Practice by level","分层练习")} <span>Easy · Medium · Hard Extension →</span></a><div class="titlebar"><h2>单元复习</h2><div class="prog"><span>复习进度</span><progress value="${state.done.length}" max="43" aria-label="已掌握的考点数"></progress><span><b>${state.done.length}</b> / 43</span></div><div class="views">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?'列表':'网格'}视图" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid')}</button>`).join('')}</div></div>
  <section class="units ${state.view}">${U.map(u=>`<a href="#${u.id}" class="unit c${u.n}"><div class="cardtop">${tag(u)}<span class="weight" title="选择题权重">${ic('ChartPie',15)}${u.weight}</span></div>
  <div class="title"><h3>${u.name}</h3><p>${u.en}</p></div><div class="info">${ic(count(u)===u.topics.length?'CircleCheck':'Layers',16)}${count(u)?count(u)+' / '+u.topics.length+' 已掌握':u.topics.length+' 个考点'}</div>
  <div class="art"><img src="${img(u.n+'.webp')}" alt=""></div></a>`).join('')}</section><div class="below"><span>${ic('ChartPie',16)} 单元占比为选择题（MCQ）考查权重。</span><a href="#guide/sources">查看官方考纲</a></div>`
@@ -154,7 +154,7 @@ function question(q){
  let next=pool[pool.indexOf(q)+1]||(w&&pool.find(t=>t!==q)),ans=retry===q.id?null:state.answers[q.id],hit=ans===q.key;
  let mc=f?'':`${q.set?'':givenGraphic(q.id)}${graph(q.id)}<details class="hint"><summary>中文提示</summary><p>${q.hint}</p></details>
  <div class="choices">${[...'ABCD'].map(k=>`<button class="choice ${ans?k===q.key?'good':k===ans?'bad':'':''}" data-pick="${k}" ${ans?'disabled':''}><strong>${k}</strong><span>${q[k]}</span>${ans&&k===q.key?ic('CircleCheck'):ans&&k===ans?ic('CircleX'):''}</button>`).join('')}</div>
- ${ans?`<div class="note feedback ${hit?'good':'bad'}"><h3>${ic(hit?'CircleCheck':'CircleX')}${hit?'回答正确':'正确答案为 '+q.key+'，已加入错题本'}</h3>${solution(q)}</div>`:`<details class="answer peek"><summary>查看解析（不计入作答）</summary><section><h3>正确答案 · ${q.key}</h3>${solution(q)}</section></details>`}`;
+ ${ans?`<div class="note feedback ${hit?'good':'bad'}"><h3>${ic(hit?'CircleCheck':'CircleX')}${hit?'回答正确':'正确答案为 '+q.key+'，已加入错题本'}</h3>${solution(q)}${study.links(study.topicIndex(q),q.id)}</div>`:`<details class="answer peek"><summary>查看解析（不计入作答）</summary><section><h3>正确答案 · ${q.key}</h3>${solution(q)}</section></details>`}`;
  return crumb([[back,'题型训练'],['',kind[q.id[0]]+' '+q.id.slice(1)]])+`<div class="read"><div><article class="paper lesson quiz">
  ${topLine(q,(f?'FRQ':'MCQ')+' '+q.id.slice(1).padStart(2,'0')+' · 考点 '+q.ref)}<h1>${q.name||topic(q).name}</h1><small>${f?(isEnglish?'':groups[q.type][0]+' · ')+groups[q.type][1]:q.type+' · 单项选择'}</small>${q.set?stimulus(q):''}<p class="ask" lang="en">${q.ask}</p>
  ${f?frq(q):mc}
@@ -182,10 +182,10 @@ function render(stay=false){
   if(k!=='q'&&k!=='f')origin=page==='practice'?route.join('/'):'';
   retry=k==='q'&&origin.startsWith('practice/wrong')&&wrong(x)?page:'';
  }
- let fn={levels:()=>pathDirectory(T,route),home,guide,concepts:list,formulas:list,models:list,practice,saved}[page];
+ let fn={dashboard:study.dashboard,drill:study.drill,levels:()=>pathDirectory(T,route),home,guide,concepts:list,formulas:list,models:list,practice,saved}[page];
  if(x)fn=()=>({t:lesson,u:unitPage,m:lesson,q:question,f:question}[k])(x);
  frame();root.innerHTML=(typeof fn==='function'?fn:home)();
- document.title=(x?name(x):nav[page]||({levels:trLevel('Practice by level','分层练习'),guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
+ document.title=(x?name(x):nav[page]||({drill:study.title,levels:trLevel('Practice by level','分层练习'),guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
  if($('#lab'))createLab(unit(x).n);
  if(!stay){root.focus({preventScroll:true});if(page==='guide'&&route[1]==='sources')$('#sources').scrollIntoView();else window.scrollTo(0,0)}
 }
@@ -216,8 +216,8 @@ document.addEventListener('click',e=>{
   let yes=toggle('saved',d.save);if(page==='saved')render(true);else b.outerHTML=mark(id(d.save),b.classList.contains('btn'));flash(yes?'已添加到我的收藏':'已取消收藏')
  }
  if(d.done){let yes=toggle('done',d.done);render(true);flash(yes?'已掌握该考点':'已恢复为待复习')}
- if(d.fr){let yes=toggle('fr',d.fr);b.className='btn '+(yes?'good':'quiet');b.innerHTML=ic('CircleCheck')+(yes?'已完成自查':'标记为已自查');flash(yes?'自查已保存':'已取消自查')}
- if(d.pick){state.answers[page]=d.pick;retry='';save();render(true);let n=$('.feedback');if(n&&n.getBoundingClientRect().bottom>innerHeight)n.scrollIntoView({block:'center'})}
+ if(d.fr){let yes=toggle('fr',d.fr);if(yes)study.record(study.topicIndex(id(d.fr)),d.fr,5,null);b.className='btn '+(yes?'good':'quiet');b.innerHTML=ic('CircleCheck')+(yes?'已完成自查':'标记为已自查');flash(yes?'自查已保存':'已取消自查')}
+ if(d.pick){let q=id(page);study.record(study.topicIndex(q),page,0,d.pick===q.key,d.pick);state.answers[page]=d.pick;retry='';save();render(true);let n=$('.feedback');if(n&&n.getBoundingClientRect().bottom>innerHeight)n.scrollIntoView({block:'center'})}
 });
 document.addEventListener('change',e=>{
  let t=e.target;if(t.id==='unit'||t.id==='type')location.hash='practice/'+(route[1]||'mcq')+'/'+$('#unit').value+'/'+$('#type').value;
@@ -233,5 +233,7 @@ let notOpen=[];
 window.addEventListener('beforeprint',()=>{notOpen=$$('details:not([open])');notOpen.forEach(t=>t.open=true)});
 window.addEventListener('afterprint',()=>notOpen.forEach(t=>t.open=false));
 window.addEventListener('hashchange',()=>render());
+/*STUDY*/
 render();
+
 

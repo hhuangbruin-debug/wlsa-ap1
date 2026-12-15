@@ -15,17 +15,13 @@ function ladder(i,selected=-1){
  const [model,easy,ea,med,answer,u,work,[key,cite,p],extra,solution]=paths.data[i], [paper,ms]=paths.refs[key];
  const reveal=s=>`<details><summary>${trLevel('Show reasoning','查看解析')}</summary><p lang="en">${s}</p></details>`;
  const link=(href,title)=>`<a href="${href}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
+ const rate=k=>`<div class="studyLinks"><button type="button" data-rate="${i}-${k}-1">${trLevel('Self-check · understood','自评 · 已理解')}</button><button type="button" data-rate="${i}-${k}-0">${trLevel('Needs review','需要复习')}</button></div>`;
  const panels=[
- `<p lang="en">${easy}</p>${reveal(ea)}`,
+ `<p lang="en">${easy}</p>${reveal(ea)}${rate(3)}`,
  `<p lang="en">${med}</p><form data-grade="${i}"><input required type="number" step="any" aria-label="${trLevel('Numerical answer','数值答案')}"> ${u}<button type="submit">${trLevel('Check','核对')}</button><output aria-live="polite"></output></form>${reveal(work+' <b>'+answer+' '+u+'</b>')}`,
- `<p class="citation">${cite}</p><div class="sourceLinks">${link(paper+'#page='+p,trLevel('Original paper','官方原卷'))}${link(ms,trLevel('Official solutions','官方解答'))}</div><p>${trLevel('Attempt the cited problem first. Then try this original extension.','请先打开上方原卷完成指定题目，再尝试以下本站原创追问。')}</p><p lang="en">${extra}</p>${reveal(solution)}`];
+ `<p class="citation">${cite}</p><div class="sourceLinks">${link(paper+'#page='+p,trLevel('Original paper','官方原卷'))}${link(ms,trLevel('Official solutions','官方解答'))}</div><p>${trLevel('Attempt the cited problem first. Then try this original extension.','请先打开上方原卷完成指定题目，再尝试以下本站原创追问。')}</p><p lang="en">${extra}</p>${reveal(solution)}${rate(4)}`];
  return `<div class="ladder">${levels.map((name,j)=>`<details class="rung r${j}" ${j===selected?'open':''}><summary>${name} <small>${[trLevel('Concept check','概念确认'),'AP-style · '+trLevel('Original','原创'),cite.split(' · ')[0]][j]}</small></summary>${panels[j]}</details>`).join('')}</div>`
 }
-document.addEventListener('submit',e=>{
- const f=e.target;if(!f.matches('[data-grade]'))return;e.preventDefault();
- const expected=Number(paths.data[f.dataset.grade][4]);
- f.querySelector('output').textContent=Math.abs(f.querySelector('input').valueAsNumber-expected)<=Math.abs(expected)*.01?trLevel('Correct (±1%)','正确（±1%）'):trLevel('Try again. Check signs and units.','请检查正负号和单位后重试。')
-});
 function pathDirectory(topics,route){
  const i=Math.max(0,topics.findIndex(t=>t.id===route[1])),t=topics[i],level=Number(route[2]||0);
  return `<div class="paper pathBox"><a href="#practice">← ${trLevel('Practice','题型训练')}</a><h1>${trLevel('Practice by level','分层练习')}</h1><select aria-label="Topic" id="pathTopic">${topics.map((v,j)=>`<option value="${v.id}" ${i===j?'selected':''}>${v.ref} · ${v.name}</option>`).join('')}</select><div class="actions">${levels.map((l,j)=>`<a class="btn ${j===level?'blue':'quiet'}" href="#levels/${t.id}/${j}">${l}</a>`).join('')}</div><h2>${t.ref} · ${t.name}</h2>${ladder(i,level)}<div class="actions"><a class="btn quiet" href="#${t.id}">${trLevel('Review concept','复习考点')}</a>${topics[i+1]?`<a class="btn blue" href="#levels/${topics[i+1].id}/${level}">${trLevel('Next topic','下一考点')} →</a>`:''}</div></div>`
@@ -61,3 +57,4 @@ function modelSketch(t){
  };
  return sketches[i]?`<svg class="sketch" role="img" aria-label="${t.name}" viewBox="0 0 360 150">${sketches[i]}</svg>`:''
 }
+

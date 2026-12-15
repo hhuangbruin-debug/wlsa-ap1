@@ -105,6 +105,11 @@ def bilingual(target,names):
  zh='\n'.join((P/(name+'.js')).read_text() for name in names)
  en=pattern.sub(lambda match:ui[match[0]],zh)
  assert not re.search('[一-龥]',en), 'Missing English UI label'
+ if target=='runtime.js':
+  dashboard=Path('materials/dashboard.js').read_text()
+  assert zh.count('/*STUDY*/')==1
+  zh=zh.replace('/*STUDY*/',dashboard)
+  en=en.replace('/*STUDY*/',dashboard)
  (P/target).write_text('if(isEnglish){(()=>{\n'+en+'\n})();}else{(()=>{\n'+zh+'\n})();}')
 bilingual('runtime.js',['lab','app'])
 bilingual('refresh.js',['updates'])
@@ -130,4 +135,5 @@ with zipfile.ZipFile(P/'AP_Physics_1_2027.zip','w',compression=zipfile.ZIP_DEFLA
  z.writestr('AP_Physics_1_Henry_Huang.html',html)
  for p in (P/'fonts').glob('*.txt'):z.write(p,'licenses/'+p.name)
 print('Student download ready.')
+
 

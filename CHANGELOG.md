@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-15 11:49 · Mock Exam 入口
+
+- 中英文导航新增 [Mock Exam](https://hhuangbruin-debug.github.io/wlsa-ap1/#mock)，页面仅显示 `incoming`。
+- 后续计划参考 Bluebook 混合机考。选择题在电脑上作答，FRQ 在屏幕上读题、纸笔作答。待教师提供试卷后再开发和导入，本次未加入试题或考试逻辑。
+- 双语构建、JavaScript 语法、离线包完整性和学习中心回归测试通过。
+
 ## 2026-12-15 11:30 · Student Dashboard 与针对性练习
 
 - [学习中心](https://hhuangbruin-debug.github.io/wlsa-ap1/?lang=zh#dashboard) 展示 8 单元自评雷达图、43 考点正确率、35 天日历、活跃时间估算、最近成绩趋势、练习历史和 CSV 导出。前台页面静置约 90 秒暂停计时。

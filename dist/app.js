@@ -9,7 +9,7 @@ const labels=['运动学','力与平动动力学','功、能量与功率','线�
 const titles=['Kinematics','Force and Translational Dynamics','Work, Energy, and Power','Linear Momentum','Torque and Rotational Dynamics','Energy and Momentum of Rotating Systems','Oscillations','Fluids'];
 const U=labels.map((name,i)=>({name,en:isEnglish?'':titles[i],id:'u'+(i+1),n:i+1,weight:i===1||i===2?'18%–23%':i===5||i===6?'5%–8%':'10%–15%',topics:T.filter(t=>+t.ref[0]===i+1)}));
 const groups={MR:['数学推导','Mathematical Routines','从物理定律出发，列出约束，消去中间量，最后检查单位和极限。'],TBR:['表征转换','Translation Between Representations','用斜率、面积、方向或端点，把图像、语言和方程联系起来。'],ED:['实验设计与分析','Experimental Design and Analysis','说明改变什么、怎样测、怎样减小不确定度。解释拟合线斜率或截距的含义。'],QQT:['定性与定量分析','Qualitative/Quantitative Translation','先用物理语言预测，再用代数推导。说明结果中的哪一项支持或修正了预测。']};
-const tags=['全部题型','概念辨析','图像分析','比例推理','数值计算'],nav={home:'复习总览',concepts:'核心概念',models:'重点模型',practice:'题型训练',formulas:'公式速查'},kind={t:'考点',m:'模型',q:'选择题',f:'自由回答题',u:'单元'};
+const tags=['全部题型','概念辨析','图像分析','比例推理','数值计算'],nav={home:'复习总览',concepts:'核心概念',models:'重点模型',practice:'题型训练',mock:'Mock Exam',formulas:'公式速查'},kind={t:'考点',m:'模型',q:'选择题',f:'自由回答题',u:'单元'};
 const DB=[...U,...T,...M,...Q,...F],id=k=>DB.find(t=>t.id===k),unit=x=>U[+(x.n||x.ref[0])-1],topic=x=>T.find(t=>t.ref===x.ref),name=x=>x.name||topic(x).name+' · '+x.type;
 const wm='Henry Huang · WLSA Shanghai Academy',stamp=`<span class="wm">${wm}</span>`,official='https://apcentral.collegeboard.org/courses/ap-physics-1',pdf='https://apcentral.collegeboard.org/media/pdf/ap-physics-1-';
 const img=s=>typeof embedded==='undefined'?'art/'+s:embedded['art/'+s],download=typeof embedded==='undefined'?`<a download="AP_Physics_1_2027.zip" href="AP_Physics_1_2027.zip?v=${release||'2'}">下载离线版</a>`:'';
@@ -182,7 +182,7 @@ function render(stay=false){
   if(k!=='q'&&k!=='f')origin=page==='practice'?route.join('/'):'';
   retry=k==='q'&&origin.startsWith('practice/wrong')&&wrong(x)?page:'';
  }
- let fn={dashboard:study.dashboard,drill:study.drill,levels:()=>pathDirectory(T,route),home,guide,concepts:list,formulas:list,models:list,practice,saved}[page];
+ let fn={mock:()=>'<section class="paper mockPlaceholder"><h1>incoming</h1></section>',dashboard:study.dashboard,drill:study.drill,levels:()=>pathDirectory(T,route),home,guide,concepts:list,formulas:list,models:list,practice,saved}[page];
  if(x)fn=()=>({t:lesson,u:unitPage,m:lesson,q:question,f:question}[k])(x);
  frame();root.innerHTML=(typeof fn==='function'?fn:home)();
  document.title=(x?name(x):nav[page]||({drill:study.title,levels:trLevel('Practice by level','分层练习'),guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';

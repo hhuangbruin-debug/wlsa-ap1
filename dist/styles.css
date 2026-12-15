@@ -335,3 +335,9 @@ html[lang=en] :is(.lesson,.questionGroup,.card,.row,.actions,.filters,.exam){ove
 
 .study>section svg{width:100%;display:block;max-height:220px;margin:12px 0}.study .studyFocus .studyLink{color:#164698}.study>section .studyRow:hover{background:#f6f9ff}
 
+
+.mockPlaceholder{display:grid;place-items:center;min-height:48vh;margin:30px auto;background:linear-gradient(140deg,#fff,#edf4ff)}
+.mockPlaceholder h1{color:#244d99;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.04em}
+@media(min-width:811px){header nav{gap:clamp(9px,1.25vw,22px)}}
+@media(min-width:811px) and (max-width:1150px){header nav a{font-size:13px}header .brand img{display:none}header .brand{font-size:16px}header .tools{gap:5px}header nav{gap:8px}}
+@media(min-width:811px) and (max-width:930px){header .bar{width:97%;gap:5px}header nav a{font-size:12px}}

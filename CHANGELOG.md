@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-15 16:27 · 学生协作者署名
+
+- 在 Henry Huang 与学校署名下增加 Student Collaborators，按英文名排序为 Kenneth Yao、Silas Hao、Victor Dong。同步页脚、打印和离线版，窄屏允许换行。
+- 已通过双语构建、JS 语法、学习中心、物理题、离线包完整性及署名顺序检查。
+
 ## 2026-12-15 15:11 · 双语公式与 FRQ 手册
 
 - 首页主图下方和公式速查页顶部加入 8 页复习手册，提供全文与第 2、6、7、8 页的入口。保留官方公式表链接。

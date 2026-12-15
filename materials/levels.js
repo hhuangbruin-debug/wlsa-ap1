@@ -48,7 +48,7 @@ function modelSketch(t){
  12:ramp+box(48,106,'m')+box(122,106,'2m')+label(48,74,'v →')+path('M328 45V122',orange)+label(342,88,'h'),
  14:wheel(160,55,43)+path('M203 55V121 M160 55H203')+label(180,48,'R')+box(203,120,'m')+label(254,124,'a ↓')+label(140,77,'I'),
  15:path('M49 45H310',blue)+dot(49,45)+dot(180,45)+path('M180 45V117l-5 -7 M180 117l5 -7',orange)+label(180,136,'Mg')+label(114,35,'L/2')+label(49,68,'O'),
- 17:path('M25 30L320 124H25Z')+wheel(100,30,22)+dot(200,62,22,blue)+dot(200,62,3,'white')+label(21,86,'h')+label(98,103,'MR²')+label(223,31,'MR²/2'),
+ 17:path('M14 48L148 118H14Z M195 48L329 118H195Z')+wheel(61,47,22)+dot(242,47,22,blue)+dot(242,47,3,'white')+label(34,98,'h')+label(215,98,'h')+label(91,139,'I = MR²')+label(268,139,'I = MR²/2'),
  18:wheel(157,74,66)+path('M157 74H203',blue)+dot(203,74,8,orange)+label(180,66,'r')+label(155,110,'ω ↺')+label(246,77,'m ⊗'),
  20:path('M33 32H150 M95 32V126 M95 32L121 122')+dot(121,122,8)+label(123,78,'ℓ')+path('M194 16V122H330 M194 122L309 28',blue)+label(173,29,'T²')+label(322,140,'ℓ')+label(270,98,'4π²/g'),
  21:path('M28 120H332 M180 13V130')+path('M47 26Q180 214 313 26',blue)+path('M47 26H313 M246.5 26V120',orange)+label(92,17,'E')+label(313,139,'A')+label(47,139,'−A')+label(247,139,'A/2')+label(297,78,'U(x)'),

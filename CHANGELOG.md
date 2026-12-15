@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-15 13:32 · 例题条件与转动惯量修订
+
+- 改写 25 道 Medium 题干，明确运动方向、作用力、模型假设和所求物理量。5.4、6.1、6.5 给出转轴与惯量公式。同步修订细杆与圆盘数值变式、相关竞赛追问、选择题和 FRQ。
+- 24 个模型的中英文题干补充条件。圆环与圆盘竞速图改用等高并排斜面。
+- 新增 `node tests/physics.cjs`，核对 43 道 Medium 数值答案、22 个转动变式的条件和结果。双语构建、学习中心测试、JS 语法与离线 ZIP 测试通过。
+
 ## 2026-12-15 11:49 · Mock Exam 入口
 
 - 中英文导航新增 [Mock Exam](https://hhuangbruin-debug.github.io/wlsa-ap1/#mock)，页面仅显示 `incoming`。

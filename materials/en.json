@@ -216,7 +216,7 @@
   },
   "m1": {
     "idea": "Resolve the initial velocity into independent components. Neglect drag and assume equal launch and landing heights.",
-    "ask": "A ball is launched at 20 m/s at 30° above horizontal. Find maximum height and range for g = 10 m/s².",
+    "ask": "A ball is launched from level ground at 20 m/s and 30° above the horizontal. It lands at the launch elevation. Neglect drag and take g = 10 m/s². Determine the maximum height above the launch point and the horizontal range.",
     "a": "The components are 10√3 m/s horizontally and 10 m/s vertically.",
     "b": "Vertical velocity reaches zero after 1 s. $H=10(1)-5(1)^2=5\\ \\mathrm m$.",
     "c": "The flight lasts 2 s, so $R=20\\sqrt3\\ \\mathrm m\\approx34.6\\ \\mathrm m$.",
@@ -224,7 +224,7 @@
   },
   "m2": {
     "idea": "Use the slope for acceleration and signed area for displacement.",
-    "ask": "A cart accelerates uniformly from 0 to 6 m/s in 3 s and then uniformly to −2 m/s in 4 s. Find displacement and distance.",
+    "ask": "A cart moves on a straight track. Taking right as positive, its velocity increases uniformly from 0 to +6 m/s in 3 s and then decreases uniformly to −2 m/s over the next 4 s. Determine the reversal time, displacement and total distance over the 7 s interval.",
     "a": "The second acceleration is −2 m/s². The cart reverses at t = 6 s.",
     "b": "Each positive triangle contributes 9 m. The negative triangle contributes −1 m.",
     "c": "Displacement is 17 m. Distance is 19 m.",
@@ -232,7 +232,7 @@
   },
   "m3": {
     "idea": "Add the boat’s velocity relative to the water to the current velocity.",
-    "ask": "A 120 m wide river flows east at 3 m/s. A boat moves at 5 m/s relative to water. From the south bank, find the minimum crossing time and the time to arrive directly north.",
+    "ask": "A 120 m wide river flows uniformly east at 3 m/s. A boat travels at 5 m/s relative to the water and maintains a constant heading in each trial. Starting from the south bank, find the shortest time to reach the north bank and the time to reach the point directly north of the start.",
     "a": "Heading north minimizes time to 120/5 = 24 s with 72 m of drift.",
     "b": "To arrive directly north, aim with a westward component of 3 m/s.",
     "c": "The northward component is $\\sqrt{5^2-3^2}=4\\ \\mathrm{m/s}$, giving 30 s.",
@@ -240,7 +240,7 @@
   },
   "m4": {
     "idea": "Resolve gravity along and perpendicular to the incline. Friction opposes sliding.",
-    "ask": "A 2 kg block slides down a 30° incline with kinetic friction coefficient 0.20. Find acceleration for g = 10 m/s².",
+    "ask": "A 2 kg block is sliding down a fixed incline at 30° to the horizontal. The coefficient of kinetic friction is 0.20. Neglect drag and use g = 10 m/s². Taking downhill as positive, find the acceleration.",
     "a": "Normal acceleration vanishes, so $N=mg\\cos\\theta=10\\sqrt3\\ \\mathrm N$.",
     "b": "Friction acts uphill with $f_k=\\mu_kN=2\\sqrt3\\ \\mathrm N$.",
     "c": "Along the incline $mg\\sin\\theta-f_k=ma$, giving $a=5-\\sqrt3\\approx3.27\\ \\mathrm{m/s^2}$.",
@@ -248,7 +248,7 @@
   },
   "m5": {
     "idea": "An inextensible light cord over an ideal pulley imposes equal acceleration magnitudes and uniform tension.",
-    "ask": "Masses of 3 and 2 kg hang from opposite ends. Find acceleration and tension after release for g = 10 m/s².",
+    "ask": "Masses of 3 kg and 2 kg hang from a taut, massless, inextensible cord over a fixed pulley of negligible inertia and axle friction. The masses are released from rest. With g = 10 m/s², determine the acceleration magnitude and cord tension.",
     "a": "Choose positive along each motion. Then 30 − T = 3a and T − 20 = 2a.",
     "b": "Adding gives 10 = 5a, so a = 2 m/s².",
     "c": "Substitute to obtain T = 24 N, between the two weights.",
@@ -256,7 +256,7 @@
   },
   "m6": {
     "idea": "Static friction provides the horizontal radial force on a level curve.",
-    "ask": "Find the maximum speed without slipping for radius 50 m, static friction coefficient 0.50 and g = 10 m/s².",
+    "ask": "A car rounds an unbanked curve of radius 50 m at constant speed. Static friction is the only horizontal force and its coefficient is 0.50. With g = 10 m/s², find the largest speed without skidding.",
     "a": "Vertical balance gives N = mg. Radially, $f_s=mv^2/r$.",
     "b": "Apply $mv^2/r\\le\\mu_s mg$ and cancel mass.",
     "c": "$v_{\\max}=\\sqrt{\\mu_s gr}\\approx15.8\\ \\mathrm{m/s}$.",
@@ -264,7 +264,7 @@
   },
   "m7": {
     "idea": "Combine mechanical energy conservation on a frictionless track with the contact condition at the top.",
-    "ask": "Find the minimum release height above the bottom for a particle starting from rest inside a loop of radius R.",
+    "ask": "A particle slides from rest at height h above the bottom of a frictionless vertical loop of radius R. It travels on the inside of the loop, and the track can only push on it. Find the minimum h for continuous contact and state the limiting condition at the top.",
     "a": "At the top $mg+N=mv_t^2/R$. At the threshold N = 0, so $v_t^2=gR$.",
     "b": "Taking zero potential at the bottom gives $mgh=2mgR+\\frac12 mv_t^2$.",
     "c": "Thus $h_{\\min}=5R/2$. The particle must retain kinetic energy at the top.",
@@ -272,7 +272,7 @@
   },
   "m8": {
     "idea": "Integrate the net force along the displacement using signed geometric areas.",
-    "ask": "A 2 kg cart starts at 2 m/s. Net force rises linearly from 0 to 8 N over 3 m and is −3 N over the next 2 m. Find final speed.",
+    "ask": "At x = 0 a 2 kg cart has velocity +2 m/s. The net force along x increases linearly with position from 0 to 8 N over the first 3 m, then remains at −3 N for another 2 m. Find the speed at x = 5 m.",
     "a": "The triangle gives 12 J and the rectangle −6 J.",
     "b": "Net work is 6 J. Initial energy is 4 J and final energy is 10 J.",
     "c": "Using $v_f=\\sqrt{2K_f/m}$ gives √10 m/s.",
@@ -280,7 +280,7 @@
   },
   "m9": {
     "idea": "Account for thermal energy on the rough section and elastic energy on the smooth section.",
-    "ask": "A 1 kg block at 4 m/s crosses 2 m with kinetic friction coefficient 0.20 before compressing a 200 N/m spring on a smooth surface. Find maximum compression for g = 10 m/s².",
+    "ask": "A 1 kg block enters a 2 m rough horizontal strip at 4 m/s. The coefficient of kinetic friction is 0.20. It then moves on a smooth horizontal surface and compresses an initially relaxed ideal spring of constant 200 N/m. Find the maximum compression for g = 10 m/s².",
     "a": "Initial kinetic energy is 8 J. Friction converts 4 J to thermal energy.",
     "b": "At maximum compression all remaining 4 J is elastic potential energy.",
     "c": "Solving $\\frac12 kx^2=4\\ \\mathrm J$ gives x = 0.20 m.",
@@ -288,7 +288,7 @@
   },
   "m10": {
     "idea": "With negligible horizontal external impulse, conserve momentum when the carts stick.",
-    "ask": "A 2 kg cart at +3 m/s sticks to a 1 kg cart at −3 m/s. Find common velocity and kinetic energy lost.",
+    "ask": "On a horizontal track a 2 kg cart moving right at 3 m/s collides head-on with a 1 kg cart moving left at 3 m/s. They stick together. Neglect external horizontal impulse. Taking right as positive, determine their common velocity and the loss of translational kinetic energy.",
     "a": "Taking right as positive gives momentum 3 kg·m/s.",
     "b": "Divide by 3 kg to obtain +1 m/s.",
     "c": "Kinetic energy decreases from 13.5 to 1.5 J, a loss of 12 J.",
@@ -296,7 +296,7 @@
   },
   "m11": {
     "idea": "Compare signed impulse with initial momentum to determine reversal.",
-    "ask": "A 0.50 kg ball at +6 m/s experiences a negative triangular force pulse lasting 0.10 s with peak magnitude 50 N. Does it reverse?",
+    "ask": "Take the initial direction of motion as positive. A 0.50 kg ball at +6 m/s experiences a negative triangular force pulse lasting 0.10 s with peak magnitude 50 N. Does it reverse?",
     "a": "$J=-\\frac12(0.10)(50)=-2.5\\ \\mathrm{N\\,s}$.",
     "b": "Momentum changes from +3 to +0.5 kg·m/s.",
     "c": "Final velocity is +1 m/s, so motion continues forward.",
@@ -304,7 +304,7 @@
   },
   "m12": {
     "idea": "Separate the brief sticking collision from the subsequent frictionless ascent.",
-    "ask": "A cart of mass m at speed v sticks to a stationary cart of mass 2m. Find maximum height on a smooth ramp, neglecting wheel rotation.",
+    "ask": "The collision is head-on on a horizontal track with negligible external horizontal impulse. A cart of mass m at speed v sticks to a stationary cart of mass 2m. Find maximum height on a smooth ramp, neglecting wheel rotation.",
     "a": "Horizontal external impulse is negligible, so $mv=3mu$ and $u=v/3$.",
     "b": "For the carts and Earth during ascent, $\\frac12(3m)u^2=3mgh$.",
     "c": "Eliminating u gives $h=v^2/(18g)$.",
@@ -312,7 +312,7 @@
   },
   "m13": {
     "idea": "Balance torques about the pivot and forces on the entire beam.",
-    "ask": "A 4 kg mass hangs 1.5 m left of the pivot of a light horizontal beam. Find the balancing mass 2 m to the right and the support force for g = 10 m/s².",
+    "ask": "The beam is in static equilibrium about a fixed pivot. A 4 kg mass hangs 1.5 m left of the pivot of a light horizontal beam. Find the balancing mass 2 m to the right and the support force for g = 10 m/s².",
     "a": "The left mass produces 60 N·m counterclockwise.",
     "b": "The required clockwise torque is 60 N·m, giving 3 kg.",
     "c": "The upward support balances both weights and equals 70 N.",
@@ -320,7 +320,7 @@
   },
   "m14": {
     "idea": "Couple translation and rotation through the no-slip condition.",
-    "ask": "A mass m unwinds a string from a fixed pulley of radius R and inertia I. Neglect axle friction. Find downward acceleration.",
+    "ask": "The mass is released from rest. The massless, inextensible cord does not slip on the rim. A mass m unwinds a string from a fixed pulley of radius R and inertia I. Neglect axle friction. Find downward acceleration.",
     "a": "With down positive, mg − T = ma.",
     "b": "For the pulley $TR=I\\alpha$ and $a=R\\alpha$, so $T=Ia/R^2$.",
     "c": "Combining gives $a=mg/(m+I/R^2)$.",
@@ -328,7 +328,7 @@
   },
   "m15": {
     "idea": "Calculate inertia and net torque about the same fixed pivot.",
-    "ask": "A uniform rod of mass M and length L pivots freely at one end. Released horizontally from rest, what is its initial angular acceleration magnitude given $I_{\\mathrm{cm}}=ML^2/12$?",
+    "ask": "The horizontal pivot axis is perpendicular to the rod. Neglect axle friction. You may use I = I_cm + Md², where d is the distance between parallel axes. A uniform rod of mass M and length L pivots freely at one end. Released horizontally from rest, what is its initial angular acceleration magnitude given $I_{\\mathrm{cm}}=ML^2/12$?",
     "a": "The parallel-axis theorem gives $I_{\\mathrm{end}}=ML^2/12+M(L/2)^2=ML^2/3$.",
     "b": "Gravity acts at the midpoint with lever arm L/2. The pivot force produces zero torque.",
     "c": "$\\alpha=Mg(L/2)/I_{\\mathrm{end}}=3g/(2L)$.",
@@ -336,7 +336,7 @@
   },
   "m16": {
     "idea": "Equate gravity to the required radial force for a circular orbit.",
-    "ask": "Compare speed, period and total mechanical energy for equal masses orbiting the same body at r and 4r.",
+    "ask": "The central mass dominates. Take gravitational potential energy to be zero at infinity. Compare speed, period and total mechanical energy for equal masses orbiting the same body at r and 4r.",
     "a": "Since $GMm/r^2=mv^2/r$, $v\\propto r^{-1/2}$. The outer speed is half the inner speed.",
     "b": "From $T=2\\pi r/v$, the outer period is eight times the inner period.",
     "c": "With $E=-GMm/(2r)$, the outer energy is one quarter of the inner value and therefore less negative.",
@@ -344,7 +344,7 @@
   },
   "m17": {
     "idea": "Assume rolling without slipping from rest with negligible dissipation.",
-    "ask": "A hoop and uniform disk descend through height h with $I=MR^2$ and $I=MR^2/2$ respectively. Find their final speeds.",
+    "ask": "Both bodies have mass M and radius R. Each starts from rest and rolls without slipping down a fixed incline with negligible dissipation. The given inertias are about the symmetry axes through the centers of mass. A hoop and uniform disk descend through height h with $I=MR^2$ and $I=MR^2/2$ respectively. Find their final speeds.",
     "a": "Define $\\beta=I/(MR^2)$ and substitute v = Rω.",
     "b": "Conservation of energy gives $Mgh=\\frac12 Mv^2(1+\\beta)$.",
     "c": "The hoop reaches $\\sqrt{gh}$ and the disk reaches $\\sqrt{4gh/3}$. The disk is faster.",
@@ -352,7 +352,7 @@
   },
   "m18": {
     "idea": "Conserve angular momentum about the vertical axis when external angular impulse is negligible.",
-    "ask": "A turntable of inertia I rotates at ω. Clay of mass m falls vertically and sticks at radius r. Find final angular velocity.",
+    "ask": "The turntable rotates about a fixed vertical axis with negligible external angular impulse. Treat the clay as a point mass contributing mr² to the final rotational inertia. A turntable of inertia I rotates at ω. Clay of mass m falls vertically and sticks at radius r. Find final angular velocity.",
     "a": "The falling clay initially has zero angular momentum about the vertical axis.",
     "b": "The combined inertia is $I+mr^2$, so $I\\omega=(I+mr^2)\\omega_f$.",
     "c": "Thus $\\omega_f=I\\omega/(I+mr^2)$. A larger radius gives a lower final angular speed.",
@@ -360,7 +360,7 @@
   },
   "m19": {
     "idea": "Measure displacement from equilibrium for an ideal horizontal oscillator.",
-    "ask": "A 1 kg block on a 4 N/m spring is released from rest at +0.20 m. Find the time and velocity at its first equilibrium crossing.",
+    "ask": "Neglect friction and measure position from equilibrium. A 1 kg block on a 4 N/m spring is released from rest at +0.20 m. Find the time and velocity at its first equilibrium crossing.",
     "a": "Since $\\omega=\\sqrt{k/m}=2\\ \\mathrm{rad/s}$, the period is π s.",
     "b": "The crossing occurs after T/4 = π/4 s.",
     "c": "Motion is in the negative direction, so $v=-A\\omega=-0.40\\ \\mathrm{m/s}$.",
@@ -368,7 +368,7 @@
   },
   "m20": {
     "idea": "Linearize the small-angle period relation to estimate gravitational acceleration.",
-    "ask": "A fitted line gives squared periods 1.62 and 3.62 s² at lengths 0.40 and 0.90 m. Determine g.",
+    "ask": "Assume small oscillations of an ideal simple pendulum. Measure length from pivot to bob center. A fitted line gives squared periods 1.62 and 3.62 s² at lengths 0.40 and 0.90 m. Determine g.",
     "a": "From $T^2=(4\\pi^2/g)\\ell$, plot T² against length.",
     "b": "The slope is (3.62 − 1.62)/(0.90 − 0.40) = 4.00 s²/m.",
     "c": "$g=4\\pi^2/\\mathrm{slope}\\approx9.87\\ \\mathrm{m/s^2}$.",
@@ -376,7 +376,7 @@
   },
   "m21": {
     "idea": "Express each form of energy as a fraction of the total.",
-    "ask": "A spring oscillator has three times as much kinetic as potential energy. Determine position and the fraction of maximum speed.",
+    "ask": "For an ideal spring oscillator of amplitude A, set potential energy to zero at equilibrium. A spring oscillator has three times as much kinetic as potential energy. Determine position and the fraction of maximum speed.",
     "a": "K = 3U and E = K + U imply U/E = 1/4.",
     "b": "Since $U/E=x^2/A^2$, $x=\\pm A/2$.",
     "c": "From $K/E=v^2/v_{\\max}^2=3/4$, the speed fraction is √3/2.",
@@ -384,7 +384,7 @@
   },
   "m22": {
     "idea": "Apply continuity and Bernoulli’s equation to steady ideal flow.",
-    "ask": "Water of density 1000 kg/m³ flows at 2 m/s from an 8 cm² section into a 4 cm² section of a horizontal pipe. Find outlet speed and pressure drop.",
+    "ask": "Assume steady, incompressible, inviscid flow through a single pipe. Water of density 1000 kg/m³ flows at 2 m/s from an 8 cm² section into a 4 cm² section of a horizontal pipe. Find outlet speed and pressure drop.",
     "a": "Continuity gives $A_1v_1=A_2v_2$, hence 4 m/s.",
     "b": "At equal elevations, $P_1-P_2=\\frac12\\rho(v_2^2-v_1^2)$.",
     "c": "The drop is 0.5 × 1000 × (16 − 4) = 6000 Pa or 6.0 kPa.",
@@ -392,7 +392,7 @@
   },
   "m23": {
     "idea": "Balance buoyancy, weight and any applied force.",
-    "ask": "A floating block of volume 0.002 m³ and density 600 kg/m³ is held fully submerged in water of density 1000 kg/m³. Find the downward force for g = 10 m/s².",
+    "ask": "The block is rigid and clear of the container walls and bottom. Neglect air buoyancy. A floating block of volume 0.002 m³ and density 600 kg/m³ is held fully submerged in water of density 1000 kg/m³. Find the downward force for g = 10 m/s².",
     "a": "Weight is 12 N. When floating freely it displaces 0.0012 m³.",
     "b": "Full submersion displaces the entire block volume, giving 20 N of buoyancy.",
     "c": "From 20 − 12 − F = 0, the downward force is 8 N.",
@@ -400,7 +400,7 @@
   },
   "m24": {
     "idea": "Combine efflux speed with horizontal projectile motion.",
-    "ask": "Water stands at height H above ground in a large open tank. At what height y should a small horizontal outlet be placed for maximum range? Neglect drag and changes in water level.",
+    "ask": "Assume ideal flow, atmospheric pressure at both the surface and outlet, and negligible surface speed. Water stands at height H above ground in a large open tank. At what height y should a small horizontal outlet be placed for maximum range? Neglect drag and changes in water level.",
     "a": "Equal pressures and negligible surface speed give exit speed $\\sqrt{2g(H-y)}$.",
     "b": "The flight time is $\\sqrt{2y/g}$ and the range is $2\\sqrt{y(H-y)}$.",
     "c": "Since $y(H-y)=H^2/4-(y-H/2)^2$, the maximum range H occurs at y = H/2.",

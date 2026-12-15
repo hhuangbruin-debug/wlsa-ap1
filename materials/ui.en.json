@@ -336,5 +336,8 @@
   "m/s²，物块正向下滑动。沿下坡方向取正，加速度为负表示减速。箭头仅示意方向。": "m/s². The block slides downhill. Downhill is positive, so negative acceleration reduces speed. Arrows indicate direction only.",
   "45° 的轨迹。试着比较": "45°. Compare",
   " 道。自由回答题已自查": ". FRQs checked",
-  " 视图": " view"
+  " 视图": " view",
+  "互动探究": "Interactive relationships",
+  "分层练习": "Practice by level",
+  "查看相关模型": "Explore a related model"
 }

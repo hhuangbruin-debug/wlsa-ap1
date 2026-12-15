@@ -85,7 +85,12 @@ for group in [*data.values(),*english.values()]:
  for x in group:
   for k,v in x.items():x[k]=re.sub(r'\$(.*?)\$',lambda z:'<math xmlns="http://www.w3.org/1998/Math/MathML">'+eq[z[1]]+'</math>',v)
 def packed(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
-(P/'data.js').write_text(Path('materials/language.js').read_text()+'\nconst BANK=isEnglish?'+packed(english)+':'+packed(data)+';\n')
+paths=json.loads(Path('materials/levels.json').read_text())
+assert len(paths['data'])==len(refs)
+for row in paths['data']:
+ assert len(row)==11 and len(row[10])==4 and row[7][0] in paths['refs'] and row[7][2]>0
+ assert 1<=int(row[0])<=24 and float(row[4])!=0
+(P/'data.js').write_text(Path('materials/language.js').read_text()+'\nconst BANK=isEnglish?'+packed(english)+':'+packed(data)+';\nconst paths='+packed(paths)+';\n'+Path('materials/levels.js').read_text())
 print(len(refs),'topics',len(eq),'expressions',sum(len(x) for x in data.values()),'records')
 if not (P/'app.js').exists() or not (P/'lab.js').exists():quit()
 def uri(p):

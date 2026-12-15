@@ -1,0 +1,996 @@
+{
+  "refs": {
+    "p28": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/PB-Exam-Draft-I-Final-version-2024.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/2024-Answers-solutions_v2-2.pdf"
+    ],
+    "b43": [
+      "https://www.bpho.org.uk/Papers/R1/2024_Nov_R1_S1_QP.pdf",
+      "https://www.bpho.org.uk/Papers/R1/2024_Nov_R1_S1_MS.pdf"
+    ],
+    "p36": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/2019-PhysicsBowl-Exam.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/2019-PhysicsBowl-Answers-with-solutions_Revised-2.pdf"
+    ],
+    "p32": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/PB-Exam-2022-2.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/2022-Answers-solutions-2.pdf"
+    ],
+    "p24": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/PB-Exam-2026-2.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/2026-Answers-solutions-2.pdf"
+    ],
+    "b39": [
+      "https://www.bpho.org.uk/Papers/R1/Round_1_Section_1_Nov_2025.pdf",
+      "https://www.bpho.org.uk/Papers/R1/Round_1_Nov_2025_Section_1_solutions.pdf"
+    ],
+    "p26": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/PB-Exam-25-2.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/PB25-Answers-solutions_v2.pdf"
+    ],
+    "b47": [
+      "https://www.bpho.org.uk/Papers/R1/2023Nov_R1_S1.pdf",
+      "https://www.bpho.org.uk/Papers/R1/2023Nov_R1_Marking.pdf"
+    ],
+    "p30": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/PB-Exam-Draft-J-2023-2.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/2023-Answers-with-solutions-2.pdf"
+    ],
+    "p34": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/2021-PhysicsBowl-Exam-2.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/2021-Answers-with-solutions-2.pdf"
+    ],
+    "p38": [
+      "https://aapt.org/Programs/PhysicsBowl/upload/2018-PhysicsBowl-Exam-2.pdf",
+      "https://aapt.org/Programs/PhysicsBowl/upload/PB-answers-with-solutions_Updated-2.pdf"
+    ]
+  },
+  "data": [
+    [
+      "2",
+      "Can distance be less than displacement magnitude?",
+      "No. Reversals increase path length without increasing net displacement by the same amount.",
+      "A runner covers 300 m east and 120 m west in 70 s. By how much does average speed exceed average velocity with east positive?",
+      "3.43",
+      "m/s",
+      "(420 − 180)/70 = 3.43.",
+      [
+        "p28",
+        "AAPT PhysicsBowl · 2024 · Div. 1 · Q1–2",
+        2
+      ],
+      "Show that reversing the positive axis leaves average speed invariant.",
+      "Both total path length and elapsed time are invariant. Signed average velocity reverses.",
+      [
+        "t",
+        "d",
+        "d = vt",
+        "1"
+      ]
+    ],
+    [
+      "2",
+      "Can an object at rest instantaneously have nonzero acceleration?",
+      "Yes. At the apex of a vertical toss acceleration is still downward.",
+      "A cart accelerates uniformly from −6 to +10 m/s over 8 s. How far does it travel in total?",
+      "34",
+      "m",
+      "It reverses after 3 s. The two triangular areas have magnitudes 9 and 25 m.",
+      [
+        "b43",
+        "BPhO · 2024 · Round 1 · Section 1 · Q1(a)",
+        3
+      ],
+      "If the underwater distance doubles, which term in the total time doubles?",
+      "Only the underwater term d/√(2gh) doubles. The fall time √(2h/g) is unchanged.",
+      [
+        "t",
+        "Δx",
+        "Δx = at²/2 · v₀ = 0",
+        "2"
+      ]
+    ],
+    [
+      "2",
+      "Does a horizontal segment on a velocity graph imply zero speed?",
+      "Only if that segment lies on the time axis.",
+      "Velocity rises linearly from −3 to +5 m/s in 4 s and remains at +5 for 2 s. Find the net displacement.",
+      "14",
+      "m",
+      "Signed trapezoid area plus rectangle gives 4(−3+5)/2 + 10.",
+      [
+        "p36",
+        "AAPT PhysicsBowl · 2019 · Div. 1 & 2 · Q38",
+        8
+      ],
+      "How would a constant acceleration offset b affect velocity inferred after time T?",
+      "Integrating the offset adds bT to the inferred velocity and bT²/2 to position.",
+      [
+        "t",
+        "Δv",
+        "Δv = at",
+        "1"
+      ]
+    ],
+    [
+      "3",
+      "Do observers translating uniformly relative to each other agree on acceleration?",
+      "Yes. Their velocity difference is constant.",
+      "A swimmer can swim at 5 m/s in still water. A river flows east at 3 m/s. How long to reach a point directly opposite, 96 m away?",
+      "24",
+      "s",
+      "Cancel the current with 3 m/s westward. The remaining component is √(25−9) = 4 m/s.",
+      [
+        "p32",
+        "AAPT PhysicsBowl · 2022 · Div. 1 & 2 · Q37",
+        8
+      ],
+      "Express the changing gap in terms of the two velocities.",
+      "The initial gap plus the signed area under v_lead − v_follow gives separation until impact.",
+      [
+        "v",
+        "t",
+        "t = W/v⊥ · v = v⊥",
+        "-1"
+      ]
+    ],
+    [
+      "1",
+      "At the apex of an oblique launch, is the acceleration zero?",
+      "No. Gravity still acts downward.",
+      "A ball leaves a ledge 15 m high at 12 m/s horizontally and 10 m/s upward. Find its horizontal range. Use g = 10 m/s².",
+      "36",
+      "m",
+      "Solve −15 = 10t − 5t². The positive root is 3 s, so R = 12(3).",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q39",
+        8
+      ],
+      "For a horizontal launch onto a descending incline at angle θ, derive the impact slope.",
+      "Set gt²/2 = vt tan θ. Then the magnitude of the final velocity slope is gt/v = 2 tan θ.",
+      [
+        "v₀",
+        "R",
+        "R = v₀² sin(2θ)/g · Δy = 0",
+        "2"
+      ]
+    ],
+    [
+      "10",
+      "Can the center of mass lie in empty space?",
+      "Yes. A uniform ring is an example.",
+      "A 2 kg cart at x = 1 m and a 4 kg cart at x = 7 m are joined by a light spring. With no external horizontal force the system starts at rest. Find x of the heavier cart when the lighter reaches 3 m.",
+      "6",
+      "m",
+      "The weighted position sum stays 30 kg·m, so 6 + 4x = 30.",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q24",
+        6
+      ],
+      "Replace the light rod with a uniform rod of mass 2m. Locate the center from the lighter end.",
+      "The first moment is 3mL + 2m(L/2). Divide by 6m to get 2L/3.",
+      [
+        "x₂",
+        "xCM",
+        "xCM = m₂x₂/(m₁+m₂) · x₁ = 0",
+        "1"
+      ]
+    ],
+    [
+      "4",
+      "Should a free-body diagram include both weight and its components as separate forces?",
+      "No. This double counts gravity.",
+      "A 5 kg crate slides on a level floor. A 25 N pull acts 37° above horizontal. Find friction if μₖ = 0.30, sin 37° = 0.60 and g = 10 m/s².",
+      "10.5",
+      "N",
+      "Vertical balance gives N = 50 − 15 = 35 N. Multiply by 0.30.",
+      [
+        "b39",
+        "BPhO · 2025 · Round 1 · Section 1 · Q1(b)",
+        3
+      ],
+      "For two symmetric strands at angle β to vertical supporting W, derive tension.",
+      "Horizontal components cancel. Vertical balance gives T = W/(2 cos β), which diverges as β approaches 90°.",
+      [
+        "m",
+        "N",
+        "N = mg cos θ",
+        "1"
+      ]
+    ],
+    [
+      "5",
+      "Do interaction partners act on the same object?",
+      "No. Each force acts on the other body.",
+      "Two skaters push apart on frictionless ice for 0.4 s. A 48 kg skater gains 2 m/s from rest. Find the average acceleration magnitude of the 64 kg skater.",
+      "3.75",
+      "m/s²",
+      "Equal impulse magnitudes give 48(2)/(64 × 0.4).",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 1 · Q5",
+        2
+      ],
+      "Compare kinetic energies of two initially stationary bodies interacting in isolation.",
+      "The momenta are opposite. K = p²/(2m), so the lighter body gains more kinetic energy by the inverse mass ratio.",
+      [
+        "F₁₂",
+        "F₂₁",
+        "F₁₂ = −F₂₁ · magnitudes",
+        "1"
+      ]
+    ],
+    [
+      "3",
+      "Does zero net force imply zero velocity?",
+      "No. Velocity remains constant in an inertial frame.",
+      "A 3 kg puck at 8 m/s experiences 6 N opposite motion for 2 s, then coasts for 3 s. Find total distance.",
+      "24",
+      "m",
+      "It slows to 4 m/s, travels 12 m during braking and another 12 m afterward.",
+      [
+        "p26",
+        "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q15",
+        5
+      ],
+      "If the fan switches off before reversal on a frictionless track, how does the position graph change?",
+      "Continue with a straight tangent at switch-off. Velocity is continuous while acceleration drops to zero.",
+      [
+        "t",
+        "Δx",
+        "Δx = vt · ΣF = 0",
+        "1"
+      ]
+    ],
+    [
+      "5",
+      "At fixed net force, what happens when mass doubles?",
+      "Acceleration halves.",
+      "A 4 kg cart on a level track is pulled by a 2 kg hanging mass over an ideal pulley. Track resistance is 5 N. Find tension for g = 10 m/s².",
+      "15",
+      "N",
+      "The system acceleration is (20−5)/6 = 2.5 m/s². The hanging mass gives T = 20−2a.",
+      [
+        "b47",
+        "BPhO · 2023 · Round 1 · Section 1 · Q1(b)",
+        3
+      ],
+      "If only the trailer resistance increases by ΔF at fixed acceleration, how do tow tension and engine force change?",
+      "Each increases by ΔF. Apply Newton’s second law to the trailer and then to the pair.",
+      [
+        "m",
+        "a",
+        "a = Fnet/m",
+        "-1"
+      ]
+    ],
+    [
+      "16",
+      "Does apparent weightlessness in orbit mean the gravitational field vanishes?",
+      "No. The spacecraft and astronaut fall together.",
+      "Planet B has twice the radius and three times the mass of A. A has surface gravity 12 m/s². Find gravity one B radius above B’s surface.",
+      "2.25",
+      "m/s²",
+      "The distance is four A radii. Scale by 3/16.",
+      [
+        "p28",
+        "AAPT PhysicsBowl · 2024 · Div. 2 · Q45",
+        10
+      ],
+      "Infer the central mass from the orbital period and radius.",
+      "For a small satellite GM/r² = 4π²r/T². Thus M = 4π²r³/(GT²).",
+      [
+        "r",
+        "g",
+        "g = GM/r²",
+        "-2"
+      ]
+    ],
+    [
+      "4",
+      "Is static friction always μₛN?",
+      "No. This is its limiting magnitude.",
+      "A 2 kg block rides on a 6 kg cart on a frictionless floor. With μₛ = 0.35 between them, find the largest horizontal pull on the cart before slipping. Use g = 10 m/s².",
+      "28",
+      "N",
+      "The upper block limits a to 3.5 m/s². Multiply by the total 8 kg.",
+      [
+        "p36",
+        "AAPT PhysicsBowl · 2019 · Div. 2 · Q43",
+        9
+      ],
+      "How does the threshold change if the same force is applied to the upper block instead?",
+      "Friction must now accelerate 3m rather than m, reducing the maximum applied force by a factor of three for masses m above 3m.",
+      [
+        "N",
+        "fₛ,max",
+        "fₛ,max = μₛN",
+        "1"
+      ]
+    ],
+    [
+      "19",
+      "Which position defines zero force for an ideal spring?",
+      "Its natural length.",
+      "A 0.40 kg mass stretches a vertical spring 5 cm at rest. Find the upward net force magnitude when pulled 3 cm farther and released. Use g = 10 m/s².",
+      "2.4",
+      "N",
+      "k = 4/0.05 = 80 N/m. Only the additional extension contributes to the net force.",
+      [
+        "p36",
+        "AAPT PhysicsBowl · 2019 · Div. 1 & 2 · Q12",
+        4
+      ],
+      "Find the angular speed limit for a finite equilibrium radius of a rotating radial spring.",
+      "From k(r−d) = mω²r, r = kd/(k−mω²). A positive finite solution requires ω below √(k/m).",
+      [
+        "x",
+        "F",
+        "F = kx · magnitudes",
+        "1"
+      ]
+    ],
+    [
+      "6",
+      "Is centripetal force an extra force in a free-body diagram?",
+      "No. It is the inward component of the resultant.",
+      "A 50 kg rider crosses the top of a circular hill of radius 20 m at 12 m/s. Find the seat force for g = 10 m/s².",
+      "140",
+      "N",
+      "Weight minus normal force equals 50(144)/20 = 360 N.",
+      [
+        "b43",
+        "BPhO · 2024 · Round 1 · Section 1 · Q1(d)",
+        3
+      ],
+      "At fixed string length, what is the small-angle limit of the conical period?",
+      "As cos θ approaches one, T approaches 2π√(ℓ/g).",
+      [
+        "v",
+        "aᵣ",
+        "aᵣ = v²/r",
+        "2"
+      ]
+    ],
+    [
+      "8",
+      "Can kinetic energy be negative?",
+      "No. It depends on speed squared.",
+      "Two carts have equal momentum magnitudes. The 2 kg cart has 36 J. Find the energy of the 8 kg cart.",
+      "9",
+      "J",
+      "At fixed p, K = p²/(2m). Multiply by 2/8.",
+      [
+        "p26",
+        "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q21",
+        6
+      ],
+      "Derive the minimum total kinetic energy for a given total momentum P of two masses.",
+      "In the center-of-mass frame the relative kinetic energy is nonnegative. Minimum K = P²/[2(m₁+m₂)] at equal velocities.",
+      [
+        "v",
+        "K",
+        "K = mv²/2",
+        "2"
+      ]
+    ],
+    [
+      "8",
+      "Can a perpendicular force change a particle’s speed instantaneously?",
+      "No. Its instantaneous power is zero.",
+      "A 2 kg cart starts at 3 m/s. The net force increases linearly from −2 to +8 N over 4 m. Find final speed.",
+      "4.58",
+      "m/s",
+      "Work = 4(−2+8)/2 = 12 J. Final K = 21 J, giving √21 m/s.",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q38",
+        8
+      ],
+      "On a rough slope of fixed rise h, how does frictional work depend on incline angle θ for a parallel pull?",
+      "The distance is h/sin θ and normal force is mg cos θ. Friction does −μₖmgh cot θ.",
+      [
+        "d",
+        "W",
+        "W = Fd · θ = 0",
+        "1"
+      ]
+    ],
+    [
+      "9",
+      "What does a local minimum of potential energy indicate?",
+      "Stable equilibrium for a smooth isolated minimum.",
+      "A 0.5 kg block compresses a 400 N/m spring by 0.15 m. Released from rest, it climbs a smooth ramp. Find the vertical rise for g = 10 m/s².",
+      "0.9",
+      "m",
+      "Stored energy is 4.5 J. Divide by mg = 5 N.",
+      [
+        "b39",
+        "BPhO · 2025 · Round 1 · Section 1 · Q1(k)(i)",
+        6
+      ],
+      "Two identical springs in series store energy U under tension F. How much does each store?",
+      "Each stretches by F/k and stores F²/(2k) = U/2.",
+      [
+        "x",
+        "U",
+        "U = kx²/2",
+        "2"
+      ]
+    ],
+    [
+      "7",
+      "Does friction destroy total energy in an isolated system?",
+      "No. It converts mechanical energy into internal energy.",
+      "A 2 kg sled descends 4 m vertically from rest, losing 16 J to friction. Find its speed at the bottom for g = 10 m/s².",
+      "8",
+      "m/s",
+      "K = 80 − 16 = 64 J and K = mv²/2.",
+      [
+        "b47",
+        "BPhO · 2023 · Round 1 · Section 1 · Q1(a)",
+        3
+      ],
+      "Find the maximum slope length a body can climb with initial speed v against kinetic friction.",
+      "Equate initial energy to mgs(sin θ + μₖ cos θ), giving s = v²/[2g(sin θ + μₖ cos θ)].",
+      [
+        "h",
+        "v",
+        "mgh = mv²/2",
+        "0.5"
+      ]
+    ],
+    [
+      "8",
+      "Can an engine supply power at constant speed?",
+      "Yes. Its work may balance resistive work.",
+      "A 600 W motor is 75% efficient. It lifts 30 kg vertically at constant speed. Find speed for g = 10 m/s².",
+      "1.5",
+      "m/s",
+      "Useful power is 450 W. Divide by 300 N.",
+      [
+        "p32",
+        "AAPT PhysicsBowl · 2022 · Div. 1 & 2 · Q29",
+        6
+      ],
+      "At fixed cycling power, what happens to mean tangential force when cadence rises 25%?",
+      "Since P = Fₜ rω for a uniform cadence and fixed crank radius, the mean force becomes 80% of its initial value.",
+      [
+        "v",
+        "P",
+        "P = Fv · θ = 0",
+        "1"
+      ]
+    ],
+    [
+      "10",
+      "Is total momentum a scalar sum of magnitudes?",
+      "No. Add signed components.",
+      "A 3 kg cart moves east at 4 m/s and a 2 kg cart north at 8 m/s. Find total momentum magnitude.",
+      "20",
+      "kg·m/s",
+      "The components are 12 and 16 kg·m/s. Apply the Pythagorean theorem.",
+      [
+        "p26",
+        "AAPT PhysicsBowl · 2025 · Div. 2 · Q44",
+        11
+      ],
+      "For fixed individual momentum magnitudes, which relative angle minimizes kinetic energy after sticking?",
+      "K = (p₁²+p₂²+2p₁p₂ cos θ)/(2M). The minimum occurs at 180°.",
+      [
+        "m",
+        "p",
+        "p = mv",
+        "1"
+      ]
+    ],
+    [
+      "11",
+      "What does signed area on a net force–time graph represent?",
+      "Change in momentum.",
+      "A 0.4 kg ball at +6 m/s experiences a negative triangular pulse of duration 0.20 s and peak magnitude 40 N. Find final velocity.",
+      "-4",
+      "m/s",
+      "Impulse is −4 N·s. Final momentum is 2.4−4 = −1.6 kg·m/s.",
+      [
+        "p30",
+        "AAPT PhysicsBowl · 2023 · Div. 1 & 2 · Q29",
+        6
+      ],
+      "Compare the mean impact force for particles rebounding at half their incoming speed with that for particles stopping.",
+      "Momentum transfer per particle increases from mv to 1.5mv. At fixed arrival rate mean impact force increases by 50%.",
+      [
+        "Δt",
+        "J",
+        "J = Favg Δt",
+        "1"
+      ]
+    ],
+    [
+      "12",
+      "When is horizontal momentum conserved?",
+      "When net external horizontal impulse vanishes.",
+      "A stationary 60 kg skater throws a 3 kg bag at 7 m/s relative to the skater. Find the skater’s recoil speed.",
+      "0.333",
+      "m/s",
+      "For recoil speed u, 60u = 3(7−u), so u = 1/3 m/s.",
+      [
+        "p34",
+        "AAPT PhysicsBowl · 2021 · Div. 1 & 2 · Q38",
+        9
+      ],
+      "Derive recoil speed for person mass m and boat mass M given relative launch speed u.",
+      "Boat speed V satisfies MV = m(u−V), so V = mu/(M+m).",
+      [
+        "m₂",
+        "v₂",
+        "m₁v₁ = m₂v₂ · ptotal = 0 · speeds",
+        "-1"
+      ]
+    ],
+    [
+      "10",
+      "Do all inelastic collisions end in sticking?",
+      "No. Kinetic energy may decrease even when the objects separate.",
+      "A 2 kg cart at +5 m/s sticks to a 3 kg cart at −1 m/s on a frictionless track. Find energy dissipated.",
+      "21.6",
+      "J",
+      "Common velocity = 7/5 m/s. Subtract final 4.9 J from initial 26.5 J.",
+      [
+        "p26",
+        "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q18",
+        5
+      ],
+      "Prove that two equal masses exchange velocities in a nontrivial elastic head-on collision.",
+      "Momentum fixes the velocity sum and energy fixes the sum of squares. The unordered pair is unchanged, so a nonzero impulse swaps velocities.",
+      [
+        "v",
+        "Kloss",
+        "m + m · v, 0 → v/2 · Kloss = mv²/4",
+        "2"
+      ]
+    ],
+    [
+      "14",
+      "Does negative angular acceleration always reduce angular speed?",
+      "No. It increases speed if angular velocity is negative.",
+      "A wheel changes uniformly from −4 to +8 rad/s in 6 s. Find total angular distance.",
+      "20",
+      "rad",
+      "Reversal occurs at 2 s. Sum triangular magnitudes 4 and 16 rad.",
+      [
+        "p36",
+        "AAPT PhysicsBowl · 2019 · Div. 1 & 2 · Q30",
+        7
+      ],
+      "For constant drive torque from rest, express angular distance using the final angular speed and elapsed time.",
+      "Mean angular speed is ωf/2, so θ = ωf t/2.",
+      [
+        "t",
+        "θ",
+        "θ = αt²/2 · ω₀ = 0",
+        "2"
+      ]
+    ],
+    [
+      "16",
+      "Which acceleration component changes speed?",
+      "The tangential component.",
+      "A point 0.50 m from a fixed axis has angular speed 4 rad/s and angular acceleration 12 rad/s². Find the acceleration magnitude.",
+      "10",
+      "m/s²",
+      "Radial and tangential components are 8 and 6 m/s². Add in quadrature.",
+      [
+        "p32",
+        "AAPT PhysicsBowl · 2022 · Div. 1 & 2 · Q22",
+        5
+      ],
+      "Starting from rest with constant α, when do radial and tangential accelerations first have equal magnitude?",
+      "Set rα²t² = rα for positive α. Then t = 1/√α independent of radius.",
+      [
+        "r",
+        "v",
+        "v = rω",
+        "1"
+      ]
+    ],
+    [
+      "13",
+      "Can a nonzero force exert zero torque?",
+      "Yes, when its line of action passes through the axis.",
+      "A 30 N force acts at 30° to a 0.60 m wrench. A perpendicular 10 N opposing force acts 0.20 m from the pivot. Find net torque magnitude.",
+      "7",
+      "N·m",
+      "Subtract moments 30(0.60)(0.5) − 10(0.20).",
+      [
+        "b43",
+        "BPhO · 2024 · Round 1 · Section 1 · Q1(e)",
+        3
+      ],
+      "At balance, what happens to the equilibrium angle if both arms double in length?",
+      "Both moments double at every angle. Their equality occurs at the same angle.",
+      [
+        "r",
+        "τ",
+        "τ = rF sin θ",
+        "1"
+      ]
+    ],
+    [
+      "15",
+      "Which parallel axis minimizes rotational inertia?",
+      "The axis through the center of mass.",
+      "A uniform 3 kg rod is 2 m long. Find its inertia about a perpendicular axis 0.50 m from its center.",
+      "1.75",
+      "kg·m²",
+      "I = ML²/12 + Md² = 1 + 0.75.",
+      [
+        "p34",
+        "AAPT PhysicsBowl · 2021 · Div. 1 & 2 · Q33",
+        8
+      ],
+      "For a uniform rod of length L find the pivot offset d minimizing its small-angle period.",
+      "T² is proportional to d + L²/(12d). The minimum occurs when both terms agree, d = L/√12.",
+      [
+        "r",
+        "I",
+        "I = mr²",
+        "2"
+      ]
+    ],
+    [
+      "13",
+      "Is zero net force sufficient for static equilibrium?",
+      "No. Net torque must also vanish.",
+      "A uniform 4 m horizontal beam weighing 100 N is hinged on the left and supported vertically at the right. A 200 N load is 3 m from the hinge. Find the right support force.",
+      "200",
+      "N",
+      "About the hinge, 4F = 100(2)+200(3).",
+      [
+        "b47",
+        "BPhO · 2023 · Round 1 · Section 1 · Q1(k)",
+        5
+      ],
+      "Why can an ideal smooth contact be eliminated from a torque equation about its line of action?",
+      "Its perpendicular lever arm is zero. Other forces must still be included unless their lines also pass through that point.",
+      [
+        "r₂",
+        "F₂",
+        "F₁r₁ = F₂r₂",
+        "-1"
+      ]
+    ],
+    [
+      "14",
+      "Does a massive accelerating pulley generally have equal tensions on both sides?",
+      "No. Unequal tensions may supply the required torque.",
+      "A 2 kg mass unwinds a light cord without slipping from a pulley of radius 0.2 m and inertia 0.08 kg·m². Find downward acceleration for g = 10 m/s² and negligible bearing friction.",
+      "5",
+      "m/s²",
+      "The effective mass is m + I/R² = 4 kg. Divide 20 N by 4 kg.",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 2 · Q42",
+        9
+      ],
+      "How does doubling the pulley radius at fixed inertia affect acceleration?",
+      "The effective extra mass I/R² falls to one quarter, so acceleration increases toward g.",
+      [
+        "I",
+        "α",
+        "α = τnet/I",
+        "-1"
+      ]
+    ],
+    [
+      "17",
+      "Can a body have kinetic energy with a stationary center of mass?",
+      "Yes. It may rotate about its center.",
+      "A uniform 4 kg disk of radius 0.50 m rolls without slipping at 3 m/s. Find total kinetic energy.",
+      "27",
+      "J",
+      "Translation contributes 18 J. Rotation adds 9 J for I = MR²/2.",
+      [
+        "p28",
+        "AAPT PhysicsBowl · 2024 · Div. 2 · Q47",
+        10
+      ],
+      "At constant blade mass, how must rotation frequency change when blade length increases by 20% at fixed rotational energy?",
+      "For similar blades I scales as length squared. Frequency must scale inversely, giving 5/6 of its original value.",
+      [
+        "ω",
+        "K",
+        "K = Iω²/2",
+        "2"
+      ]
+    ],
+    [
+      "15",
+      "What is the area under a torque versus angular displacement graph?",
+      "Rotational work for rotation about a fixed axis.",
+      "Applied torque rises linearly from 2 to 8 N·m over 6 rad. A constant 1 N·m frictional torque opposes rotation. Find the kinetic energy gain.",
+      "24",
+      "J",
+      "Mean applied torque over angle is 5 N·m. Net work is (5−1)6.",
+      [
+        "p38",
+        "AAPT PhysicsBowl · 2018 · Div. 1 & 2 · Q33",
+        6
+      ],
+      "At constant power starting from a nonzero angular speed, derive ω(t) for fixed I.",
+      "Energy increases by Pt. Thus ω² = ω₀² + 2Pt/I for a lossless drive.",
+      [
+        "θ",
+        "W",
+        "W = τθ",
+        "1"
+      ]
+    ],
+    [
+      "18",
+      "Does a particle moving directly toward the origin have angular momentum about it?",
+      "No. Its moment arm is zero.",
+      "A rotor with I = 0.50 kg·m² initially spins at −6 rad/s. A positive triangular torque pulse peaks at 8 N·m and lasts 1 s. Find final angular velocity.",
+      "2",
+      "rad/s",
+      "Initial L = −3 kg·m²/s. Add 4 N·m·s, then divide by 0.50.",
+      [
+        "p30",
+        "AAPT PhysicsBowl · 2023 · Div. 2 · Q46",
+        9
+      ],
+      "For constant tangential force at radius R, what duration reverses initial angular momentum L without changing its magnitude?",
+      "Angular impulse magnitude must be 2L, so t = 2L/(RF).",
+      [
+        "ω",
+        "L",
+        "L = Iω",
+        "1"
+      ]
+    ],
+    [
+      "18",
+      "Can internal work increase rotational energy at constant angular momentum?",
+      "Yes. Decreasing inertia increases L²/(2I).",
+      "A disk of rotational inertia 0.6 kg·m² at 10 rad/s couples to a stationary coaxial disk of inertia 0.4 kg·m². Find energy lost with no external torque.",
+      "12",
+      "J",
+      "Final angular speed is 6 rad/s. Energy drops from 30 to 18 J.",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q40",
+        8
+      ],
+      "Why is linear momentum generally not conserved during capture by a pivoted rod?",
+      "The pivot can exert an external impulse but its angular impulse about the pivot is zero.",
+      [
+        "I",
+        "ω",
+        "ω = L/I",
+        "-1"
+      ]
+    ],
+    [
+      "17",
+      "In pure rolling on a stationary floor, what is the speed of the contact point?",
+      "Instantaneously zero in the ground frame.",
+      "A uniform solid cylinder rolls from rest without slipping down a vertical drop of 2.7 m. Find final center-of-mass speed for g = 10 m/s².",
+      "6",
+      "m/s",
+      "Mgh = 3Mv²/4 gives v² = 36 m²/s².",
+      [
+        "p28",
+        "AAPT PhysicsBowl · 2024 · Div. 1 & 2 · Q23",
+        6
+      ],
+      "Derive the minimum static friction coefficient for a solid disk to roll on a slope at θ.",
+      "a = 2g sin θ/3. The required uphill friction is mg sin θ/3. Divide by mg cos θ to obtain tan θ/3.",
+      [
+        "R",
+        "ω",
+        "ω = vCM/R",
+        "-1"
+      ]
+    ],
+    [
+      "16",
+      "Does a higher circular orbit have a shorter period?",
+      "No. T scales as radius to the power 3/2.",
+      "An inner satellite has period 3 h. An outer circular orbit around the same planet has nine times the radius. Find its period.",
+      "81",
+      "h",
+      "The radius factor gives a period factor of 9√9 = 27.",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 1 & 2 · Q19",
+        5
+      ],
+      "Derive the ratio of periapsis to apoapsis speed using the two radii.",
+      "Velocity is perpendicular to radius at both extrema. Conservation of angular momentum gives vₚ/vₐ = rₐ/rₚ.",
+      [
+        "r",
+        "T",
+        "T² = 4π²r³/(GM)",
+        "1.5"
+      ]
+    ],
+    [
+      "19",
+      "Is all periodic motion simple harmonic?",
+      "No. Acceleration must be a negative constant times displacement.",
+      "An oscillator has acceleration −3.2 m/s² at x = +0.20 m. Its amplitude is 0.30 m. Find peak speed.",
+      "1.2",
+      "m/s",
+      "ω² = 3.2/0.20 = 16 s⁻². Then vₘₐₓ = ωA.",
+      [
+        "b39",
+        "BPhO · 2025 · Round 1 · Section 1 · Q1(r)",
+        7
+      ],
+      "How can a curved constraint produce approximately linear restoring motion?",
+      "Near stable equilibrium, a small angular displacement permits sin θ ≈ θ, making tangential acceleration proportional to negative arc displacement.",
+      [
+        "x",
+        "a",
+        "a = ω²x · magnitudes",
+        "1"
+      ]
+    ],
+    [
+      "20",
+      "Does increasing bob mass change an ideal small-angle pendulum period?",
+      "No. Mass cancels.",
+      "A pendulum completes 15 oscillations in 30 s. Its length is reduced to 36% of the initial length. How long for 20 cycles?",
+      "24",
+      "s",
+      "The initial period is 2 s. Multiply by √0.36 then by 20.",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 2 · Q44",
+        10
+      ],
+      "If both systems move to a location with g/4, what is the new ratio of pendulum period to spring period for initially matched periods?",
+      "The pendulum period doubles and the spring period is unchanged. The ratio is 2.",
+      [
+        "m",
+        "T",
+        "T = 2π√(m/k)",
+        "0.5"
+      ]
+    ],
+    [
+      "19",
+      "Where does an oscillator have its largest acceleration magnitude?",
+      "At either turning point.",
+      "A mass starts at +0.20 m from rest in SHM with period 1.2 s. Find velocity at t = 0.20 s.",
+      "-0.907",
+      "m/s",
+      "Use v = −Aω sin(ωt) with ω = 2π/1.2 and phase π/3.",
+      [
+        "p38",
+        "AAPT PhysicsBowl · 2018 · Div. 1 & 2 · Q39",
+        6
+      ],
+      "For x = A sin(ωt), find the first time when acceleration reaches its most negative value.",
+      "Acceleration is −ω²x. Its minimum occurs at x = A, first reached at T/4.",
+      [
+        "A",
+        "vmax",
+        "vmax = ωA",
+        "1"
+      ]
+    ],
+    [
+      "21",
+      "Does kinetic energy reach its maximum once per oscillation?",
+      "Twice, once at each equilibrium crossing.",
+      "An oscillator has spring constant 80 N/m, amplitude 0.25 m and mass 0.50 kg. Find speed at x = 0.15 m.",
+      "2.53",
+      "m/s",
+      "v² = k(A²−x²)/m = 6.4 m²/s².",
+      [
+        "p32",
+        "AAPT PhysicsBowl · 2022 · Div. 1 · Q10",
+        3
+      ],
+      "What fraction of a cycle has kinetic energy greater than potential energy?",
+      "For sinusoidal motion the condition is sin²φ greater than cos²φ with an appropriate phase origin. It holds for half a cycle.",
+      [
+        "A",
+        "E",
+        "E = kA²/2",
+        "2"
+      ]
+    ],
+    [
+      "23",
+      "Does cutting a homogeneous solid in half change its density?",
+      "No. Mass and volume scale together.",
+      "A sealed sphere displaces 500 cm³ when submerged. Its shell is made of material of density 2.5 g/cm³ and has mass 750 g. Neglect trapped air mass. Find cavity volume.",
+      "200",
+      "cm³",
+      "Material volume is 750/2.5 = 300 cm³. Subtract from the exterior volume.",
+      [
+        "b43",
+        "BPhO · 2024 · Round 1 · Section 1 · Q1(o)",
+        7
+      ],
+      "Why is a simple arithmetic mean of the end densities inadequate for a cone?",
+      "Cross-sectional area varies along the axis, so equal thickness slices contribute unequal volumes. Weight each local density by slice volume.",
+      [
+        "V",
+        "m",
+        "m = ρV",
+        "1"
+      ]
+    ],
+    [
+      "22",
+      "Does pressure at a given depth depend on container shape for a static uniform liquid at fixed surface pressure?",
+      "No. Only depth, density, surface pressure and g enter.",
+      "A tank has 0.5 m of oil of density 800 kg/m³ over water of density 1000 kg/m³. Find gauge pressure 1.2 m below the top surface for g = 10 m/s².",
+      "11",
+      "kPa",
+      "Oil adds 4 kPa and 0.70 m of water adds 7 kPa.",
+      [
+        "p26",
+        "AAPT PhysicsBowl · 2025 · Div. 1 & 2 · Q28",
+        7
+      ],
+      "Derive the pressure gradient magnitude for fluid at rest in a container accelerating upward at a.",
+      "A thin slab must accelerate upward. The pressure difference supports its weight and provides acceleration, giving ρ(g+a) per unit depth.",
+      [
+        "h",
+        "ΔP",
+        "ΔP = ρgh",
+        "1"
+      ]
+    ],
+    [
+      "23",
+      "Does a floating block displace its own weight of liquid?",
+      "Yes, if only weight and buoyancy act.",
+      "A 0.60 kg block floats in water of density 1000 kg/m³ with 75% of its volume submerged. What extra mass just submerges it if the load stays dry?",
+      "0.2",
+      "kg",
+      "Full displacement supports 0.60/0.75 = 0.80 kg. Subtract the original mass.",
+      [
+        "b47",
+        "BPhO · 2023 · Round 1 · Section 1 · Q1(s)",
+        8
+      ],
+      "For two bodies linked by a cord over a fixed ideal pulley, why does adding their upward force balances retain tension?",
+      "The cord pulls both bodies upward. The two-body system excludes the pulley and cord, so both tension terms contribute.",
+      [
+        "Vsub",
+        "FB",
+        "FB = ρgVsub",
+        "1"
+      ]
+    ],
+    [
+      "22",
+      "What happens to speed when the area of an unbranched pipe halves in steady incompressible flow?",
+      "It doubles by continuity.",
+      "Water of density 1000 kg/m³ enters a horizontal pipe at 2 m/s. The outlet area is one third of the inlet area. Find the ideal pressure drop.",
+      "16",
+      "kPa",
+      "Continuity gives 6 m/s. Bernoulli gives 500(36−4) Pa.",
+      [
+        "p24",
+        "AAPT PhysicsBowl · 2026 · Div. 2 · Q49",
+        10
+      ],
+      "How far must the narrower section descend to cancel the pressure drop for speeds 2 and 6 m/s at g = 10 m/s²?",
+      "Set the pressure terms equal. The drop must be (36−4)/(2g) = 1.6 m.",
+      [
+        "A",
+        "v",
+        "v = Q/A",
+        "-1"
+      ]
+    ]
+  ]
+}

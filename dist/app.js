@@ -26,7 +26,7 @@ function flash(msg){let e=$('#toast');e.textContent=msg;e.hidden=false;e.classNa
 function mark(x,full=false){let y=state.saved.includes(x.id);return `<button class="mark ${full?'btn quiet':''} ${y?'filled':''}" data-save="${x.id}" aria-pressed="${y}" aria-label="${y?'取消收藏':'收藏'}${name(x)}">${ic('Bookmark',19)}${full?(y?'已收藏':'收藏'):''}</button>`}
 const tag=u=>`<span class="tag c${u.n}">UNIT ${u.n}</span>`;
 function frame(){
- let active=({t:'concepts',u:'concepts',m:'models',q:'practice',f:'practice'})[id(page)?.id[0]]||page;
+ let active=({t:'concepts',u:'concepts',m:'models',q:'practice',f:'practice'})[id(page)?.id[0]]||(page==='levels'?'practice':page);
  $('header').innerHTML=`<div class="shell bar"><a class="brand" href="#home"><img src="${img('mark.svg')}" alt="" width="39" height="39">AP Physics 1</a>
  <nav aria-label="主导航">${Object.entries(nav).map(([k,t])=>`<a class="${k===active?'active':''}" href="#${k}">${t}</a>`).join('')}</nav>
  <div class="tools"><button class="find" data-do="search" aria-label="打开搜索">${ic('Search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button><a href="#saved" class="favs" aria-label="我的收藏">${ic('Bookmark',20)}<span>我的收藏</span></a><button class="language" type="button" data-do="language" aria-label="${isEnglish?'Switch to Chinese':'切换至英文'}" title="${isEnglish?'Switch to Chinese':'切换至英文'}"><span aria-hidden="true">${isEnglish?'中文':'EN'}</span></button><button data-do="menu" class="burger" aria-label="展开导航" aria-expanded="false">${ic('Menu',23)}</button></div></div>`;
@@ -39,7 +39,7 @@ function home(){
  <img src="${img('sat.webp')}" alt=""></div><div class="copy"><div class="edition">${ic('GraduationCap',17)}2027 考纲版</div>
  <h1>AP Physics 1 <span>复习指南</span></h1><div class="meta"><span>8 个单元</span><i></i><span>43 个核心考点</span><i></i><span>24 个重点模型</span><i></i><span>${Q.length+F.length} 道原创练习</span></div>
  <div class="actions">${btn(t?t.id:'concepts',!t?'回顾考点':state.last?'继续复习':'开始复习','BookOpen')}${btn('practice/new','新增 '+additions.length+' 题','NotebookPen','ghost')}${btn('guide','考试指南','CalendarDays','ghost')}</div></div>${stamp}</section>
- <div class="titlebar"><h2>单元复习</h2><div class="prog"><span>复习进度</span><progress value="${state.done.length}" max="43" aria-label="已掌握的考点数"></progress><span><b>${state.done.length}</b> / 43</span></div><div class="views">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?'列表':'网格'}视图" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid')}</button>`).join('')}</div></div>
+ <a class="pathEntry" href="#levels/t1/0">${ic("Layers")} ${trLevel("Practice by level","分层练习")} <span>Easy · Medium · Hard Extension →</span></a><div class="titlebar"><h2>单元复习</h2><div class="prog"><span>复习进度</span><progress value="${state.done.length}" max="43" aria-label="已掌握的考点数"></progress><span><b>${state.done.length}</b> / 43</span></div><div class="views">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?'列表':'网格'}视图" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid')}</button>`).join('')}</div></div>
  <section class="units ${state.view}">${U.map(u=>`<a href="#${u.id}" class="unit c${u.n}"><div class="cardtop">${tag(u)}<span class="weight" title="选择题权重">${ic('ChartPie',15)}${u.weight}</span></div>
  <div class="title"><h3>${u.name}</h3><p>${u.en}</p></div><div class="info">${ic(count(u)===u.topics.length?'CircleCheck':'Layers',16)}${count(u)?count(u)+' / '+u.topics.length+' 已掌握':u.topics.length+' 个考点'}</div>
  <div class="art"><img src="${img(u.n+'.webp')}" alt=""></div></a>`).join('')}</section><div class="below"><span>${ic('ChartPie',16)} 单元占比为选择题（MCQ）考查权重。</span><a href="#guide/sources">查看官方考纲</a></div>`
@@ -53,7 +53,7 @@ function tabs(items,active,fn){return `<div class="tabs">${Object.entries(items)
 function row(t){
  return `<div class="row paper"><a href="#${t.id}">${t.id[0]==='t'?'<b>'+t.ref+'</b>':tag(unit(t))}<div><strong>${name(t)}</strong><small>${t.en||kind[t.id[0]]+' · '+t.ref}</small></div>${done(t)?ic('CircleCheck'):''}</a>${mark(t)}</div>`
 }
-function modelCard(x){let u=unit(x);return `<div class="card paper c${u.n}"><div class="line"><b>${demo(x)?ic('SlidersHorizontal',15)+' 互动演示':'考点 '+x.ref}</b>${mark(x)}</div><a href="#${x.id}"><h3>${x.name}</h3><small>${x.en}</small><p>${x.idea}</p></a></div>`}
+function modelCard(x){let u=unit(x);return `<div class="card paper c${u.n}"><div class="line"><b>${demo(x)?ic('SlidersHorizontal',15)+' 互动演示':'考点 '+x.ref}</b>${mark(x)}</div><a href="#${x.id}"><h3>${x.name}</h3><small>${x.en}</small>${demo(x)?"":modelSketch(x)}<p>${x.idea}</p></a></div>`}
 function qRow(q){
  let f=q.id[0]==='f',u=unit(q),ok=answered(q),bad=wrong(q);
  return `<div class="row qrow"><a href="#${q.id}"><span class="tag c${u.n}">${f?'FRQ':'MCQ'} ${q.id.slice(1).padStart(2,'0')}</span><div><strong>${q.name||topic(q).name}</strong><small>考点 ${q.ref} · ${f?groups[q.type][0]+' ('+q.type+')':q.type}${q.set?' · 题组':''}</small></div><span class="status ${bad?'bad':ok?'good':''}">${bad?'待订正':ok?(f?'已自查':'正确'):'未完成'}</span></a>${mark(q)}</div>`
@@ -63,7 +63,7 @@ function list(){
  let sel=route[1]||'all',isM=page==='models',isF=page==='formulas',lab=route[2]==='lab';
  let summary=isF?'按单元速查物理关系和使用条件。点击标题回到对应考点。':isM?'每个单元精选 3 个模型，先判断适用条件，再分步求解。':'43 个考点按考纲编号排列。进入考点查看公式、例子和易错提醒。';
  let act=isF?`<div class="actions">${print}<a class="btn blue" href="${pdf}equations-sheet.pdf" target="_blank" rel="noopener">${ic('FileText')}官方公式表</a></div>`:isM?btn('models/'+sel+(lab?'':'/lab'),lab?'全部模型':'只看互动演示','SlidersHorizontal',lab?'blue':'quiet'):btn('formulas','公式速查','Sigma','quiet');
- return heading(nav[page],summary,act)+tabs(Object.fromEntries([['all','全部单元'],...U.map(u=>[u.id,'Unit '+u.n])]),sel,k=>page+'/'+k+(lab?'/lab':''))+
+ return heading(nav[page],summary,act)+(isM?`<details class="paper pathBox"><summary>${trLevel('Interactive relationships','互动探究')} · 43</summary>${T.map((t,i)=>`<details><summary>${t.ref} · ${t.name}</summary>${scaleLab(i)}</details>`).join('')}</details>`:'')+tabs(Object.fromEntries([['all','全部单元'],...U.map(u=>[u.id,'Unit '+u.n])]),sel,k=>page+'/'+k+(lab?'/lab':''))+
  U.filter(u=>sel==='all'||sel===u.id).map(u=>`<div class="line group"><a href="#${u.id}">${tag(u)}<h2>${u.name}</h2></a><small>MCQ ${u.weight}</small></div><div class="${isM?'three':isF?'paper':'pair'}">${isM?per(M,u).filter(x=>!lab||demo(x)).map(modelCard).join(''):u.topics.map(isF?formula:row).join('')}</div>`).join('')
 }
 function unitPage(u){
@@ -91,10 +91,10 @@ function note(title,body){return `<div class="note"><h3>${ic('Lightbulb')}${titl
 function lesson(t){
  const u=unit(t),m=t.id[0]==='m',j=T.indexOf(t),yes=done(t);
  if(!m){state.last=t.id;save()}
- let content=m?`${demo(t)?'<div id="lab"></div>':''}<h3>${ic('NotebookPen')}典型例题</h3><p>${t.ask}</p><details class="answer"><summary>分步解析</summary><ol>${[t.a,t.b,t.c].map(s=>`<li>${s}</li>`).join('')}</ol>${note('变式思考',t.note)}</details>`:
+ let content=m?`${demo(t)?'<div id="lab"></div>':modelSketch(t)}<h3>${ic('NotebookPen')}典型例题</h3><p>${t.ask}</p><details class="answer"><summary>分步解析</summary><ol>${[t.a,t.b,t.c].map(s=>`<li>${s}</li>`).join('')}</ol>${note('变式思考',t.note)}</details>`:
  `<h3>${ic('Sigma')}关键关系</h3>${eq(t)}<h3>${ic('PencilRuler')}如何应用</h3><p>${t.use}</p>${note('易错提醒',t.note)}
  <div class="actions end"><button class="btn ${yes?'good':'blue'}" data-done="${t.id}">${ic(yes?'CheckCheck':'CircleCheck')}${yes?'已掌握':'标记为已掌握'}</button>${j<42?btn(T[j+1].id,'下一考点 '+T[j+1].ref,'','quiet'):btn('concepts','考点总览','BookOpen','quiet')}</div>`;
- return crumb([[m?'models':'concepts',m?'重点模型':'核心概念'],[u.id,u.name],['',m?t.name:t.ref]])+`<div class="read"><div><article class="paper lesson">${topLine(t,(m?'模型 · ':'')+'考点 '+t.ref)}<h1>${t.name}</h1><small>${t.en}</small><p class="lead">${t.idea}</p>${content}<div class="credit">${stamp}</div></article>
+ return crumb([[m?'models':'concepts',m?'重点模型':'核心概念'],[u.id,u.name],['',m?t.name:t.ref]])+`<div class="read"><div><article class="paper lesson">${topLine(t,(m?'模型 · ':'')+'考点 '+t.ref)}<h1>${t.name}</h1><small>${t.en}</small><p class="lead">${t.idea}</p>${content}${m?btn("levels/"+topic(t).id,trLevel("Practice by level","分层练习")):scaleLab(j)+`<h3>${trLevel("Practice by level","分层练习")}</h3>`+ladder(j)+btn("m"+paths.data[j][0],trLevel("Explore a related model","查看相关模型"))}<div class="credit">${stamp}</div></article>
  ${m?'':related(rel(M,t).slice(0,2),'同单元模型')}${related([...(m?[topic(t)]:[]),...rel(Q,t).slice(0,2),...rel(F,t).filter((f,i)=>i===0||f.ref===t.ref)],m?'关联考点与练习':'配套练习')}</div>
  ${sidebar(t,m?per(M,t):u.topics,m?'本单元模型':'单元考点')}</div>`
 }
@@ -124,7 +124,7 @@ function practice(){
   return `<section class="questionGroup"><div class="group line"><a href="#${x.id}">${tag(x)}<h2>${x.name}</h2></a><small>${items.filter(answered).length} / ${items.length} 已答</small></div><div class="paper">${items.map(qRow).join('')}</div></section>`;
  }).join('');
  return heading(fresh?'新增 AP 风格例题':'题型训练',desc,first?btn(first.id,w?'开始订正':answered(first)?'回顾练习':arr.some(answered)?'继续练习':'开始练习','NotebookPen'):'')+
- '<section class="quizTabs">'+tabs({mcq:'选择题 MCQ',frq:'自由回答题 FRQ',new:'本次新增 '+additions.length,wrong:'错题本 '+Q.filter(wrong).length},mode,k=>'practice/'+k+(u!=='all'?'/'+u:''))+'</section>'+
+ btn('levels/'+(U.find(x=>x.id===u)?.topics[0]?.id||'t1'),trLevel('Practice by level','分层练习')+' · Easy / Medium / Hard Extension','Layers','quiet')+'<section class="quizTabs">'+tabs({mcq:'选择题 MCQ',frq:'自由回答题 FRQ',new:'本次新增 '+additions.length,wrong:'错题本 '+Q.filter(wrong).length},mode,k=>'practice/'+k+(u!=='all'?'/'+u:''))+'</section>'+
  `<div class="filters"><div>${select('unit','全部单元',U.map(t=>[t.id,'Unit '+t.n+' · '+t.name]),u)}${select('type','全部题型',choices,type)}</div><small>共 ${arr.length} 道原创题</small></div>`+
  (f&&groups[type]?'<div class="tip">'+groups[type][2]+'</div>':'')+
  (rows||(w&&!Q.some(wrong)?empty('暂无待订正的选择题','错题答对后会自动移出错题本。','practice/mcq','去做选择题'):empty('没有符合条件的题目','换一个单元或题型试试。','practice/'+mode,'全部题目')));
@@ -182,10 +182,10 @@ function render(stay=false){
   if(k!=='q'&&k!=='f')origin=page==='practice'?route.join('/'):'';
   retry=k==='q'&&origin.startsWith('practice/wrong')&&wrong(x)?page:'';
  }
- let fn={home,guide,concepts:list,formulas:list,models:list,practice,saved}[page];
+ let fn={levels:()=>pathDirectory(T,route),home,guide,concepts:list,formulas:list,models:list,practice,saved}[page];
  if(x)fn=()=>({t:lesson,u:unitPage,m:lesson,q:question,f:question}[k])(x);
  frame();root.innerHTML=(typeof fn==='function'?fn:home)();
- document.title=(x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
+ document.title=(x?name(x):nav[page]||({levels:trLevel('Practice by level','分层练习'),guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
  if($('#lab'))createLab(unit(x).n);
  if(!stay){root.focus({preventScroll:true});if(page==='guide'&&route[1]==='sources')$('#sources').scrollIntoView();else window.scrollTo(0,0)}
 }

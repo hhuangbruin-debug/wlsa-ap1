@@ -292,3 +292,17 @@ html[lang=en] :is(.lesson,.questionGroup,.card,.row,.actions,.filters,.exam){ove
 @media(max-width:620px){.tools{gap:7px}.tools .language{min-width:36px;font-size:13px;padding:0 5px}html[lang=en] .grid .title{min-height:5.6em}html[lang=en] .grid .unit{min-height:245px}html[lang=en] .hero .actions{gap:6px}html[lang=en] .hero .btn{padding:0 7px;font-size:.79rem}html[lang=en] .hero .btn svg{display:none}html[lang=en] .meta{flex-wrap:wrap;white-space:normal}html[lang=en] .meta i{margin:0 5px}}
 @media(max-width:380px){.brand img{display:none}.tools{gap:4px}}
 
+.sketch{display:block;background:#f3f7fd;border-radius:12px;width:100%;max-width:560px;height:auto;margin:16px auto}
+.scaler,.pathBox,.rung{margin:18px 0;padding:clamp(14px,3vw,26px);border:1px solid #dbe4ef;border-radius:15px;line-height:1.55}
+.scaler{background:#f4f8ff}.scaler label{display:grid;grid-template-columns:65px minmax(40px,1fr) 74px;gap:12px;align-items:center;margin:12px 0;font-variant-numeric:tabular-nums}
+.scaler input,.scaler meter{width:100%;accent-color:#245eda;height:24px}
+.pathBox{max-width:880px;margin:22px auto}.pathBox select{width:100%;max-width:100%;margin:14px 0}.pathBox .actions{margin:16px 0;flex-wrap:wrap}
+.pathBox summary,.ladder summary{cursor:pointer;font-weight:650;padding:6px 0}
+.rung{border-left:4px solid #098661;background:white}.r1{border-left-color:#2463df}.r2{border-left-color:#a75012}
+.rung small{display:inline-block;margin-left:12px;font-weight:500}.rung p,.scaler p{margin:12px 0;overflow-wrap:anywhere}
+.rung form,.sourceLinks{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rung input{border:1px solid #91a5be;border-radius:7px;padding:9px;width:125px;font-size:16px}
+.rung button,.sourceLinks a{background:#eaf1ff;color:#164ca6;padding:8px 14px;border-radius:8px;font-weight:600}
+.rung details{margin-top:12px;color:#184e94}.citation{font-weight:650}
+@media(max-width:600px){.pathBox .btn{min-width:0;padding:0 9px;font-size:.83rem}.pathBox select{font-size:14px}.rung small{display:block}}
+.pathEntry{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 18px;margin-top:22px;background:#edf4ff;color:#164ca6;border-radius:14px;font-weight:650}.pathEntry span{margin-left:auto;font-size:.88rem}.pathBox .actions{display:flex;gap:10px}.pathBox select{padding:10px;border:1px solid #cbd8ef;border-radius:9px;background:white;color:#18355d}

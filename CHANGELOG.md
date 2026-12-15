@@ -1,0 +1,21 @@
+# WLSA AP Physics 1 更新日志
+
+按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
+
+## 2026-12-15 11:14 · 分层练习和模型可视化
+
+- [分层练习](https://hhuangbruin-debug.github.io/wlsa-ap1/?lang=zh#levels/t1/0) 从首页、题型训练和考点页进入。可选 43 个考点，切换下一考点时保留难度。
+- Easy 有 43 道概念自查，Medium 有 43 道原创 AP 风格计算题，输入数值后按 1% 相对容差核对。沿用英文出题。分层训练独立于原有 116 道题，不计入原错题本和进度。
+- Hard Extension 有 43 组。每组标注 AAPT PhysicsBowl 或 BPhO 的年份、卷别、题号，提供官方原卷及解答链接，另有原创追问与解析。原卷需要联网，部分题目超出 AP Physics 1 范围。
+- 为 16 个模型补充 SVG 示意图，保留 8 个互动演示。43 个考点各有参数倍率探究，可从 Models 集中查看。
+- 本地验证覆盖中英文各 354 种页面组合、8 个演示的参数边界、24 个模型的图示或交互入口。
+- 维护时在 `materials/levels.json` 按考点顺序修改题目及出处，在 `materials/levels.js` 维护交互。
+
+## 2026-12-15 10:53 · [中英文版本](https://github.com/hhuangbruin-debug/wlsa-ap1/commit/f616d139066f4a592203e74d63ae4c8adb760ed2)
+
+新增 EN / 中文切换、英文课程内容与互动说明。两种语言共享浏览器内的答题和收藏记录。验证了网站切换语言后仍显示同一道题和答题结果。
+
+## 2026-12-15 08:41 · [协作版导入](https://github.com/hhuangbruin-debug/wlsa-ap1/commit/3a1a6b8ec8ea692dcddf5af826c90203ffdec7f1)
+
+导入课程资料、题库、图像及字体，配置 GitHub Actions 构建、离线包和 GitHub Pages 发布。
+

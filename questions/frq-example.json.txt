@@ -1,0 +1,15 @@
+{
+  "id": "f17",
+  "ref": "2.5",
+  "type": "TBR",
+  "name": "从电梯秤读数还原运动",
+  "ask": "A 50 kg passenger stands on a scale in an elevator. The elevator starts from rest at $t=0$. The scale reads 600 N for the first 2 s, 500 N for the next 3 s, and 400 N for the last 2 s. Changes in reading are abrupt. Take upward as positive and use $g=10\\ \\mathrm{m/s^2}$.",
+  "a": "Draw a free-body diagram for the passenger at $t=6$ s. Indicate relative force magnitudes and identify the agent of each force.",
+  "b": "Sketch the passenger’s vertical velocity versus time from 0 to 7 s. Label the values of the velocity at each change in the scale reading.",
+  "c": "Determine the vertical displacement from 0 to 7 s. A classmate states that the elevator moves downward in the last interval because the reading is less than the passenger’s weight. Use the graph to evaluate this statement.",
+  "sa": "只画两个力。秤给乘客向上的支持力 N = 400 N，地球给乘客向下的重力 mg = 500 N。重力箭头应较长。",
+  "sb": "由 $a=(N-mg)/m$，三段加速度依次为 +2、0、−2 m/s²。速度图以直线依次连接 (0, 0)、(2, 4)、(5, 4)、(7, 0)，时间单位为 s，速度单位为 m/s。",
+  "sc": "三段面积为 4 m、12 m、4 m，位移共 +20 m。最后两秒速度为正并减小至零，电梯仍在上升，直到 7 s 时停下。低读数反映加速度向下。",
+  "quote": "The graph has a negative slope during the final interval, but it stays above the time axis until the elevator stops. Its motion is upward while its acceleration is downward.",
+  "rubric": "只画作用在乘客上的力并注明来源/相对箭长正确/由秤读数减重力求合力/速度图连续且有三个正确斜率/用图线面积求位移/引用速度的正负判断方向"
+}

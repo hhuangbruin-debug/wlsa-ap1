@@ -341,3 +341,12 @@ html[lang=en] :is(.lesson,.questionGroup,.card,.row,.actions,.filters,.exam){ove
 @media(min-width:811px){header nav{gap:clamp(9px,1.25vw,22px)}}
 @media(min-width:811px) and (max-width:1150px){header nav a{font-size:13px}header .brand img{display:none}header .brand{font-size:16px}header .tools{gap:5px}header nav{gap:8px}}
 @media(min-width:811px) and (max-width:930px){header .bar{width:97%;gap:5px}header nav a{font-size:12px}}
+
+header .bar .brand img{display:block;width:104px;height:auto}
+@media(max-width:1320px){header .brand span{display:none}}
+@media(max-width:930px){header .bar .brand img{width:86px}}
+.rights{margin:16px auto 0;padding:12px 18px;background:#fff8e9;color:#493817;border-left:4px solid #b4700a;border-radius:6px;font-size:14px;line-height:1.55}
+.rights strong{display:inline-block;color:#804609;margin-right:8px}
+html[lang=en] .rights [lang=zh-CN],html[lang=zh-CN] .rights [lang=en]{display:none}
+@media(max-width:600px){.rights{padding:9px 12px;font-size:13px}.rights strong{display:block}}
+@media print{.rights{display:none}}

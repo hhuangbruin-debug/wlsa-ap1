@@ -27,7 +27,7 @@ function mark(x,full=false){let y=state.saved.includes(x.id);return `<button cla
 const tag=u=>`<span class="tag c${u.n}">UNIT ${u.n}</span>`;
 function frame(){
  let active=({t:'concepts',u:'concepts',m:'models',q:'practice',f:'practice'})[id(page)?.id[0]]||(page==='levels'?'practice':page);
- $('header').innerHTML=`<div class="shell bar"><a class="brand" href="#home"><img src="${img('mark.svg')}" alt="" width="39" height="39">AP Physics 1</a>
+ $('header').innerHTML=`<div class="shell bar"><a class="brand" href="#home"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="104" height="45"><span>AP Physics 1</span></a>
  <nav aria-label="主导航">${Object.entries(nav).map(([k,t])=>`<a class="${k===active?'active':''}" href="#${k}">${t}</a>`).join('')}</nav>
  <div class="tools"><button class="find" data-do="search" aria-label="打开搜索">${ic('Search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button><a href="#saved" class="favs" aria-label="我的收藏">${ic('Bookmark',20)}<span>我的收藏</span></a><button class="language" type="button" data-do="language" aria-label="${isEnglish?'Switch to Chinese':'切换至英文'}" title="${isEnglish?'Switch to Chinese':'切换至英文'}"><span aria-hidden="true">${isEnglish?'中文':'EN'}</span></button><button data-do="menu" class="burger" aria-label="展开导航" aria-expanded="false">${ic('Menu',23)}</button></div></div>`;
  $('footer').innerHTML=`<div><b>${wm}</b><p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a>${download}</div>`

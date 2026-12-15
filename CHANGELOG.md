@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-15 11:16 · 协作开发约定
+
+- 在 [AGENTS.md](AGENTS.md) 记录先同步 main、检查学生改动、非强制提交、冲突整合后复测及记录更新的约定。保留直接协作权限。
+- [分层练习版本](https://github.com/hhuangbruin-debug/wlsa-ap1/commit/f438e5d2d59665848b4a604daa8985b651eb7465) 已成功发布。线上抽查 1.2 的 Medium 数值判分及 Hard Extension 的 BPhO 2024 Q1(a) 题源、原卷与解答入口。
+
 ## 2026-12-15 11:14 · 分层练习和模型可视化
 
 - [分层练习](https://hhuangbruin-debug.github.io/wlsa-ap1/?lang=zh#levels/t1/0) 从首页、题型训练和考点页进入。可选 43 个考点，切换下一考点时保留难度。

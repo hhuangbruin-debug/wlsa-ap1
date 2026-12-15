@@ -18,3 +18,13 @@ function switchLanguage(){
  location.replace(url.href);
 }
 
+
+function reviewHandbook(){
+ const file='AP_Physics_1_Bilingual_Reference.pdf';
+ const parts=isEnglish?['Equations','Principles','FRQ comparisons','Graphs & experiments']:['公式与条件','基本原理','FRQ 数学表达','图像与实验论证'];
+ return `<section class="reviewBook">
+ <div><strong>${isEnglish?'Bilingual review guide · Equations & FRQ writing':'中英双语复习手册 · 公式与 FRQ 表达'}</strong>
+ <p>${isEnglish?'Before you practice, check when each equation applies. Then justify your choice of principle in English.':'做题前先核对公式的适用条件，再试着用英文解释为什么能用这条物理原理。'}</p>
+ <div>${[2,6,7,8].map((n,i)=>`<a target="_blank" rel="noopener" href="${file}#page=${n}">${parts[i]} <small>p. ${n}</small></a>`).join('')}</div></div>
+ <a class="btn blue" target="_blank" rel="noopener" href="${file}">${isEnglish?'Open PDF · 8 pages':'打开手册 · 8 页 PDF'} ↗</a></section>`
+}

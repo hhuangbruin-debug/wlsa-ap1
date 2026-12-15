@@ -132,6 +132,7 @@ for script in ['icons','data','runtime']:
  html=html.replace(f'<script src="{script}.js"></script>','<script>'+(P/(script+'.js')).read_text()+'</script>')
 assert '<script src=' not in html
 with zipfile.ZipFile(P/'AP_Physics_1_2027.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
+ z.write(P/'AP_Physics_1_Bilingual_Reference.pdf','AP_Physics_1_Bilingual_Reference.pdf')
  z.writestr('AP_Physics_1_Henry_Huang.html',html)
  for p in (P/'fonts').glob('*.txt'):z.write(p,'licenses/'+p.name)
 print('Student download ready.')

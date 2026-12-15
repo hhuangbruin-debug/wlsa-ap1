@@ -353,3 +353,13 @@ header .bar .brand img{display:block;width:104px;height:auto}
 .paperReader .sourceLinks:first-of-type a{color:white;background:#204fa2}
 .rung .bonus{border-top:1px solid #dbe4ef;padding-top:14px}
 @media print{.paperReader iframe,.paperReader .paperHelp{display:none}}
+
+.reviewBook{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0;padding:20px clamp(16px,2vw,30px);background:linear-gradient(110deg,#edf5ff,#f7fbff);border:1px solid #bed5f7;border-left:5px solid #245ac2;border-radius:16px;color:#143775}
+.reviewBook strong{font-size:1.16rem;line-height:1.4}
+.reviewBook p{font-size:.93rem;line-height:1.55;margin:6px 0;color:#354f70}
+.reviewBook>div>div{display:flex;gap:6px 18px;flex-wrap:wrap}
+.reviewBook>div a{font-size:.9rem;color:#164aa4;font-weight:650;padding:5px 0}
+.reviewBook>div a:hover{text-decoration:underline}
+.reviewBook small{font-weight:500}
+@media(max-width:600px){.reviewBook>.btn{width:100%;justify-content:center}.reviewBook>div>div{display:grid;grid-template-columns:1fr 1fr;gap:4px}}
+@media print{.reviewBook{display:none}}

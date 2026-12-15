@@ -39,6 +39,7 @@ function home(){
  <img src="${img('sat.webp')}" alt=""></div><div class="copy"><div class="edition">${ic('GraduationCap',17)}2027 考纲版</div>
  <h1>AP Physics 1 <span>复习指南</span></h1><div class="meta"><span>8 个单元</span><i></i><span>43 个核心考点</span><i></i><span>24 个重点模型</span><i></i><span>${Q.length+F.length} 道原创练习</span></div>
  <div class="actions">${btn(t?t.id:'concepts',!t?'回顾考点':state.last?'继续复习':'开始复习','BookOpen')}${btn('practice/new','新增 '+additions.length+' 题','NotebookPen','ghost')}${btn('guide','考试指南','CalendarDays','ghost')}</div></div>${stamp}</section>
+ ${reviewHandbook()}
  <a class="pathEntry studyEntry" href="#dashboard">${ic("ChartPie")} ${study.title} <span>${state.done.length} / 43 →</span></a><a class="pathEntry" href="#levels/t1/0">${ic("Layers")} ${trLevel("Practice by level","分层练习")} <span>Easy · Medium · Hard Extension →</span></a><div class="titlebar"><h2>单元复习</h2><div class="prog"><span>复习进度</span><progress value="${state.done.length}" max="43" aria-label="已掌握的考点数"></progress><span><b>${state.done.length}</b> / 43</span></div><div class="views">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?'列表':'网格'}视图" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid')}</button>`).join('')}</div></div>
  <section class="units ${state.view}">${U.map(u=>`<a href="#${u.id}" class="unit c${u.n}"><div class="cardtop">${tag(u)}<span class="weight" title="选择题权重">${ic('ChartPie',15)}${u.weight}</span></div>
  <div class="title"><h3>${u.name}</h3><p>${u.en}</p></div><div class="info">${ic(count(u)===u.topics.length?'CircleCheck':'Layers',16)}${count(u)?count(u)+' / '+u.topics.length+' 已掌握':u.topics.length+' 个考点'}</div>
@@ -63,7 +64,7 @@ function list(){
  let sel=route[1]||'all',isM=page==='models',isF=page==='formulas',lab=route[2]==='lab';
  let summary=isF?'按单元速查物理关系和使用条件。点击标题回到对应考点。':isM?'每个单元精选 3 个模型，先判断适用条件，再分步求解。':'43 个考点按考纲编号排列。进入考点查看公式、例子和易错提醒。';
  let act=isF?`<div class="actions">${print}<a class="btn blue" href="${pdf}equations-sheet.pdf" target="_blank" rel="noopener">${ic('FileText')}官方公式表</a></div>`:isM?btn('models/'+sel+(lab?'':'/lab'),lab?'全部模型':'只看互动演示','SlidersHorizontal',lab?'blue':'quiet'):btn('formulas','公式速查','Sigma','quiet');
- return heading(nav[page],summary,act)+(isM?`<details class="paper pathBox"><summary>${trLevel('Interactive relationships','互动探究')} · 43</summary>${T.map((t,i)=>`<details><summary>${t.ref} · ${t.name}</summary>${scaleLab(i)}</details>`).join('')}</details>`:'')+tabs(Object.fromEntries([['all','全部单元'],...U.map(u=>[u.id,'Unit '+u.n])]),sel,k=>page+'/'+k+(lab?'/lab':''))+
+ return heading(nav[page],summary,act)+(isF?reviewHandbook():'')+(isM?`<details class="paper pathBox"><summary>${trLevel('Interactive relationships','互动探究')} · 43</summary>${T.map((t,i)=>`<details><summary>${t.ref} · ${t.name}</summary>${scaleLab(i)}</details>`).join('')}</details>`:'')+tabs(Object.fromEntries([['all','全部单元'],...U.map(u=>[u.id,'Unit '+u.n])]),sel,k=>page+'/'+k+(lab?'/lab':''))+
  U.filter(u=>sel==='all'||sel===u.id).map(u=>`<div class="line group"><a href="#${u.id}">${tag(u)}<h2>${u.name}</h2></a><small>MCQ ${u.weight}</small></div><div class="${isM?'three':isF?'paper':'pair'}">${isM?per(M,u).filter(x=>!lab||demo(x)).map(modelCard).join(''):u.topics.map(isF?formula:row).join('')}</div>`).join('')
 }
 function unitPage(u){

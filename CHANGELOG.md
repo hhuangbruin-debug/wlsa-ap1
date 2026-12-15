@@ -2,6 +2,10 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-15 11:17 · AI 协作提示
+
+在 README 顶部增加中英文协作提示和可复制给 ChatGPT 的开工说明，链接到仓库协作规则和更新日志。核对了 main 版本与两份文档，未修改网站代码或访问权限。
+
 ## 2026-12-15 11:16 · 协作开发约定
 
 - 在 [AGENTS.md](AGENTS.md) 记录先同步 main、检查学生改动、非强制提交、冲突整合后复测及记录更新的约定。保留直接协作权限。
@@ -23,4 +27,5 @@
 ## 2026-12-15 08:41 · [协作版导入](https://github.com/hhuangbruin-debug/wlsa-ap1/commit/3a1a6b8ec8ea692dcddf5af826c90203ffdec7f1)
 
 导入课程资料、题库、图像及字体，配置 GitHub Actions 构建、离线包和 GitHub Pages 发布。
+
 

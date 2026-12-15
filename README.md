@@ -1,4 +1,14 @@
 # AP Physics 1 复习指南
+ 
+> [!IMPORTANT]
+> **师生与 AI 协作 · For ChatGPT, Codex and all contributors**
+>
+> 开始前先阅读 [AGENTS.md](./AGENTS.md) 和 [更新日志](./CHANGELOG.md)。可将下面这段话直接发给协助开发的 GPT。
+>
+> 请先连接 hhuangbruin-debug/wlsa-ap1，读取远端 main 的最新提交、AGENTS.md、CHANGELOG.md 和相关源码。在 Henry、Victor 及其他协作者现有实现上增量开发，保留既有功能，不用旧压缩包覆盖仓库。提交前再次核对 main。若出现新提交，先整合差异并复测，不强制推送。验证中英文页面、题库、模型交互及离线构建，按北京时间记录本次改动和验证结果到 CHANGELOG.md。发布后核对 Actions 和线上效果。如果无法访问最新版，请说明限制，不要假定本地副本是最新的。
+>
+> Before editing, read the latest main, AGENTS.md and CHANGELOG.md. Preserve collaborators’ work. Recheck main before pushing, integrate concurrent changes and retest. Never force-push. Record the changes and tests in CHANGELOG.md with a UTC+8 timestamp.
+
 
 Henry Huang · WLSA Shanghai Academy
 
@@ -48,4 +58,5 @@ materials 存放原始文本和页面模板。dist 中的 app.js、styles.css、
 新增题目时，在同一次提交中将中文字段对应的英文写入 `materials/en.json`，以题号为键。英文题干、选项、答案和公式可共用，中文题型会自动转换。选择题可参考 q33 的 name、hint、explain、pitfall，问答题可参考 f9 的 name、sa、sb、sc、rubric。保持评分项顺序和数量一致，使用 / 分隔。修改已有内容时同步核对英文。
 
 界面和演示文案见 `materials/ui.en.json`。运行 `python3 build.py` 生成双语网页和离线包。缺失翻译会使构建失败，以免英文页面混入中文。请勿直接修改生成的 runtime.js 或 refresh.js。
+
 

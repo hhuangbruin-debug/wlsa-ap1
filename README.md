@@ -40,3 +40,12 @@ python3 -m http.server 8000 --directory dist
 ```
 
 materials 存放原始文本和页面模板。dist 中的 app.js、styles.css、lab.js 负责页面、样式和互动模型。构建会生成 data.js、首页和离线包。请编辑源文件，不要改生成文件。学生提交的答案保存在本机浏览器，跨网站不共享记录。GitHub Pages 发布独立于旧站。
+
+## 中英文协作
+
+右上角 EN / 中文 可切换语言。分享英文题目时可使用 `?lang=en#q33`。两种语言使用同一份答题和收藏记录。
+
+新增题目时，在同一次提交中将中文字段对应的英文写入 `materials/en.json`，以题号为键。英文题干、选项、答案和公式可共用，中文题型会自动转换。选择题可参考 q33 的 name、hint、explain、pitfall，问答题可参考 f9 的 name、sa、sb、sc、rubric。保持评分项顺序和数量一致，使用 / 分隔。修改已有内容时同步核对英文。
+
+界面和演示文案见 `materials/ui.en.json`。运行 `python3 build.py` 生成双语网页和离线包。缺失翻译会使构建失败，以免英文页面混入中文。请勿直接修改生成的 runtime.js 或 refresh.js。
+

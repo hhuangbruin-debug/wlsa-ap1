@@ -7,7 +7,7 @@ const contexts=new Map(BANK.sets.map(g=>[g.slug,{...g,items:Q.filter(q=>q.set===
 const release=typeof embedded==='undefined'?document.documentElement?.dataset?.release:'';
 const labels=['运动学','力与平动动力学','功、能量与功率','线动量','力矩与转动动力学','转动系统的能量与动量','振动','流体'];
 const titles=['Kinematics','Force and Translational Dynamics','Work, Energy, and Power','Linear Momentum','Torque and Rotational Dynamics','Energy and Momentum of Rotating Systems','Oscillations','Fluids'];
-const U=labels.map((name,i)=>({name,en:titles[i],id:'u'+(i+1),n:i+1,weight:i===1||i===2?'18%–23%':i===5||i===6?'5%–8%':'10%–15%',topics:T.filter(t=>+t.ref[0]===i+1)}));
+const U=labels.map((name,i)=>({name,en:isEnglish?'':titles[i],id:'u'+(i+1),n:i+1,weight:i===1||i===2?'18%–23%':i===5||i===6?'5%–8%':'10%–15%',topics:T.filter(t=>+t.ref[0]===i+1)}));
 const groups={MR:['数学推导','Mathematical Routines','从物理定律出发，列出约束，消去中间量，最后检查单位和极限。'],TBR:['表征转换','Translation Between Representations','用斜率、面积、方向或端点，把图像、语言和方程联系起来。'],ED:['实验设计与分析','Experimental Design and Analysis','说明改变什么、怎样测、怎样减小不确定度。解释拟合线斜率或截距的含义。'],QQT:['定性与定量分析','Qualitative/Quantitative Translation','先用物理语言预测，再用代数推导。说明结果中的哪一项支持或修正了预测。']};
 const tags=['全部题型','概念辨析','图像分析','比例推理','数值计算'],nav={home:'复习总览',concepts:'核心概念',models:'重点模型',practice:'题型训练',formulas:'公式速查'},kind={t:'考点',m:'模型',q:'选择题',f:'自由回答题',u:'单元'};
 const DB=[...U,...T,...M,...Q,...F],id=k=>DB.find(t=>t.id===k),unit=x=>U[+(x.n||x.ref[0])-1],topic=x=>T.find(t=>t.ref===x.ref),name=x=>x.name||topic(x).name+' · '+x.type;
@@ -29,7 +29,7 @@ function frame(){
  let active=({t:'concepts',u:'concepts',m:'models',q:'practice',f:'practice'})[id(page)?.id[0]]||page;
  $('header').innerHTML=`<div class="shell bar"><a class="brand" href="#home"><img src="${img('mark.svg')}" alt="" width="39" height="39">AP Physics 1</a>
  <nav aria-label="主导航">${Object.entries(nav).map(([k,t])=>`<a class="${k===active?'active':''}" href="#${k}">${t}</a>`).join('')}</nav>
- <div class="tools"><button class="find" data-do="search" aria-label="打开搜索">${ic('Search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button><a href="#saved" class="favs" aria-label="我的收藏">${ic('Bookmark',20)}<span>我的收藏</span></a><button data-do="menu" class="burger" aria-label="展开导航" aria-expanded="false">${ic('Menu',23)}</button></div></div>`;
+ <div class="tools"><button class="find" data-do="search" aria-label="打开搜索">${ic('Search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button><a href="#saved" class="favs" aria-label="我的收藏">${ic('Bookmark',20)}<span>我的收藏</span></a><button class="language" type="button" data-do="language" aria-label="${isEnglish?'Switch to Chinese':'切换至英文'}" title="${isEnglish?'Switch to Chinese':'切换至英文'}"><span aria-hidden="true">${isEnglish?'中文':'EN'}</span></button><button data-do="menu" class="burger" aria-label="展开导航" aria-expanded="false">${ic('Menu',23)}</button></div></div>`;
  $('footer').innerHTML=`<div><b>${wm}</b><p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a>${download}</div>`
 }
 function home(){
@@ -156,7 +156,7 @@ function question(q){
  <div class="choices">${[...'ABCD'].map(k=>`<button class="choice ${ans?k===q.key?'good':k===ans?'bad':'':''}" data-pick="${k}" ${ans?'disabled':''}><strong>${k}</strong><span>${q[k]}</span>${ans&&k===q.key?ic('CircleCheck'):ans&&k===ans?ic('CircleX'):''}</button>`).join('')}</div>
  ${ans?`<div class="note feedback ${hit?'good':'bad'}"><h3>${ic(hit?'CircleCheck':'CircleX')}${hit?'回答正确':'正确答案为 '+q.key+'，已加入错题本'}</h3>${solution(q)}</div>`:`<details class="answer peek"><summary>查看解析（不计入作答）</summary><section><h3>正确答案 · ${q.key}</h3>${solution(q)}</section></details>`}`;
  return crumb([[back,'题型训练'],['',kind[q.id[0]]+' '+q.id.slice(1)]])+`<div class="read"><div><article class="paper lesson quiz">
- ${topLine(q,(f?'FRQ':'MCQ')+' '+q.id.slice(1).padStart(2,'0')+' · 考点 '+q.ref)}<h1>${q.name||topic(q).name}</h1><small>${f?groups[q.type][0]+' · '+groups[q.type][1]:q.type+' · 单项选择'}</small>${q.set?stimulus(q):''}<p class="ask" lang="en">${q.ask}</p>
+ ${topLine(q,(f?'FRQ':'MCQ')+' '+q.id.slice(1).padStart(2,'0')+' · 考点 '+q.ref)}<h1>${q.name||topic(q).name}</h1><small>${f?(isEnglish?'':groups[q.type][0]+' · ')+groups[q.type][1]:q.type+' · 单项选择'}</small>${q.set?stimulus(q):''}<p class="ask" lang="en">${q.ask}</p>
  ${f?frq(q):mc}
  <div class="actions end">${ans?`<button class="btn quiet" data-do="retry">${ic('RotateCcw')}重新作答</button>`:''}${btn(back,'题目列表','','quiet')}${prev?btn(prev.id,'上一题','','quiet'):''}${next?btn(next.id,'下一题'):''}</div><div class="credit">${stamp}</div></article>
  ${related([topic(q),rel(M,q)[0]],'复习相关知识')}</div>${questionNav(q,pool,w?'错题本':back.startsWith('practice/new')?'本次新增':kind[q.id[0]])}</div>`
@@ -208,6 +208,7 @@ document.addEventListener('click',e=>{
  if(d.do==='search')openSearch();
  if(d.do==='print')window.print();
  if(d.do==='close')dlg.close();
+ if(d.do==='language')switchLanguage();
  if(d.do==='retry'){retry=page;render(true);$('.ask').scrollIntoView({block:'center'})}
  if(d.term){$('#term').value=d.term;search(d.term);$('#term').focus()}
  if(d.view){state.view=d.view;save();$('.units').className='units '+d.view;$$('[data-view]').forEach(a=>a.setAttribute('aria-pressed',a===b))}
@@ -233,3 +234,4 @@ window.addEventListener('beforeprint',()=>{notOpen=$$('details:not([open])');not
 window.addEventListener('afterprint',()=>notOpen.forEach(t=>t.open=false));
 window.addEventListener('hashchange',()=>render());
 render();
+

@@ -49,8 +49,28 @@ for path in sorted(Path('questions').glob('*.json')):
  q['edition']='2027.2'
  data['mcq' if is_mc else 'frq'].append(q)
 
+# English overrides share question IDs, prompts, options, keys and formula fields.
+ui=json.loads(Path('materials/ui.en.json').read_text())
+translations=json.loads(Path('materials/en.json').read_text())
+english={}
+for group,rows in data.items():
+ english[group]=[]
+ for original in rows:
+  x=original.copy()
+  if 'en' in x:
+   x['name']=x['en']
+   x['en']=''
+  if group=='mcq':x['type']=ui[x['type']]
+  override=translations.get(x['id'],{})
+  assert set(override)<=set('name idea use note ask a b c hint explain pitfall sa sb sc rubric'.split())
+  assert not any(re.search('[<>]',s) for s in override.values())
+  x.update(override)
+  assert not re.search('[一-龥]', ''.join(x.values())), ('Add English fields to materials/en.json',x['id'])
+  if group=='frq':assert len(x['rubric'].split('/'))==len(original['rubric'].split('/')),x['id']
+  english[group].append(x)
+
 eq={}
-for a in data.values():
+for a in [*data.values(),*english.values()]:
  for x in a:
   assert x.get('slug') or x['ref'] in refs
   for v in x.values():
@@ -61,10 +81,11 @@ assert not r.stderr,r.stderr
 m=re.findall(r'<semantics>(.*?)<annotation',r.stdout)
 assert len(m)==len(eq)
 eq=dict(zip(eq,m))
-for group in data.values():
+for group in [*data.values(),*english.values()]:
  for x in group:
   for k,v in x.items():x[k]=re.sub(r'\$(.*?)\$',lambda z:'<math xmlns="http://www.w3.org/1998/Math/MathML">'+eq[z[1]]+'</math>',v)
-(P/'data.js').write_text('const BANK='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
+def packed(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
+(P/'data.js').write_text(Path('materials/language.js').read_text()+'\nconst BANK=isEnglish?'+packed(english)+':'+packed(data)+';\n')
 print(len(refs),'topics',len(eq),'expressions',sum(len(x) for x in data.values()),'records')
 if not (P/'app.js').exists() or not (P/'lab.js').exists():quit()
 def uri(p):
@@ -73,10 +94,19 @@ def uri(p):
 assets={str(p.relative_to(P)):uri(p) for s in ['art','fonts'] for p in (P/s).glob('*') if p.suffix in ['.svg','.webp','.otf','.woff2']}
 html=Path('materials/index.html').read_text().replace('{{COUNT}} 道原创训练题',str(len(data['mcq'])+len(data['frq']))+' 道原创训练题')
 # Stamp all linked code, question data, and the ZIP together. Use one digest per release.
-files=['styles.css','icons.js','data.js','lab.js','app.js','updates.js']
+# Localize static labels before execution, including SVG text and accessible names.
+pattern=re.compile('|'.join(map(re.escape,sorted(ui,key=len,reverse=True))))
+def bilingual(target,names):
+ zh='\n'.join((P/(name+'.js')).read_text() for name in names)
+ en=pattern.sub(lambda match:ui[match[0]],zh)
+ assert not re.search('[一-龥]',en), 'Missing English UI label'
+ (P/target).write_text('if(isEnglish){(()=>{\n'+en+'\n})();}else{(()=>{\n'+zh+'\n})();}')
+bilingual('runtime.js',['lab','app'])
+bilingual('refresh.js',['updates'])
+files=['styles.css','icons.js','data.js','runtime.js','refresh.js']
 version=hashlib.sha256(html.encode()+b''.join((P/name).read_bytes() for name in files)).hexdigest()[:16]
 online=html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-release="'+version+'">')
-online=online.replace('</body>', '<script src="updates.js"></script></body>')
+online=online.replace('</body>', '<script src="refresh.js"></script></body>')
 for name in files: online=online.replace('"'+name+'"','"'+name+'?v='+version+'"')
 (P/'index.html').write_text(online)
 (P/'release.json').write_text(json.dumps({'release':version,'mcq':len(data['mcq']),'frq':len(data['frq'])}))
@@ -88,10 +118,11 @@ for k,v in assets.items():
  html=html.replace('href="'+k+'"','href="'+v+'"')
 html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+css+'</style>')
 html=html.replace('<body>','<body><script>const embedded='+json.dumps({k:v for k,v in assets.items() if k.startswith('art/')})+';</script>')
-for script in ['icons','data','lab','app']:
+for script in ['icons','data','runtime']:
  html=html.replace(f'<script src="{script}.js"></script>','<script>'+(P/(script+'.js')).read_text()+'</script>')
 assert '<script src=' not in html
 with zipfile.ZipFile(P/'AP_Physics_1_2027.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
  z.writestr('AP_Physics_1_Henry_Huang.html',html)
  for p in (P/'fonts').glob('*.txt'):z.write(p,'licenses/'+p.name)
 print('Student download ready.')
+

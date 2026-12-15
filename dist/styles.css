@@ -277,3 +277,18 @@ header,footer,.credit,.crumb,.actions,aside,.related,.mark,.tabs,.filters,.headi
 .quiz .choice strong{width:29px;height:29px}.quiz .choice{gap:10px}.quiz .choice>svg{width:17px}
 }
 @media print{#newRelease,.stimline>div{display:none!important}.stimulus,.measured,.feedback{break-inside:avoid}.measured{max-width:430px}.studyGraph svg{max-width:330px}}
+
+.tools .language{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:33px;padding:0 8px;border:1px solid #b9cdf6;background:#f3f7ff;color:#184eac;border-radius:9px;font-size:14px;font-weight:650;white-space:nowrap}
+.tools .language:hover{background:#dfebff}
+:lang(en).title h3{line-height:1.22;font-size:clamp(1rem,1.42vw,1.26rem)}
+html[lang=en] :is(.title p,small,.banner p):empty{display:none}
+html[lang=en] .grid .title{min-height:4.6em}
+html[lang=en] .btn{white-space:normal;text-align:center;line-height:1.25}
+html[lang=en] .hero .actions{flex-wrap:wrap}
+html[lang=en] :is(.lesson,.questionGroup,.card,.row,.actions,.filters,.exam){overflow-wrap:anywhere}
+@media(max-width:1280px){.tools{gap:12px}.favs span,.find kbd{display:none}nav{gap:16px}}
+@media(max-width:1100px){.tools .find span{display:none}.tools .find{padding:0 6px}}
+@media(max-width:930px){html[lang=en] .hero .btn{min-width:0;padding:0 10px}html[lang=en] .hero h1{font-size:clamp(1.6rem,4.5vw,2.4rem)}}
+@media(max-width:620px){.tools{gap:7px}.tools .language{min-width:36px;font-size:13px;padding:0 5px}html[lang=en] .grid .title{min-height:5.6em}html[lang=en] .grid .unit{min-height:245px}html[lang=en] .hero .actions{gap:6px}html[lang=en] .hero .btn{padding:0 7px;font-size:.79rem}html[lang=en] .hero .btn svg{display:none}html[lang=en] .meta{flex-wrap:wrap;white-space:normal}html[lang=en] .meta i{margin:0 5px}}
+@media(max-width:380px){.brand img{display:none}.tools{gap:4px}}
+

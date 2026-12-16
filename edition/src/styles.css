@@ -1,3 +1,7 @@
+@font-face{font-family:"Practice Roboto";src:url(fonts/Roboto-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Practice Roboto";src:url(fonts/Roboto-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Practice Roboto";src:url(fonts/Roboto-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Practice Serif";src:url(fonts/NotoSerif-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:LM;src:url(fonts/latinmodern-math.otf);font-display:swap}
 :root{--ink:#111d33;--text:#34435c;--sub:#5b6a82;--muted:#748298;--line:#dfe5ef;--bg:#f6f8fc;--accent:#235fea;--pale:#eaf1ff;--nav:74px;--rad:16px}

@@ -478,16 +478,92 @@ const practiceUI=(()=>{
    `<span class="pt-scan" data-slice="${i}"><img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${answer?'':paintMarks(q.id,i)}</span>`).join('')}${answer?'':workbookNote(q)}</div>`
  }
  const hasSolution=q=>!!(q.a.length||LOCAL_EXPLANATIONS[q.id]);
+ // Coordinates are in source pixels. An image change invalidates its layout
+ // automatically, leaving the complete original visible as a fallback.
+ function layoutOf(q){
+  return q.q.map(([key])=>PRACTICE_LAYOUT[key]).find(Boolean)
+ }
+ function scan(q,i,cut,mask){
+  const [key,w,h]=q.q[i];
+  const [x,y,cw,ch]=cut||[0,0,w,h];
+  const overlay=mask?`<span class="pt-mask" style="left:${mask[0]/w*100}%;top:${mask[1]/h*100}%;width:${mask[2]/w*100}%;height:${mask[3]/h*100}%"></span>`:'';
+  const offset=cut?`style="position:absolute;left:${-100*x/cw}%;top:${-100*y/ch}%;width:${100*w/cw}%"`:'';
+  const image=`<span class="pt-scan" data-slice="${i}" ${offset}>
+   <img draggable="false" width="${w}" height="${h}" src="local-practice/slices/${key}.webp" alt="${cut?'':t('Question','题目')+' · '+q.id}">
+   ${overlay}${paintMarks(q.id,i)}</span>`;
+  return cut?`<span class="pt-crop" style="--original-width:${cw}px;aspect-ratio:${cw}/${ch}">${image}</span>`:image
+ }
+ function pieces(q,i,rects,wrap){
+  return `<span class="pt-fragments${wrap?' pt-flow':''}" lang="en">${rects.map(rect=>scan(q,i,rect)).join('')}</span>`
+ }
+ function optionBody(q,letter){
+  const layout=layoutOf(q);
+  if(layout){
+   const i=q.q.findIndex(([key])=>PRACTICE_LAYOUT[key]===layout);
+   return pieces(q,i,layout.choices[letter],layout.wrap?.includes(letter))
+  }
+  const correction=relabelled[q.id]?.[q.choices.indexOf(letter)];
+  return correction?`<span lang="en">${esc(correction)}</span>`:''
+ }
+ function prompt(q){
+  const layout=layoutOf(q);
+  if(!layout||layout.joined||!layout.end)return '';
+  const i=q.q.length-1;
+  if(layout.lines)return pieces(q,i,layout.lines,true);
+  return `<div class="pt-stem">${scan(q,i,[0,0,q.q[i][1],layout.end],layout.mask)}</div>`
+ }
+ function magnify(sign){
+  return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5M6 10.5h9${sign>0?'M10.5 6v9':''}"/></svg>`
+ }
+ function figure(content,style=''){
+  return `<figure class="pt-figure" ${style}>
+   <div class="pt-figure-tools">
+    <button data-scale="25" aria-label="${t('Zoom in','放大')}">${magnify(1)}</button>
+    <button data-scale="-25" aria-label="${t('Zoom out','缩小')}">${magnify(-1)}</button>
+    <span aria-live="polite">100%</span>
+    <button data-scale="0">${t('Reset','重置')}</button>
+    <i></i>
+    <button data-act="zoom" aria-label="${t('Enlarge original question','放大原题')}">
+     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3h6M3 3l7 7m5-7h6v6m0-6-7 7M3 15v6h6m-6 0 7-7m5 7h6v-6m0 6-7-7"/></svg>
+    </button>
+   </div>
+   <div class="pt-viewport" tabindex="0"><div class="pt-zoomed">${content}</div></div>
+  </figure>`
+ }
+ function changeScale(button){
+  const fig=button.closest('.pt-figure'),body=fig.querySelector('.pt-zoomed');
+  const delta=Number(button.dataset.scale),current=parseInt(body.style.width)||100;
+  const scale=delta?Math.min(400,Math.max(50,current+delta)):100;
+  body.style.width=scale+'%';
+  fig.querySelector('.pt-figure-tools span').textContent=scale+'%';
+  for(const b of fig.querySelectorAll('[data-scale]'))b.disabled=scale===400&&b.dataset.scale==='25'||scale===50&&b.dataset.scale==='-25'
+ }
+ function stimulus(q){
+  const layout=layoutOf(q);
+  if(!layout)return figure(region(q));
+  const context=PRACTICE_FIGURES[q.q[0][0]];
+  if(context){
+   const [,,w,h]=context.bounds;
+   return pieces(q,0,context.intro,true)+figure(scan(q,0,context.bounds),`style="--aspect:${w/h}"`)
+  }
+  const content=q.q.map(([key],i)=>{
+   if(PRACTICE_LAYOUT[key]!==layout)return scan(q,i);
+   if(layout.joined)return scan(q,i,[0,0,q.q[i][1],layout.end],layout.mask);
+   return ''
+  }).join('');
+  return figure(`<div class="pt-slices${layout.joined?' pt-joined':''}">${content}</div>`)
+ }
+
  function choices(q,step){
   const title=q.key.length===2?t('Select two answers','选择两项'):t('Select one answer','选择一项');
   return `<div class="pt-picks">
-   <h2>${title}</h2>
+   ${q.key.length===2?'<h2>'+title+'</h2>':''}
    <div class="pt-options-row" role="group" aria-label="${title}">${[...q.choices].map(letter=>{
     const chosen=step.answer?.includes(letter),css=step.graded?(q.key.includes(letter)?'right':chosen?'wrong':''):'';
     const removed=!step.graded&&step.removed?.includes(letter);
     return `<div class="pt-choice${removed?' pt-removed':''}">
      <button type="button" class="${css}" data-option="${letter}" aria-pressed="${!!chosen}" ${step.graded?'disabled':''}>
-      <span>${letter}</span>${ic(css==='wrong'?'CircleX':'CircleCheck',20)}
+      <span class="pt-letter">${letter}</span>${optionBody(q,letter)}${css?ic(css==='wrong'?'CircleX':'CircleCheck',20):''}
      </button>
      ${step.elimination&&!step.graded?`<button type="button" data-strike="${letter}" aria-pressed="${!!removed}" aria-label="${removed?t('Restore ','恢复 '):t('Eliminate ','排除 ')}${letter}">${removed?t('Undo','撤销'):`<span>${letter}</span>`}</button>`:''}
     </div>`
@@ -522,9 +598,9 @@ const practiceUI=(()=>{
    ${step.shown?`<p>${t('Compare your work to the rubric.','对照评分参考，自评作答。')}</p>`:''}</div>`
  }
  function nextActions(a,q){
-  if(a===solo)return `${cta('retry',t('Try again','重新作答'),'quiet')}${btn('practice/topic/'+topics.get(refOf(a.current)).id,t('Practice this topic','练习同考点'))}`;
+  if(a===solo)return `${cta('retry',t('Retry','重试'),'quiet')}${btn('practice/topic/'+topics.get(refOf(a.current)).id,t('Practice','练习'))}`;
   const p=plan(),end=a.steps.length+1>=a.limit||!p.next({...a,steps:[...a.steps,a.current]});
-  return cta('next',(end?t('See results','查看本轮结果'):t('Next question','下一题'))+ic('ChevronRight',18))
+  return cta('next',(end?t('See results','查看本轮结果'):t('Next','下一题'))+ic('ChevronRight',18))
  }
  function verdict(a,q){
   const s=a.current,mc=q.kind==='MCQ';
@@ -681,7 +757,8 @@ const practiceUI=(()=>{
  function timerText(){
   if(clockHidden)return '–:––';
   const seconds=Math.floor((Date.now()-startedAt)/1000);
-  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+  const pad=n=>String(n).padStart(2,'0');
+  return (seconds>=3600?Math.floor(seconds/3600)+':':'')+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60)
  }
  function startClock(a){
   if(clockOwner===a)return;
@@ -720,9 +797,9 @@ const practiceUI=(()=>{
   switch(tool){
    case 'directions':
     body=`<p>${q.kind==='FRQ'?t('Work on paper or in the response box. Open the scoring guide when you are ready to check your work.','请在纸上或答题框中作答，完成后打开评分参考进行自评。'):
-     t('Select the letter or letters that match the printed choices. Press Submit answer to check your response.','根据题图中的选项选择相应字母，点击提交答案查看结果。')}</p>
+     t('Select your answer, then press Next to check it.','选择答案后，点击下一步查看结果。')}</p>
      <p>${t('This practice is untimed. The clock shows time since you opened this practice screen. Mark for Review saves the item to your bookmarks on this device.','本练习不限时。计时器显示进入本次练习后的时间。标记待复习会将题目加入本机收藏。')}</p>
-     <p>${t('Use Enlarge to inspect diagrams. Your notes and highlights stay in this browser.','点击放大原题查看细节。笔记和高亮仅保存在当前浏览器。')}</p>`;
+     <p>${t('Open More to enlarge the original question. Your notes and highlights stay in this browser.','点击更多中的放大原题查看细节。笔记和高亮仅保存在当前浏览器。')}</p>`;
     break;
    case 'calc':break;
    case 'notes':
@@ -732,14 +809,22 @@ const practiceUI=(()=>{
      <div class="pt-dialog-actions"><button class="btn quiet" data-act="undoHighlight" ${highlights(q.id).length?'':'disabled'}>${t('Undo highlight','撤销高亮')}</button>
      ${cta('highlight',t('Highlight','高亮'))}</div>`;
     break;
-   case 'more':
-    body=`<div class="pt-menu">
+   case 'more':{
+    const reason=a.mode==='repeat'?reasonText.repeat:reasonText[step.reason];
+    body=`<p>${x.ref} · ${x.name}</p>
+     <div class="pt-meta">${citation(q)}<span>${q.id} · ${labels[q.level]}</span></div>
+     ${reason?`<p>${reason}</p>`:''}
+     <div class="pt-menu">
+     <button data-act="original">${ic('Search',17)}${t('Enlarge original question','放大原题')}</button>
+     ${a!==solo&&!step.graded?`<button data-act="skip">${t('Skip','跳过此题')}</button>
+     ${canMark(a)?`<button data-act="known">${t('I know this topic','已会此考点')}</button>`:''}`:''}
      <a href="#${x.id}">${ic('BookOpen')}${t('Review concept','回顾考点')} ${x.ref}</a>
      <button data-do="language">${ic('RotateCcw')}${t('切换至中文','Switch to English')}</button>
      <button data-act="printQuestion">${ic('Printer')}${t('Print question','打印题目')}</button>
      <a href="#practice">${ic('List')}${t('All topics','返回专项练习')}</a>
      ${a===solo?'':`<button data-act="finish">${ic('CheckCheck')}${t('End round','结束本轮')}</button>`}</div>`;
     break;
+   }
    case 'navigator':body=navPanel(a);break;
    case 'history':{
     const entry=a.steps?.[index];
@@ -836,7 +921,7 @@ const practiceUI=(()=>{
  }
  document.addEventListener('pointerdown',e=>{
   if(e.button!==0||!e.isPrimary)return;
-  const slice=e.target.closest('.pt-marking .pt-sheet [data-slice]');
+  const slice=e.target.closest('.pt-marking :is(.pt-sheet,.pt-prompt) [data-slice]');
   if(slice)return markSlice(e,slice);
   const handle=e.target.closest('.pt-separator');
   if(!handle)return;
@@ -857,74 +942,89 @@ const practiceUI=(()=>{
   notes:t('Highlights & Notes','高亮与笔记'),more:t('More','更多'),
   navigator:t('Question navigator','题目导航'),history:t('Review response','回顾作答')
  };
- const crossIcon='<svg aria-hidden="true" width="28" height="22" viewBox="0 0 28 22"><text x="1" y="15" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="currentColor">ABC</text><path d="M1 19 26 3" stroke="currentColor" stroke-width="1.8"/></svg>';
- const ellipsis='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><circle cx="11" cy="4" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="11" cy="18" r="2"/></svg>';
- const caret='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>';
- const reviewMark=(q,ref)=>`<button class="pt-star" data-star="${q.id}" data-focus="${ref}" aria-pressed="${stars.has(q.id)}">${ic('Bookmark',19)}${t('Mark for Review','标记待复习')}</button>`;
+ const icons={
+  notes:'<svg aria-hidden="true" width="32" height="14" viewBox="0 0 34 15" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M10.3536 0.646443L10.0139 0.306747L9.66086 0.632594L3.16086 6.63259L3 6.78108V7V11.5L0 14H3.5L4.7 12H8H8.26759L8.41603 11.7773L13.416 4.27735L13.6434 3.93629L13.3536 3.64644L10.3536 0.646443ZM6.79289 11L4 8.2071V11H6.79289ZM4.22153 7.01442L7.92229 10.7152L12.3566 4.06371L9.98614 1.69324L4.22153 7.01442ZM20.5 0.999996H20V1.5V14V14.5H20.5H29.5H29.7071L29.8536 14.3535L33.3536 10.8535L33.5 10.7071V10.5V1.5V0.999996H33H20.5ZM21 13.5V2H32.5V10H29.5H29V10.5V13.5H21ZM30 11H31.7929L30 12.7929V11ZM22.5 5H31V4H22.5V5ZM22.5 7.5H31V6.5H22.5V7.5ZM5 14H13V13H5V14Z" fill="#151515"/> </svg>',
+  calculator:'<svg aria-hidden="true" width="11" height="14" viewBox="0 0 11 14" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M0 13.385h10.952V.5H0v12.885zm.967-.966h9.02V1.467H.966v10.952z" fill="#1E1E1E" /> <path fill-rule="evenodd" clip-rule="evenodd" d="M1.932 5.497h7.087v-2.9H1.932v2.9zm.967-.962h5.154v-.967H2.899v.967zM1.932 7.431h1.61v-.966h-1.61v.966zM4.67 7.431H6.28v-.966H4.67v.966zM9.022 6.414H7.41V7.43h1.61V6.414zM1.932 9.357h1.61v-.966h-1.61v.966zM4.67 9.357H6.28v-.966H4.67v.966zM9.022 8.39H7.41v.967h1.61v-.966zM1.934 11.293h1.61v-.967h-1.61v.967zM4.67 11.293H6.28v-.967H4.67v.967zM7.408 11.293h1.61v-.967h-1.61v.967z" fill="#1E1E1E" /> </svg>',
+  reference:'<svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M15.644 3.718c.099-.074.2-.145.304-.21l.29-.18c.185-.111.346-.214.484-.302.137-.091.265-.188.382-.291.17-.154.31-.324.423-.511.11-.187.165-.41.165-.665a.996.996 0 0 0-.409-.846A1.381 1.381 0 0 0 16.827.5a2.193 2.193 0 0 0-.568-.07c-.18 0-.347.017-.501.05a3.264 3.264 0 0 0-.42.122 2.32 2.32 0 0 0-.333.155 3.55 3.55 0 0 0-.24.152l-.183.98c.257-.202.5-.355.727-.456.228-.101.463-.152.706-.152.198 0 .337.043.416.129a.422.422 0 0 1 .118.297.582.582 0 0 1-.158.409 2.398 2.398 0 0 1-.416.348c-.243.162-.48.317-.71.463a5.134 5.134 0 0 0-.635.477 3.088 3.088 0 0 0-.561.67c-.157.256-.273.58-.344.972h3.358l.25-1.284a.85.85 0 0 0-.22-.081.936.936 0 0 0-.22-.027c-.062 0-.136.006-.222.02a1.01 1.01 0 0 0-.25.074l-.094.466h-1.204c.068-.094.147-.182.237-.263.09-.081.184-.16.284-.233M12.783.848H8.487a1.186 1.186 0 0 0-.31.447c-.07.173-.105.342-.105.508 0 .056.004.125.011.208.007.083.038.2.094.353h1.12L7.118 4.356 5.519.848H2.572c-.276.264-.414.616-.414 1.059 0 .07.003.142.01.218.008.076.031.218.073.425h1.432l1.618 3.549-4.005 3.819H.414C.137 10.18 0 10.533 0 10.976c0 .069.003.143.01.218.006.076.031.218.073.425h4.565c.139-.125.241-.272.312-.445a1.39 1.39 0 0 0 .103-.51c0-.054-.004-.124-.009-.207-.007-.083-.04-.2-.094-.352H3.652l2.449-2.221 1.681 3.735h2.926c.291-.262.436-.615.436-1.058 0-.07-.004-.142-.01-.218a3.156 3.156 0 0 0-.093-.425H9.63L7.928 6.14l3.755-3.59h.769c.29-.262.435-.616.435-1.057 0-.071-.003-.143-.009-.22a3.383 3.383 0 0 0-.095-.425" fill="#1E1E1E" /> </svg>',
+  more:'<svg aria-hidden="true" width="4" height="14" viewBox="0 0 4 14" fill="currentColor"><circle cx="2" cy="3" r="1.15"/><circle cx="2" cy="7" r="1.15"/><circle cx="2" cy="11" r="1.15"/></svg>'
+ };
+ const caret='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/></svg>';
+ const reviewMark=(q,ref)=>`<button class="pt-star" data-star="${q.id}" data-focus="${ref}" aria-pressed="${stars.has(q.id)}"><svg aria-hidden="true" width="14" height="19" viewBox="0 0 17 22"><path d="M1 1h15v19l-7.5-5.43L1 20V1z" fill="white" stroke="currentColor" stroke-width="2"/></svg><span>${t('Mark for Review','标记待复习')}</span></button>`;
  const toolButton=(what,icon)=>`<button type="button" data-tool="${what}" aria-haspopup="dialog">${icon}<span>${toolNames[what]}</span></button>`;
+ let battery;
+ function showBattery(){
+  if(typeof navigator==='undefined'||!navigator.getBattery)return;
+  battery??=navigator.getBattery().catch(()=>null);
+  battery.then(b=>{
+   const el=$('.pt-battery');
+   if(!b||!el)return;
+   function update(){
+    const level=Math.round(b.level*100);
+    el.innerHTML=`${level}%<i><span style="width:${level}%"></span></i>`
+   }
+   update();
+   b.onlevelchange=update
+  })
+ }
  function question(a){
   startClock(a);
   const step=a.current,q=byId.get(step.id),x=topics.get(refOf(step)),mc=q.kind==='MCQ',soloMode=a===solo;
   const lastMark=a.dismissed?.at(-1);
   const undo=lastMark?.index===a.steps?.length&&!step.graded&&!step.answer?undoButton(lastMark):'';
   const show=step.graded||step.shown;
-  const reason=a.mode==='repeat'?reasonText.repeat:reasonText[step.reason];
   const n=soloMode?1:a.steps.length+1,limit=soloMode?1:a.limit;
-  const title=mc?t('Multiple Choice','选择题'):t('Free Response','自由回答题');
-  const navTitle=soloMode?q.id:t('Question '+n+' of '+limit,'第 '+n+' 题，共 '+limit+' 题');
+  const navTitle=t('Question '+n+' of '+limit,'第 '+n+' 题，共 '+limit+' 题');
   const previous=soloMode||n===1?`<a href="#practice" class="btn quiet">${t('Back','返回')}</a>`:
    `<button class="btn quiet" data-history="${n-2}">${t('Back','上一题')}</button>`;
   const action=step.graded?nextActions(a,q):mc?
-   `<button class="btn blue" data-act="submit" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Submit answer','提交答案')}</button>`:
-   step.shown?cta('miss',t('Review','需复习'),'quiet')+cta('pass',t('Understood','已掌握')):cta('reveal',t('Show scoring guide','查看评分参考'));
+   `<button class="btn blue" data-act="submit" title="${t('Check answer','提交答案')}" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Next','下一步')}</button>`:
+   step.shown?cta('miss',t('Review','需复习'),'quiet')+cta('pass',t('Understood','已掌握')):cta('reveal',t('Next','下一步'));
+  const single=mc&&q.q.length===1&&!!layoutOf(q);
+  const guide=show&&hasSolution(q)?solution(q,step):'';
+  showBattery();
   return `<div class="pt-work" data-question="${q.id}">
    <div class="pt-top" role="region" aria-label="${t('Practice tools','练习工具')}">
-    <div class="pt-section-info"><h1>AP Physics 1 · ${title}</h1>
+    <div class="pt-section-info"><h1>${mc?t('Section I','第一部分'):t('Section II','第二部分')}</h1>
      <button type="button" data-tool="directions" aria-haspopup="dialog">${toolNames.directions}${caret}</button>
     </div>
     <div class="pt-clock"><span role="timer" aria-label="${t('Elapsed practice time','本次练习用时')}">${timerText()}</span>
      <button data-act="clock">${clockHidden?t('Show','显示'):t('Hide','隐藏')}</button></div>
+    <div class="pt-battery" aria-hidden="true"></div>
     <div class="pt-tools">
-     ${toolButton('calc',ic('Calculator',21))}
-     <a href="AP_Physics_1_Bilingual_Reference.pdf#page=2" target="_blank" rel="noopener">${ic('BookOpen',21)}<span>${t('Reference','公式表')}</span></a>
-     ${toolButton('notes',ic('NotebookPen',21))}${toolButton('more',ellipsis)}
+     ${toolButton('notes',icons.notes)}${toolButton('calc',icons.calculator)}
+     <a href="AP_Physics_1_Bilingual_Reference.pdf#page=2" target="_blank" rel="noopener">${icons.reference}<span>${t('Reference','公式表')}</span></a>
+     ${toolButton('more',icons.more)}
     </div>
    </div>
-   <div class="pt-grid">
-    <div class="pt-doc" tabindex="0" role="region" aria-label="${t('Question','题目')}">
-     <article class="pt-sheet">
-      <div class="pt-source-line"><h2>${x.ref}　${x.name}</h2>
-       <button class="pt-zoom" data-act="zoom">${ic('Search',17)}${t('Enlarge','放大原题')}</button>
-      </div>
-      ${partControls(q,step)}${region(q)}
-      <div class="pt-meta">${citation(q)}<span>${q.id} · ${labels[q.level]}</span></div>
-     </article>
-     ${show&&hasSolution(q)?solution(q,step):''}
+   <div class="pt-grid${single?' pt-single':''}">
+    ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="${t('Question','题目')}">
+     <article class="pt-sheet">${partControls(q,step)}${mc?stimulus(q):region(q)}</article>
+     ${guide}
     </div>
-    <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="${t('Resize question panel','调整题目宽度')}"><span></span></div>
+    <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="${t('Resize question panel','调整题目宽度')}"><span></span></div>`}
     <div class="pt-controls" tabindex="0" role="region" aria-label="${t('Response','作答')}">
      <div class="pt-pane">
       <div class="pt-strip"><strong>${n}</strong>${reviewMark(q,x.ref)}
-       ${mc&&!step.graded?`<button class="pt-eliminate" data-act="elimination" aria-label="${t('Eliminate choices','排除选项')}" title="${t('Eliminate choices','排除选项')}" aria-pressed="${!!step.elimination}">${crossIcon}</button>`:''}
+       ${mc&&!step.graded?`<button class="pt-eliminate" data-act="elimination" aria-label="${t('Eliminate choices','排除选项')}" title="${t('Eliminate choices','排除选项')}" aria-pressed="${!!step.elimination}">ABC</button>`:''}
       </div>
       ${undo}
-      ${mc?choices(q,step):step.graded?'':selfCheck(q,step)}
+      ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${prompt(q)}${layoutOf(q)?workbookNote(q):''}</div>${choices(q,step)}`:step.graded?'':selfCheck(q,step)}
       ${step.graded?verdict(a,q):''}
       ${!mc&&step.shown&&!step.graded?cta('solution',t('Go to guide','定位评分参考'),'quiet'):''}
       ${!mc&&step.shown&&q.positions?cta('prompt',t('Back to part','返回对应小问'),'quiet'):''}
-      ${reason?`<p class="pt-why">${reason}</p>`:''}
-      ${!soloMode&&!step.graded?`<div class="pt-round-links">
-       <button data-act="skip">${t('Skip','跳过此题')}</button>
-       ${canMark(a)?`<button data-act="known">${t('I know this topic','已会此考点')}</button>`:''}</div>`:''}
       ${show?`<a href="#${x.id}" class="pt-learn">${ic('BookOpen',18)}${t('Review concept','回顾考点')} ${x.ref}${ic('ChevronRight',16)}</a>`:''}
+      ${single?guide:''}
      </div>
     </div>
    </div>
    <div class="pt-bottom">
-    <a href="#practice" class="pt-exit">${t('All topics','专项练习')}</a>
-    <button class="pt-navigator" data-tool="navigator" aria-haspopup="dialog"><span>${navTitle}</span>${caret}</button>
-    <div class="pt-actions">${step.graded&&soloMode?'':previous}${action}</div>
+    <a href="#practice" class="pt-exit" title="${t('All topics','专项练习')}">AP Physics 1</a>
+    <button class="pt-navigator" data-tool="navigator" aria-haspopup="dialog"><span>${navTitle}</span>
+     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.3 8 5.3l5 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="pt-actions">${step.graded&&soloMode||!mc&&step.shown&&!step.graded?'':previous}${action}</div>
    </div>
+   <div class="pt-print">${region(q)}${guide.replace(' id="ptSolution"','')}</div>
   </div>`
  }
  function endRound(){
@@ -1041,6 +1141,7 @@ const practiceUI=(()=>{
   if(d.act==='allSources')return switchBank('');
   if(d.choose&&id(d.choose))return start(d.mode,{...(page==='practice'?inputs():{}),ref:id(d.choose).ref});
   if(page!=='practice')return;
+  if(d.scale!==undefined)return changeScale(button);
   if(d.tool)return openTool(d.tool);
   if(d.history!==undefined)return openTool('history',Number(d.history));
   if(d.strike)return strike(d.strike);
@@ -1085,12 +1186,15 @@ const practiceUI=(()=>{
    case 'next':advance();break;
    case 'retry':solo.current={id:solo.current.id,ref:refOf(solo.current)};saveCurrent();render();break;
    case 'finish':if(dlg.open)dlg.close();endRound();break;
+   case 'original':
+    dlg.addEventListener('close',zoom,{once:true});dlg.close();break;
    case 'zoom':zoom();break;
    case 'solution':jumpPart(null,true);break;
    case 'prompt':jumpPart();break;
    case 'harder':start('topic',{ref:refOf(run.steps.find(e=>!e.skip)),kind:'FRQ'});break;
-   case 'known':dismiss();break;
+   case 'known':if(dlg.open)dlg.close();dismiss();break;
    case 'skip':{
+    if(dlg.open)dlg.close();
     if(!active()||run.current.graded)break;
     run.steps.push({id:run.current.id,ref:refOf(run.current),skip:true});
     pickNext();break;

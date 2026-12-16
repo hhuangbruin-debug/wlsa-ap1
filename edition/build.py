@@ -1,0 +1,264 @@
+import base64
+import hashlib
+import json
+import re
+import subprocess
+import zipfile
+from pathlib import Path
+
+import shutil
+from tools.study.book import (
+    compile_lessons,
+    compile_trials,
+    directory,
+    prepare,
+    raw_lessons,
+    read_trials,
+    typeset,
+)
+
+P = Path("../dist")
+shutil.copyfile("src/styles.css", P / "edition.css")
+
+
+def read(k, fields, n):
+    rows = []
+    for i, line in enumerate(Path("materials/" + k + ".txt").read_text().splitlines()):
+        row = line.split("|")
+        assert len(row) == len(fields.split()), (k, i)
+        rows.append(dict(zip(fields.split(), row), id=("t" if k == "topics" else "m") + str(i + 1)))
+    assert len(rows) == n
+    return rows
+
+
+data = dict(
+    topics=read("topics", "ref name en idea math use note", 43),
+)
+refs = [f"{i}.{j + 1}" for i, n in enumerate([5, 9, 5, 4, 6, 6, 4, 4], 1) for j in range(n)]
+assert refs == [t["ref"] for t in data["topics"]]
+practice = json.loads(Path("workbook.json").read_text())
+assert len(practice)==len({q["id"] for q in practice})==326
+assert all(q["src"]=="wb" and q["questionPdf"]==q["guidePdf"]=="workbook1.pdf" and q["id"].startswith("W") and q["a"] for q in practice)
+notes = {}
+mcq = sum(q["kind"] == "MCQ" for q in practice)
+slices = sorted(
+    {"local-practice/slices/" + z[0] + ".webp" for q in practice for z in q["q"] + q["a"]}
+)
+dest = P / "local-practice"
+if dest.exists():
+    shutil.rmtree(dest)
+(dest / "slices").mkdir(parents=True)
+manifest=json.loads(Path("workbook-images.json").read_text())
+assert len(manifest)==len(slices)==686
+for target in slices:
+    name = Path(target).name
+    assert re.fullmatch(r"[0-9a-f]{18}\.webp",name)
+    src = Path("slices") / name
+    with src.open("rb") as fh:
+        assert fh.read(12)[8:]==b"WEBP"
+    body=src.read_bytes()
+    assert hashlib.sha1(b"blob %d\0" % len(body)+body).hexdigest()==manifest[src.stem],name
+    shutil.copyfile(src,P / target)
+assert all((P / s).stat().st_size > 0 for s in slices)
+topics_index = {t["ref"]: t["name"] + " " + t["en"] for t in data["topics"]}
+ui = json.loads(Path("materials/ui.en.json").read_text())
+translations = json.loads(Path("materials/en.json").read_text())
+english = {}
+for group, rows in data.items():
+    english[group] = []
+    for original in rows:
+        x = original.copy()
+        if "en" in x:
+            x["name"] = x["en"]
+            x["en"] = ""
+        override = translations.get(x["id"], {})
+        assert set(override) <= set(
+            "name idea use note ask a b c hint explain pitfall sa sb sc rubric".split()
+        )
+        assert not any(re.search("[<>]", s) for s in override.values())
+        x.update(override)
+        assert not re.search("[一-龥]", "".join(x.values())), (
+            "Add English fields to materials/en.json",
+            x["id"],
+        )
+        english[group].append(x)
+
+eq = {}
+manuscript, drawings = raw_lessons(data["topics"])
+diagrams = prepare(manuscript, drawings, eq)
+trials = read_trials(refs, manuscript, eq)
+for a in [*data.values(), *english.values(), list(notes.values())]:
+    for x in a:
+        assert "key" in x or x["ref"] in refs
+        for v in x.values():
+            assert v.count("$") % 2 == 0
+            for k in re.findall(r"\$(.*?)\$", v):
+                eq[k] = None
+r = subprocess.run(
+    ["pandoc", "-f", "markdown", "-t", "html", "--mathml", "--wrap=none"],
+    capture_output=True,
+    text=True,
+    check=True,
+    input="\n\n".join("$" + typeset(k) + "$" for k in eq),
+)
+assert not r.stderr, r.stderr
+m = re.findall(r"<semantics>(.*?)<annotation", r.stdout)
+assert len(m) == len(eq)
+eq = dict(zip(eq, m))
+for group in [*data.values(), *english.values(), list(notes.values())]:
+    for x in group:
+        for k, v in x.items():
+            x[k] = re.sub(
+                r"\$(.*?)\$",
+                lambda z: '<math xmlns="http://www.w3.org/1998/Math/MathML">'
+                + eq[z[1]]
+                + "</math>",
+                v,
+            )
+
+
+def packed(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+zh_book = compile_lessons(manuscript, eq, "zh")
+en_book = compile_lessons(manuscript, eq, "en")
+data["models"] = directory(manuscript, zh_book, "zh")
+english["models"] = directory(manuscript, en_book, "en")
+relationships = compile_trials(trials, eq)
+(P / "data.js").write_text(
+    Path("materials/language.js").read_text()
+    + "\nconst BANK=isEnglish?"
+    + packed(english)
+    + ":"
+    + packed(data)
+    + ";\n"
+    + "const LESSONS=isEnglish?"
+    + packed(en_book)
+    + ":"
+    + packed(zh_book)
+    + ";\n"
+    + "const DIAGRAMS="
+    + packed(diagrams)
+    + ";\n"
+    + "const PRACTICE="
+    + packed(practice)
+    + ", TOPIC_NAMES="
+    + packed(topics_index)
+    + ";\n"
+    + "const LOCAL_EXPLANATIONS="
+    + packed(notes)
+    + ";\n"
+    + "const relationships="
+    + packed(relationships)
+    + ";\n"
+    + Path("materials/relationships.js").read_text()
+)
+print(len(refs), "topics", len(eq), "expressions", sum(len(x) for x in data.values()), "records")
+if not (P / "app.js").exists() or not (P / "lab.js").exists():
+    raise FileNotFoundError("Missing app.js or lab.js in dist.")
+
+
+def uri(p):
+    t = {
+        ".webp": "image/webp",
+        ".svg": "image/svg+xml",
+        ".otf": "font/otf",
+        ".woff2": "font/woff2",
+    }[p.suffix]
+    return "data:" + t + ";base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+assets = {
+    str(p.relative_to(P)): uri(p)
+    for s in ["art", "fonts"]
+    for p in (P / s).glob("*")
+    if p.suffix in [".svg", ".webp", ".otf", ".woff2"]
+}
+html = Path("materials/index.html").read_text().replace("{{COUNT}}", str(len(practice)))
+html = html.replace(
+    "</head>",
+    "<style>"
+    + Path("materials/practice.css").read_text()
+    + "\n"
+    + Path("materials/v3/lessons.css").read_text()
+    + "</style></head>",
+)
+# Stamp all linked code, question data, and the ZIP together. Use one digest per release.
+# Localize static labels before execution, including SVG text and accessible names.
+pattern = re.compile("|".join(map(re.escape, sorted(ui, key=len, reverse=True))))
+
+
+def bilingual(target, names):
+    zh = "\n".join(((Path("src") if name in ("lab","app") else P) / (name + ".js")).read_text() for name in names)
+    en = pattern.sub(lambda match: ui[match[0]], zh)
+    assert not re.search("[一-龥]", en), "Missing English UI label"
+    if target == "runtime.js":
+        dashboard = "\n".join(
+            Path("materials/" + s + ".js").read_text()
+            for s in ("dashboard", "selection", "practice", "v3/trials", "v3/lessons")
+        )
+        assert zh.count("/*STUDY*/") == 1
+        zh = zh.replace("/*STUDY*/", dashboard)
+        en = en.replace("/*STUDY*/", dashboard)
+    (P / target).write_text(
+        "if(isEnglish){(()=>{\n" + en + "\n})();}else{(()=>{\n" + zh + "\n})();}"
+    )
+
+
+bilingual("runtime.js", ["lab", "app"])
+bilingual("refresh.js", ["updates"])
+files = ["edition.css", "icons.js", "data.js", "runtime.js", "refresh.js"]
+version = hashlib.sha256(
+    html.encode() + b"".join((P / name).read_bytes() for name in files)
+).hexdigest()[:16]
+online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
+online = online.replace("</body>", '<script src="refresh.js"></script></body>')
+for name in files:
+    online = online.replace('"' + name + '"', '"' + name + "?v=" + version + '"')
+(P / "index.html").write_text(online)
+(P / "release.json").write_text(
+    json.dumps(
+        {
+            "release": version,
+            "version": "V3.0",
+            "topics": len(refs),
+            "models": len(data["models"]),
+            "mcq": mcq,
+            "frq": len(practice) - mcq,
+        }
+    )
+)
+print("Release", version)
+html = re.sub(r'<link rel="preload".*?>', "", html)
+css = (P / "edition.css").read_text()
+for k, v in assets.items():
+    css = css.replace("url(" + k + ")", "url(" + v + ")")
+    html = html.replace('href="' + k + '"', 'href="' + v + '"')
+html = html.replace('<link rel="stylesheet" href="edition.css">', "<style>" + css + "</style>")
+html = html.replace(
+    "<body>",
+    "<body><script>const embedded="
+    + json.dumps({k: v for k, v in assets.items() if k.startswith("art/")})
+    + ";</script>",
+)
+for script in ["icons", "data", "runtime"]:
+    html = html.replace(
+        f'<script src="{script}.js"></script>',
+        "<script>" + (P / (script + ".js")).read_text() + "</script>",
+    )
+assert "<script src=" not in html
+with zipfile.ZipFile(
+    P / "AP_Physics_1_2027.zip.tmp", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8
+) as z:
+    z.write(P / "AP_Physics_1_Bilingual_Reference.pdf", "AP_Physics_1_Bilingual_Reference.pdf")
+    z.writestr("AP_Physics_1_Henry_Huang.html", html)
+    for p in (P / "fonts").glob("*.txt"):
+        z.write(p, "licenses/" + p.name)
+    with zipfile.ZipFile(P / "classic/AP_Physics_1_2027.zip") as original:
+        for name in original.namelist():
+            z.writestr("classic/"+name,original.read(name))
+    for src in slices:
+        z.write(P / src, src, compress_type=zipfile.ZIP_STORED)
+(P / "AP_Physics_1_2027.zip.tmp").replace(P / "AP_Physics_1_2027.zip")
+print("Offline practice ready.", len(slices), "page regions.")

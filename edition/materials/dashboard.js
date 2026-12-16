@@ -1,0 +1,130 @@
+const study = (()=>{
+ const t=trLevel, title=t('Student dashboard','学习中心'), storage='wlsa-ap1-sources-log-v1',day=86400000;
+ const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const today=()=>dateKey(new Date()), dateLabel=ms=>ms?new Date(ms).toLocaleString(isEnglish?'en-GB':'zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):t('Imported','历史导入');
+ const kinds=['MCQ','FRQ'];
+ const topicIndex=q=>T.findIndex(x=>x.ref===q.ref);
+ let log,volatile=false,revision=0;
+ try{log=JSON.parse(localStorage.getItem(storage)||'null')}catch{volatile=true}
+ const saveLog=()=>{try{localStorage.setItem(storage,JSON.stringify(log))}catch{volatile=true}};
+ const known=new Map(PRACTICE.map(q=>[q.id,q]));
+ function clean(value){
+  const events=[];
+  if(Array.isArray(value?.events))for(const e of value.events){
+   const q=known.get(e?.key);
+   if(!q||typeof e.ok!=='boolean'||!Number.isFinite(e.at))continue;
+   const ref=q.parts&&Object.hasOwn(q.parts,e.ref)?e.ref:q.ref;
+   events.push({...e,i:T.findIndex(x=>x.ref===ref),ref,k:q.kind==='MCQ'?0:1})
+  }
+  return {events,seconds:value?.seconds||{}}
+ }
+ log=clean(log);
+ window.addEventListener('storage',e=>{if(e.key===storage&&!volatile){try{log=clean(JSON.parse(e.newValue));revision++}catch{}}});
+ let start=Date.now(),last=start,active=0;
+ function tick(){
+  const now=Date.now(),dt=Math.min(20,Math.floor((now-start)/1000));
+  if(dt>0&&now-last<=90000&&!document.hidden&&document.hasFocus()){
+   log.seconds[today()]=(log.seconds[today()]||0)+dt;active+=dt;saveLog()
+  }
+  if(dt>0)start=now
+ }
+ if(typeof setInterval==='function'){
+  setInterval(tick,15000);
+  for(const ev of ['pointerdown','scroll','keydown','input','focus'])window.addEventListener(ev,()=>{if(Date.now()-last>90000)start=Date.now();last=Date.now()},{passive:true});
+  window.addEventListener('pagehide',tick);
+  document.addEventListener('visibilitychange',()=>{start=last=Date.now()});
+  window.addEventListener('hashchange',()=>{tick();active=0})
+ }
+ const record=(i,key,k,ok,answer='')=>{
+  tick();revision++;log.events.push({i,ref:T[i].ref,key,k,ok,answer,at:Date.now(),seconds:active});active=0;saveLog()
+ };
+ const auto=e=>e.k===0, pct=events=>events.length?Math.round(100*events.filter(e=>e.ok).length/events.length):null;
+ const percent=x=>x==null?'—':x+'%';
+ function mistakes(){
+  const items=new Map();
+  for(const e of log.events){
+   if(e.ok===null)continue;
+   // One prompt can have several weak subparts. A pass or a miss on
+   // one topic must not replace a scheduled review on another.
+   const key=e.key+'@'+e.ref,prev=items.get(key);
+   if(!e.ok)items.set(key,{...e,stage:0,due:0});
+   else if(prev&&e.at>=prev.due){
+    const stage=prev.stage+1;
+    if(stage>3)items.delete(key);
+    else items.set(key,{...e,stage,due:e.at+[0,1,3,7][stage]*day})
+   }
+  }
+  return [...items.values()].sort((a,b)=>a.due-b.due)
+ }
+ const routeFor=e=>'practice/item/'+e.key+(e.ref!==known.get(e.key).ref?'/'+T[e.i].id:'');
+ function trend(graded){
+  const recent=graded.filter(e=>e.at).slice(-50);
+  const points=recent.map((e,i)=>[12+396*i/Math.max(1,recent.length-1),100-.88*pct(recent.slice(Math.max(0,i-9),i+1))]);
+  return `<section class="paper"><h2>${t('Accuracy trend','正确率趋势')}</h2><small>${t('Up to 50 recent graded attempts. Each point shows accuracy over the last 10 attempts so far, or fewer at the start.','最近 50 次自动判分，每个点统计图内截至该题的最近 10 次，不足按实际次数计算。')}</small>${points.length?`<svg viewBox="0 0 462 118" role="img" aria-label="${percent(pct(recent.slice(-10)))}"><path d="M12 12H408 M12 56H408 M12 100H408" stroke="#dce4f2"/><g fill="#45618a" font-size="11"><text x="416" y="16">100%</text><text x="416" y="60">50%</text><text x="416" y="104">0%</text></g><polyline points="${points.join(' ')}" stroke="#2259ef" stroke-width="2.5" fill="none"/>${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#2259ef"/>`).join('')}</svg><b>${t('Latest','最近')} · ${percent(pct(recent.slice(-10)))}</b>`:anchor('practice',t('Start practice','开始练习'))}</section>`
+ }
+ const anchor=(url,s)=>`<a class="studyLink" href="#${url}">${s} →</a>`;
+ function links(i){
+  return `<div class="studyLinks">${anchor('practice/topic/'+T[i].id,t('Practice this topic','练这个考点'))}${anchor(T[i].id,t('Review','回顾考点'))}</div>`
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('[data-report]'))report()});
+ function stats(){
+  const graded=log.events.filter(auto);
+  // Use the same first-try evidence as selection. Repeated answers still
+  // belong in the overall score, the history and the exported attempt count.
+  const first=new Map();
+  for(const e of graded)if(!first.has(e.key))first.set(e.key,e);
+  const initial=[...first.values()];
+  return T.map((x,i)=>{
+   const a=graded.filter(e=>e.i===i);
+   return {i,x,a,score:pct(a),recent:pct(initial.filter(e=>e.i===i).slice(-5))}
+  })
+ }
+ function radar(){
+  const point=(j,v)=>[130+Math.sin(j*Math.PI/4)*v,115-Math.cos(j*Math.PI/4)*v];
+  const poly=r=>U.map((u,j)=>point(j,r(u))).join(' ');
+  return `<svg role="img" aria-label="${t('Unit mastery','单元掌握度')}" viewBox="0 0 260 230">${[20,40,60,80].map(r=>`<polygon fill="none" stroke="#ccd9ef" points="${poly(()=>r)}"/>`).join('')}${U.map((u,j)=>`<path stroke="#d9e4f6" d="M130 115L${point(j,80)}"/><text text-anchor="middle" x="${point(j,100)[0]}" y="${point(j,100)[1]+4}" font-size="12" fill="#274276">U${j+1}</text>`).join('')}<polygon stroke-width="2.5" stroke="#205ce0" fill="#3976ff40" points="${poly(u=>80*practiceUI.masteredCount(u)/Math.max(1,practiceUI.capacity(u)))}"/></svg>`
+ }
+ const resultText=e=>e.k===1&&e.ok?t('Checked','已自查'):e.ok?t('Correct','正确'):t('Review','需复习');
+ function dashboard(){
+  tick();
+  const s=stats(),all=log.events,graded=all.filter(auto),queue=mistakes(),due=queue.filter(e=>e.due<=Date.now());
+  const weak=s.filter(z=>z.recent!==null&&z.recent<80&&!practiceUI.mastered(z.x)).sort((a,b)=>a.recent-b.recent||b.a.length-a.a.length).slice(0,4);
+  const focus=practiceUI.focus();
+  const cal=Array.from({length:35},(_,j)=>{let d=new Date();d.setDate(d.getDate()-34+j);let key=dateKey(d),num=all.filter(e=>e.at&&dateKey(new Date(e.at))===key).length;return {key,num,sec:log.seconds[key]||0}});
+  const duration=sec=>Math.floor(sec/60)+' min '+sec%60+' s';
+  const card=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`;
+  return `<div class="study"><div class="line"><h1>${title}</h1><button class="btn quiet" data-report>↓ ${t('Export CSV','导出报告')}</button></div>
+  <p>${volatile||temporary?t('Storage unavailable. Changes may not persist.','存储不可用，当前记录可能无法保存。'):t('Saved on this browser. Only MCQs count toward accuracy.','仅保存在当前浏览器，正确率只统计选择题。')}</p>
+  ${classicMenu()}<div class="studyNums">${card(t('Graded attempts','自动判分次数'),graded.length)}${card(t('Accuracy','累计正确率'),percent(pct(graded)))}${card(t('Proficient topics','练习达标'),practiceUI.masteredCount()+' / '+practiceUI.capacity())}${card(t('Due now','待复习'),new Set(due.map(e=>e.key)).size)}</div>
+  <section class="studyFocus">${practiceUI.nextStep(focus)}</section>
+  <div class="studyGrid"><section class="paper"><h2>${t('Unit mastery','单元掌握度')}</h2><small>${t('Share of eligible Practice Book topics verified','按练习中达到掌握标准的考点比例计算')}</small>${radar()}
+  ${U.map(u=>`<a class="studyRow" href="#${u.id}"><span>U${u.n} · ${u.name}</span><b>${practiceUI.capacity(u)?practiceUI.masteredCount(u)+'/'+practiceUI.capacity(u):'—'}</b></a>`).join('')}</section>
+  <section class="paper"><h2>${t('Study calendar','学习日历')}</h2><small>${t('Last 35 days · darker means more attempts','近 35 天 · 颜色越深表示练习次数越多')}</small>
+  <div class="studyCal">${cal.map(d=>`<button title="${d.key} · ${d.num} · ${duration(d.sec)}" data-day="${d.key}" style="--shade:${d.num>5?4:d.num>2?3:d.num?2:d.sec?1:0}">${d.key.slice(-2)}</button>`).join('')}</div>
+  <p id="daily">${today()} · ${cal[34].num} ${t('attempts','次作答')} · ${duration(cal[34].sec)}</p>
+  <small>${t('Estimated active time, paused after 90 s of inactivity. Select a day for details.','估算前台活跃时间，静置 90 秒后暂停。点日期查看详情。')}</small>
+  <h2>${t('Practice mix','练习分布')}</h2>
+  ${kinds.map((l,k)=>{let a=all.filter(e=>e.k===k);return `<div class="studyRow"><span>${l}</span><b>${a.length} · ${k===0?percent(pct(a)):t('Self-check','自查')}</b></div>`}).join('')}
+  </section></div>${trend(graded)}
+  <section class="paper"><h2>${t('Focus areas','薄弱点推荐')}</h2><small>${t('Below 80% on first attempts at the latest five distinct MCQs per topic. Proficient topics are excluded.','每个考点最近 5 道不同选择题的首答正确率低于 80%，不足 5 道按已有记录计算。已达标考点不列入。')}</small>
+  ${weak.map(z=>`<h3>${z.x.ref} · ${z.x.name} · ${z.recent}%</h3>${links(z.i,z.a.at(-1)?.key)}`).join('')||t('No flagged topics yet.','暂无标记的薄弱考点。')}</section>
+  <section class="paper"><h2>${t('Topic accuracy','考点正确率')}</h2><small>${t('MCQs including retries. Choose a topic to practice.','选择题含重试。横线表示未练习，点击考点即可开始。')}</small>
+  ${U.map(u=>`<div class="studyHeat"><b>U${u.n}</b>${s.filter(z=>unit(z.x)===u).map(z=>`<a href="#practice/topic/${z.x.id}" title="${z.x.name}" style="background:${z.score===null?'#eef2f7':z.score<60?'#ffdfd4':z.score<80?'#ffefbd':'#bceedd'}">${z.x.ref}<strong>${percent(z.score)}</strong></a>`).join('')}</div>`).join('')}</section>
+  <section class="paper"><h2>${t('Spaced review','错题与间隔复习')}</h2><small>${t('Correct an error, then revisit after 1, 3 and 7 days. Early attempts do not advance the schedule.','订正后依次间隔 1、3、7 天复习，提前答对不跳级。')}</small>
+  ${queue.map(e=>`<a class="studyRow" href="#${routeFor(e)}"><span>${kinds[e.k]} · ${T[e.i].name}${practiceUI.citation(known.get(e.key))}</span><b>${e.due<=Date.now()?t('Due','待复习'):dateKey(new Date(e.due))} →</b></a>`).join('')||'<p>'+t('No reviews pending.','暂无待复习题。')+'</p>'}</section>
+  <section class="paper"><h2>${t('Practice history','答题历史')}</h2><small>${t('Latest 30 entries · export for full history. Time estimates cover active time since navigation or the last answer.','最近 30 条，导出可查看全部。用时估算从进入页面或上次提交开始。')}</small>
+  ${all.slice(-30).reverse().map(e=>`<a class="studyRow" href="#${routeFor(e)}"><span>${T[e.i].ref} · ${kinds[e.k]} · ${T[e.i].name}${practiceUI.citation(known.get(e.key))}<small>${dateLabel(e.at)} · ${e.at?duration(e.seconds||0):'—'}</small></span><b>${resultText(e)}</b></a>`).join('')||anchor('practice',t('Start practice','开始练习'))}</section></div>`
+ }
+ document.addEventListener('click',e=>{
+  let b=e.target.closest('[data-day]');if(b)$('#daily').textContent=b.title.replace(' · '+b.title.split(' · ')[1]+' · ',' · '+b.title.split(' · ')[1]+t(' attempts',' 次作答')+' · ')
+ });
+ function report(){
+  const rows=[['WLSA AP Physics 1',today()],['Topic','Name','Attempts','Accuracy','Mastered'],...stats().map(z=>[z.x.ref,z.x.name,z.a.length,percent(z.score),practiceUI.mastered(z.x)]),[],['Date','Active seconds'],...Object.entries(log.seconds),[],['Local time','Topic','Type','Item','Response','Result','Active seconds','Bank','Question PDF','Question page','Guide PDF','Guide page'],...log.events.map(e=>[e.at?new Date(e.at).toLocaleString():'Imported',T[e.i].ref,kinds[e.k],e.key,e.answer??'',resultText(e),e.seconds??'',practiceUI.sourceName(known.get(e.key)),known.get(e.key).questionPdf,known.get(e.key).page,known.get(e.key).guidePdf,known.get(e.key).answerPage])];
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='AP1-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+ return {title,dashboard,record,links,topicIndex,mistakes,stats,events:()=>log.events.slice(),revision:()=>revision,isTemporary:()=>volatile}
+})();
+
+nav.dashboard=study.title;
+

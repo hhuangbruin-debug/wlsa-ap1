@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Arial, sans-serif" fill="#142a48" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="125" cy="113" r="74" fill="#e7efff" stroke="#142a48" stroke-width="3"/>
+<line x1="125" y1="113" x2="199" y2="113" stroke="#142a48" stroke-width="2.1"/>
+<text x="161" y="100" fill="#142a48" font-size="21" text-anchor="middle" font-weight="500" font-style="italic">R</text>
+<circle cx="125" cy="113" r="9" fill="#ffffff" stroke="#142a48" stroke-width="2.6"/>
+<circle cx="125" cy="113" r="3.15" fill="#142a48"/>
+<path d="M 83 27 A 96 96 0 0 1 214 77" stroke="#245be0" stroke-width="2.7" fill="none"/>
+<polygon points="214,77 214.84,63.72 204.16,68.04" fill="#245be0"/>
+<text x="234" y="61" fill="#245be0" font-size="23" text-anchor="middle" font-weight="500" font-style="italic">α</text>
+<line x1="199" y1="113" x2="199" y2="234" stroke="#142a48" stroke-width="2.3"/>
+<rect x="153" y="229" width="92" height="49" fill="#e7efff" stroke="#142a48" stroke-width="2.5" rx="4"/>
+<text x="199" y="260" fill="#142a48" font-size="20" text-anchor="middle" font-weight="600">2.0 kg</text>
+<line x1="199" y1="113" x2="199" y2="165.2" stroke="#bd4c17" stroke-width="3.8"/>
+<polygon points="199,173 205.24,160 192.76,160" fill="#bd4c17"/>
+<text x="220" y="152" fill="#bd4c17" font-size="22" text-anchor="middle" font-weight="500" font-style="italic">T</text>
+<circle cx="199" cy="113" r="4" fill="#bd4c17"/>
+<line x1="266" y1="230" x2="266" y2="272.8" stroke="#245be0" stroke-width="3.4"/>
+<polygon points="266,280 271.76,268 260.24,268" fill="#245be0"/>
+<text x="282" y="262" fill="#245be0" font-size="22" text-anchor="middle" font-weight="500" font-style="italic">a</text>
+<text x="83" y="215" fill="#142a48" font-size="19" text-anchor="middle" font-weight="500">R = 0.20 m</text>
+<line x1="315" y1="40" x2="315" y2="265" stroke="#e2e8f1" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="407" y1="129" x2="407" y2="76.8" stroke="#bd4c17" stroke-width="3.8"/>
+<polygon points="407,69 400.76,82 413.24,82" fill="#bd4c17"/>
+<line x1="407" y1="129" x2="407" y2="241.2" stroke="#245be0" stroke-width="3.8"/>
+<polygon points="407,249 413.24,236 400.76,236" fill="#245be0"/>
+<circle cx="407" cy="129" r="7" fill="#142a48"/>
+<text x="407" y="51" fill="#bd4c17" font-size="22" text-anchor="middle" font-weight="500" font-style="italic">T</text>
+<text x="407" y="276" fill="#245be0" font-size="22" text-anchor="middle" font-weight="500" font-style="italic">mg</text>
+</svg>

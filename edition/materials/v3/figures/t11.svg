@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<rect x="0" y="0" width="520" height="300" fill="#fff" stroke-width="2" rx="0"/>
+<circle cx="143" cy="135" r="104" fill="#e7efff" stroke="#245be0" stroke-width="2.8"/>
+<path d="M143 135 L455 135" stroke="#507097" stroke-width="1.8" stroke-dasharray="5 6"/>
+<circle cx="143" cy="135" r="5" fill="#142a48" stroke-width="2"/>
+<circle cx="247" cy="135" r="5" fill="#245be0" stroke-width="2"/>
+<text x="125" y="126" text-anchor="middle" font-size="22" font-weight="500" fill="#142a48" font-style="italic">O</text>
+<text x="282" y="43" text-anchor="middle" font-size="22" font-weight="600" fill="#245be0">9 N/kg</text>
+<path d="M282 52 L282 79 L247 128" stroke="#245be0" stroke-width="1.8"/>
+<path d="M455 135 L353.5 135" stroke="#bd4c17" stroke-width="4"/>
+<path d="M343 135 L358 128.4 L355.3 135 L358 141.6 Z" stroke="#bd4c17" stroke-width="0.8" fill="#bd4c17"/>
+<circle cx="455" cy="135" r="8" fill="#087b70" stroke="#fff" stroke-width="1.6"/>
+<text x="455" y="109" text-anchor="middle" font-size="22" font-weight="600" fill="#087b70">4 kg</text>
+<text x="390" y="117" text-anchor="middle" font-size="24" font-weight="600" fill="#bd4c17" font-style="italic">F<tspan dy="5" font-size="18">g</tspan></text>
+<path d="M143 147 L143 263" stroke="#93a8c4" stroke-width="1.6" stroke-dasharray="5 6"/>
+<path d="M247 147 L247 263" stroke="#93a8c4" stroke-width="1.6" stroke-dasharray="5 6"/>
+<path d="M455 147 L455 263" stroke="#93a8c4" stroke-width="1.6" stroke-dasharray="5 6"/>
+<path d="M150 253 L240 253" stroke="#507097" stroke-width="2.2"/>
+<path d="M247 253 L237 257.4 L238.8 253 L237 248.6 Z" stroke="#507097" stroke-width="0.8" fill="#507097"/>
+<path d="M143 253 L153 248.6 L151.2 253 L153 257.4 Z" stroke="#507097" stroke-width="0.8" fill="#507097"/>
+<text x="195" y="281" text-anchor="middle" font-size="23" font-weight="500" fill="#142a48" font-style="italic">R</text>
+<path d="M254 253 L448 253" stroke="#507097" stroke-width="2.2"/>
+<path d="M455 253 L445 257.4 L446.8 253 L445 248.6 Z" stroke="#507097" stroke-width="0.8" fill="#507097"/>
+<path d="M247 253 L257 248.6 L255.2 253 L257 257.4 Z" stroke="#507097" stroke-width="0.8" fill="#507097"/>
+<text x="351" y="281" text-anchor="middle" font-size="23" font-weight="500" fill="#142a48" font-style="italic">2R</text>
+</svg>

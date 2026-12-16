@@ -12,6 +12,12 @@
 
 Henry Huang · WLSA Shanghai Academy
 
+## V3.0 正式站
+
+- 在项目根目录运行 `python3 build.py`。V3.0 源文件位于 `edition/src` 和 `edition/materials`。构建会先生成原版，再保留到 `dist/classic/`。旧版专题与原创题仍用下文说明的 materials、questions 和 dist 下的源文件。
+- 专项练习只读取 `edition/workbook.json` 与 `edition/slices`，逐图检查 `edition/workbook-images.json`。请勿整体合入含课堂资料的分支，也不要把本机题库直接复制到 dist。新内容需逐项确认来源与公开使用权限。
+- 验证时运行 `node tests/public.cjs`、`node tests/dashboard.cjs`、`node tests/physics.cjs`。离线 ZIP 请完整解压，保留附属目录。
+
 ## 首次上线
 
 在 GitHub 上创建空的公开仓库 wlsa-ap1。解压后用终端进入包含 build.py 的文件夹。用自己的 GitHub 账号登录 Git 后运行以下命令。

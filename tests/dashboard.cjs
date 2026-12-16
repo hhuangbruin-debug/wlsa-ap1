@@ -1,6 +1,6 @@
 // Run with node tests/dashboard.cjs after python3 build.py
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const source=['icons','data','runtime'].map(x=>fs.readFileSync('dist/'+x+'.js','utf8')).join('\n');
+const source=['icons','data','runtime'].map(x=>fs.readFileSync('dist/classic/'+x+'.js','utf8')).join('\n');
 const checks=`
 assert.equal(study.stats().length,43);
 assert.equal(study.stats()[0].a.length,1);

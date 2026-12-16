@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-16 16:52 · V3.0 正式站整合
+
+- 整合 Kenneth Yao、Silas Hao、Victor Dong 的 codex/v3.0（b3acc9e）。上线双语 43 个概念、自测、变量实验、28 个模型、动态受力图和新版学习中心。
+- 专项练习仅含 Practice Book 282 道 MCQ、44 道 FRQ。按来源筛选，排除 1,507 道课堂题与 18 道 Progress Check 及对应图片、答案与解析。构建按清单核验 686 张题图及答案图。未改变原分支和主分支既有 PDF 存档。
+- 保留原创练习、分层与竞赛题、历史记录入口、Mock Exam 和双语手册。新旧练习记录分开。达标分母按各单元具备足够 MCQ 的考点计算，未收录的考点引导到原创分层练习。
+- 本地以样图检查打包流程，双语路由测试覆盖 71 个教学页面及 326 个题目入口。原学习中心、物理题、语法与 ZIP 检查通过。实际图片哈希与完整包由 Pages 工作流核验。
+
 ## 2026-12-15 16:27 · 学生协作者署名
 
 - 在 Henry Huang 与学校署名下增加 Student Collaborators，按英文名排序为 Kenneth Yao、Silas Hao、Victor Dong。同步页脚、打印和离线版，窄屏允许换行。

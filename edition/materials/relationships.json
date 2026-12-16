@@ -1,0 +1,1054 @@
+{
+  "1.1": {
+    "models": [
+      "m2"
+    ],
+    "x0": 10,
+    "unit": "m",
+    "outUnit": "m",
+    "law": "\\Delta x=d_{\\rightarrow}-d_{\\leftarrow}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "向左走的距离",
+      "output": "全程位移",
+      "given": "先向右走 6 m。回程走多远，位移就变成负的？"
+    },
+    "en": {
+      "input": "Distance back to the left",
+      "output": "Displacement",
+      "given": "Start with 6 m to the right. When does the return trip make the displacement negative?"
+    }
+  },
+  "1.2": {
+    "models": [
+      "m2"
+    ],
+    "x0": 4,
+    "unit": "s",
+    "outUnit": "m",
+    "law": "x_f=x_i+\\tfrac{v_i+v_f}{2}\\Delta t",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "减速时间",
+      "output": "末位置",
+      "given": "仍从 5 m 处开始，速度从 10 m/s 均匀降到 2 m/s。把减速时间拉长。"
+    },
+    "en": {
+      "input": "Braking time",
+      "output": "Final position",
+      "given": "Start at 5 m. Slow uniformly from 10 to 2 m/s. Give the cart more time to slow down."
+    }
+  },
+  "1.3": {
+    "models": [
+      "m2"
+    ],
+    "x0": 4,
+    "unit": "s",
+    "outUnit": "m/s",
+    "law": "v=v_0+at",
+    "range": [
+      0,
+      1.5,
+      0.05
+    ],
+    "zh": {
+      "input": "时刻",
+      "output": "速度",
+      "given": "初速度为 +4 m/s，加速度为 −1 m/s²。在速度图上找出小车折返的时刻。"
+    },
+    "en": {
+      "input": "Time",
+      "output": "Velocity",
+      "given": "Start at +4 m/s with acceleration −1 m/s². Find the instant the cart reverses."
+    }
+  },
+  "1.4": {
+    "models": [
+      "m3"
+    ],
+    "x0": 4,
+    "unit": "m/s",
+    "outUnit": "s",
+    "law": "t=\\frac{W}{v_\\perp}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "垂直河岸的速率",
+      "output": "渡河时间",
+      "given": "河宽 60 m。船头始终正对对岸，水流只改变沿岸的漂移。"
+    },
+    "en": {
+      "input": "Speed across the river",
+      "output": "Crossing time",
+      "given": "The river is 60 m wide. Aim straight across. The current only changes the downstream drift."
+    }
+  },
+  "1.5": {
+    "models": [
+      "m1"
+    ],
+    "x0": 10,
+    "unit": "m/s",
+    "outUnit": "m",
+    "law": "R=v_x t",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "水平初速度",
+      "output": "水平射程",
+      "given": "保持平台高度和竖直初速度不变，球仍飞行 3 s。只调整水平初速度。"
+    },
+    "en": {
+      "input": "Initial horizontal speed",
+      "output": "Horizontal range",
+      "given": "Keep launch height and vertical speed fixed. The flight still takes 3 s. Vary only the horizontal speed."
+    }
+  },
+  "2.1": {
+    "models": [
+      "m10"
+    ],
+    "x0": 80,
+    "unit": "cm",
+    "outUnit": "cm",
+    "law": "x_{\\mathrm{cm}}=\\frac{m_Bx_B}{m_A+m_B}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "B 的初始坐标",
+      "output": "质心坐标",
+      "given": "A 车质量 1 kg，固定在原点。摆放 3 kg 的 B 车，比较质心到两车的距离。"
+    },
+    "en": {
+      "input": "Starting position of B",
+      "output": "Center of mass",
+      "given": "Keep the 1 kg cart A at the origin. Place the 3 kg cart B farther away and compare the distances to the center of mass."
+    }
+  },
+  "2.2": {
+    "models": [
+      "m4"
+    ],
+    "x0": 4,
+    "unit": "kg",
+    "outUnit": "N",
+    "law": "N=mg\\cos\\theta",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "物块质量",
+      "output": "斜面支持力",
+      "given": "斜面仍为 30°，绳子沿斜面拉。改变物块质量，观察支持力。"
+    },
+    "en": {
+      "input": "Block mass",
+      "output": "Normal force",
+      "given": "Keep the slope at 30° with the string parallel to it. Vary the mass of the block."
+    }
+  },
+  "2.3": {
+    "models": [
+      "m26",
+      "m10"
+    ],
+    "x0": 12,
+    "unit": "N",
+    "outUnit": "m/s²",
+    "law": "a_A=-\\frac{F_{A\\to B}}{m_A}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "A 对 B 的推力大小",
+      "output": "A 的加速度",
+      "given": "向右为正。A 向右推 B，B 同时向左推 2 kg 的 A。观察加速度的符号。"
+    },
+    "en": {
+      "input": "Force of A on B",
+      "output": "Acceleration of A",
+      "given": "Take right as positive. A pushes B to the right. B pushes the 2 kg cart A to the left. Watch the sign."
+    }
+  },
+  "2.4": {
+    "models": [
+      "m26"
+    ],
+    "x0": 3,
+    "unit": "s",
+    "outUnit": "m",
+    "law": "x=x_0+vt",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "松手后的时间",
+      "output": "冰球位置",
+      "given": "水平合力为零，冰球从 1 m 处以 3 m/s 向右滑行。看看每秒走多远。"
+    },
+    "en": {
+      "input": "Time after release",
+      "output": "Puck position",
+      "given": "With zero horizontal net force, the puck starts at 1 m and slides right at 3 m/s. How far does it go each second?"
+    }
+  },
+  "2.5": {
+    "models": [
+      "m5",
+      "m26"
+    ],
+    "x0": 15,
+    "unit": "N",
+    "outUnit": "N",
+    "law": "T=m_A\\frac{F}{m_A+m_B}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "拉 B 的外力",
+      "output": "绳张力",
+      "given": "两车一起加速。绳只负责拉动 2 kg 的 A 车，总质量为 5 kg。"
+    },
+    "en": {
+      "input": "Pull on B",
+      "output": "String tension",
+      "given": "Both carts accelerate together. The string pulls just cart A, 2 kg of the 5 kg total."
+    }
+  },
+  "2.6": {
+    "models": [
+      "m16"
+    ],
+    "x0": 3,
+    "unit": "R",
+    "outUnit": "N/kg",
+    "law": "g=g_0\\left(\\frac{R}{r}\\right)^2",
+    "range": [
+      0.3333333333333333,
+      2,
+      0.08333333333333333
+    ],
+    "zh": {
+      "input": "到星球中心的距离",
+      "output": "重力场强度",
+      "given": "表面场强为 9 N/kg。距离从球心量，移到 1 R 就回到星球表面。"
+    },
+    "en": {
+      "input": "Distance from the center",
+      "output": "Field strength",
+      "given": "Surface field strength is 9 N/kg. Measure distance from the center. At 1 R you are on the surface."
+    }
+  },
+  "2.7": {
+    "models": [
+      "m4",
+      "m6"
+    ],
+    "x0": 20,
+    "unit": "N",
+    "outUnit": "N",
+    "law": "f_{s,\\max}=\\mu_s N,\\quad f_k=\\mu_k N",
+    "range": [
+      0,
+      1.5,
+      0.05
+    ],
+    "zh": {
+      "input": "水平拉力",
+      "output": "摩擦力大小",
+      "given": "每次都从静止开始。静摩擦上限为 20 N，拉力超过它时箱子滑动。"
+    },
+    "en": {
+      "input": "Horizontal pull",
+      "output": "Friction magnitude",
+      "given": "Start each trial at rest. The static limit is 20 N. Pull harder and the box slides."
+    }
+  },
+  "2.8": {
+    "models": [
+      "m19",
+      "m9"
+    ],
+    "x0": 8,
+    "unit": "cm",
+    "outUnit": "N",
+    "law": "F_s=k\\Delta\\ell",
+    "range": [
+      0,
+      1.5,
+      0.05
+    ],
+    "zh": {
+      "input": "相对原长的伸长量",
+      "output": "弹力大小",
+      "given": "弹簧原长 20 cm，劲度系数 50 N/m。弹力等于 2 N 的重力时，物块才可能静止。"
+    },
+    "en": {
+      "input": "Extension from natural length",
+      "output": "Spring force",
+      "given": "The spring is 20 cm long when relaxed and has stiffness 50 N/m. Find the extension that balances the 2 N weight."
+    }
+  },
+  "2.9": {
+    "models": [
+      "m6",
+      "m7"
+    ],
+    "x0": 6,
+    "unit": "m/s",
+    "outUnit": "N",
+    "law": "N=mg-\\frac{mv^2}{r}",
+    "range": [
+      0,
+      1.6666666666666667,
+      0.08333333333333333
+    ],
+    "zh": {
+      "input": "坡顶速率",
+      "output": "路面支持力",
+      "given": "车重 5000 N，坡顶半径 10 m。支持力降到零时，车刚好失去接触。"
+    },
+    "en": {
+      "input": "Speed at the crest",
+      "output": "Normal force",
+      "given": "The car weighs 5000 N and the hill radius is 10 m. At zero normal force the car is just losing contact."
+    }
+  },
+  "3.1": {
+    "models": [
+      "m10",
+      "m8"
+    ],
+    "x0": 4,
+    "unit": "m/s",
+    "outUnit": "J",
+    "law": "K_A=\\tfrac12 m_A v_A^2",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "A 的速率",
+      "output": "A 的平动动能",
+      "given": "只看 1 kg 的 A 车。速率变为两倍，动能变为几倍？"
+    },
+    "en": {
+      "input": "Speed of A",
+      "output": "Kinetic energy of A",
+      "given": "Focus on the 1 kg cart A. Double its speed. What happens to its kinetic energy?"
+    }
+  },
+  "3.2": {
+    "models": [
+      "m8",
+      "m27"
+    ],
+    "x0": 4,
+    "unit": "m",
+    "outUnit": "J",
+    "law": "K_f=K_i+\\tfrac{F_i+F_f}{2}\\Delta x",
+    "range": [
+      0,
+      1.5,
+      0.05
+    ],
+    "zh": {
+      "input": "滑块位置",
+      "output": "此处动能",
+      "given": "初动能 4 J，合力从 8 N 开始，每前进 1 m 减少 2 N。沿图找出动能最大的地方。"
+    },
+    "en": {
+      "input": "Block position",
+      "output": "Kinetic energy",
+      "given": "Start with 4 J. The net force starts at 8 N and drops by 2 N per meter. Find where kinetic energy peaks."
+    }
+  },
+  "3.3": {
+    "models": [
+      "m9",
+      "m21"
+    ],
+    "x0": 0.2,
+    "unit": "m",
+    "outUnit": "J",
+    "law": "U_s=\\tfrac12 k x^2",
+    "range": [
+      0,
+      1.5,
+      0.05
+    ],
+    "zh": {
+      "input": "弹簧形变量大小",
+      "output": "弹性势能",
+      "given": "向右拉伸劲度系数为 100 N/m 的弹簧。伸长量减半时，比较弹力和势能的变化。"
+    },
+    "en": {
+      "input": "Amount of stretch",
+      "output": "Elastic potential energy",
+      "given": "Stretch a 100 N/m spring to the right. Halve the extension and compare the changes in force and energy."
+    }
+  },
+  "3.4": {
+    "models": [
+      "m9",
+      "m7"
+    ],
+    "x0": 2,
+    "unit": "m",
+    "outUnit": "J",
+    "law": "K_f=mgh-f_k d",
+    "range": [
+      0.6,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "释放高度",
+      "output": "粗糙段末动能",
+      "given": "1 kg 的滑块经过粗糙段要消耗 12 J 机械能。把高度降到恰能滑到末端。"
+    },
+    "en": {
+      "input": "Release height",
+      "output": "Energy at the far edge",
+      "given": "The 1 kg block loses 12 J of mechanical energy on the rough strip. Lower the height until it just makes it to the end."
+    }
+  },
+  "3.5": {
+    "models": [
+      "m27"
+    ],
+    "x0": 6,
+    "unit": "m/s",
+    "outUnit": "W",
+    "law": "P=Fv\\cos\\theta",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "水平速率",
+      "output": "拉力的瞬时功率",
+      "given": "保持 20 N 拉力和 60° 夹角不变。只有水平分量沿运动方向做功。"
+    },
+    "en": {
+      "input": "Horizontal speed",
+      "output": "Instantaneous power",
+      "given": "Hold the pull at 20 N and the angle at 60°. Only the horizontal component does work along the motion."
+    }
+  },
+  "4.1": {
+    "models": [
+      "m10"
+    ],
+    "x0": 2,
+    "unit": "m/s",
+    "outUnit": "m/s",
+    "law": "v_{\\mathrm{cm}}=\\frac{m_Av_A+m_Bv_B}{m_A+m_B}",
+    "range": [
+      0,
+      2,
+      0.08333333333333333
+    ],
+    "zh": {
+      "input": "A 向右的速率",
+      "output": "质心速度",
+      "given": "3 kg 的 A 向右，1 kg 的 B 以 4 m/s 向左。让质心从向左运动变为向右运动。"
+    },
+    "en": {
+      "input": "Rightward speed of A",
+      "output": "Center-of-mass velocity",
+      "given": "The 3 kg cart A goes right. The 1 kg cart B goes left at 4 m/s. Make the center of mass reverse direction."
+    }
+  },
+  "4.2": {
+    "models": [
+      "m11"
+    ],
+    "x0": 20,
+    "unit": "ms",
+    "outUnit": "m/s",
+    "law": "v_f=v_i+\\frac{J}{m}",
+    "range": [
+      0.5,
+      1.25,
+      0.025
+    ],
+    "zh": {
+      "input": "作用时间",
+      "output": "力停止时的速度",
+      "given": "保持三角形力脉冲的峰值为 −160 N，改变底边宽度。速度变成负值代表反弹。"
+    },
+    "en": {
+      "input": "Pulse duration",
+      "output": "Velocity after the pulse",
+      "given": "Keep the triangular force pulse at a peak of −160 N. Change its width. Negative velocity means a rebound."
+    }
+  },
+  "4.3": {
+    "models": [
+      "m10",
+      "m12"
+    ],
+    "x0": 3,
+    "unit": "kg",
+    "outUnit": "m/s",
+    "law": "v_B=-\\frac{m_Av_A}{m_B}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "B 的质量",
+      "output": "B 的速度",
+      "given": "总动量为零。让 2 kg 的 A 仍以 3 m/s 向左弹出，换一辆更重的 B。"
+    },
+    "en": {
+      "input": "Mass of B",
+      "output": "Velocity of B",
+      "given": "Total momentum is zero. Keep the 2 kg cart A moving off at 3 m/s to the left. Try a heavier cart B."
+    }
+  },
+  "4.4": {
+    "models": [
+      "m10"
+    ],
+    "x0": 2,
+    "unit": "m/s",
+    "outUnit": "m/s",
+    "law": "v_{Bf}=\\frac{m_A(v_{Ai}-v_{Af})}{m_B}",
+    "range": [
+      0,
+      1,
+      0.05
+    ],
+    "zh": {
+      "input": "A 向左的反弹速率",
+      "output": "B 向右的速率",
+      "given": "A 碰前向右 6 m/s，B 初始静止。观察 A 反弹越快时 B 会怎样。两车质量分别是 1 kg 和 2 kg。"
+    },
+    "en": {
+      "input": "Rebound speed of A",
+      "output": "Rightward speed of B",
+      "given": "A (1 kg) approaches at 6 m/s and B (2 kg) starts at rest. What happens to B as A rebounds faster?"
+    }
+  },
+  "5.1": {
+    "models": [
+      "m14",
+      "m15"
+    ],
+    "x0": 2,
+    "unit": "s",
+    "outUnit": "rad/s",
+    "law": "\\omega=\\omega_0+\\alpha t",
+    "range": [
+      0,
+      1.5,
+      0.05
+    ],
+    "zh": {
+      "input": "时刻",
+      "output": "角速度",
+      "given": "初角速度 −4 rad/s，角加速度 +2 rad/s²。找到角速度刚好换号的时刻。"
+    },
+    "en": {
+      "input": "Time",
+      "output": "Angular velocity",
+      "given": "Start at −4 rad/s with angular acceleration +2 rad/s². Find where angular velocity changes sign."
+    }
+  },
+  "5.2": {
+    "models": [
+      "m14",
+      "m17"
+    ],
+    "x0": 0.4,
+    "unit": "m",
+    "outUnit": "m/s",
+    "law": "v=r|\\omega|",
+    "range": [
+      0,
+      1,
+      0.05
+    ],
+    "zh": {
+      "input": "点到轴的距离",
+      "output": "线速率",
+      "given": "转盘上各点此刻的角速率都是 3 rad/s。把观察点从外圈移到轴心。"
+    },
+    "en": {
+      "input": "Distance from the axis",
+      "output": "Linear speed",
+      "given": "Every point on the disk turns at 3 rad/s at this instant. Move from the rim toward the axis."
+    }
+  },
+  "5.3": {
+    "models": [
+      "m25",
+      "m13"
+    ],
+    "x0": 0.6,
+    "unit": "m",
+    "outUnit": "N·m",
+    "law": "\\tau=-rF\\sin 30^\\circ",
+    "range": [
+      0,
+      1,
+      0.05
+    ],
+    "zh": {
+      "input": "施力点到 O 的距离",
+      "output": "绕 O 的力矩",
+      "given": "保持 20 N 的力斜向右下，与杆成 30°。逆时针为正，把施力点移向 O。"
+    },
+    "en": {
+      "input": "Distance from O",
+      "output": "Torque about O",
+      "given": "Keep the 20 N pull 30° below the rod. Counterclockwise is positive. Move the pull toward O."
+    }
+  },
+  "5.4": {
+    "models": [
+      "m15",
+      "m14"
+    ],
+    "x0": 0.6,
+    "unit": "m",
+    "outUnit": "kg·m²",
+    "law": "I=I_{\\mathrm{cm}}+Md^2",
+    "range": [
+      0,
+      1,
+      0.05
+    ],
+    "zh": {
+      "input": "转轴到中点的距离",
+      "output": "转动惯量",
+      "given": "两球总质量 4 kg，绕中点的转动惯量为 1.44 kg·m²。沿杆移动平行轴。"
+    },
+    "en": {
+      "input": "Offset from the center",
+      "output": "Rotational inertia",
+      "given": "The balls total 4 kg and have inertia 1.44 kg·m² about the center. Slide the parallel axis along the rod."
+    }
+  },
+  "5.5": {
+    "models": [
+      "m25",
+      "m13"
+    ],
+    "x0": 1.5,
+    "unit": "m",
+    "outUnit": "N",
+    "law": "F_{\\mathrm{right}}=\\frac{F_{\\mathrm{left}}d_{\\mathrm{left}}}{d_{\\mathrm{right}}}",
+    "range": [
+      0.5,
+      1.5,
+      0.05
+    ],
+    "zh": {
+      "input": "右侧力臂",
+      "output": "平衡所需的右侧力",
+      "given": "左侧同学给出 600 N·m 的力矩。右侧施力点越远，要平衡所需的力怎样变？"
+    },
+    "en": {
+      "input": "Right lever arm",
+      "output": "Balancing force",
+      "given": "The student on the left supplies 600 N·m of torque. How much downward force is needed farther out on the right?"
+    }
+  },
+  "5.6": {
+    "models": [
+      "m14",
+      "m15"
+    ],
+    "x0": 0.08,
+    "unit": "kg·m²",
+    "outUnit": "m/s²",
+    "law": "a=\\frac{mg}{m+\\frac{I}{R^2}}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "轮的转动惯量",
+      "output": "重物下落加速度",
+      "given": "重物仍是 2 kg，轮半径仍为 0.20 m。只换一个更难转动的轮子。"
+    },
+    "en": {
+      "input": "Wheel inertia",
+      "output": "Downward acceleration",
+      "given": "Keep the hanging mass at 2 kg and radius at 0.20 m. Try a wheel that is harder to spin."
+    }
+  },
+  "6.1": {
+    "models": [
+      "m17"
+    ],
+    "x0": 4,
+    "unit": "rad/s",
+    "outUnit": "J",
+    "law": "K=\\tfrac12 Mv_{\\mathrm{cm}}^2+\\tfrac12 I_{\\mathrm{cm}}\\omega^2",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "自转角速率",
+      "output": "总动能",
+      "given": "圆心仍以 3 m/s 平动。让圆盘减慢自转，直到它只剩平动动能。"
+    },
+    "en": {
+      "input": "Spin rate",
+      "output": "Total kinetic energy",
+      "given": "The center still travels at 3 m/s. Slow the spin until only translational energy remains."
+    }
+  },
+  "6.2": {
+    "models": [
+      "m28"
+    ],
+    "x0": 2,
+    "unit": "rad",
+    "outUnit": "J",
+    "law": "K_f=K_i+W_{\\mathrm{net}}",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "转角",
+      "output": "飞轮动能",
+      "given": "初动能为 5 J。沿力矩图往右移动，观察正、负面积怎样改变动能。"
+    },
+    "en": {
+      "input": "Angle turned",
+      "output": "Flywheel kinetic energy",
+      "given": "Start with 5 J. Move along the torque graph and see how positive and negative areas change the energy."
+    }
+  },
+  "6.3": {
+    "models": [
+      "m28",
+      "m18"
+    ],
+    "x0": 0.5,
+    "unit": "s",
+    "outUnit": "kg·m²/s",
+    "law": "L_f=L_i+\\tau_{\\mathrm{net}}\\Delta t",
+    "range": [
+      0,
+      3,
+      0.05
+    ],
+    "zh": {
+      "input": "力的作用时间",
+      "output": "绕 O 的角动量",
+      "given": "初角动量为负，合力矩恒为 +0.60 N·m。让力多作用一段时间，能让角动量变号吗？"
+    },
+    "en": {
+      "input": "Time under force",
+      "output": "Angular momentum about O",
+      "given": "The initial angular momentum is negative. Maintain a net torque of +0.60 N·m for longer. Can its sign reverse?"
+    }
+  },
+  "6.4": {
+    "models": [
+      "m18"
+    ],
+    "x0": 0.5,
+    "unit": "m",
+    "outUnit": "rad/s",
+    "law": "\\omega_f=\\frac{I_i\\omega_i}{I_0+2mr^2}",
+    "range": [
+      0.5,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "小球到轴的距离",
+      "output": "共同角速率",
+      "given": "伸臂时总角动量是 6 kg·m²/s。把两球以相同距离向内收，看转速怎样变。"
+    },
+    "en": {
+      "input": "Distance of each ball from the axis",
+      "output": "Spin rate",
+      "given": "With arms extended, angular momentum is 6 kg·m²/s. Move both balls inward by the same amount."
+    }
+  },
+  "6.5": {
+    "models": [
+      "m17"
+    ],
+    "x0": 4,
+    "unit": "rad/s",
+    "outUnit": "m/s",
+    "law": "v_{\\mathrm{bottom}}=v_{\\mathrm{cm}}-R|\\omega|",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "顺时针自转速率",
+      "output": "最低点对地速度",
+      "given": "轮心以 3 m/s 向右运动，半径 0.50 m。调到接触点相对地面瞬时静止。"
+    },
+    "en": {
+      "input": "Clockwise spin rate",
+      "output": "Bottom point velocity",
+      "given": "The center moves right at 3 m/s and the radius is 0.50 m. Make the bottom point instantaneously stationary."
+    }
+  },
+  "6.6": {
+    "models": [
+      "m16"
+    ],
+    "x0": 4000,
+    "unit": "km",
+    "outUnit": "km/s",
+    "law": "v_{\\mathrm{circ}}=\\sqrt{\\frac{GM}{r}}",
+    "range": [
+      0.8,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "到行星中心的距离",
+      "output": "圆轨道速率",
+      "given": "围绕同一颗行星，比较不同半径的圆轨道。行星半径为 3000 km。"
+    },
+    "en": {
+      "input": "Distance from the planet’s center",
+      "output": "Circular speed",
+      "given": "Compare circular orbits around the same planet. Its radius is 3000 km."
+    }
+  },
+  "7.1": {
+    "models": [
+      "m19"
+    ],
+    "x0": 2,
+    "unit": "cm",
+    "outUnit": "m/s²",
+    "law": "a=-\\frac{k}{m}x",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "平衡位置下方的距离",
+      "output": "加速度",
+      "given": "取向下为正。位移从平衡位置量，观察加速度的方向和大小。"
+    },
+    "en": {
+      "input": "Distance below equilibrium",
+      "output": "Acceleration",
+      "given": "Take down as positive. Measure displacement from equilibrium and watch the sign of the acceleration."
+    }
+  },
+  "7.2": {
+    "models": [
+      "m20"
+    ],
+    "x0": 0.4,
+    "unit": "m",
+    "outUnit": "s",
+    "law": "T'=T\\sqrt{\\frac{\\ell'}{\\ell}}",
+    "range": [
+      0.25,
+      4,
+      0.125
+    ],
+    "zh": {
+      "input": "摆长",
+      "output": "新周期",
+      "given": "原摆长 0.40 m，实测周期 1.26 s。保持小摆角，试试把摆长变成四倍。"
+    },
+    "en": {
+      "input": "Pendulum length",
+      "output": "New period",
+      "given": "At 0.40 m the period measured 1.26 s. Keep the angle small and try four times the length."
+    }
+  },
+  "7.3": {
+    "models": [
+      "m19"
+    ],
+    "x0": 1,
+    "unit": "s",
+    "outUnit": "m/s",
+    "law": "v=-A\\omega\\sin(\\omega t)",
+    "range": [
+      0,
+      4,
+      0.1
+    ],
+    "zh": {
+      "input": "时刻",
+      "output": "速度",
+      "given": "从右端点释放，周期 4 s，振幅 0.20 m。比较两次经过平衡点时的速度。"
+    },
+    "en": {
+      "input": "Time",
+      "output": "Velocity",
+      "given": "Release from the right end with period 4 s and amplitude 0.20 m. Compare the velocities at the two crossings."
+    }
+  },
+  "7.4": {
+    "models": [
+      "m21",
+      "m19"
+    ],
+    "x0": 0.12,
+    "unit": "m",
+    "outUnit": "J",
+    "law": "K=\\tfrac12 k(A^2-x^2)",
+    "range": [
+      0,
+      1.6666666666666667,
+      0.08333333333333333
+    ],
+    "zh": {
+      "input": "偏离平衡点的距离",
+      "output": "动能",
+      "given": "振幅是 0.20 m，总能量为 1 J。从平衡位置移向右端点，比较弹力和动能的变化。"
+    },
+    "en": {
+      "input": "Distance from equilibrium",
+      "output": "Kinetic energy",
+      "given": "The amplitude is 0.20 m and the total energy is 1 J. Move from the center to the right endpoint. Compare the spring force and kinetic energy."
+    }
+  },
+  "8.1": {
+    "models": [
+      "m23"
+    ],
+    "x0": 540,
+    "unit": "g",
+    "outUnit": "g/cm³",
+    "law": "\\rho_{\\mathrm{avg}}=\\frac{m}{V_{\\mathrm{outer}}}",
+    "range": [
+      0.5,
+      2,
+      0.018518518518518517
+    ],
+    "zh": {
+      "input": "盒子的总质量",
+      "output": "平均密度",
+      "given": "外部体积保持 1000 cm³，改变金属壁厚。平均密度超过 1 g/cm³ 时会下沉。"
+    },
+    "en": {
+      "input": "Mass of the box",
+      "output": "Mean density",
+      "given": "Keep the outer volume at 1000 cm³ and change wall thickness. Above 1 g/cm³ the box sinks in water."
+    }
+  },
+  "8.2": {
+    "models": [
+      "m24",
+      "m23"
+    ],
+    "x0": 2,
+    "unit": "m",
+    "outUnit": "N",
+    "law": "F_{\\mathrm{net}}=\\rho ghA",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "水深",
+      "output": "盖板所受净压力",
+      "given": "盖板面积仍为 0.030 m²，两面的气压相互抵消。只改变水深。"
+    },
+    "en": {
+      "input": "Water depth",
+      "output": "Net force on the lid",
+      "given": "Keep the area at 0.030 m². Atmospheric pressure cancels across the lid. Change the water depth."
+    }
+  },
+  "8.3": {
+    "models": [
+      "m23"
+    ],
+    "x0": 2,
+    "unit": "L",
+    "outUnit": "N",
+    "law": "F_B=\\rho g V_{\\mathrm{sub}}",
+    "range": [
+      0,
+      1,
+      0.05
+    ],
+    "zh": {
+      "input": "浸在水里的体积",
+      "output": "浮力",
+      "given": "方块体积为 2 L，重力 15 N。剪断绳后，排开多少水刚好能使它静止漂浮？"
+    },
+    "en": {
+      "input": "Volume below the surface",
+      "output": "Buoyant force",
+      "given": "The block has volume 2 L and weight 15 N. After cutting the string, find the displacement for equilibrium."
+    }
+  },
+  "8.4": {
+    "models": [
+      "m22",
+      "m24"
+    ],
+    "x0": 1,
+    "unit": "m",
+    "outUnit": "kPa",
+    "law": "P_2=P_1+\\rho gh-\\tfrac12\\rho(v_2^2-v_1^2)",
+    "range": [
+      0,
+      2,
+      0.05
+    ],
+    "zh": {
+      "input": "细管下降的高度",
+      "output": "细管压强",
+      "given": "入口压强仍为 120 kPa，加速会使压强少 7.5 kPa。下降多少米能刚好抵消？"
+    },
+    "en": {
+      "input": "Vertical drop",
+      "output": "Pressure in the narrow pipe",
+      "given": "The inlet stays at 120 kPa. Acceleration costs 7.5 kPa. What vertical drop exactly offsets that change?"
+    }
+  }
+}

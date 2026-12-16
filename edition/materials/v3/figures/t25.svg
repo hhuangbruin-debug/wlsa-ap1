@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Arial, sans-serif" fill="#142a48" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="164" cy="161" r="114" fill="#f5f8ff" stroke="#142a48" stroke-width="2.6"/>
+<circle cx="164" cy="161" r="57" fill="none" stroke="#75879e" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="164" y1="161" x2="164" y2="104" stroke="#245be0" stroke-width="2.7"/>
+<line x1="164" y1="161" x2="278" y2="161" stroke="#087b70" stroke-width="2.7"/>
+<circle cx="164" cy="161" r="6" fill="#ffffff" stroke="#142a48" stroke-width="2.6"/>
+<circle cx="164" cy="161" r="2.1" fill="#142a48"/>
+<text x="148" y="185" fill="#142a48" font-size="21" text-anchor="middle" font-weight="500" font-style="italic">O</text>
+<line x1="164" y1="104" x2="117.2" y2="104" stroke="#245be0" stroke-width="3.5"/>
+<polygon points="110,104 122,109.76 122,98.24" fill="#245be0"/>
+<line x1="278" y1="161" x2="278" y2="60.8" stroke="#087b70" stroke-width="3.5"/>
+<polygon points="278,53 271.76,66 284.24,66" fill="#087b70"/>
+<circle cx="164" cy="104" r="5.7" fill="#245be0" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="278" cy="161" r="5.7" fill="#087b70" stroke="#ffffff" stroke-width="1.6"/>
+<text x="176" y="94" fill="#245be0" font-size="21" text-anchor="middle" font-weight="600">A</text>
+<text x="294" y="170" fill="#087b70" font-size="21" text-anchor="middle" font-weight="600">B</text>
+<text x="119" y="88" fill="#245be0" font-size="21" text-anchor="middle" font-weight="500">v<tspan font-size="18" dy="5">A</tspan><tspan dy="-5"></tspan></text>
+<text x="299" y="83" fill="#087b70" font-size="21" text-anchor="middle" font-weight="500">v<tspan font-size="18" dy="5">B</tspan><tspan dy="-5"></tspan></text>
+<path d="M 32 150 A 132 132 0 0 0 91 271" stroke="#142a48" stroke-width="2.6" fill="none"/>
+<polygon points="91,271 84.09,259.56 77.75,269.24" fill="#142a48"/>
+<text x="344" y="102" fill="#245be0" font-size="21" text-anchor="start" font-weight="500">r<tspan font-size="18" dy="5">A</tspan><tspan dy="-5"> = 0.20 m</tspan></text>
+<text x="344" y="140" fill="#087b70" font-size="21" text-anchor="start" font-weight="500">r<tspan font-size="18" dy="5">B</tspan><tspan dy="-5"> = 0.40 m</tspan></text>
+<text x="344" y="206" fill="#142a48" font-size="21" text-anchor="start" font-weight="500">ω = 3 rad/s</text>
+<text x="344" y="245" fill="#142a48" font-size="21" text-anchor="start" font-weight="500">α = 2 rad/s²</text>
+</svg>

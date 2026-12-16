@@ -1,0 +1,1087 @@
+{
+  "t1": {
+    "idea": "Scalars have magnitude alone. Vectors also have direction. Choose a positive axis before assigning signs.",
+    "use": "Travel 6 m east and 8 m west. With east positive, the distance is 14 m and the displacement is −2 m.",
+    "note": "Reversing the axis changes the sign of displacement. If velocity and acceleration are both negative, speed increases."
+  },
+  "t2": {
+    "idea": "Average velocity measures displacement per unit time. Average acceleration measures the change in velocity per unit time. Instantaneous rates are tangent slopes.",
+    "use": "The last three equations require constant acceleration. Eliminate time using the squared speeds. For free fall with up positive, a = −g.",
+    "note": "A round trip has zero average velocity. Average speed is total distance divided by elapsed time."
+  },
+  "t3": {
+    "idea": "The slopes of position and velocity graphs give velocity and acceleration. Signed areas under velocity and acceleration graphs give displacement and change in velocity.",
+    "use": "As velocity decreases uniformly from +3 to −1 m/s in 4 s, the displacements are +4.5 m and −0.5 m. Net displacement is 4 m and distance is 5 m.",
+    "note": "Crossing zero velocity indicates reversal. Crossing zero position indicates passage through the origin. Dot spacing at equal time intervals indicates speed."
+  },
+  "t4": {
+    "idea": "Specify the reference frame for each velocity. Add relative velocities as vectors.",
+    "use": "A passenger walks west at 2 m/s in a vehicle traveling east at 12 m/s. The ground velocity is 10 m/s east.",
+    "note": "Use the component perpendicular to the riverbank to determine crossing time."
+  },
+  "t5": {
+    "idea": "With negligible drag and uniform gravity, horizontal velocity is constant and vertical acceleration is −g with up positive.",
+    "use": "Measure launch angle from the horizontal. For a horizontal launch, use the drop to find flight time and then range.",
+    "note": "At the apex only the vertical velocity vanishes. Gravity persists. Double the ascent time only for equal launch and landing heights."
+  },
+  "t6": {
+    "idea": "The center of mass is the mass-weighted mean position. Net external force determines its acceleration.",
+    "use": "Masses of 2 and 4 kg at 0 and 6 m have a center of mass at 4 m. Weight each coordinate separately.",
+    "note": "The center lies closer to the larger mass and may lie outside the body. Reassess external forces when changing the system."
+  },
+  "t7": {
+    "idea": "Isolate the object and draw one vector for each external force acting on it.",
+    "use": "Choose axes parallel and perpendicular to an incline. Gravity contributes mg sin θ downhill and mg cos θ into the surface.",
+    "note": "Count either the force or its components. Do not add net force, velocity or acceleration as separate forces."
+  },
+  "t8": {
+    "idea": "Interacting bodies exert simultaneous forces of equal magnitude and opposite direction on each other.",
+    "use": "In a collision with negligible other horizontal forces, the lighter cart has greater acceleration magnitude.",
+    "note": "Weight and normal force both act on the book. The partner of the normal force is the force the book exerts on the table."
+  },
+  "t9": {
+    "idea": "In an inertial frame, zero net force implies constant velocity, including rest.",
+    "use": "A scale reads mg in an elevator ascending at constant speed and less than mg as it slows while ascending.",
+    "note": "Zero instantaneous velocity does not imply equilibrium. Gravity still acts at the apex."
+  },
+  "t10": {
+    "idea": "For constant mass, acceleration is parallel to the net external force and inversely proportional to mass at fixed force.",
+    "use": "For a 50 kg rider accelerating upward at 2 m/s², N = m(g + a) = 590 N with g = 9.8 m/s².",
+    "note": "The slope of net force versus acceleration is mass. Reversing the axes gives its reciprocal."
+  },
+  "t11": {
+    "idea": "Gravitational attraction follows an inverse-square law. Field strength is gravitational force per unit test mass.",
+    "use": "At altitude h use r = R + h. At h = R the force is one quarter of its surface value.",
+    "note": "Orbiting astronauts experience little normal force because they fall with the spacecraft. Gravity provides centripetal acceleration."
+  },
+  "t12": {
+    "idea": "Static friction adjusts up to a limiting magnitude. Kinetic friction opposes relative sliding.",
+    "use": "Assume no slip and compare the required force with the limit. A 4 N horizontal pull requires 4 N of friction even if the limit is 7 N.",
+    "note": "Use the maximum only at impending slip. A conveyor belt can accelerate an object in its direction of travel."
+  },
+  "t13": {
+    "idea": "Within the linear range, spring force opposes deformation and is proportional to its magnitude.",
+    "use": "Plot suspended weight mg against equilibrium extension. The slope is the spring constant in N/m.",
+    "note": "A vertical spring extends by $\\frac{mg}{k}$ at equilibrium. Distinguish extension from displacement about equilibrium."
+  },
+  "t14": {
+    "idea": "The inward component of net force changes the direction of velocity. Tangential force changes speed.",
+    "use": "Use the period relation for uniform motion. Static friction supplies the radial force on a level turn. At the top inside a loop, gravity and the normal force point inward.",
+    "note": "Do not add a separate centripetal force. Negative required tension or normal force signals loss of the constraint."
+  },
+  "t15": {
+    "idea": "Translational kinetic energy is a nonnegative scalar proportional to mass and speed squared.",
+    "use": "Tripling speed multiplies kinetic energy by nine. At equal momentum magnitude the lighter body has greater kinetic energy.",
+    "note": "Add individual kinetic energies even when total momentum is zero."
+  },
+  "t16": {
+    "idea": "Work is the signed area under the force component versus position graph. Net work on a particle equals its change in kinetic energy.",
+    "use": "A force increasing linearly from 0 to 8 N over 3 m does 12 J of work. If no other force does work, kinetic energy increases by 12 J.",
+    "note": "A radial force does no work in circular motion because it is perpendicular to velocity."
+  },
+  "t17": {
+    "idea": "Potential energy depends on configuration. The force component equals the negative slope of potential energy versus position.",
+    "use": "Use constant g near the surface and inverse-distance potential with zero at infinity over large distances. A local minimum indicates stable equilibrium.",
+    "note": "Changing the energy reference leaves motion unchanged. Equal compression and extension store equal energy."
+  },
+  "t18": {
+    "idea": "Track energy transfers across the system boundary and transformations within it.",
+    "use": "Count work and heat entering as positive. Conserve mechanical energy when there is no net transfer or dissipation. Use consistent scales and reference levels in energy bar charts.",
+    "note": "If frictional heating is included within the system, do not subtract frictional work again."
+  },
+  "t19": {
+    "idea": "Power is the rate of energy transfer. Instantaneous mechanical power depends on the force component along velocity.",
+    "use": "An ideal motor lifting at constant speed delivers mgv. Halving the time for the same lift doubles average power.",
+    "note": "At constant power a parallel driving force decreases as speed increases. 1 W = 1 J/s."
+  },
+  "t20": {
+    "idea": "Linear momentum is a vector. Total momentum equals total mass times center-of-mass velocity.",
+    "use": "A 2 kg cart at +3 m/s and a 1 kg cart at −6 m/s have zero total momentum. Their center of mass is stationary.",
+    "note": "Include velocity signs before summing momenta."
+  },
+  "t21": {
+    "idea": "Net impulse equals the change in momentum and the signed area under the net force versus time graph.",
+    "use": "A 0.20 kg ball rebounding from +5 to −3 m/s receives −1.6 N·s. A longer duration reduces average force magnitude for fixed impulse.",
+    "note": "Peak and average force generally differ. N·s equals kg·m/s. N·m measures torque or work."
+  },
+  "t22": {
+    "idea": "Total momentum is conserved along any axis with zero net external impulse.",
+    "use": "Two initially stationary carts pushed apart by a spring acquire opposite momenta of equal magnitude. Their speeds are inversely proportional to mass.",
+    "note": "Conserve momentum for the pair. Apply the impulse–momentum theorem to each cart."
+  },
+  "t23": {
+    "idea": "Elastic collisions conserve total kinetic energy. Objects stick together in a perfectly inelastic collision.",
+    "use": "With negligible external impulse, find the common velocity from momentum conservation. Then use energy to analyze the ascent.",
+    "note": "Separation alone does not imply elasticity. Compare total kinetic energy before and after impact."
+  },
+  "t24": {
+    "idea": "Angular velocity measures the rate of angular displacement. Angular acceleration measures the rate of change of angular velocity.",
+    "use": "The final three relations require constant angular acceleration. The signed area under an angular velocity graph gives angular displacement and its slope gives angular acceleration. One revolution is 2π rad.",
+    "note": "Positive angular acceleration initially slows negative rotation. Reversal requires a sign change in angular velocity."
+  },
+  "t25": {
+    "idea": "Points on a rigid rotating body share angular velocity but their linear speeds depend on distance from the axis.",
+    "use": "At radius 2r, both speed and centripetal acceleration are twice their values at r.",
+    "note": "Tangential acceleration changes speed and vanishes in uniform rotation. Radial acceleration changes direction."
+  },
+  "t26": {
+    "idea": "Torque measures the tendency of a force to produce rotation about a specified axis.",
+    "use": "A 10 N force applied 0.40 m from the pivot at 30° to the rod produces 2.0 N·m.",
+    "note": "Measure the angle between position and force vectors. A line of action through the pivot gives zero torque."
+  },
+  "t27": {
+    "idea": "Rotational inertia depends on how mass is distributed relative to the axis.",
+    "use": "For a uniform rod about a transverse central axis, I = $\\frac{ML^2}{12}$. Shifting to the end adds M($\\frac{L}{2}$)², giving $\\frac{ML^2}{3}$.",
+    "note": "Use kg·m². The parallel-axis theorem requires parallel axes with one through the center of mass."
+  },
+  "t28": {
+    "idea": "Static equilibrium requires both zero net external force and zero net external torque.",
+    "use": "For a hinged beam supported by a cable, sum torques about the hinge to obtain tension. Use force balance for the hinge reaction.",
+    "note": "Equal and opposite forces along distinct lines form a couple with zero net force and nonzero torque."
+  },
+  "t29": {
+    "idea": "For a rigid body rotating about a fixed axis, net torque equals rotational inertia times angular acceleration.",
+    "use": "For a hanging mass unwinding a cord without slipping, combine mg − T = ma, TR = Iα and a = Rα.",
+    "note": "An accelerating massive pulley generally requires unequal tensions. Include axle friction if present."
+  },
+  "t30": {
+    "idea": "A rigid body can have both translational and rotational kinetic energy.",
+    "use": "Doubling angular speed at fixed inertia quadruples rotational energy. Include both terms when comparing rolling bodies.",
+    "note": "Use center-of-mass inertia in the two-term expression. A complete fixed-axis calculation already includes translation."
+  },
+  "t31": {
+    "idea": "Rotational work is the signed area under torque versus angular displacement.",
+    "use": "For constant torque along the rotation, 3 N·m through half a revolution does 3π J. Apply the rotational work–energy theorem about a fixed axis.",
+    "note": "Torque integrated over time gives angular impulse. Check the horizontal axis."
+  },
+  "t32": {
+    "idea": "Angular momentum is defined about a specified origin or axis. Net external angular impulse gives its change.",
+    "use": "A 0.5 kg particle moving at 4 m/s along a line 0.3 m from the origin has angular momentum magnitude 0.6 kg·m²/s.",
+    "note": "Use the perpendicular distance to the line of motion. Recalculate torque and angular momentum when changing the origin."
+  },
+  "t33": {
+    "idea": "Angular momentum about an axis is conserved when net external angular impulse about it vanishes.",
+    "use": "A skater who halves rotational inertia doubles angular speed. For a single angular speed, rotational energy doubles through internal work.",
+    "note": "An external force may exert zero torque. Sticking can conserve angular momentum while dissipating mechanical energy."
+  },
+  "t34": {
+    "idea": "For rolling without slipping, the contact point is instantaneously at rest relative to the stationary surface.",
+    "use": "The top of a rolling wheel moves at twice the center-of-mass speed and the bottom has zero instantaneous speed.",
+    "note": "With slip, the rolling constraint fails. Determine friction from relative slip or its tendency at contact."
+  },
+  "t35": {
+    "idea": "Gravity supplies the radial acceleration in circular orbits. Orbital energy depends on the orbit.",
+    "use": "The first three expressions assume circular motion about a dominant mass and zero potential at infinity. Elliptical motion is fastest at periapsis and slowest at apoapsis. The final expression gives escape speed.",
+    "note": "A higher circular orbit has lower speed, a longer period and a higher (less negative) total energy."
+  },
+  "t36": {
+    "idea": "Simple harmonic motion requires a restoring acceleration proportional to displacement and directed toward equilibrium.",
+    "use": "Gravity shifts a vertical spring’s equilibrium. Measured from that point, the net force is −kx. A small-angle pendulum approximately meets this condition.",
+    "note": "Periodicity alone does not establish simple harmonic motion."
+  },
+  "t37": {
+    "idea": "Period is the time per cycle. Frequency is the number of cycles per second.",
+    "use": "Quadrupling mass doubles the spring period. Pendulum mass does not affect the small-angle period. Time ten cycles and divide by ten.",
+    "note": "Successive equilibrium crossings are half a period apart. A full cycle restores both position and velocity."
+  },
+  "t38": {
+    "idea": "Displacement and velocity differ in phase by a quarter cycle. Acceleration is opposite in sign to displacement.",
+    "use": "Starting at +A, the oscillator crosses equilibrium at $\\frac{T}{4}$ with velocity −Aω and reaches −A at $\\frac{T}{2}$ with zero velocity and maximum positive acceleration.",
+    "note": "Choose phase from the initial position and velocity. Use a sine function when starting at equilibrium with positive velocity."
+  },
+  "t39": {
+    "idea": "In ideal simple harmonic motion, kinetic and potential energies interchange while their sum remains constant.",
+    "use": "At x = $\\frac{A}{2}$ the potential fraction is $\\frac{1}{4}$ and the kinetic fraction is $\\frac{3}{4}$. Speed is $\\frac{\\sqrt{3}}{2}$ of its maximum. Kinetic energy peaks twice per cycle.",
+    "note": "Doubling amplitude quadruples energy without changing the period. The energies are equal at displacement magnitude $\\frac{A}{\\sqrt 2}$."
+  },
+  "t40": {
+    "idea": "Density is mass per unit volume and depends on particle masses and spacing.",
+    "use": "54 g in 20 cm³ gives 2.7 g/cm³ or 2700 kg/m³. The slope of mass versus volume is density for a uniform material.",
+    "note": "Use average density including enclosed cavities to predict flotation. 1 cm³ = 10⁻⁶ m³."
+  },
+  "t41": {
+    "idea": "Pressure is normal force per unit area. In a static fluid of uniform density, pressure increases linearly with depth.",
+    "use": "At 2.0 m in water of density 1000 kg/m³ with g = 9.8 m/s², gauge pressure is 19.6 kPa. Add atmospheric pressure for absolute pressure.",
+    "note": "Measure depth vertically from the free surface. Wall length and total volume do not determine hydrostatic pressure."
+  },
+  "t42": {
+    "idea": "Buoyant force equals the weight of the displaced fluid and acts upward.",
+    "use": "For flotation under weight and buoyancy alone, a uniform block of density 600 kg/m³ in water is 60% submerged by volume.",
+    "note": "A fully submerged rigid body experiences constant buoyancy at uniform fluid density. Include tension when a tether is present."
+  },
+  "t43": {
+    "idea": "Continuity expresses mass conservation. Bernoulli’s equation relates pressure, speed and height along a streamline in steady, incompressible, inviscid flow.",
+    "use": "Halving pipe radius quarters area and quadruples speed. Pressure falls in a horizontal pipe. The efflux relation assumes equal surface and outlet pressures, negligible surface speed and vertical drop h.",
+    "note": "In a narrowing descending pipe, elevation and speed changes affect pressure in opposite directions. Compare their magnitudes."
+  },
+  "m1": {
+    "idea": "Resolve the initial velocity into independent components. Neglect drag and assume equal launch and landing heights.",
+    "ask": "A ball is launched from level ground at 20 m/s and 30° above the horizontal. It lands at the launch elevation. Neglect drag and take g = 10 m/s². Determine the maximum height above the launch point and the horizontal range.",
+    "a": "The components are 10√3 m/s horizontally and 10 m/s vertically.",
+    "b": "Vertical velocity reaches zero after 1 s. $H=10(1)-5(1)^2=5\\ \\mathrm m$.",
+    "c": "The flight lasts 2 s, so $R=20\\sqrt3\\ \\mathrm m\\approx34.6\\ \\mathrm m$.",
+    "note": "At 60° the range is unchanged but the height is 15 m. Unequal endpoint heights break this symmetry."
+  },
+  "m2": {
+    "idea": "Use the slope for acceleration and signed area for displacement.",
+    "ask": "A cart moves on a straight track. Taking right as positive, its velocity increases uniformly from 0 to +6 m/s in 3 s and then decreases uniformly to −2 m/s over the next 4 s. Determine the reversal time, displacement and total distance over the 7 s interval.",
+    "a": "The second acceleration is −2 m/s². The cart reverses at t = 6 s.",
+    "b": "Each positive triangle contributes 9 m. The negative triangle contributes −1 m.",
+    "c": "Displacement is 17 m. Distance is 19 m.",
+    "note": "Compare endpoints and velocity sign changes. The greatest distance from the start occurs at 6 s."
+  },
+  "m3": {
+    "idea": "Add the boat’s velocity relative to the water to the current velocity.",
+    "ask": "A 120 m wide river flows uniformly east at 3 m/s. A boat travels at 5 m/s relative to the water and maintains a constant heading in each trial. Starting from the south bank, find the shortest time to reach the north bank and the time to reach the point directly north of the start.",
+    "a": "Heading north minimizes time to 120/5 = 24 s with 72 m of drift.",
+    "b": "To arrive directly north, aim with a westward component of 3 m/s.",
+    "c": "The northward component is $\\sqrt{5^2-3^2}=4\\ \\mathrm{m/s}$, giving 30 s.",
+    "note": "A current at least as fast as the boat prevents a crossing directly north."
+  },
+  "m4": {
+    "idea": "Resolve gravity along and perpendicular to the incline. Friction opposes sliding.",
+    "ask": "A 2 kg block is sliding down a fixed incline at 30° to the horizontal. The coefficient of kinetic friction is 0.20. Neglect drag and use g = 10 m/s². Taking downhill as positive, find the acceleration.",
+    "a": "Normal acceleration vanishes, so $N=mg\\cos\\theta=10\\sqrt3\\ \\mathrm N$.",
+    "b": "Friction acts uphill with $f_k=\\mu_kN=2\\sqrt3\\ \\mathrm N$.",
+    "c": "Along the incline $mg\\sin\\theta-f_k=ma$, giving $a=5-\\sqrt3\\approx3.27\\ \\mathrm{m/s^2}$.",
+    "note": "For release from rest, first test whether static friction can prevent motion."
+  },
+  "m5": {
+    "idea": "An inextensible light cord over an ideal pulley imposes equal acceleration magnitudes and uniform tension.",
+    "ask": "Masses of 3 kg and 2 kg hang from a taut, massless, inextensible cord over a fixed pulley of negligible inertia and axle friction. The masses are released from rest. With g = 10 m/s², determine the acceleration magnitude and cord tension.",
+    "a": "Choose positive along each motion. Then 30 − T = 3a and T − 20 = 2a.",
+    "b": "Adding gives 10 = 5a, so a = 2 m/s².",
+    "c": "Substitute to obtain T = 24 N, between the two weights.",
+    "note": "For a massive pulley include rotational dynamics and allow unequal tensions."
+  },
+  "m6": {
+    "idea": "Static friction provides the horizontal radial force on a level curve.",
+    "ask": "A car rounds an unbanked curve of radius 50 m at constant speed. Static friction is the only horizontal force and its coefficient is 0.50. With g = 10 m/s², find the largest speed without skidding.",
+    "a": "Vertical balance gives N = mg. Radially, $f_s=mv^2/r$.",
+    "b": "Apply $mv^2/r\\le\\mu_s mg$ and cancel mass.",
+    "c": "$v_{\\max}=\\sqrt{\\mu_s gr}\\approx15.8\\ \\mathrm{m/s}$.",
+    "note": "Doubling speed quadruples required friction unless the radius also quadruples."
+  },
+  "m7": {
+    "idea": "Combine mechanical energy conservation on a frictionless track with the contact condition at the top.",
+    "ask": "A particle slides from rest at height h above the bottom of a frictionless vertical loop of radius R. It travels on the inside of the loop, and the track can only push on it. Find the minimum h for continuous contact and state the limiting condition at the top.",
+    "a": "At the top $mg+N=mv_t^2/R$. At the threshold N = 0, so $v_t^2=gR$.",
+    "b": "Taking zero potential at the bottom gives $mgh=2mgR+\\frac12 mv_t^2$.",
+    "c": "Thus $h_{\\min}=5R/2$. The particle must retain kinetic energy at the top.",
+    "note": "Include rotational energy for rolling. A two-sided constraint changes the contact condition."
+  },
+  "m8": {
+    "idea": "Integrate the net force along the displacement using signed geometric areas.",
+    "ask": "At x = 0 a 2 kg cart has velocity +2 m/s. The net force along x increases linearly with position from 0 to 8 N over the first 3 m, then remains at −3 N for another 2 m. Find the speed at x = 5 m.",
+    "a": "The triangle gives 12 J and the rectangle −6 J.",
+    "b": "Net work is 6 J. Initial energy is 4 J and final energy is 10 J.",
+    "c": "Using $v_f=\\sqrt{2K_f/m}$ gives √10 m/s.",
+    "note": "If the resistive work would exhaust the kinetic energy, locate the stopping point first."
+  },
+  "m9": {
+    "idea": "Account for thermal energy on the rough section and elastic energy on the smooth section.",
+    "ask": "A 1 kg block enters a 2 m rough horizontal strip at 4 m/s. The coefficient of kinetic friction is 0.20. It then moves on a smooth horizontal surface and compresses an initially relaxed ideal spring of constant 200 N/m. Find the maximum compression for g = 10 m/s².",
+    "a": "Initial kinetic energy is 8 J. Friction converts 4 J to thermal energy.",
+    "b": "At maximum compression all remaining 4 J is elastic potential energy.",
+    "c": "Solving $\\frac12 kx^2=4\\ \\mathrm J$ gives x = 0.20 m.",
+    "note": "If friction persists under the spring, add x to the sliding distance."
+  },
+  "m10": {
+    "idea": "With negligible horizontal external impulse, conserve momentum when the carts stick.",
+    "ask": "On a horizontal track a 2 kg cart moving right at 3 m/s collides head-on with a 1 kg cart moving left at 3 m/s. They stick together. Neglect external horizontal impulse. Taking right as positive, determine their common velocity and the loss of translational kinetic energy.",
+    "a": "Taking right as positive gives momentum 3 kg·m/s.",
+    "b": "Divide by 3 kg to obtain +1 m/s.",
+    "c": "Kinetic energy decreases from 13.5 to 1.5 J, a loss of 12 J.",
+    "note": "The common velocity lies between the initial velocities. Zero final speed can accompany large initial energy."
+  },
+  "m11": {
+    "idea": "Compare signed impulse with initial momentum to determine reversal.",
+    "ask": "Take the initial direction of motion as positive. A 0.50 kg ball at +6 m/s experiences a negative triangular force pulse lasting 0.10 s with peak magnitude 50 N. Does it reverse?",
+    "a": "$J=-\\frac12(0.10)(50)=-2.5\\ \\mathrm{N\\,s}$.",
+    "b": "Momentum changes from +3 to +0.5 kg·m/s.",
+    "c": "Final velocity is +1 m/s, so motion continues forward.",
+    "note": "Reversal requires negative impulse exceeding 3 N·s in magnitude. Distinguish peak from average force."
+  },
+  "m12": {
+    "idea": "Separate the brief sticking collision from the subsequent frictionless ascent.",
+    "ask": "The collision is head-on on a horizontal track with negligible external horizontal impulse. A cart of mass m at speed v sticks to a stationary cart of mass 2m. Find maximum height on a smooth ramp, neglecting wheel rotation.",
+    "a": "Horizontal external impulse is negligible, so $mv=3mu$ and $u=v/3$.",
+    "b": "For the carts and Earth during ascent, $\\frac12(3m)u^2=3mgh$.",
+    "c": "Eliminating u gives $h=v^2/(18g)$.",
+    "note": "Conserving mechanical energy through impact would overestimate the height."
+  },
+  "m13": {
+    "idea": "Balance torques about the pivot and forces on the entire beam.",
+    "ask": "The beam is in static equilibrium about a fixed pivot. A 4 kg mass hangs 1.5 m left of the pivot of a light horizontal beam. Find the balancing mass 2 m to the right and the support force for g = 10 m/s².",
+    "a": "The left mass produces 60 N·m counterclockwise.",
+    "b": "The required clockwise torque is 60 N·m, giving 3 kg.",
+    "c": "The upward support balances both weights and equals 70 N.",
+    "note": "Include the beam’s weight if its center of mass is offset from the pivot."
+  },
+  "m14": {
+    "idea": "Couple translation and rotation through the no-slip condition.",
+    "ask": "The mass is released from rest. The massless, inextensible cord does not slip on the rim. A mass m unwinds a string from a fixed pulley of radius R and inertia I. Neglect axle friction. Find downward acceleration.",
+    "a": "With down positive, mg − T = ma.",
+    "b": "For the pulley $TR=I\\alpha$ and $a=R\\alpha$, so $T=Ia/R^2$.",
+    "c": "Combining gives $a=mg/(m+I/R^2)$.",
+    "note": "Increasing inertia decreases acceleration. I/R² has units of mass."
+  },
+  "m15": {
+    "idea": "Calculate inertia and net torque about the same fixed pivot.",
+    "ask": "The horizontal pivot axis is perpendicular to the rod. Neglect axle friction. You may use I = I_cm + Md², where d is the distance between parallel axes. A uniform rod of mass M and length L pivots freely at one end. Released horizontally from rest, what is its initial angular acceleration magnitude given $I_{\\mathrm{cm}}=ML^2/12$?",
+    "a": "The parallel-axis theorem gives $I_{\\mathrm{end}}=ML^2/12+M(L/2)^2=ML^2/3$.",
+    "b": "Gravity acts at the midpoint with lever arm L/2. The pivot force produces zero torque.",
+    "c": "$\\alpha=Mg(L/2)/I_{\\mathrm{end}}=3g/(2L)$.",
+    "note": "The gravitational lever arm changes as the rod rotates, so angular acceleration varies."
+  },
+  "m16": {
+    "idea": "Equate gravity to the required radial force for a circular orbit.",
+    "ask": "The central mass dominates. Take gravitational potential energy to be zero at infinity. Compare speed, period and total mechanical energy for equal masses orbiting the same body at r and 4r.",
+    "a": "Since $GMm/r^2=mv^2/r$, $v\\propto r^{-1/2}$. The outer speed is half the inner speed.",
+    "b": "From $T=2\\pi r/v$, the outer period is eight times the inner period.",
+    "c": "With $E=-GMm/(2r)$, the outer energy is one quarter of the inner value and therefore less negative.",
+    "note": "Energy is constant along a single elliptical orbit. Here the orbits differ."
+  },
+  "m17": {
+    "idea": "Assume rolling without slipping from rest with negligible dissipation.",
+    "ask": "Both bodies have mass M and radius R. Each starts from rest and rolls without slipping down a fixed incline with negligible dissipation. The given inertias are about the symmetry axes through the centers of mass. A hoop and uniform disk descend through height h with $I=MR^2$ and $I=MR^2/2$ respectively. Find their final speeds.",
+    "a": "Define $\\beta=I/(MR^2)$ and substitute v = Rω.",
+    "b": "Conservation of energy gives $Mgh=\\frac12 Mv^2(1+\\beta)$.",
+    "c": "The hoop reaches $\\sqrt{gh}$ and the disk reaches $\\sqrt{4gh/3}$. The disk is faster.",
+    "note": "On a frictionless incline a disk released from rest may slide without rotating."
+  },
+  "m18": {
+    "idea": "Conserve angular momentum about the vertical axis when external angular impulse is negligible.",
+    "ask": "The turntable rotates about a fixed vertical axis with negligible external angular impulse. Treat the clay as a point mass contributing mr² to the final rotational inertia. A turntable of inertia I rotates at ω. Clay of mass m falls vertically and sticks at radius r. Find final angular velocity.",
+    "a": "The falling clay initially has zero angular momentum about the vertical axis.",
+    "b": "The combined inertia is $I+mr^2$, so $I\\omega=(I+mr^2)\\omega_f$.",
+    "c": "Thus $\\omega_f=I\\omega/(I+mr^2)$. A larger radius gives a lower final angular speed.",
+    "note": "Sticking dissipates energy. Rotational kinetic energy is not conserved."
+  },
+  "m19": {
+    "idea": "Measure displacement from equilibrium for an ideal horizontal oscillator.",
+    "ask": "Neglect friction and measure position from equilibrium. A 1 kg block on a 4 N/m spring is released from rest at +0.20 m. Find the time and velocity at its first equilibrium crossing.",
+    "a": "Since $\\omega=\\sqrt{k/m}=2\\ \\mathrm{rad/s}$, the period is π s.",
+    "b": "The crossing occurs after T/4 = π/4 s.",
+    "c": "Motion is in the negative direction, so $v=-A\\omega=-0.40\\ \\mathrm{m/s}$.",
+    "note": "At equilibrium speed is maximal and net force vanishes. At either endpoint the reverse holds."
+  },
+  "m20": {
+    "idea": "Linearize the small-angle period relation to estimate gravitational acceleration.",
+    "ask": "Assume small oscillations of an ideal simple pendulum. Measure length from pivot to bob center. A fitted line gives squared periods 1.62 and 3.62 s² at lengths 0.40 and 0.90 m. Determine g.",
+    "a": "From $T^2=(4\\pi^2/g)\\ell$, plot T² against length.",
+    "b": "The slope is (3.62 − 1.62)/(0.90 − 0.40) = 4.00 s²/m.",
+    "c": "$g=4\\pi^2/\\mathrm{slope}\\approx9.87\\ \\mathrm{m/s^2}$.",
+    "note": "Repeat timing over several cycles at each length. Use widely separated points on the fitted line."
+  },
+  "m21": {
+    "idea": "Express each form of energy as a fraction of the total.",
+    "ask": "For an ideal spring oscillator of amplitude A, set potential energy to zero at equilibrium. A spring oscillator has three times as much kinetic as potential energy. Determine position and the fraction of maximum speed.",
+    "a": "K = 3U and E = K + U imply U/E = 1/4.",
+    "b": "Since $U/E=x^2/A^2$, $x=\\pm A/2$.",
+    "c": "From $K/E=v^2/v_{\\max}^2=3/4$, the speed fraction is √3/2.",
+    "note": "Energy alone cannot determine the direction of motion at a given interior position."
+  },
+  "m22": {
+    "idea": "Apply continuity and Bernoulli’s equation to steady ideal flow.",
+    "ask": "Assume steady, incompressible, inviscid flow through a single pipe. Water of density 1000 kg/m³ flows at 2 m/s from an 8 cm² section into a 4 cm² section of a horizontal pipe. Find outlet speed and pressure drop.",
+    "a": "Continuity gives $A_1v_1=A_2v_2$, hence 4 m/s.",
+    "b": "At equal elevations, $P_1-P_2=\\frac12\\rho(v_2^2-v_1^2)$.",
+    "c": "The drop is 0.5 × 1000 × (16 − 4) = 6000 Pa or 6.0 kPa.",
+    "note": "Square a diameter ratio to obtain the area ratio."
+  },
+  "m23": {
+    "idea": "Balance buoyancy, weight and any applied force.",
+    "ask": "The block is rigid and clear of the container walls and bottom. Neglect air buoyancy. A floating block of volume 0.002 m³ and density 600 kg/m³ is held fully submerged in water of density 1000 kg/m³. Find the downward force for g = 10 m/s².",
+    "a": "Weight is 12 N. When floating freely it displaces 0.0012 m³.",
+    "b": "Full submersion displaces the entire block volume, giving 20 N of buoyancy.",
+    "c": "From 20 − 12 − F = 0, the downward force is 8 N.",
+    "note": "Greater depth leaves the required force unchanged for a rigid block in uniform water."
+  },
+  "m24": {
+    "idea": "Combine efflux speed with horizontal projectile motion.",
+    "ask": "Assume ideal flow, atmospheric pressure at both the surface and outlet, and negligible surface speed. Water stands at height H above ground in a large open tank. At what height y should a small horizontal outlet be placed for maximum range? Neglect drag and changes in water level.",
+    "a": "Equal pressures and negligible surface speed give exit speed $\\sqrt{2g(H-y)}$.",
+    "b": "The flight time is $\\sqrt{2y/g}$ and the range is $2\\sqrt{y(H-y)}$.",
+    "c": "Since $y(H-y)=H^2/4-(y-H/2)^2$, the maximum range H occurs at y = H/2.",
+    "note": "Complementary heights y and H − y yield equal ranges by trading speed against time."
+  },
+  "s1": {
+    "name": "Reversing cart"
+  },
+  "s2": {
+    "name": "Stacked blocks"
+  },
+  "s3": {
+    "name": "Pulling-force experiment"
+  },
+  "s4": {
+    "name": "Variable force along a track"
+  },
+  "s5": {
+    "name": "Rough section between ramps"
+  },
+  "s6": {
+    "name": "Two-cart collision"
+  },
+  "s7": {
+    "name": "Light cord and horizontal beam"
+  },
+  "s8": {
+    "name": "Angular impulse on a turntable"
+  },
+  "s9": {
+    "name": "Oscillator measurements"
+  },
+  "s10": {
+    "name": "Submerged suspended object"
+  },
+  "q1": {
+    "hint": "Use signed area for linear velocity variation.",
+    "explain": "Average velocity is (−4 + 2)/2 = −1 m/s. Over 3 s the displacement is −3 m. The absolute triangular areas sum to 5 m of travel."
+  },
+  "q2": {
+    "hint": "Compare flight times before ranges.",
+    "explain": "Both initial vertical velocities vanish, so each flight lasts $\\sqrt{2h/g}$. Tripling horizontal speed triples range."
+  },
+  "q3": {
+    "hint": "Identify each reference frame.",
+    "explain": "Taking east as positive, the ground velocity is −2 + 18 = +16 m/s."
+  },
+  "q4": {
+    "hint": "Gravity retains its direction at the apex.",
+    "explain": "With a = −10 m/s² throughout, v = 15 − 20 = −5 m/s. The ball is descending."
+  },
+  "q5": {
+    "hint": "Distinguish interaction forces from accelerations.",
+    "explain": "Newton’s third law requires equal and opposite forces. With negligible other horizontal forces, the car’s acceleration magnitude is four times the truck’s."
+  },
+  "q6": {
+    "hint": "Test whether sliding begins.",
+    "explain": "The static limit is 0.5 × 50 = 25 N. The box remains at rest with 18 N of friction balancing the pull."
+  },
+  "q7": {
+    "hint": "Compare both speed and radius.",
+    "explain": "From $a_r=v^2/r$ the factor is 2²/2 = 2. Constant speed implies zero tangential acceleration only."
+  },
+  "q8": {
+    "hint": "In Y versus X, Y is vertical.",
+    "explain": "Net force versus acceleration has slope F/a = m in N/(m/s²) = kg."
+  },
+  "q9": {
+    "hint": "Include both parallel sides of the trapezoid.",
+    "explain": "The spatial average force is 6 N. Work is 6 × 4 = 24 J. The triangle alone omits 8 J."
+  },
+  "q10": {
+    "hint": "Convert elastic energy into kinetic energy.",
+    "explain": "From $\\frac12 kx^2=\\frac12 mv^2$, $v=x\\sqrt{k/m}$ for compression magnitude x. Doubling compression doubles speed and quadruples kinetic energy."
+  },
+  "q11": {
+    "hint": "Include the floor in the system.",
+    "explain": "Friction converts mechanical energy to internal energy. Total energy is conserved in the isolated system. Do not also count internal friction as external work."
+  },
+  "q12": {
+    "hint": "Distinguish motor power from net power.",
+    "explain": "The 200 N lifting force balances weight and acts along velocity. P = Fv = 600 W while net power is zero."
+  },
+  "q13": {
+    "hint": "Find the area under net force versus time.",
+    "explain": "The triangular area is 0.5 × 0.40 × 15 = 3.0 N·s, equal to the momentum change."
+  },
+  "q14": {
+    "hint": "Initial total momentum vanishes.",
+    "explain": "Final momenta are equal and opposite. From $K=p^2/(2m)$, kinetic energy varies inversely with mass here. The lighter cart has three times the kinetic energy."
+  },
+  "q15": {
+    "hint": "Compare final and initial kinetic energies after sticking.",
+    "explain": "The common velocity is 8/8 = 1 m/s. Energy decreases from 16 to 4 J, leaving one quarter and dissipating three quarters."
+  },
+  "q16": {
+    "hint": "Only equal and opposite momenta are given.",
+    "explain": "Zero total momentum and $p_{\\mathrm{sys}}=Mv_{\\mathrm{cm}}$ imply zero center-of-mass velocity. Instantaneous momentum alone cannot determine net external force."
+  },
+  "q17": {
+    "hint": "Measure the angle from the position vector.",
+    "explain": "The perpendicular component is 12 sin 30° = 6 N, giving torque magnitude 0.50 × 6 = 3.0 N·m."
+  },
+  "q18": {
+    "hint": "Both masses remain fixed.",
+    "explain": "From $I=2mr^2$, tripling radius multiplies each contribution and the total by nine."
+  },
+  "q19": {
+    "hint": "Use signed area under angular velocity versus time.",
+    "explain": "Mean angular velocity is (2 + 8)/2 = 5 rad/s. Angular displacement in 4 s is 20 rad."
+  },
+  "q20": {
+    "hint": "Consider net force and torque separately.",
+    "explain": "The forces cancel, leaving zero center-of-mass acceleration. Both torques are clockwise, producing clockwise angular acceleration."
+  },
+  "q21": {
+    "hint": "Negligible external torque conserves angular momentum.",
+    "explain": "With $\\omega=L/I$ and $K=L^2/(2I)$ at fixed L, both quantities vary inversely with inertia and triple."
+  },
+  "q22": {
+    "hint": "Superpose translation and rotation.",
+    "explain": "Without slip the rim speed relative to the center is v. Velocities add at the top and cancel at the bottom."
+  },
+  "q23": {
+    "hint": "Measure radius from the planetary center.",
+    "explain": "Gravity supplies radial force. Substitution of $v=2\\pi r/T$ gives $T^2\\propto r^3$ and a period ratio of $2^{3/2}$."
+  },
+  "q24": {
+    "hint": "The horizontal axis is angular displacement in radians.",
+    "explain": "Net work equals the triangular area 0.5 × 6 × 3 = 9 J and hence the increase in rotational kinetic energy."
+  },
+  "q25": {
+    "hint": "Test both direction and proportionality.",
+    "explain": "−kx is restoring and linear. A cubic restoring force fails the linearity requirement."
+  },
+  "q26": {
+    "hint": "The gravitational field is unchanged.",
+    "explain": "For small angles $T=2\\pi\\sqrt{\\ell/g}$. Mass cancels and quadrupling length doubles period."
+  },
+  "q27": {
+    "hint": "Start at the positive extreme and advance a quarter cycle.",
+    "explain": "At x = 0 both restoring force and acceleration vanish. Speed is maximal and velocity is negative."
+  },
+  "q28": {
+    "hint": "Find the potential energy fraction first.",
+    "explain": "Elastic energy scales as displacement squared. At half amplitude U = E/4, leaving K = 3E/4."
+  },
+  "q29": {
+    "hint": "Plot absolute pressure against vertical depth.",
+    "explain": "From $P=P_0+\\rho gh$ the slope is ρg. Density is 8000/10 = 800 kg/m³. Surface pressure determines the intercept."
+  },
+  "q30": {
+    "hint": "The same block floats freely in both fluids.",
+    "explain": "Buoyancy equals the unchanged weight. A denser fluid requires less submerged volume to displace the same mass."
+  },
+  "q31": {
+    "hint": "Convert the diameter ratio to an area ratio.",
+    "explain": "Area scales as diameter squared. One quarter of the area requires four times the speed by continuity."
+  },
+  "q32": {
+    "hint": "Use the full external volume and convert units.",
+    "explain": "240/300 = 0.80 g/cm³. Since 1 g/cm³ = 1000 kg/m³, the density is 800 kg/m³."
+  },
+  "q33": {
+    "name": "Rightmost position",
+    "hint": "Locate the velocity sign change.",
+    "explain": "The first two intervals contribute 8 m and 4 m. Velocity becomes negative after 4 s, so the maximum position is $2+8+4=14$ m.",
+    "pitfall": "12 m is displacement. Include the initial position."
+  },
+  "q34": {
+    "name": "Average speed and velocity",
+    "hint": "Separate positive and negative areas.",
+    "explain": "Traveling 12 m right and 4 m left gives distance 16 m and displacement +8 m. Divide each by 6 s.",
+    "pitfall": "Opposite endpoint velocities do not imply zero average velocity under variable acceleration."
+  },
+  "q35": {
+    "name": "Motion after reversal",
+    "hint": "Compare velocity and slope signs.",
+    "explain": "From 4 to 6 s velocity changes from 0 to −4 m/s. The slope is −2 m/s². Both are negative after reversal, so speed increases.",
+    "pitfall": "Speed is the magnitude of velocity."
+  },
+  "q36": {
+    "name": "Braking distance",
+    "hint": "Eliminate acceleration using the stopping distance.",
+    "explain": "From $0=v_0^2+2aD$ obtain $2aD=-v_0^2$. Substitution gives $v^2=v_0^2-3v_0^2/4=v_0^2/4$, so speed is halved.",
+    "pitfall": "Under constant acceleration, squared speed varies linearly with position."
+  },
+  "q37": {
+    "name": "A vertical toss aboard a train",
+    "hint": "Compare the frames at the apex.",
+    "explain": "Uniformly translating frames differ in horizontal velocity but agree on acceleration. At the apex the ball is stationary relative to the train and moving east relative to Earth.",
+    "pitfall": "Horizontal motion leaves flight time unchanged."
+  },
+  "q38": {
+    "name": "Launch from a platform",
+    "hint": "Solve the vertical equation first.",
+    "explain": "With up positive, $-15=10t-5t^2$ gives 3 s or −1 s. The positive root gives range $8(3)=24$ m.",
+    "pitfall": "At 2 s the ball has only returned to launch height."
+  },
+  "q39": {
+    "name": "Complementary angles",
+    "hint": "Compare vertical components and the range formula.",
+    "explain": "At 60° the larger vertical component increases ascent time and height. In $R=v_0^2\\sin(2\\theta)/g$ the double-angle sines are equal.",
+    "pitfall": "Longer flight accompanies smaller horizontal speed."
+  },
+  "q40": {
+    "name": "Two falling balls",
+    "hint": "Subtract the accelerations.",
+    "explain": "After the second release, equal accelerations preserve the first ball’s downward velocity advantage. Separation increases uniformly.",
+    "pitfall": "Zero relative acceleration permits nonzero constant relative velocity."
+  },
+  "q41": {
+    "name": "Forces on the upper block",
+    "hint": "Predict relative slip without friction.",
+    "explain": "B would slide right beneath A. Static friction opposes A’s tendency to slip left and accelerates A rightward.",
+    "pitfall": "F acts directly on B only."
+  },
+  "q42": {
+    "name": "Common acceleration",
+    "hint": "Analyze both blocks, then isolate A.",
+    "explain": "The system has mass 4m and external horizontal force F, so $a=F/(4m)$. For A, $f_s=ma=F/4$.",
+    "pitfall": "Static friction adjusts below its limit."
+  },
+  "q43": {
+    "name": "Threshold of slipping",
+    "hint": "Determine the normal force on A.",
+    "explain": "A has normal force mg and limiting friction $\\mu_s mg$. Maximum acceleration is $\\mu_s g$, giving $F_{\\max}=4m\\mu_s g$.",
+    "pitfall": "The floor and the interface exert different normal forces."
+  },
+  "q44": {
+    "name": "Mass from measurements",
+    "hint": "Find the slope of force versus acceleration.",
+    "explain": "The pull obeys $F=ma+f_k$. The slope is $(10-4)/(4-1)=2.0$ kg.",
+    "pitfall": "A single F/a ratio includes the contribution of friction."
+  },
+  "q45": {
+    "name": "Unmeasured friction",
+    "hint": "Interpret the force intercept.",
+    "explain": "The fit $F=2a+2$ in SI units gives mass 2 kg and friction 2 N. Removing the pull leaves −2 N, giving $a=-1.0$ m/s².",
+    "pitfall": "The object is still sliding right immediately after release."
+  },
+  "q46": {
+    "name": "Force sensor offset",
+    "hint": "Translate every point vertically.",
+    "explain": "Since $F_{\\mathrm{read}}=ma+f_k+1.0\\ \\mathrm{N}$, the slope remains the mass while the intercept rises by 1.0 N.",
+    "pitfall": "A constant offset cancels in differences."
+  },
+  "q47": {
+    "name": "Walking in a boat",
+    "hint": "Keep the center of mass fixed.",
+    "explain": "With no external horizontal force and right positive, $120x+60(x+3)=0$ gives $x=-1.0$ m.",
+    "pitfall": "The walker moves 3.0 m relative to the boat but 2.0 m relative to shore."
+  },
+  "q48": {
+    "name": "Interaction in an elevator",
+    "hint": "Identify which body receives each force.",
+    "explain": "The scale pushes up on the rider and the rider pushes down equally on the scale regardless of acceleration.",
+    "pitfall": "Weight and normal force both act on the rider."
+  },
+  "q49": {
+    "name": "A broken cord on ice",
+    "hint": "Identify the instantaneous tangent.",
+    "explain": "At release the velocity points north. Zero subsequent horizontal force preserves this velocity.",
+    "pitfall": "Removing westward acceleration does not generate eastward acceleration."
+  },
+  "q50": {
+    "name": "Surface gravity and density",
+    "hint": "Scale mass with volume.",
+    "explain": "At fixed density doubling radius multiplies mass by eight. Thus $g=GM/R^2$ increases by a factor of 8/4 = 2.",
+    "pitfall": "Using distance alone assumes equal masses."
+  },
+  "q51": {
+    "name": "Parallel springs",
+    "hint": "Use equal extensions.",
+    "explain": "Equilibrium requires $kx+3kx=W$. The stiffer spring carries $3kx=3W/4$ and the other carries $W/4$.",
+    "pitfall": "Equal extensions need not give equal forces."
+  },
+  "q52": {
+    "name": "Apparent weight at a crest",
+    "hint": "Take inward as positive.",
+    "explain": "Radial acceleration is 5 m/s², so $mg-N=mv^2/r$. The scale reads $N=500-250=250$ N.",
+    "pitfall": "The radial resultant already accounts for centripetal acceleration."
+  },
+  "q53": {
+    "name": "Angled pull and friction",
+    "hint": "Compare vertical force balance.",
+    "explain": "Initially $N=mg-T\\sin\\theta$. With a horizontal cord N increases to mg, increasing kinetic friction $\\mu_k N$.",
+    "pitfall": "Constant tension magnitude permits a changing vertical component."
+  },
+  "q54": {
+    "name": "Conical pendulum",
+    "hint": "Divide the radial equation by the vertical equation.",
+    "explain": "Vertical balance gives $T\\cos\\theta=mg$ and radial acceleration requires $T\\sin\\theta=mv^2/r$. Dividing eliminates tension.",
+    "pitfall": "The angle is measured from vertical, so the radial component uses sine."
+  },
+  "q55": {
+    "name": "Signed work",
+    "hint": "Retain the sign of each area.",
+    "explain": "The first 4 m contribute $4(6)/2=12$ J and the next 2 m contribute $-2(6)/2=-6$ J. Net work is +6 J.",
+    "pitfall": "Adding magnitudes gives 18 J and ignores negative work."
+  },
+  "q56": {
+    "name": "Location of maximum speed",
+    "hint": "Track accumulated work.",
+    "explain": "Net work accumulates until force becomes negative at 4 m. Kinetic energy and speed therefore peak there.",
+    "pitfall": "Acceleration peaks at 2 m, but speed continues increasing."
+  },
+  "q57": {
+    "name": "Final speed for a different mass",
+    "hint": "Add net work to initial kinetic energy.",
+    "explain": "Net work is 6 J. The second cart goes from 18 to 24 J, giving $v_f=\\sqrt{2(24)/4}=\\sqrt{12}$ m/s.",
+    "pitfall": "Equal work implies equal kinetic energy changes, not equal final speeds."
+  },
+  "q58": {
+    "name": "Energy lost on the first crossing",
+    "hint": "Compare the two turning heights.",
+    "explain": "Both endpoint speeds vanish. The energy loss $mgh/2$ equals frictional dissipation $\\mu_k mgL$, giving $\\mu_k=h/(2L)$.",
+    "pitfall": "Friction acts over length L only."
+  },
+  "q59": {
+    "name": "Stopping point on return",
+    "hint": "Compare remaining energy with dissipation per crossing.",
+    "explain": "The cart returns with $mgh/2$ of kinetic energy. A full crossing removes $mgh/2$, so it stops at the left boundary.",
+    "pitfall": "Each traversal removes a fixed amount of energy."
+  },
+  "q60": {
+    "name": "A higher release point",
+    "hint": "Keep the rough section unchanged.",
+    "explain": "Subtract the loss $mgh/2$ from $2mgh$ to obtain $3mgh/2$. With zero speed at the turning point the height is $3h/2$.",
+    "pitfall": "Doubling release height leaves frictional work unchanged."
+  },
+  "q61": {
+    "name": "Stopping at equal kinetic energy",
+    "hint": "Compare work and impulse separately.",
+    "explain": "Equal energies and $Fd=K_i$ give equal stopping distances. The heavier body has twice the momentum by $p=\\sqrt{2mK_i}$ and thus takes twice as long to stop.",
+    "pitfall": "Equal kinetic energy does not ensure equal momentum."
+  },
+  "q62": {
+    "name": "Accessible positions",
+    "hint": "Require nonnegative kinetic energy.",
+    "explain": "U falls linearly from 10 to 2 J over 2 m, crossing 6 J at 1 m and again by symmetry at 3 m. Between these points $K=6-U$ is nonnegative.",
+    "pitfall": "Regions above 6 J are inaccessible."
+  },
+  "q63": {
+    "name": "Constant-speed ascent",
+    "hint": "Separate net work from individual contributions.",
+    "explain": "Constant kinetic energy requires zero net work. The pull compensates for negative work by gravity and friction. The normal force does no work.",
+    "pitfall": "Individual forces can do work at constant speed."
+  },
+  "q64": {
+    "name": "Constant-power drive",
+    "hint": "Relate supplied energy to time.",
+    "explain": "Starting from rest, $Pt=mv^2/2$ implies speed scales with the square root of time. Nine times the duration gives triple speed.",
+    "pitfall": "Linear speed growth would indicate constant acceleration."
+  },
+  "q65": {
+    "name": "Power from kinetic energy",
+    "hint": "Compare slopes over each interval.",
+    "explain": "Average net powers are 6, 4, 0 and −4 W. The first slope is greatest.",
+    "pitfall": "The second interval adds more energy over more time. Peak energy need not coincide with peak power."
+  },
+  "q66": {
+    "name": "Spring launch height",
+    "hint": "Equate elastic and gravitational energy changes.",
+    "explain": "The spring stores $200(0.20)^2/2=4.0$ J. At maximum height all of it becomes gravitational potential energy, giving $h=4.0/(0.50\\times10)=0.80$ m.",
+    "pitfall": "Spring force varies with deformation."
+  },
+  "q67": {
+    "name": "Choosing a system boundary",
+    "hint": "Decide whether Earth is included.",
+    "explain": "With Earth outside, gravity does positive external work on the falling body. Including Earth allows the same transfer to be described by decreasing gravitational potential energy.",
+    "pitfall": "Avoid counting the same interaction twice."
+  },
+  "q68": {
+    "name": "Work by an inclined force",
+    "hint": "Project force along displacement.",
+    "explain": "Horizontal components agree because $2F\\cos60^\\circ=F$. Triple displacement gives triple work.",
+    "pitfall": "There is no displacement along the vertical component."
+  },
+  "q69": {
+    "name": "Unknown final velocity",
+    "hint": "Conserve signed momentum.",
+    "explain": "Initially the total is $2(3)+4(-1)=2$ kg·m/s. A ends with −2 kg·m/s, so B must have +4 kg·m/s and velocity +1.0 m/s.",
+    "pitfall": "B initially moves left."
+  },
+  "q70": {
+    "name": "Average interaction force",
+    "hint": "Use opposite impulses.",
+    "explain": "A receives $2(-1-3)=-8$ N·s. B receives +8 N·s over 0.20 s, giving +40 N rightward.",
+    "pitfall": "Force follows the momentum change even when initial motion is leftward."
+  },
+  "q71": {
+    "name": "Classifying a collision",
+    "hint": "Compare kinetic energies.",
+    "explain": "Momentum conservation gives B a final velocity of +1 m/s. Kinetic energy falls from 11 to 3 J, a loss of 8 J.",
+    "pitfall": "Equal speeds in opposite directions do not constitute sticking."
+  },
+  "q72": {
+    "name": "Center of mass during separation",
+    "hint": "Identify external forces.",
+    "explain": "Spring forces are internal. Zero net horizontal force maintains center-of-mass velocity. Westward momentum of one piece requires sufficient eastward momentum of the other.",
+    "pitfall": "One component can reverse independently of center-of-mass motion."
+  },
+  "q73": {
+    "name": "A negative force pulse",
+    "hint": "Add signed impulses to initial momentum.",
+    "explain": "The triangles give $2(4)/2=4$ and $-4(4)/2=-8$ N·s. Adding −4 N·s to +2 kg·m/s gives −2 kg·m/s.",
+    "pitfall": "Area measures momentum change."
+  },
+  "q74": {
+    "name": "Recoil velocity",
+    "hint": "Subtract the package mass.",
+    "explain": "Taking east as positive leaves mass 4m. From $0=mu+4mv$ obtain $v=-u/4$ westward.",
+    "pitfall": "The original 5m includes the package."
+  },
+  "q75": {
+    "name": "Spring compression after sticking",
+    "hint": "Separate impact from compression.",
+    "explain": "Common velocity $v/2$ gives kinetic energy $mv^2/4$. Solving $kx^2/2=mv^2/4$ yields $x=v\\sqrt{m/(2k)}$.",
+    "pitfall": "Sticking dissipates part of the initial energy."
+  },
+  "q76": {
+    "name": "Padding and peak force",
+    "hint": "Compare areas and durations.",
+    "explain": "Equal momentum changes give equal areas. Twice the duration halves the average force for X. Peak force depends on pulse shape.",
+    "pitfall": "A long pulse may contain a sharp peak."
+  },
+  "q77": {
+    "name": "Cable tension in equilibrium",
+    "hint": "Take torques about the hinge.",
+    "explain": "Torque balance gives $TL=Mg(L/2)+2Mg(L/4)$, hence $T=Mg$.",
+    "pitfall": "The beam’s weight acts at L/2 and the load at L/4."
+  },
+  "q78": {
+    "name": "Vertical hinge reaction",
+    "hint": "Use torque balance before force balance.",
+    "explain": "The cable supplies Mg upward. Total weight is 3Mg, so $H_y+Mg=3Mg$ and the hinge supplies 2Mg upward.",
+    "pitfall": "Zero moment about the hinge allows a nonzero hinge force."
+  },
+  "q79": {
+    "name": "Moving the load",
+    "hint": "Retain the beam’s torque.",
+    "explain": "Gravitational torque magnitude changes from MgL to $MgL/2+2Mg(3L/4)=2MgL$. The cable arm is fixed, so tension doubles.",
+    "pitfall": "Only the load’s lever arm triples."
+  },
+  "q80": {
+    "name": "Acceleration on a rotating disk",
+    "hint": "Compare each component at fixed angular motion.",
+    "explain": "Tangential magnitude $r\\lvert\\alpha\\rvert$ and radial magnitude $r\\omega^2$ both scale with radius, giving ratios of three.",
+    "pitfall": "Both points share the same angular speed."
+  },
+  "q81": {
+    "name": "Off-center rotation",
+    "hint": "Find the separation between axes.",
+    "explain": "The separation is $R/2$. The parallel-axis theorem gives $I=I_\\mathrm{cm}+M(R/2)^2=3MR^2/4$.",
+    "pitfall": "The positive correction depends on the squared axis separation."
+  },
+  "q82": {
+    "name": "Equal rim forces",
+    "hint": "Compare rotational inertias.",
+    "explain": "Both torques are FR. From $\\alpha=\\tau/I$ the disk’s smaller inertia gives twice the hoop’s angular acceleration.",
+    "pitfall": "Equal torque fixes the rate of change of angular momentum."
+  },
+  "q83": {
+    "name": "Angular travel with reversal",
+    "hint": "Sum absolute areas.",
+    "explain": "From 0 to 2 s the wheel turns through 4 rad and from 2 to 6 s through 8 rad, totaling 12 rad.",
+    "pitfall": "Signed angular displacement is +4 rad."
+  },
+  "q84": {
+    "name": "Changing force and application point",
+    "hint": "Use the perpendicular force component.",
+    "explain": "New torque magnitude $(3r)(2F)\\sin30^\\circ=3rF$ is triple rF, so angular acceleration triples.",
+    "pitfall": "The component along the rod produces zero torque."
+  },
+  "q85": {
+    "name": "Angular momentum reversal",
+    "hint": "Add angular impulse to initial angular momentum.",
+    "explain": "Initially $L_i=I\\omega_i=-6$ kg·m²/s. The triangular area is $4(4)/2=8$ N·m·s. Final angular momentum is +2 kg·m²/s, indicating reversal.",
+    "pitfall": "The +8 represents a change."
+  },
+  "q86": {
+    "name": "Positive torque and kinetic energy",
+    "hint": "Calculate both endpoint angular speeds.",
+    "explain": "Impulse +8 changes angular momentum from −6 to +2 kg·m²/s. Final angular velocity is +1 rad/s. Energy falls from $2(3^2)/2=9$ J to $2(1^2)/2=1$ J, a change of −8 J.",
+    "pitfall": "Positive torque initially does negative work during negative rotation. Torque–time area gives angular impulse."
+  },
+  "q87": {
+    "name": "Coupled coaxial disks",
+    "hint": "Conserve axial angular momentum.",
+    "explain": "From $I\\omega=4I\\omega_f$ obtain $\\omega_f=\\omega/4$. The energy ratio is $4(1/4)^2=1/4$.",
+    "pitfall": "Use the combined final inertia. Friction converts energy to internal energy."
+  },
+  "q88": {
+    "name": "Pulling a cylinder",
+    "hint": "Identify the clockwise torque.",
+    "explain": "Rolling acceleration to the right requires clockwise angular acceleration. Only leftward static friction at the bottom provides torque about the center.",
+    "pitfall": "No slip permits static friction. Without friction the pull produces translation alone."
+  },
+  "q89": {
+    "name": "Direction at equilibrium",
+    "hint": "Compare neighboring displacements.",
+    "explain": "Positive displacement at 0.20 s and negative displacement at 0.60 s indicate negative velocity at 0.40 s. At $x=0$, $a=-\\omega^2x$ gives zero acceleration.",
+    "pitfall": "Speed is maximal at equilibrium."
+  },
+  "q90": {
+    "name": "Spring constant from period",
+    "hint": "Find a complete cycle.",
+    "explain": "The period is 0.80 s. Substituting into $k=4\\pi^2m/T^2$ gives $k\\approx24.7$ N/m.",
+    "pitfall": "The crossing at 0.40 s is in the opposite direction."
+  },
+  "q91": {
+    "name": "Vertical spring equilibrium",
+    "hint": "Measure displacement from static equilibrium.",
+    "explain": "Equilibrium extension $x_0$ satisfies $kx_0=mg$. At release $mg-k(x_0+y)=-ky$ points upward.",
+    "pitfall": "Displacement y excludes the equilibrium extension."
+  },
+  "q92": {
+    "name": "Displacement from speed",
+    "hint": "Use the kinetic energy fraction.",
+    "explain": "Half maximum speed implies one quarter kinetic and three quarters potential energy. From $x^2/A^2=3/4$ the displacement magnitude is $\\sqrt{3}A/2$.",
+    "pitfall": "Take the square root of the energy fraction."
+  },
+  "q93": {
+    "name": "Immersion depth and area",
+    "hint": "Relate tension loss to displaced volume.",
+    "explain": "Tension drops from 6 to 2 N over 0.08 m. From $4=\\rho g A(0.08)$ obtain $A=0.0050$ m².",
+    "pitfall": "Convert 0.5 N/cm to 50 N/m."
+  },
+  "q94": {
+    "name": "Density from two readings",
+    "hint": "Use the difference in readings.",
+    "explain": "Weight is 6 N and buoyancy is 4 N at full immersion. Dividing both by g and volume gives $\\rho_c/\\rho_w=6/4$, hence 1500 kg/m³.",
+    "pitfall": "The submerged reading of 2 N is tension."
+  },
+  "q95": {
+    "name": "Greater depth after immersion",
+    "hint": "Compare pressure increases at both ends.",
+    "explain": "Both pressures rise equally. Displaced volume, buoyancy and tension remain constant.",
+    "pitfall": "Absolute pressure increases but the pressure difference remains fixed."
+  },
+  "q96": {
+    "name": "Layered liquids",
+    "hint": "Add the pressure increments.",
+    "explain": "Oil contributes $800(10)(0.20)=1600$ Pa and water contributes $1000(10)(0.30)=3000$ Pa. Gauge pressure is 4600 Pa or 4.6 kPa.",
+    "pitfall": "Gauge pressure excludes atmospheric pressure."
+  },
+  "q97": {
+    "name": "Pressure in a rising pipe",
+    "hint": "Compare flow speeds by continuity.",
+    "explain": "Equal speeds cancel the kinetic terms in Bernoulli’s equation, leaving $P_B-P_A=-\\rho g(y_B-y_A)=-30000$ Pa.",
+    "pitfall": "Subtracting lower-level pressure from upper-level pressure gives a negative result."
+  },
+  "q98": {
+    "name": "Flow through branches",
+    "hint": "Sum both outlet flow rates.",
+    "explain": "For branch speed u, continuity gives $Av=2(A/3)u$ and hence $u=3v/2$.",
+    "pitfall": "Each branch receives half the flow."
+  },
+  "q99": {
+    "name": "Forces on container bases",
+    "hint": "Compare pressure and base area.",
+    "explain": "Equal surface pressures and depths give $P_0+\\rho gh$ at both bases. Equal areas give equal forces $PA$.",
+    "pitfall": "Sloping walls can support some of the extra fluid weight."
+  },
+  "q100": {
+    "name": "Maximum floating load",
+    "hint": "Find the mass displaced at the limit.",
+    "explain": "Maximum displaced volume is $2.0(0.30)=0.60$ m³, supporting 600 kg in total. Subtracting 360 kg leaves 240 kg.",
+    "pitfall": "The total includes the platform itself."
+  },
+  "f1": {
+    "name": "Reconstructing motion from velocity",
+    "sa": "Connect (0, 0), (2, 4) and (6, −4) with straight segments. Velocity crosses zero at 4 s, indicating reversal.",
+    "sb": "Position is concave up for 2 s and concave down thereafter. It reaches 4 m at 2 s, peaks at 8 m with zero slope at 4 s and ends at 4 m.",
+    "sc": "Reject the claim. Signed areas of +8 m and −4 m give net displacement +4 m.",
+    "rubric": "Align both time axes/Label units and vertices/Distinguish zero velocity from zero position/Justify the conclusion with signed areas"
+  },
+  "f2": {
+    "name": "A cart and a hanging mass",
+    "sa": "Draw separate diagrams. The cart has Mg downward, N upward and T toward the pulley. The hanging mass has mg downward and T upward.",
+    "sb": "Add T = Ma and mg − T = ma to obtain $a=mg/(M+m)$, then $T=Mmg/(M+m)$.",
+    "sc": "At fixed m as M increases, acceleration approaches zero and tension approaches mg. The same driving force accelerates a greater mass.",
+    "rubric": "Draw separate diagrams/Explain the common acceleration magnitude/Derive symbolically/Interpret the limiting case"
+  },
+  "f3": {
+    "name": "Two differently shaped tracks",
+    "sa": "Both lose equal gravitational energy per unit mass. Normal forces are perpendicular to motion and do no work. Predict equal final speeds.",
+    "sb": "For the block and Earth, $mgh=\\frac12 mv^2$ implies $v=\\sqrt{2gh}$, independent of steepness, length and mass.",
+    "sc": "B retains three quarters of the frictionless kinetic energy, so $v_B/v_A=\\sqrt{3}/2$.",
+    "rubric": "Make a prediction/Explain zero normal work/Connect the derivation to the prediction/Distinguish energy and speed ratios"
+  },
+  "f4": {
+    "name": "A spring bumper and momentum",
+    "sa": "The force graph forms a triangle below the time axis with signed area $-\\frac12(0.10)(30)=-1.5\\ \\mathrm{N\\,s}$.",
+    "sb": "Momentum decreases from 2.0 through 1.25 to 0.50 kg·m/s. The slope vanishes at both ends and is most negative at the midpoint.",
+    "sc": "Reject the claim. Positive momentum throughout precludes reversal. Peak force magnitude indicates the fastest momentum change.",
+    "rubric": "Show negative area/Update momentum using impulse/Show changing slope/Infer direction from momentum sign"
+  },
+  "f5": {
+    "name": "Measuring pulley inertia",
+    "sa": "Time a fixed drop h from rest. Repeat for each mass, calculating $a=2h/t^2$ before averaging. A longer drop reduces relative timing uncertainty. Keep winding radius fixed.",
+    "sb": "Tension is m(g − a), so $m(g-a)R=I(a/R)+\\tau_f$. Plot m(g − a)R against a/R and fit a line with an intercept.",
+    "sc": "The slope gives I = 0.032 kg·m². The intercept gives resisting torque magnitude 0.015 N·m. Horizontal units are radians per second squared and vertical units are N·m.",
+    "rubric": "Identify measurements and controls/Reduce uncertainty/Label axes with units/Interpret slope and intercept"
+  },
+  "f6": {
+    "name": "Rolling disk versus sliding block",
+    "sa": "The block converts potential energy entirely into translation. The disk also gains rotational energy, reducing its center-of-mass speed.",
+    "sb": "For the block $mgh=\\frac12 mv_b^2$ gives $v_b=\\sqrt{2gh}$. For the disk the rolling constraint yields $Mgh=\\frac34 Mv_d^2$ and $v_d=\\sqrt{4gh/3}$.",
+    "sc": "The point of contact is instantaneously stationary on the fixed incline. Static friction provides torque without dissipating energy in ideal rolling.",
+    "rubric": "Account for energy partition/Use inertia about the center of mass/State the rolling constraint/Explain frictional work using contact velocity"
+  },
+  "f7": {
+    "name": "Determining a spring constant",
+    "sa": "Release several masses from rest at the same small amplitude. Time ten cycles between identical positions and directions. Repeat and average the periods.",
+    "sb": "From $T^2=(4\\pi^2/k)m$ plot T² in s² against m in kg. Slope b has units of seconds squared per kilogram and $k=4\\pi^2/b$.",
+    "sc": "The slope is (0.80 − 0.20)/(0.40 − 0.10) = 2.0 s²/kg, giving k ≈ 19.7 N/m. Omitting hanger mass increases the intercept without changing slope.",
+    "rubric": "Vary the mass/Define cycles and repeat measurements/Linearize and specify slope units/Explain systematic error"
+  },
+  "f8": {
+    "name": "Horizontal range of an efflux jet",
+    "sa": "Both locations are at atmospheric pressure and surface speed is negligible. Thus $\\rho gh=\\frac12\\rho v^2$ gives $v=\\sqrt{2gh}$.",
+    "sb": "Zero initial vertical velocity gives $t=\\sqrt{2y/g}$, hence $x=vt=2\\sqrt{hy}$.",
+    "sc": "Squaring gives $x^2=4yh$. Plot x² against h. The ideal intercept is zero and slope is 4y in meters.",
+    "rubric": "Specify pressures and surface speed/Separate flow and projectile motion/Distinguish h from y/Identify slope and units"
+  },
+  "f9": {
+    "name": "Launch speed from projectile range",
+    "sa": "Translate the track vertically. Release the same ball from the same mark at rest with the exit horizontal. Mark the point below the exit with a plumb line. Measure the vertical drop of the ball’s center and the horizontal range from the mark. Average at least three trials per height.",
+    "sb": "Combine $h=gt^2/2$ and $R=v_0t$ to eliminate time, giving $R^2=(2v_0^2/g)h$. Plot R² in m² versus h in m. The fitted slope b is in meters and $v_0=\\sqrt{bg/2}$.",
+    "sc": "Squared ranges are approximately 0.36, 0.72, 1.06, 1.46 and 1.80 m². Widely separated points on the fit give slope 1.8 m and $v_0\\approx3.0$ m/s. An overestimate δ gives $R^2=b(h_{\\mathrm{meas}}-\\delta)$. Slope is unchanged and intercept decreases by bδ.",
+    "rubric": "Control launch speed/Define the range origin and repeat/Eliminate time/Label axes and interpret slope/Report fitted speed with units/Distinguish slope and intercept changes"
+  },
+  "f10": {
+    "name": "Elevator motion from scale readings",
+    "sa": "Draw only the upward normal force of the scale, N = 400 N, and the longer downward gravitational force of Earth, mg = 500 N.",
+    "sb": "From $a=(N-mg)/m$ the accelerations are +2, 0 and −2 m/s². Connect (0, 0), (2, 4), (5, 4) and (7, 0) with straight segments using seconds and meters per second.",
+    "sc": "Areas of 4, 12 and 4 m give +20 m. Velocity remains positive until stopping at 7 s. The low reading indicates downward acceleration during ascent.",
+    "rubric": "Identify forces and sources/Scale arrows correctly/Subtract weight from scale force/Draw continuous velocity with three slopes/Use area for displacement/Infer direction from velocity"
+  },
+  "f11": {
+    "name": "Spring launch onto a rough incline",
+    "sa": "For the spring and block on the horizontal section, gravity and the normal force do no work. Elastic energy becomes kinetic energy. From $kx^2/2=mv_b^2/2$ obtain $v_b=x\\sqrt{k/m}$.",
+    "sb": "The rise is $s\\sin\\theta$. Since $N=mg\\cos\\theta$, friction has magnitude $\\mu_k mg\\cos\\theta$. Energy balance gives $kx^2/2=mgs(\\sin\\theta+\\mu_k\\cos\\theta)$, so $s=\\frac{kx^2}{2mg(\\sin\\theta+\\mu_k\\cos\\theta)}$.",
+    "sc": "At the threshold the final speed vanishes and $s=H/\\sin\\theta$. Solving gives $x_{\\min}=\\sqrt{2mgH(1+\\mu_k\\cot\\theta)/k}$. Without friction this reduces to $\\sqrt{2mgH/k}$ because the potential change depends only on height.",
+    "rubric": "Define the system and energy conversion/Resolve weight and determine normal force/Distinguish rise from path length/Include dissipation and solve for distance/Apply zero final speed/Interpret the frictionless limit"
+  },
+  "f12": {
+    "name": "Rebound versus sticking",
+    "sa": "Neglect external horizontal impulse in both trials. In R the light cart rebounds left, so the heavy cart carries more rightward momentum than the initial total. In S both share the momentum. Predict a faster heavy cart in R.",
+    "sb": "Take right as positive. In S, $mv=4mu_S$ gives $u_S=v/4$. In R, $mv=-mv/2+3mu_R$ gives $u_R=v/2$. Twice the speed in R confirms the prediction.",
+    "sc": "S retains $4m(v/4)^2/2$ or one quarter of initial kinetic energy. In R both speeds are v/2, giving $4m(v/2)^2/2=mv^2/2$. The retained fraction is one, so R is elastic.",
+    "rubric": "Predict using momentum directions/Justify momentum conservation in both trials/Assign negative rebound velocity/Use common velocity for sticking/Compute both energy fractions/Classify using kinetic energy"
+  },
+  "f13": {
+    "name": "Moving a collar along a rod",
+    "sa": "Moving the collar outward increases both gravitational torque and inertia. Its torque scales linearly with distance but its inertia scales quadratically. Torque alone is insufficient.",
+    "sb": "The torques add to $Mg(L/2+r)$ and total inertia is $ML^2/3+Mr^2$. Applying $\\tau=I\\alpha$ yields $\\alpha=\\frac{g(L/2+r)}{L^2/3+r^2}$.",
+    "sc": "For A, $\\alpha_A=12g/(7L)$. For B, $\\alpha_B=9g/(8L)$. B has smaller initial angular acceleration because inertia grows by 16/7 while torque grows by only 3/2.",
+    "rubric": "Identify both changes/Use half the rod length for its lever arm/Use the same pivot for both inertias/Derive the dependence on radius/Evaluate and compare both trials/Explain the relative factors"
+  },
+  "f14": {
+    "name": "A turntable capturing a moving block",
+    "sa": "The axle can supply horizontal impulse, so linear momentum need not be conserved. The axle force passes through the axis. Weight and vertical support exert no vertical-axis torque either. Axial angular momentum is conserved.",
+    "sb": "Initial angular momentum is mvr and final inertia is $I+mr^2$, giving $\\omega_f=mvr/(I+mr^2)$. Divide final energy $(I+mr^2)\\omega_f^2/2$ by $mv^2/2$ to obtain $K_f/K_i=mr^2/(I+mr^2)$.",
+    "sc": "Angular momentum magnitude $mvr\\sin30^\\circ$ is half the original value. With unchanged final inertia, angular speed halves and final kinetic energy falls to one quarter.",
+    "rubric": "Specify the vertical axis/Distinguish external impulse from angular impulse/Calculate incident angular momentum/Include the block in final inertia/Obtain a dimensionless energy ratio/Explain the sine and square factors"
+  },
+  "f15": {
+    "name": "Reconstructing oscillations from force",
+    "sa": "The slope is $(-1.6-1.6)/0.40=-8.0$ N/m. The negative sign indicates a restoring force with k = 8.0 N/m. Angular frequency is $\\sqrt{k/m}=4.0$ rad/s, giving $T=\\pi/2$ s.",
+    "sb": "Release from the positive extreme gives zero initial velocity and negative acceleration. Maximum speed is $\\omega A=0.80$ m/s and $v=-0.80\\sin(4t)$ in SI units. The marked velocities are 0, −0.80, 0, +0.80 and 0 m/s.",
+    "sc": "The relation $K=k(A^2-x^2)/2$ gives a downward-opening parabola with horizontal intercepts ±0.20 m and vertical intercept 0.16 J. Opposite velocities at each interior position have equal squares and equal kinetic energy.",
+    "rubric": "Extract positive stiffness from slope/Report period with units/Show negative velocity in the first quarter/Draw a continuous sinusoid with extrema/Draw a downward-opening energy parabola/Label three intercepts and explain direction"
+  },
+  "f16": {
+    "name": "Fluid density from draft",
+    "sa": "Center the masses symmetrically and wait for equilibrium. Read vertical distance from the base to the waterline at eye level on opposite sides and average. Increase mass in steps without touching walls or bottom or allowing liquid inside. Repeat and record means.",
+    "sb": "For empty mass M and area A, flotation requires $\\rho gAd=(M+m)g$. Rearranging gives $d=m/(\\rho A)+M/(\\rho A)$. Plot d in meters against m in kilograms. For slope b and intercept c, $\\rho=1/(Ab)$ and $M=c/b$.",
+    "sc": "Fitting all data gives slope 0.125 m/kg and intercept 0.025 m. Density is approximately 800 kg/m³ and empty mass 0.20 kg. A uniform +0.002 m offset leaves slope and density unchanged but raises the intercept and overestimates mass by $0.002/0.125=0.016$ kg.",
+    "rubric": "Define the depth endpoints/Control tilt and oscillations/Balance forces on the loaded vessel/Extract quantities from slope and intercept/Use consistent units for length, density and mass/Assess both biases"
+  }
+}

@@ -138,3 +138,15 @@ with zipfile.ZipFile(P/'AP_Physics_1_2027.zip','w',compression=zipfile.ZIP_DEFLA
 print('Student download ready.')
 
 
+# Preserve original exercises, routes and student history alongside the new edition.
+import shutil, sys
+classic=P/'classic'
+classic.mkdir(exist_ok=True)
+for name in ('art','fonts'):
+ shutil.copytree(P/name,classic/name,dirs_exist_ok=True)
+for name in [*files,'index.html','release.json','AP_Physics_1_2027.zip','AP_Physics_1_Bilingual_Reference.pdf']:
+ shutil.copyfile(P/name,classic/name)
+old=classic/'index.html'
+old.write_text(old.read_text().replace('<main class="shell"', '<div class="shell" style="padding-top:12px"><a href="../" class="btn quiet">← AP Physics 1 · V3.0</a></div><main class="shell"'))
+subprocess.run([sys.executable,'build.py'],cwd='edition',check=True)
+

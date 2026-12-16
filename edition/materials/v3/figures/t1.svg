@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<rect x="0" y="0" width="520" height="300" fill="#fff" stroke-width="2" rx="0"/>
+<path d="M202 59 L202 245" stroke="#93a8c4" stroke-width="1.8" stroke-dasharray="5 6"/>
+<path d="M418 59 L418 167" stroke="#93a8c4" stroke-width="1.8" stroke-dasharray="5 6"/>
+<path d="M58 119 L58 245" stroke="#93a8c4" stroke-width="1.8" stroke-dasharray="5 6"/>
+<path d="M418 58 L418 118" stroke="#245be0" stroke-width="2"/>
+<path d="M202 58 L407.5 58" stroke="#245be0" stroke-width="4.2"/>
+<path d="M418 58 L403 64.6 L405.7 58 L403 51.4 Z" stroke="#245be0" stroke-width="0.8" fill="#245be0"/>
+<circle cx="202" cy="58" r="5" fill="#245be0" stroke-width="2"/>
+<text x="310" y="40" text-anchor="middle" font-size="23" font-weight="600" fill="#245be0">6 m</text>
+<path d="M418 118 L68.5 118" stroke="#bd4c17" stroke-width="4.2"/>
+<path d="M58 118 L73 111.4 L70.3 118 L73 124.6 Z" stroke="#bd4c17" stroke-width="0.8" fill="#bd4c17"/>
+<circle cx="418" cy="118" r="5" fill="#bd4c17" stroke-width="2"/>
+<text x="238" y="102" text-anchor="middle" font-size="23" font-weight="600" fill="#bd4c17" stroke="#fff" stroke-width="5" paint-order="stroke fill">10 m</text>
+<path d="M27 168 L480.6 168" stroke="#142a48" stroke-width="2.7"/>
+<path d="M489 168 L477 173.28 L479.16 168 L477 162.72 Z" stroke="#142a48" stroke-width="0.8" fill="#142a48"/>
+<path d="M58 162 L58 174" stroke="#142a48" stroke-width="2"/>
+<text x="58" y="196" text-anchor="middle" font-size="20" font-weight="500" fill="#142a48" stroke="#fff" stroke-width="5" paint-order="stroke fill">−2</text>
+<path d="M94 165 L94 171" stroke="#142a48" stroke-width="2"/>
+<path d="M130 162 L130 174" stroke="#142a48" stroke-width="2"/>
+<text x="130" y="196" text-anchor="middle" font-size="20" font-weight="500" fill="#142a48" stroke="#fff" stroke-width="5" paint-order="stroke fill">0</text>
+<path d="M166 165 L166 171" stroke="#142a48" stroke-width="2"/>
+<path d="M202 162 L202 174" stroke="#142a48" stroke-width="2"/>
+<text x="202" y="196" text-anchor="middle" font-size="20" font-weight="500" fill="#142a48" stroke="#fff" stroke-width="5" paint-order="stroke fill">2</text>
+<path d="M238 165 L238 171" stroke="#142a48" stroke-width="2"/>
+<path d="M274 162 L274 174" stroke="#142a48" stroke-width="2"/>
+<text x="274" y="196" text-anchor="middle" font-size="20" font-weight="500" fill="#142a48" stroke="#fff" stroke-width="5" paint-order="stroke fill">4</text>
+<path d="M310 165 L310 171" stroke="#142a48" stroke-width="2"/>
+<path d="M346 162 L346 174" stroke="#142a48" stroke-width="2"/>
+<text x="346" y="196" text-anchor="middle" font-size="20" font-weight="500" fill="#142a48" stroke="#fff" stroke-width="5" paint-order="stroke fill">6</text>
+<path d="M382 165 L382 171" stroke="#142a48" stroke-width="2"/>
+<path d="M418 162 L418 174" stroke="#142a48" stroke-width="2"/>
+<text x="418" y="196" text-anchor="middle" font-size="20" font-weight="500" fill="#142a48" stroke="#fff" stroke-width="5" paint-order="stroke fill">8</text>
+<path d="M454 165 L454 171" stroke="#142a48" stroke-width="2"/>
+<text x="478" y="147" text-anchor="middle" font-size="20" font-weight="500" fill="#142a48">x (m)</text>
+<circle cx="202" cy="168" r="5" fill="#245be0" stroke="#fff" stroke-width="1"/>
+<text x="202" y="152" text-anchor="middle" font-size="23" font-weight="600" fill="#245be0" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke fill">A</text>
+<circle cx="418" cy="168" r="5" fill="#245be0" stroke="#fff" stroke-width="1"/>
+<text x="418" y="152" text-anchor="middle" font-size="23" font-weight="600" fill="#245be0" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke fill">B</text>
+<circle cx="58" cy="168" r="5" fill="#bd4c17" stroke="#fff" stroke-width="1"/>
+<text x="58" y="152" text-anchor="middle" font-size="23" font-weight="600" fill="#bd4c17" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke fill">C</text>
+<path d="M202 244 L68.5 244" stroke="#087b70" stroke-width="4.4"/>
+<path d="M58 244 L73 237.4 L70.3 244 L73 250.6 Z" stroke="#087b70" stroke-width="0.8" fill="#087b70"/>
+<circle cx="202" cy="244" r="5" fill="#087b70" stroke-width="2"/>
+<text x="130" y="276" text-anchor="middle" font-size="25" font-weight="600" fill="#087b70" font-style="italic">Δx</text>
+</svg>

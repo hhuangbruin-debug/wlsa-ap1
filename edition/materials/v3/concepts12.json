@@ -1,0 +1,1670 @@
+{
+  "1.1": {
+    "zh": {
+      "hook": "走了很远，为什么位移还会是负的？",
+      "idea": "路程把走过的每一段都算进去。位移只看终点相对起点在哪里，还要说明方向。像路程、时间这样只需大小的量叫标量，像位移、速度这样还需要方向的量叫矢量。",
+      "when": "在直线上先选正方向，再用正负号表示方向。求位移用终点坐标减起点坐标，求路程则在每次折返处分段，累加各段长度。",
+      "example": "取向右为正。小车从坐标为 $2\\,\\mathrm{m}$ 的 A 点出发，向右到达坐标为 $8\\,\\mathrm{m}$ 的 B 点，再向左到达坐标为 $-2\\,\\mathrm{m}$ 的 C 点。求全程的路程和位移。",
+      "alt": "水平坐标轴向右为正。A 在 2 米，B 在 8 米，C 在负 2 米。第一段箭头从 A 向右到 B，第二段从 B 向左到 C。下方箭头直接从 A 指向 C。",
+      "steps": [
+        {
+          "title": "给每段标方向",
+          "why": "每段都用这一段的终点减起点。折返后，第二段的起点是 B。",
+          "math": [
+            "\\Delta x_1=8-2=+6\\,\\mathrm{m}",
+            "\\Delta x_2=-2-8=-10\\,\\mathrm{m}"
+          ],
+          "result": "第二段向左，所以位移为负。"
+        },
+        {
+          "title": "把走过的长度相加",
+          "why": "向左走的 10 米也算路程。取每段位移的绝对值，再相加。",
+          "math": [
+            "d=|+6|+|-10|",
+            "d=6+10=16\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "直接比较首尾",
+          "why": "从 A 直接指向 C 就得到总位移。也可以把两段带符号的位移相加核对。",
+          "math": [
+            "\\Delta x=x_C-x_A",
+            "\\Delta x=-2-2=-4\\,\\mathrm{m}",
+            "(+6)+(-10)=-4\\,\\mathrm{m}"
+          ],
+          "result": "终点在起点左边 4 米。折返的一段路来回走了两次，所以路程 16 米大于位移的大小 4 米。"
+        }
+      ],
+      "trap": "终点坐标为负，只说明它在原点左边。判断位移的正负要看终点在起点的哪一边。",
+      "check": {
+        "ask": "取向右为正。一个人从 $5\\,\\mathrm{m}$ 走到 $-1\\,\\mathrm{m}$，再走到 $2\\,\\mathrm{m}$。路程和位移依次是多少？",
+        "options": [
+          "$9\\,\\mathrm{m}$，$+3\\,\\mathrm{m}$",
+          "$9\\,\\mathrm{m}$，$-3\\,\\mathrm{m}$",
+          "$3\\,\\mathrm{m}$，$-3\\,\\mathrm{m}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "最后一段向右，但终点 2 米仍在起点 5 米左边，总位移为负。",
+          "先向左 6 米，再向右 3 米。路程是 9 米，终点比起点靠左 3 米。",
+          "3 米是首尾的直线距离。折返点两侧走过的 6 米和 3 米都要计入路程。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How can a long walk give a negative displacement?",
+      "idea": "Distance counts every stretch of a path. Displacement tells how far and in which direction the finish lies from the start. Distance and time are scalars with magnitude alone, while displacement and velocity are vectors with direction as well.",
+      "when": "On a line, choose the positive direction before assigning signs. For displacement subtract the starting coordinate from the ending coordinate. For distance split the trip at each turn and add the lengths.",
+      "example": "Take right as positive. A cart starts at A ($x=2\\,\\mathrm{m}$), moves right to B ($x=8\\,\\mathrm{m}$), then left to C ($x=-2\\,\\mathrm{m}$). Find the total distance and displacement.",
+      "alt": "On a rightward positive axis, the first arrow goes from A at 2 m to B at 8 m. The second goes left from B to C at −2 m. A lower arrow connects A directly to C.",
+      "steps": [
+        {
+          "title": "Sign each leg",
+          "why": "Subtract the start of each leg from its end. The return leg starts at B.",
+          "math": [
+            "\\Delta x_1=8-2=+6\\,\\mathrm{m}",
+            "\\Delta x_2=-2-8=-10\\,\\mathrm{m}"
+          ],
+          "result": "The negative sign means the second leg points left."
+        },
+        {
+          "title": "Add the path lengths",
+          "why": "The 10 m traveled left still counts. Add the magnitudes of the two displacements.",
+          "math": [
+            "d=|+6|+|-10|",
+            "d=6+10=16\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Compare finish with start",
+          "why": "An arrow from A straight to C gives the displacement. Check by adding the signed legs.",
+          "math": [
+            "\\Delta x=x_C-x_A",
+            "\\Delta x=-2-2=-4\\,\\mathrm{m}",
+            "(+6)+(-10)=-4\\,\\mathrm{m}"
+          ],
+          "result": "The finish lies 4 m left of the start. Part of the path was covered twice, so the 16 m distance exceeds the 4 m displacement magnitude."
+        }
+      ],
+      "trap": "A negative final coordinate puts the finish left of the origin. To sign the displacement, locate the finish relative to the start.",
+      "check": {
+        "ask": "With right positive, a walker goes from $5\\,\\mathrm{m}$ to $-1\\,\\mathrm{m}$ and then to $2\\,\\mathrm{m}$. What are the distance and displacement, in that order?",
+        "options": [
+          "$9\\,\\mathrm{m}$ and $+3\\,\\mathrm{m}$",
+          "$9\\,\\mathrm{m}$ and $-3\\,\\mathrm{m}$",
+          "$3\\,\\mathrm{m}$ and $-3\\,\\mathrm{m}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "Only the last leg points right. The finish at 2 m is left of the start at 5 m, so the displacement is negative.",
+          "The walker covers 6 m left and 3 m right, totaling 9 m. The finish is 3 m left of the start.",
+          "The endpoints are 3 m apart. The path includes both the 6 m outward leg and the 3 m return leg."
+        ]
+      }
+    }
+  },
+  "1.2": {
+    "zh": {
+      "hook": "车在减速，怎样算出它这段时间走了多远？",
+      "idea": "速度说明位置随时间怎样变化，加速度说明速度随时间怎样变化。平均速度用位移除以所用时间，平均加速度用速度的变化量除以所用时间。",
+      "when": "加速度恒定时，速度每秒改变相同的量，$v_f=v_i+a\\Delta t$，这时首末速度的平均值就是全程平均速度。若题中没有时间，也可用 $v_f^2-v_i^2=2a\\Delta x$。",
+      "example": "取向右为正。小车从 $x_i=5\\,\\mathrm{m}$ 处出发，速度在 $4\\,\\mathrm{s}$ 内从 $+10\\,\\mathrm{m/s}$ 均匀降到 $+2\\,\\mathrm{m/s}$。求加速度、平均速度和末位置。",
+      "alt": "小车从左向右运动，每秒记一个位置，相邻点间距逐渐缩小。初位置为 5 米，初速度向右 10 米每秒。4 秒后速度向右 2 米每秒。",
+      "steps": [
+        {
+          "title": "算每秒速度的变化",
+          "why": "用末速度减初速度，除以 4 秒。速度均匀变化，所以算出的平均加速度也适用于每一秒。",
+          "math": [
+            "a=\\frac{v_f-v_i}{\\Delta t}",
+            "a=\\frac{2-10}{4}=-2\\,\\mathrm{m/s^2}"
+          ],
+          "result": "速度仍向右，加速度向左。两者反向，所以车在减速。"
+        },
+        {
+          "title": "找到这段时间的平均速度",
+          "why": "每秒的速度读数依次为 $10,8,6,4,2\\,\\mathrm{m/s}$。速度随时间均匀变化，前后对称，所以可取首末速度的平均值。",
+          "math": [
+            "\\bar v=\\frac{v_i+v_f}{2}",
+            "\\bar v=\\frac{10+2}{2}=+6\\,\\mathrm{m/s}"
+          ],
+          "result": "匀加速或匀减速时，将 $v_f=v_i+a\\Delta t$ 代入上式，也能得到 $\\bar v=v_i+\\tfrac12a\\Delta t$。"
+        },
+        {
+          "title": "从位移还原坐标",
+          "why": "平均速度乘时间给出位移。下面两种写法等价，已知平均速度为 6 米每秒，直接用第一种。再把位移加到初坐标上。",
+          "math": [
+            "\\Delta x=\\bar v\\Delta t",
+            "\\Delta x=v_i\\Delta t+\\tfrac12a(\\Delta t)^2",
+            "\\Delta x=6(4)=24\\,\\mathrm{m}",
+            "x_f=x_i+\\Delta x",
+            "x_f=5+24=29\\,\\mathrm{m}"
+          ],
+          "result": "全程速度都为正，末坐标应大于 5 米。图上点距虽缩小，小车仍在向右走。"
+        }
+      ],
+      "trap": "负加速度表示加速度指向负方向。判断速率增减要比较方向，速度和加速度同向时速率增大，哪怕两者都为负。",
+      "check": {
+        "ask": "一辆车的初速度为 $-3\\,\\mathrm{m/s}$，加速度恒为 $-2\\,\\mathrm{m/s^2}$。$2\\,\\mathrm{s}$ 内的位移是多少？",
+        "options": [
+          "$-6\\,\\mathrm{m}$",
+          "$-14\\,\\mathrm{m}$",
+          "$-10\\,\\mathrm{m}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "这相当于一直按初速度运动。每秒速度还会减少 $2\\,\\mathrm{m/s}$，车会向负方向走得更远。",
+          "末速度是 $-7\\,\\mathrm{m/s}$，车只在最后一刻达到这个速度，用它乘全程时间会高估距离。",
+          "末速度为 $-3-2(2)=-7\\,\\mathrm{m/s}$。平均速度为 $-5\\,\\mathrm{m/s}$，乘 2 秒得到 $-10\\,\\mathrm{m}$。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How far does a cart move while it slows down?",
+      "idea": "Velocity describes how position changes with time. Acceleration describes how velocity changes with time. Divide displacement by elapsed time for average velocity, or the change in velocity by elapsed time for average acceleration.",
+      "when": "With constant acceleration, velocity changes by equal amounts in equal times, so $v_f=v_i+a\\Delta t$ and the mean of the endpoint velocities gives the average velocity. If time is unknown, use $v_f^2-v_i^2=2a\\Delta x$ under the same condition.",
+      "example": "Right is positive. A cart starts at $x_i=5\\,\\mathrm{m}$. Its velocity decreases uniformly from $+10\\,\\mathrm{m/s}$ to $+2\\,\\mathrm{m/s}$ in $4\\,\\mathrm{s}$. Find the acceleration, average velocity, and final position.",
+      "alt": "The cart moves right from 5 m. Its positions are marked every second with shrinking gaps. Rightward velocity arrows show 10 m/s initially and 2 m/s at 4 s.",
+      "steps": [
+        {
+          "title": "Find the change per second",
+          "why": "Subtract initial velocity from final velocity and divide by 4 s. The uniform change makes this average acceleration valid throughout.",
+          "math": [
+            "a=\\frac{v_f-v_i}{\\Delta t}",
+            "a=\\frac{2-10}{4}=-2\\,\\mathrm{m/s^2}"
+          ],
+          "result": "Velocity points right and acceleration points left. Opposite directions mean the cart is slowing down."
+        },
+        {
+          "title": "Find the average velocity",
+          "why": "The readings one second apart are $10,8,6,4,2\\,\\mathrm{m/s}$. Velocity drops uniformly, so values equally far from the midpoint balance. Average the first and last velocities.",
+          "math": [
+            "\\bar v=\\frac{v_i+v_f}{2}",
+            "\\bar v=\\frac{10+2}{2}=+6\\,\\mathrm{m/s}"
+          ],
+          "result": "For constant acceleration, substituting $v_f=v_i+a\\Delta t$ into the mean also gives $\\bar v=v_i+\\tfrac12a\\Delta t$."
+        },
+        {
+          "title": "Convert displacement into position",
+          "why": "The two displacement equations below are equivalent. Since we know the average velocity, use the first one and multiply by time. Add the change to the starting coordinate.",
+          "math": [
+            "\\Delta x=\\bar v\\Delta t",
+            "\\Delta x=v_i\\Delta t+\\tfrac12a(\\Delta t)^2",
+            "\\Delta x=6(4)=24\\,\\mathrm{m}",
+            "x_f=x_i+\\Delta x",
+            "x_f=5+24=29\\,\\mathrm{m}"
+          ],
+          "result": "Velocity stays positive, so the final coordinate must exceed 5 m. The dots get closer while still progressing right."
+        }
+      ],
+      "trap": "Negative acceleration points along the negative axis. Speed increases when velocity and acceleration point the same way, even when both are negative.",
+      "check": {
+        "ask": "A cart starts at $-3\\,\\mathrm{m/s}$ with constant acceleration $-2\\,\\mathrm{m/s^2}$. What is its displacement in $2\\,\\mathrm{s}$?",
+        "options": [
+          "$-6\\,\\mathrm{m}$",
+          "$-14\\,\\mathrm{m}$",
+          "$-10\\,\\mathrm{m}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "This uses the initial velocity for the whole trip. The velocity drops by $2\\,\\mathrm{m/s}$ each second, carrying the cart farther in the negative direction.",
+          "The cart reaches $-7\\,\\mathrm{m/s}$ only at the end. Using this velocity for both seconds overestimates the distance.",
+          "The final velocity is $-3-2(2)=-7\\,\\mathrm{m/s}$. The average is $-5\\,\\mathrm{m/s}$, so the displacement is $-10\\,\\mathrm{m}$ in 2 s."
+        ]
+      }
+    }
+  },
+  "1.3": {
+    "zh": {
+      "hook": "速度图穿过横轴后，下面的面积该加还是减？",
+      "idea": "先看纵轴。位置图的斜率是速度，速度图的斜率是加速度。想看某一瞬间，就看该点的切线斜率。",
+      "when": "每一小段的平均速度乘以时长，就是这段的位移。把这些小段相加，就得到速度图与时间轴之间的带符号面积，也就是总位移。同理，加速度图的带符号面积给出速度变化量。",
+      "example": "小车沿直线运动，向右为正。速度图是一条从 $(0\\,\\mathrm{s},+4\\,\\mathrm{m/s})$ 到 $(6\\,\\mathrm{s},-2\\,\\mathrm{m/s})$ 的直线。求加速度、反向时刻、全程位移和路程。",
+      "alt": "横轴是时间，纵轴是速度。直线从 0 秒的正 4 米每秒降到 6 秒的负 2 米每秒，4 秒时穿过横轴。横轴上、下各有一块三角形面积。",
+      "steps": [
+        {
+          "title": "由斜率求加速度",
+          "why": "纵向变化量是末速度减初速度，横向跨度是 6 秒。直线斜率处处相同。",
+          "math": [
+            "a=\\frac{\\Delta v}{\\Delta t}=\\frac{-2-4}{6}",
+            "a=-1\\,\\mathrm{m/s^2}"
+          ],
+          "result": "每过 1 秒，速度就减少 1 米每秒。"
+        },
+        {
+          "title": "在速度变号处切开",
+          "why": "速度从正变负，小车才会由向右改为向左。令速度等于零，找出两段的分界时刻。",
+          "math": [
+            "0=v_i+at=4-t",
+            "t=4\\,\\mathrm{s}"
+          ],
+          "result": "此时小车最靠右。位置图先上升，在这里切线水平，随后下降。若等时打点，点距会先缩小再增大。"
+        },
+        {
+          "title": "给两块面积加上符号",
+          "why": "每块三角形的底是持续时间，高是速率。前 4 秒在轴上方，后 2 秒在轴下方。速度乘时间的单位是米。",
+          "math": [
+            "\\Delta x_1=+\\tfrac12(4)(4)=+8\\,\\mathrm{m}",
+            "\\Delta x_2=-\\tfrac12(2)(2)=-2\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "区分位移和路程",
+          "why": "位移保留面积的正负号。路程统计两段分别走了多少，把每块面积的大小相加。",
+          "math": [
+            "\\Delta x=8-2=+6\\,\\mathrm{m}",
+            "d=8+2=10\\,\\mathrm{m}"
+          ],
+          "result": "先向右 8 米，再退回 2 米。终点应在起点右边，且净位移小于走过的路程。"
+        }
+      ],
+      "trap": "位置图过零只表示经过原点。要找反向时刻，看位置图的斜率有没有变号，或速度图有没有穿过时间轴。",
+      "check": {
+        "ask": "一条位置随时间变化的直线从 $t=0$ 时的 $+6\\,\\mathrm{m}$ 降到 $t=4\\,\\mathrm{s}$ 时的 $-2\\,\\mathrm{m}$。物体经过原点时，速度是多少？",
+        "options": [
+          "$-2\\,\\mathrm{m/s}$",
+          "$0\\,\\mathrm{m/s}$",
+          "$+2\\,\\mathrm{m/s}$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "整条直线的斜率为 $\\frac{-2-6}{4}=-2\\,\\mathrm{m/s}$，经过原点时斜率也一样。",
+          "过原点时坐标为零。图线仍在倾斜，所以速度并没有变成零。",
+          "位置在减小，斜率为负。正 2 米每秒只给出了速率。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "What should you do with the area below a velocity graph’s time axis?",
+      "idea": "Read the vertical axis first. Slope gives velocity on a position–time graph and acceleration on a velocity–time graph. For an instantaneous value, use the slope of the tangent at that point.",
+      "when": "Over a short interval, average velocity times duration gives displacement. Adding the signed areas between the velocity curve and the time axis gives total displacement, while signed area on an acceleration graph gives the change in velocity.",
+      "example": "Right is positive. A cart’s velocity–time graph is a straight line from $(0\\,\\mathrm{s},+4\\,\\mathrm{m/s})$ to $(6\\,\\mathrm{s},-2\\,\\mathrm{m/s})$. Find its acceleration, reversal time, displacement, and distance traveled.",
+      "alt": "Time runs horizontally and velocity vertically. The line falls from +4 m/s at 0 s through zero at 4 s to −2 m/s at 6 s, enclosing one triangle above the axis and one below.",
+      "steps": [
+        {
+          "title": "Read acceleration from slope",
+          "why": "The vertical change is final minus initial velocity. Divide by the horizontal span of 6 s. A straight line has the same slope everywhere.",
+          "math": [
+            "a=\\frac{\\Delta v}{\\Delta t}=\\frac{-2-4}{6}",
+            "a=-1\\,\\mathrm{m/s^2}"
+          ],
+          "result": "Velocity decreases by 1 m/s every second."
+        },
+        {
+          "title": "Split at the sign change",
+          "why": "The cart switches from rightward to leftward where velocity changes from positive to negative. Set the velocity to zero to find that instant.",
+          "math": [
+            "0=v_i+at=4-t",
+            "t=4\\,\\mathrm{s}"
+          ],
+          "result": "The cart is farthest right here. Its position graph rises, flattens, then falls. On a motion diagram with equal time intervals the spacing shrinks, then grows."
+        },
+        {
+          "title": "Sign the two areas",
+          "why": "Use duration as the base and speed as the height of each triangle. The first 4 s are above the axis and the last 2 s below it. Velocity times time has units of meters.",
+          "math": [
+            "\\Delta x_1=+\\tfrac12(4)(4)=+8\\,\\mathrm{m}",
+            "\\Delta x_2=-\\tfrac12(2)(2)=-2\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Separate displacement and distance",
+          "why": "Keep the signs when adding displacements. For distance, add the magnitudes because both legs contribute to the path length.",
+          "math": [
+            "\\Delta x=8-2=+6\\,\\mathrm{m}",
+            "d=8+2=10\\,\\mathrm{m}"
+          ],
+          "result": "The cart travels 8 m right and backs up 2 m. It finishes right of its start with a displacement smaller than its path length."
+        }
+      ],
+      "trap": "Crossing zero on a position graph means passing the origin. For a reversal, look for a sign change in the slope of the position graph or in the velocity itself.",
+      "check": {
+        "ask": "A straight position–time graph falls from $+6\\,\\mathrm{m}$ at $t=0$ to $-2\\,\\mathrm{m}$ at $t=4\\,\\mathrm{s}$. What is the velocity as the object passes the origin?",
+        "options": [
+          "$-2\\,\\mathrm{m/s}$",
+          "$0\\,\\mathrm{m/s}$",
+          "$+2\\,\\mathrm{m/s}$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "The slope is $\\frac{-2-6}{4}=-2\\,\\mathrm{m/s}$ everywhere, including at the origin.",
+          "Position is zero at the origin. The graph still slopes downward, so velocity is nonzero.",
+          "Position decreases, giving a negative slope. The positive value describes only the speed."
+        ]
+      }
+    }
+  },
+  "1.4": {
+    "zh": {
+      "hook": "船头正对对岸，为什么船会在下游靠岸？",
+      "idea": "同一条船，相对水的速度说明船在水中怎样前进，相对岸的速度还包含水流把船带走的那一部分。把这两个运动按方向相加，才能得到岸上看到的运动。",
+      "when": "把 $\\vec v_{A\\mid B}$ 读作“A 相对 B 的速度”。用 $\\vec v_{A\\mid C}=\\vec v_{A\\mid B}+\\vec v_{B\\mid C}$ 转换参考系，沿各轴的分量分别相加。",
+      "example": "河宽 $60\\,\\mathrm{m}$，水相对岸以 $3\\,\\mathrm{m/s}$ 向右匀速流动。船相对水始终垂直河岸驶向对岸，速率为 $4\\,\\mathrm{m/s}$。求船对岸的速率、渡河时间和沿岸漂移距离。",
+      "alt": "俯视河面。两岸相距 60 米。向上的船对水速度为 4 米每秒，接上向右的水流速度 3 米每秒，合速度斜向右上。船从下岸出发，到达上岸时偏向右侧。",
+      "steps": [
+        {
+          "title": "先分清谁相对谁",
+          "why": "取向右为 $x$ 正方向，垂直河岸指向对岸为 $y$ 正方向。船对水的速度只沿 $y$，水对岸的速度只沿 $x$。",
+          "math": [
+            "v_x=0+3=3\\,\\mathrm{m/s}",
+            "v_y=4+0=4\\,\\mathrm{m/s}"
+          ],
+          "result": "这两个分量都相对岸。水流恒定，换到岸上观察只给速度加了一个常量，所以船的加速度没有改变。"
+        },
+        {
+          "title": "合成岸上看到的速率",
+          "why": "两分量互相垂直，合速度是直角三角形的斜边，用勾股定理求它的大小。",
+          "math": [
+            "v=\\sqrt{v_x^2+v_y^2}",
+            "v=\\sqrt{3^2+4^2}=5\\,\\mathrm{m/s}"
+          ],
+          "result": "岸上看到船斜着向右前进。"
+        },
+        {
+          "title": "只用过河方向求时间",
+          "why": "河宽是垂直河岸的距离。只有这一方向的速度能缩短船到对岸的距离。",
+          "math": [
+            "t=\\frac{\\Delta y}{v_y}=\\frac{60}{4}=15\\,\\mathrm{s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用同一段时间算漂移",
+          "why": "渡河的 15 秒里，水流一直以每秒 3 米的速度把船向右带。",
+          "math": [
+            "\\Delta x=v_xt=3(15)=45\\,\\mathrm{m}",
+            "\\frac{45}{60}=\\frac{3}{4}"
+          ],
+          "result": "漂移距离与河宽之比等于两个速度分量之比，因为它们经历的时间相同。"
+        }
+      ],
+      "trap": "用 5 米每秒乘时间得到的是斜着走的距离。用距离除以速度求时间时，两者必须沿同一方向、相对同一参考系。",
+      "check": {
+        "ask": "一列火车相对地面以 $12\\,\\mathrm{m/s}$ 向东匀速行驶。乘客相对车厢以 $2\\,\\mathrm{m/s}$ 向西走。地面上的人看到乘客怎样运动？",
+        "options": [
+          "向西 $2\\,\\mathrm{m/s}$",
+          "向东 $14\\,\\mathrm{m/s}$",
+          "向东 $10\\,\\mathrm{m/s}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "这是车内观察者看到的速度。地面观察者还会看到整节车厢向东移动。",
+          "向西走和列车向东的方向相反。直接相加两个速率会把乘客当成向东走。",
+          "以东为正，乘客对地速度是 $-2+12=+10\\,\\mathrm{m/s}$。列车向东的速度更大，所以乘客仍向东。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Why does a boat pointing straight across land downstream?",
+      "idea": "A boat’s velocity relative to the water describes how it moves through the water. A person on shore also sees the current carry the boat along. Add those two motions as vectors to get the velocity seen from shore.",
+      "when": "Read $\\vec v_{A\\mid B}$ as the velocity of A relative to B. To change frames, use $\\vec v_{A\\mid C}=\\vec v_{A\\mid B}+\\vec v_{B\\mid C}$ and add components along each axis separately.",
+      "example": "A river is $60\\,\\mathrm{m}$ wide. Water flows right at $3\\,\\mathrm{m/s}$ relative to shore. The boat moves at $4\\,\\mathrm{m/s}$ relative to the water, always aimed perpendicular to the banks. Find its speed relative to shore, crossing time, and downstream drift.",
+      "alt": "Top view of parallel banks 60 m apart. The boat’s 4 m/s arrow across the river is followed by a 3 m/s current arrow to the right. The diagonal resultant points to a landing downstream.",
+      "steps": [
+        {
+          "title": "Name the frames",
+          "why": "Choose positive $x$ downstream and positive $y$ directly across. The boat moves along $y$ relative to water, and the water moves along $x$ relative to shore.",
+          "math": [
+            "v_x=0+3=3\\,\\mathrm{m/s}",
+            "v_y=4+0=4\\,\\mathrm{m/s}"
+          ],
+          "result": "Both components are now relative to shore. A steady current adds a constant velocity, so both observers measure the same acceleration."
+        },
+        {
+          "title": "Find the speed seen from shore",
+          "why": "The perpendicular components form the legs of a right triangle. The velocity relative to shore is its hypotenuse.",
+          "math": [
+            "v=\\sqrt{v_x^2+v_y^2}",
+            "v=\\sqrt{3^2+4^2}=5\\,\\mathrm{m/s}"
+          ],
+          "result": "From shore the path slants downstream."
+        },
+        {
+          "title": "Use the component across the river",
+          "why": "The width is measured perpendicular to the banks. Only the velocity component along that direction closes the gap to the far bank.",
+          "math": [
+            "t=\\frac{\\Delta y}{v_y}=\\frac{60}{4}=15\\,\\mathrm{s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Use the same time for drift",
+          "why": "Throughout the 15 s crossing, the current carries the boat 3 m downstream each second.",
+          "math": [
+            "\\Delta x=v_xt=3(15)=45\\,\\mathrm{m}",
+            "\\frac{45}{60}=\\frac{3}{4}"
+          ],
+          "result": "Drift divided by width matches the ratio of velocity components because both motions last the same time."
+        }
+      ],
+      "trap": "At 5 m/s the boat covers the diagonal path. When dividing a distance by a speed for time, match both the direction and the reference frame.",
+      "check": {
+        "ask": "A train travels east at $12\\,\\mathrm{m/s}$ relative to the ground. A passenger walks west at $2\\,\\mathrm{m/s}$ relative to the train. What motion does a ground observer see?",
+        "options": [
+          "$2\\,\\mathrm{m/s}$ west",
+          "$14\\,\\mathrm{m/s}$ east",
+          "$10\\,\\mathrm{m/s}$ east"
+        ],
+        "correct": 2,
+        "feedback": [
+          "This is the view inside the train. A ground observer also sees the carriage moving east.",
+          "The walking direction opposes the train’s motion. Adding the two speeds assumes the passenger walks east.",
+          "With east positive the ground velocity is $-2+12=+10\\,\\mathrm{m/s}$. The faster eastward train still carries the passenger east."
+        ]
+      }
+    }
+  },
+  "1.5": {
+    "zh": {
+      "hook": "球落到更低的地面，飞行时间还是上升时间的两倍吗？",
+      "idea": "球离手后，重力只改变它竖直方向的速度。忽略空气阻力时，球沿水平方向匀速前进，竖直方向则有恒定的向下加速度。这两个运动从出手到落地用的是同一段时间。",
+      "when": "重力场均匀、向上为正时，竖直加速度是 $-g$。先用高度变化求时间，再用水平速度乘这个时间求射程，起落高度不同时也适用。",
+      "example": "球从高出平地 $15\\,\\mathrm{m}$ 的平台边缘，以 $10\\sqrt{2}\\,\\mathrm{m/s}$ 的速率向右上方抛出，与水平线成 $45^\\circ$。忽略空气阻力，取 $g=10\\,\\mathrm{m/s^2}$。求最高点的速度、总飞行时间和水平射程。",
+      "alt": "平台高 15 米，初速度大小为 10 根号 2 米每秒，向右上方与水平成 45 度。抛物线的最高点处速度水平向右、重力加速度向下。落点低于抛出点。",
+      "steps": [
+        {
+          "title": "把初速度拆成两个分量",
+          "why": "取向右、向上为正。角度从水平线量起，水平分量是邻边，竖直分量是对边。$45^\\circ$ 时正弦和余弦都等于 $\\frac{\\sqrt{2}}{2}$。",
+          "math": [
+            "v_x=v_0\\cos45^\\circ",
+            "v_{0y}=v_0\\sin45^\\circ",
+            "v_x=v_{0y}=10\\,\\mathrm{m/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "找出最高点的速度",
+          "why": "最高点是竖直运动从上升转为下降的一刻，竖直速度恰好为零。重力每秒使竖直速度减少 10 米每秒，水平速度保持不变。",
+          "math": [
+            "v_y=v_{0y}-gt",
+            "0=10-10t_{\\mathrm{up}}",
+            "t_{\\mathrm{up}}=1\\,\\mathrm{s}"
+          ],
+          "result": "最高点速度为水平向右 10 米每秒。此时加速度仍然竖直向下。"
+        },
+        {
+          "title": "用落点高度列方程",
+          "why": "以出手点为竖直坐标原点，地面在下方 15 米，所以 $\\Delta y=-15\\,\\mathrm{m}$。竖直初速度使球上升，重力让它偏离匀速上升的路径。",
+          "math": [
+            "\\Delta y=v_{0y}t-\\tfrac12 gt^2",
+            "-15=10t-5t^2",
+            "t^2-2t-3=0"
+          ],
+          "result": "最后一行把等式两边同时加上 15，再除以负 5。"
+        },
+        {
+          "title": "选取出手后的时刻",
+          "why": "将二次式因式分解。任一因式为零都满足方程，但从出手开始计时，只有正根对应落地。",
+          "math": [
+            "(t-3)(t+1)=0",
+            "t_1=3\\,\\mathrm{s},\\quad t_2=-1\\,\\mathrm{s}"
+          ],
+          "result": "飞行时间为 3 秒。上升 1 秒后，再过 1 秒球回到出手高度，还需 1 秒落到更低的地面。"
+        },
+        {
+          "title": "用飞行时间求射程",
+          "why": "球一直以每秒 10 米的水平速度向右走，把全部 3 秒都算进去。",
+          "math": [
+            "\\Delta x=v_xt=10(3)=30\\,\\mathrm{m}"
+          ],
+          "result": "落点在平台边缘正下方往右 30 米处。"
+        }
+      ],
+      "trap": "只有在同一高度起落时，上升和下降才用时相等。落点较低时，先回到起点高度，再继续下落。",
+      "check": {
+        "ask": "两球从同一高度同时出发，A 水平抛出，B 从静止释放。忽略空气阻力，地面水平，重力场均匀。哪一球先落地？",
+        "options": [
+          "A 先落地",
+          "同时落地",
+          "B 先落地"
+        ],
+        "correct": 1,
+        "feedback": [
+          "A 的初速度完全沿水平方向，没有给它额外的向下速度。",
+          "两球的初始竖直速度都是零，竖直加速度和下落高度也相同，所需时间相同。",
+          "B 走的路径更短，但落地时间只取决于竖直运动。A 同时在水平和竖直方向运动。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How long is a ball in flight when it lands below its launch point?",
+      "idea": "Once a ball is released, gravity changes only the vertical part of its velocity. With negligible air resistance the ball moves horizontally at constant velocity while its vertical motion changes. Both motions share the same flight time.",
+      "when": "In uniform gravity with up positive, vertical acceleration is $-g$. Use the change in height to find the time, then multiply by horizontal velocity for the range. This works even at unequal launch and landing heights.",
+      "example": "A ball leaves a ledge $15\\,\\mathrm{m}$ above level ground at $10\\sqrt{2}\\,\\mathrm{m/s}$, directed $45^\\circ$ above horizontal to the right. Ignore air resistance and use $g=10\\,\\mathrm{m/s^2}$. Find the velocity at the top, flight time, and horizontal range.",
+      "alt": "A ball leaves a 15 m ledge at 10 times the square root of 2 m/s, 45 degrees above horizontal. At the top of the parabola, velocity points right and acceleration down. The landing is below the launch point.",
+      "steps": [
+        {
+          "title": "Resolve the launch velocity",
+          "why": "Choose right and up as positive. The horizontal component is adjacent to the launch angle and the vertical component is opposite. At $45^\\circ$, both sine and cosine equal $\\frac{\\sqrt{2}}{2}$.",
+          "math": [
+            "v_x=v_0\\cos45^\\circ",
+            "v_{0y}=v_0\\sin45^\\circ",
+            "v_x=v_{0y}=10\\,\\mathrm{m/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Find velocity at the top",
+          "why": "At the top the vertical motion switches from rising to falling, so vertical velocity is zero. Gravity subtracts 10 m/s from vertical velocity each second and leaves horizontal velocity unchanged.",
+          "math": [
+            "v_y=v_{0y}-gt",
+            "0=10-10t_{\\mathrm{up}}",
+            "t_{\\mathrm{up}}=1\\,\\mathrm{s}"
+          ],
+          "result": "At the top the velocity is 10 m/s to the right. Acceleration still points down."
+        },
+        {
+          "title": "Use the landing height",
+          "why": "Set the launch height to zero. The ground is 15 m lower, so $\\Delta y=-15\\,\\mathrm{m}$. The initial upward motion adds height while gravity bends the path downward.",
+          "math": [
+            "\\Delta y=v_{0y}t-\\tfrac12 gt^2",
+            "-15=10t-5t^2",
+            "t^2-2t-3=0"
+          ],
+          "result": "Add 15 to both sides, then divide by −5 to get the last line."
+        },
+        {
+          "title": "Keep the time after release",
+          "why": "Factor the quadratic. Either factor can be zero, but the clock starts at release, so only the positive root gives the landing time.",
+          "math": [
+            "(t-3)(t+1)=0",
+            "t_1=3\\,\\mathrm{s},\\quad t_2=-1\\,\\mathrm{s}"
+          ],
+          "result": "Flight time is 3 s. After 1 s rising and 1 s falling back to launch height, the ball needs one more second to reach the ground."
+        },
+        {
+          "title": "Use flight time for range",
+          "why": "The ball moves right at 10 m/s throughout all 3 s of flight.",
+          "math": [
+            "\\Delta x=v_xt=10(3)=30\\,\\mathrm{m}"
+          ],
+          "result": "The landing is 30 m to the right of the foot of the ledge."
+        }
+      ],
+      "trap": "Ascent and descent take equal times only for equal launch and landing heights. A lower landing adds time after the ball returns to its launch height.",
+      "check": {
+        "ask": "Two balls start simultaneously at the same height. A is launched horizontally and B is dropped from rest. Ignore air resistance and assume level ground and uniform gravity. Which lands first?",
+        "options": [
+          "A lands first",
+          "They land together",
+          "B lands first"
+        ],
+        "correct": 1,
+        "feedback": [
+          "A starts with a purely horizontal velocity, giving it no extra downward speed.",
+          "Both start with zero vertical velocity, have the same vertical acceleration, and fall the same vertical distance. Their flight times match.",
+          "B follows a shorter path, but the vertical motion sets the landing time. A moves horizontally and falls at the same time."
+        ]
+      }
+    }
+  },
+  "2.1": {
+    "zh": {
+      "hook": "两辆车互相推开，为什么质心能停在原地？",
+      "idea": "把选定的一组物体看成一个系统。质心是这些物体按质量加权的平均位置，质量大的物体对结果影响更大。系统内部的力成对抵消，只有合外力能改变质心的速度。",
+      "when": "先圈出系统，再按方向检查外力。若某方向的合外力为零，质心在这个方向保持原速度。二维问题对两个坐标分别求加权平均。",
+      "example": "水平光滑轨道上，静止的 A、B 两车质量分别为 $1\\,\\mathrm{kg}$、$3\\,\\mathrm{kg}$，中心坐标为 $0$ 和 $80\\,\\mathrm{cm}$。释放两车间压缩的轻弹簧，两车分开。求初始质心坐标，以及 A 到 $-30\\,\\mathrm{cm}$ 时 B 的坐标。",
+      "alt": "上图中 1 千克的 A 车在 0 厘米，3 千克的 B 车在 80 厘米，中间有压缩弹簧。下图中 A 的中心移到负 30 厘米，B 向右移动。两图使用同一水平刻度。",
+      "steps": [
+        {
+          "title": "把两车和弹簧一起圈入",
+          "why": "对这个系统，弹簧和车之间的推力都是内力。轨道没有摩擦，重力和支持力都沿竖直方向，因此水平方向没有外力。",
+          "math": [
+            "\\sum F_{\\mathrm{ext},x}=Ma_{\\mathrm{cm},x}=0",
+            "a_{\\mathrm{cm},x}=0"
+          ],
+          "result": "两车最初静止，质心的初速度也是零。质心没有水平加速度，所以它一直停在同一个坐标。"
+        },
+        {
+          "title": "用质量给坐标加权",
+          "why": "把每辆车的质量乘以它的坐标，加起来再除以总质量。弹簧的质量可忽略，坐标全用厘米。",
+          "math": [
+            "x_{\\mathrm{cm}}=\\frac{m_Ax_A+m_Bx_B}{m_A+m_B}",
+            "x_{\\mathrm{cm}}=\\frac{1(0)+3(80)}{1+3}",
+            "x_{\\mathrm{cm}}=60\\,\\mathrm{cm}"
+          ],
+          "result": "质心离较重的 B 车只有 20 厘米，离 A 车有 60 厘米。"
+        },
+        {
+          "title": "让新位置满足同一个质心坐标",
+          "why": "现在 A 的坐标变成负 30 厘米。把新坐标代回加权平均，质心仍在 60 厘米处。",
+          "math": [
+            "60=\\frac{1(-30)+3x_B}{4}",
+            "240=-30+3x_B",
+            "3x_B=270",
+            "x_B=90\\,\\mathrm{cm}"
+          ],
+          "result": "A 向左走 30 厘米，B 向右走 10 厘米。B 的质量是 A 的 3 倍，只要移动三分之一的距离就能抵消 A 带来的变化。"
+        }
+      ],
+      "trap": "把 A 单独选作系统时，弹簧对 A 的推力就是外力。两车系统的质心不动，不能推出每辆车都不动。",
+      "check": {
+        "ask": "一辆小车以 $4\\,\\mathrm{m/s}$ 向右滑行，车内的弹簧把车分成两部分。若没有外界水平力，分开后两部分共同质心的水平速度怎样？",
+        "options": [
+          "变为零",
+          "仍向右 $4\\,\\mathrm{m/s}$",
+          "取决于弹簧压缩量"
+        ],
+        "correct": 1,
+        "feedback": [
+          "合外力为零使质心加速度为零。它原先向右运动，所以会继续向右。",
+          "弹簧力在系统内成对抵消，质心保留分开前向右 4 米每秒的速度。",
+          "压缩量会改变两部分分开的快慢。弹簧没有给整个系统施加水平外力，因而不改变质心速度。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How can two carts move apart while their center of mass stays put?",
+      "idea": "A system is the set of objects you choose to study together. Its center of mass is their average position weighted by mass, so heavier objects count more. Internal forces cancel in pairs, leaving the net external force to change the center-of-mass velocity.",
+      "when": "Choose the system, then check external forces along each axis. With zero net external force along an axis, the center of mass keeps its velocity along that axis. For two dimensions, average each coordinate separately using the same masses.",
+      "example": "On a frictionless horizontal track, carts A and B are at rest. Their masses are $1\\,\\mathrm{kg}$ and $3\\,\\mathrm{kg}$ and their centers are at $0$ and $80\\,\\mathrm{cm}$, respectively. A compressed spring of negligible mass between them is released. Find the initial center of mass and B’s coordinate when A reaches $-30\\,\\mathrm{cm}$.",
+      "alt": "Top row shows cart A of 1 kg at 0 cm and cart B of 3 kg at 80 cm, separated by a compressed spring. Below, A has moved to −30 cm and B has moved right. Both rows use the same horizontal scale.",
+      "steps": [
+        {
+          "title": "Include both carts and the spring",
+          "why": "For this system the spring–cart pushes are internal. The track exerts no friction, and gravity and the normal forces are vertical, so there is no external horizontal force.",
+          "math": [
+            "\\sum F_{\\mathrm{ext},x}=Ma_{\\mathrm{cm},x}=0",
+            "a_{\\mathrm{cm},x}=0"
+          ],
+          "result": "Both carts start at rest, so the center of mass starts at rest. With zero horizontal acceleration, its coordinate stays fixed."
+        },
+        {
+          "title": "Weight positions by mass",
+          "why": "Multiply each coordinate by its cart’s mass, add the products, and divide by total mass. Ignore the spring’s mass and use centimeters throughout.",
+          "math": [
+            "x_{\\mathrm{cm}}=\\frac{m_Ax_A+m_Bx_B}{m_A+m_B}",
+            "x_{\\mathrm{cm}}=\\frac{1(0)+3(80)}{1+3}",
+            "x_{\\mathrm{cm}}=60\\,\\mathrm{cm}"
+          ],
+          "result": "The center of mass lies only 20 cm from the heavier cart B and 60 cm from A."
+        },
+        {
+          "title": "Use the same center after release",
+          "why": "A is now at −30 cm. Insert the new positions into the weighted average, keeping the center at 60 cm.",
+          "math": [
+            "60=\\frac{1(-30)+3x_B}{4}",
+            "240=-30+3x_B",
+            "3x_B=270",
+            "x_B=90\\,\\mathrm{cm}"
+          ],
+          "result": "A moved 30 cm left and B moved 10 cm right. With three times the mass, B needs only one third the displacement in the opposite direction to balance A’s change."
+        }
+      ],
+      "trap": "For cart A alone, the spring push is external. A fixed center of mass for the pair still allows each cart to accelerate.",
+      "check": {
+        "ask": "A cart coasts right at $4\\,\\mathrm{m/s}$. An internal spring pushes it apart into two pieces. With no external horizontal force, what is the horizontal velocity of their combined center of mass afterward?",
+        "options": [
+          "Zero",
+          "$4\\,\\mathrm{m/s}$ right",
+          "It depends on the spring compression"
+        ],
+        "correct": 1,
+        "feedback": [
+          "Zero net external force means zero center-of-mass acceleration. The center was already moving right, so it keeps moving.",
+          "The internal spring forces cancel for the pair. The center retains its initial 4 m/s rightward velocity.",
+          "Compression affects the relative speeds of the pieces. The spring adds no external horizontal force, so it cannot change their center-of-mass velocity."
+        ]
+      }
+    }
+  },
+  "2.2": {
+    "zh": {
+      "hook": "斜面上有绳拉着物块，受力图该画几支箭头？",
+      "idea": "先选一个物体，把它画成一个点。逐个找出谁在推它或拉它，从点出发为每一个实际作用在它身上的力画一支箭头。箭头方向表示力的方向，长度表示力的大小。",
+      "when": "在斜面上，常把两条坐标轴分别选在沿斜面和垂直斜面的方向。支持力垂直于接触面，摩擦力沿接触面，拉紧的绳沿绳拉物体。",
+      "example": "一个 $4\\,\\mathrm{kg}$ 的物块静止在与水平面成 $30^\\circ$ 的光滑斜面上。轻绳沿斜面向上拉住物块。取 $g=10\\,\\mathrm{m/s^2}$，画出受力图，求绳的张力和斜面的支持力。",
+      "alt": "左图中 4 千克的物块在向右升高的 30 度斜面上，绳沿斜面向右上方延伸。右图从同一点画出三支实线箭头，重力竖直向下、张力沿斜面向右上、支持力垂直斜面向左上。虚线辅助分解重力。",
+      "steps": [
+        {
+          "title": "按施力者画三支箭头",
+          "why": "只看物块。地球给它竖直向下的重力，绳给它沿斜面向上的张力 $T$，斜面给它垂直表面向外的支持力 $N$。斜面光滑，所以没有摩擦力。",
+          "math": [
+            "W=mg=4(10)=40\\,\\mathrm{N}"
+          ],
+          "result": "三支箭头都从代表物块的同一个点出发。"
+        },
+        {
+          "title": "看清重力与哪条轴夹角为 30°",
+          "why": "斜面相对水平倾斜 $30^\\circ$，指向斜面内部的垂线也相对竖直方向偏了 $30^\\circ$。所以重力沿斜面向下的分量是对边，压向斜面的分量是邻边。先求它们的大小。",
+          "math": [
+            "W_{\\parallel}=40\\sin30^\\circ=20\\,\\mathrm{N}",
+            "W_{\\perp}=40\\cos30^\\circ",
+            "W_{\\perp}=20\\sqrt{3}\\,\\mathrm{N}"
+          ],
+          "result": "图中的虚线只用来把重力投影到两条轴上。"
+        },
+        {
+          "title": "沿斜面平衡",
+          "why": "物块保持静止，沿斜面的加速度为零。取上坡为正，绳的张力抵消重力沿斜面向下的分量。",
+          "math": [
+            "T-W_{\\parallel}=0",
+            "T=20\\,\\mathrm{N}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "垂直斜面平衡",
+          "why": "取离开斜面为正。物块既不离开也不陷入斜面，绳在这个方向又没有分量，所以支持力抵消重力压向斜面的分量。",
+          "math": [
+            "N-W_{\\perp}=0",
+            "N=20\\sqrt{3}\\,\\mathrm{N}\\approx34.6\\,\\mathrm{N}"
+          ],
+          "result": "支持力小于 40 牛。把斜面放平，沿面分量变为零，支持力才等于全部重力。"
+        }
+      ],
+      "trap": "分解重力只是换一种方式记同一支箭头。列方程时，若已经用了重力分量，就不能再加一次完整重力。合力也不另画成一个外力。",
+      "check": {
+        "ask": "重 $20\\,\\mathrm{N}$ 的箱子留在水平地面上，绳以 $8\\,\\mathrm{N}$ 的力斜向上拉箱子，与水平成 $30^\\circ$。箱子没有竖直加速度。地面支持力多大？",
+        "options": [
+          "$16\\,\\mathrm{N}$",
+          "$20\\,\\mathrm{N}$",
+          "$12\\,\\mathrm{N}$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "绳向上分担 $8\\sin30^\\circ=4\\,\\mathrm{N}$，所以地面只需提供 $20-4=16\\,\\mathrm{N}$。",
+          "竖直方向还要算绳的向上分量。支持力与这个分量相加才等于重力。",
+          "拉力斜向上，只有竖直分量能减小支持力。把 8 牛全减掉，相当于绳竖直向上拉。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Which arrows belong on the diagram of a block held on a slope?",
+      "idea": "Choose one object and represent it by a dot. Identify what pushes or pulls on it and draw one arrow from the dot for each actual force on that object. The arrow’s direction gives the force direction and its length represents magnitude.",
+      "when": "For an incline, it helps to choose axes parallel and perpendicular to the slope. The normal force acts perpendicular to the surface, friction acts along it, and a taut string pulls along its length.",
+      "example": "A $4\\,\\mathrm{kg}$ block rests on a frictionless incline $30^\\circ$ above horizontal. A light string parallel to the incline holds the block in place. Use $g=10\\,\\mathrm{m/s^2}$. Draw the free-body diagram and find the tension and the normal force.",
+      "alt": "A 4 kg block sits on a 30-degree incline rising to the right with a string running uphill. At right, three solid arrows leave one point. Weight points down, tension up the slope, and the normal force up and left perpendicular to the slope. Dashed guides resolve weight.",
+      "steps": [
+        {
+          "title": "Identify the three interactions",
+          "why": "Isolate the block. Earth pulls vertically down, the string pulls uphill with tension $T$, and the plane pushes outward perpendicular to its surface with normal force $N$. The frictionless surface supplies no friction.",
+          "math": [
+            "W=mg=4(10)=40\\,\\mathrm{N}"
+          ],
+          "result": "Start all three arrows at the dot representing the block."
+        },
+        {
+          "title": "Locate the 30° angle",
+          "why": "Tilting the plane by $30^\\circ$ also tilts its inward perpendicular $30^\\circ$ from vertical. The downhill component of weight lies opposite that angle and the inward component is adjacent. Find their magnitudes.",
+          "math": [
+            "W_{\\parallel}=40\\sin30^\\circ=20\\,\\mathrm{N}",
+            "W_{\\perp}=40\\cos30^\\circ",
+            "W_{\\perp}=20\\sqrt{3}\\,\\mathrm{N}"
+          ],
+          "result": "The dashed lines are construction guides for the two components of weight."
+        },
+        {
+          "title": "Balance along the incline",
+          "why": "The block stays at rest, so acceleration along the slope is zero. Take uphill as positive. Tension balances the downhill component of weight.",
+          "math": [
+            "T-W_{\\parallel}=0",
+            "T=20\\,\\mathrm{N}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Balance perpendicular to the incline",
+          "why": "Take outward as positive. The block stays on the plane and the string has no perpendicular component. The normal force balances the inward component of weight.",
+          "math": [
+            "N-W_{\\perp}=0",
+            "N=20\\sqrt{3}\\,\\mathrm{N}\\approx34.6\\,\\mathrm{N}"
+          ],
+          "result": "The normal force is less than 40 N. Flattening this incline makes the downhill component zero and the normal force equal to the full weight."
+        }
+      ],
+      "trap": "Components describe the same weight arrow. Once its components are included, counting the full weight again doubles that force. The net force is the sum of the arrows, so it gets no extra arrow.",
+      "check": {
+        "ask": "A box weighing $20\\,\\mathrm{N}$ stays on a level floor. A rope pulls with $8\\,\\mathrm{N}$ at $30^\\circ$ above horizontal. The box has no vertical acceleration. What is the normal force?",
+        "options": [
+          "$16\\,\\mathrm{N}$",
+          "$20\\,\\mathrm{N}$",
+          "$12\\,\\mathrm{N}$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "The rope contributes $8\\sin30^\\circ=4\\,\\mathrm{N}$ upward, leaving $20-4=16\\,\\mathrm{N}$ for the floor.",
+          "Include the rope’s upward component. It combines with the normal force to balance the weight.",
+          "Only the vertical component reduces the normal force. Subtracting all 8 N treats the rope as vertical."
+        ]
+      }
+    }
+  },
+  "2.3": {
+    "zh": {
+      "hook": "两车相撞，轻车加速度更大，受力也更大吗？",
+      "idea": "两个物体相互作用时，A 对 B 施力的同时，B 也对 A 施力。这两个力大小相等、方向相反，分别作用在两个物体上。即使两者质量不同或正在加速，这条规律也成立。",
+      "when": "找第三定律的力对时，保持同一种相互作用，把施力者与受力者互换。$\\vec F_{A\\to B}$ 表示 A 施加在 B 上的力。",
+      "example": "水平轨道上，左侧 $2\\,\\mathrm{kg}$ 的 A 车与右侧 $6\\,\\mathrm{kg}$ 的 B 车相撞。某一瞬间 A 对 B 的推力向右，大小为 $12\\,\\mathrm{N}$。忽略其他水平力。求这时 B 对 A 的力及两车的加速度。",
+      "alt": "两车相接，左车 A 为 2 千克，右车 B 为 6 千克。作用在 A 上的水平箭头向左，作用在 B 上的水平箭头向右，两箭头等长。B 受到向右 12 牛的力。",
+      "steps": [
+        {
+          "title": "交换施力者和受力者",
+          "why": "取向右为正。A 推 B 的力属于 B 的受力图。交换两车后，B 推 A 的力属于 A 的受力图，方向相反。",
+          "math": [
+            "F_{A\\to B}=+12\\,\\mathrm{N}",
+            "F_{B\\to A}=-F_{A\\to B}",
+            "F_{B\\to A}=-12\\,\\mathrm{N}"
+          ],
+          "result": "B 对 A 的力为 12 牛，向左。质量不会改变这一对力的大小关系。"
+        },
+        {
+          "title": "单独看轻车 A",
+          "why": "A 只受到 B 给它的水平力。把这个力除以 A 自己的质量，就得到 A 的水平加速度。",
+          "math": [
+            "a_A=\\frac{F_{B\\to A}}{m_A}",
+            "a_A=\\frac{-12}{2}=-6\\,\\mathrm{m/s^2}"
+          ],
+          "result": "A 的加速度向左。"
+        },
+        {
+          "title": "再单独看重车 B",
+          "why": "B 受 A 向右的推力。用同样大小的力除以 B 较大的质量。",
+          "math": [
+            "a_B=\\frac{F_{A\\to B}}{m_B}",
+            "a_B=\\frac{12}{6}=+2\\,\\mathrm{m/s^2}"
+          ],
+          "result": "B 的加速度向右。B 的质量是 A 的 3 倍，加速度大小只有 A 的三分之一，与两车受力等大相符。"
+        }
+      ],
+      "trap": "单看 A 时，不能把 A 对 B 的力也加进来。只有把两车合为一个系统，这对接触力才会在系统的总受力中抵消。",
+      "check": {
+        "ask": "一本书静止在桌上。桌面对书的支持力与哪个力构成第三定律力对？",
+        "options": [
+          "地球对书的引力",
+          "书对地球的引力",
+          "书对桌面的压力"
+        ],
+        "correct": 2,
+        "feedback": [
+          "书的重力和支持力都作用在书上。它们可以平衡，但第三定律力对要分别作用在两个物体上。",
+          "这是书所受重力的反作用力。题目问的是书与桌面之间的接触作用。",
+          "把桌面对书的接触力中两个物体互换，就得到书对桌面的接触力，等大反向。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "In a collision, does the lighter cart feel the larger force?",
+      "idea": "When A exerts a force on B, B simultaneously exerts a force on A. These forces have equal magnitudes and opposite directions and act on different objects. The rule still holds for unequal masses and accelerating objects.",
+      "when": "To find a third-law partner, keep the same interaction and swap the object exerting the force with the object receiving it. Write $\\vec F_{A\\to B}$ for the force exerted by A on B.",
+      "example": "On a level track, cart A of mass $2\\,\\mathrm{kg}$ on the left collides with cart B of mass $6\\,\\mathrm{kg}$ on the right. At one instant A pushes B rightward with $12\\,\\mathrm{N}$. Neglect other horizontal forces. Find B’s force on A and both accelerations at that instant.",
+      "alt": "Cart A of 2 kg touches cart B of 6 kg on its right. Equal-length arrows point left on A and right on B. The rightward force on B is 12 N.",
+      "steps": [
+        {
+          "title": "Swap the two objects",
+          "why": "Take right as positive. The push from A goes on B’s diagram. Swap the carts to get the push on A by B in the opposite direction.",
+          "math": [
+            "F_{A\\to B}=+12\\,\\mathrm{N}",
+            "F_{B\\to A}=-F_{A\\to B}",
+            "F_{B\\to A}=-12\\,\\mathrm{N}"
+          ],
+          "result": "B pushes A with 12 N to the left. Neither mass enters this force comparison."
+        },
+        {
+          "title": "Isolate the lighter cart A",
+          "why": "B supplies the only horizontal force on A. Divide it by A’s own mass to find A’s horizontal acceleration.",
+          "math": [
+            "a_A=\\frac{F_{B\\to A}}{m_A}",
+            "a_A=\\frac{-12}{2}=-6\\,\\mathrm{m/s^2}"
+          ],
+          "result": "A accelerates left."
+        },
+        {
+          "title": "Isolate the heavier cart B",
+          "why": "A pushes B to the right. Divide the same force magnitude by B’s larger mass.",
+          "math": [
+            "a_B=\\frac{F_{A\\to B}}{m_B}",
+            "a_B=\\frac{12}{6}=+2\\,\\mathrm{m/s^2}"
+          ],
+          "result": "B accelerates right. Its mass is three times A’s, so one third the acceleration magnitude is consistent with equal force magnitudes."
+        }
+      ],
+      "trap": "When examining A alone, leave out A’s force on B. The contact forces cancel in the force sum only when both carts belong to the system.",
+      "check": {
+        "ask": "A book rests on a table. Which force is the third-law partner of the table’s normal force on the book?",
+        "options": [
+          "Earth’s gravitational pull on the book",
+          "The book’s gravitational pull on Earth",
+          "The book’s downward push on the table"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Weight and the normal force both act on the book. They balance here, but a third-law pair acts on different objects.",
+          "This is the partner of the book’s weight. The question concerns the contact interaction between the table and the book.",
+          "Swap the table and book while keeping the contact interaction. The book pushes down on the table with the same force magnitude."
+        ]
+      }
+    }
+  },
+  "2.4": {
+    "zh": {
+      "hook": "手已经松开了，冰球为什么还能一直向前滑？",
+      "idea": "在惯性参考系中，合外力为零时物体会保持原来的速度。原本静止就继续静止，原本在动就沿直线匀速运动。物体有保持运动状态的惯性，质量越大，改变它的速度就越难。",
+      "when": "在地面实验中，通常可以把地面近似看作惯性参考系。判断速度是否不变时，大小和方向都要检查，匀速转弯仍需要合力。",
+      "example": "质量 $0.40\\,\\mathrm{kg}$ 的冰球刚离开球杆，在水平冰面上从 $x_0=1\\,\\mathrm{m}$ 处以 $3\\,\\mathrm{m/s}$ 向右滑行。忽略摩擦和空气阻力，取 $g=10\\,\\mathrm{m/s^2}$，向右为正。求支持力、合力和 $3\\,\\mathrm{s}$ 后的位置。",
+      "alt": "冰球在水平冰面上向右滑行，连续三个 1 秒间隔内位置等距，初坐标 1 米，初速度向右 3 米每秒。独立的受力图中，支持力向上、重力向下，两箭头等长，没有水平力。",
+      "steps": [
+        {
+          "title": "从球杆离开后开始计时",
+          "why": "球杆和冰球已经分开，球杆不再施力。题目忽略摩擦和空气阻力，水平方向没有别的作用。",
+          "math": [
+            "\\sum F_x=0"
+          ],
+          "result": "向右的是初速度。受力图上不用补一支向右的箭头。"
+        },
+        {
+          "title": "看竖直方向能否抵消",
+          "why": "冰球始终贴着水平冰面，竖直速度保持为零。取向上为正，冰面的支持力必须抵消重力。",
+          "math": [
+            "\\sum F_y=N-mg=0",
+            "N=mg=0.40(10)=4\\,\\mathrm{N}"
+          ],
+          "result": "两个方向的合力分量都为零，所以合力为零。"
+        },
+        {
+          "title": "沿用原来的速度",
+          "why": "由牛顿第一定律，合力为零时，冰球保持每秒向右 3 米的速度。把 3 秒内的位移加到初坐标上。",
+          "math": [
+            "\\Delta x=v\\Delta t=3(3)=9\\,\\mathrm{m}",
+            "x_f=1+9=10\\,\\mathrm{m}"
+          ],
+          "result": "每隔 1 秒记录一次，坐标依次为 1、4、7、10 米。等时间内位移相同，符合匀速直线运动。"
+        }
+      ],
+      "trap": "物体此刻静止，不能保证合力为零。竖直上抛的球在最高点瞬间静止，重力仍使它向下加速。",
+      "check": {
+        "ask": "电梯沿直线向上运动，速率在减小。人站在电梯内的秤上。秤对人的支持力与人的重力相比怎样？",
+        "options": [
+          "小于重力",
+          "等于重力",
+          "大于重力"
+        ],
+        "correct": 0,
+        "feedback": [
+          "向上运动却在减速，加速度向下。合力向下，所以向下的重力比向上的支持力大。",
+          "两力相等会使速度保持不变。题目中电梯正在减速，竖直合力不能为零。",
+          "支持力更大会产生向上的合力，向上运动的人就会加速而非减速。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "What keeps a puck moving after the push ends?",
+      "idea": "In an inertial frame, zero net external force leaves velocity unchanged. An object at rest stays at rest, and a moving object continues in a straight line at constant speed. This resistance to a change in velocity is inertia, and mass measures it.",
+      "when": "For a short classroom experiment the ground is usually a good approximation to an inertial frame. Check both speed and direction for constant velocity. Even a constant-speed turn requires a net force.",
+      "example": "A $0.40\\,\\mathrm{kg}$ puck has just left the stick at $x_0=1\\,\\mathrm{m}$, moving right at $3\\,\\mathrm{m/s}$ on level ice. Neglect friction and air resistance. Use $g=10\\,\\mathrm{m/s^2}$ and take right as positive. Find the normal force, net force, and position after $3\\,\\mathrm{s}$.",
+      "alt": "A puck slides right on level ice with equal spacing over three 1 s intervals. Its starting coordinate is 1 m and its initial velocity is 3 m/s right. A separate force diagram shows equal upward normal and downward weight arrows with no horizontal force.",
+      "steps": [
+        {
+          "title": "Start just after contact ends",
+          "why": "The stick has lost contact and can no longer push the puck. With friction and drag neglected, no horizontal interaction remains.",
+          "math": [
+            "\\sum F_x=0"
+          ],
+          "result": "The rightward arrow represents initial velocity. It does not belong on the force diagram."
+        },
+        {
+          "title": "Check the vertical forces",
+          "why": "The puck stays on level ice with zero vertical velocity. Take up as positive. The normal force from the ice must balance the weight.",
+          "math": [
+            "\\sum F_y=N-mg=0",
+            "N=mg=0.40(10)=4\\,\\mathrm{N}"
+          ],
+          "result": "Both components of the net force vanish, so the net force is zero."
+        },
+        {
+          "title": "Keep the original velocity",
+          "why": "By Newton’s first law the zero net force leaves the puck moving right at 3 m/s. Add its displacement over 3 s to its initial coordinate.",
+          "math": [
+            "\\Delta x=v\\Delta t=3(3)=9\\,\\mathrm{m}",
+            "x_f=1+9=10\\,\\mathrm{m}"
+          ],
+          "result": "At 1 s intervals the coordinates are 1, 4, 7, and 10 m. Equal displacements in equal times are consistent with constant velocity."
+        }
+      ],
+      "trap": "Momentary rest does not establish zero net force. A ball thrown straight up is instantaneously at rest at the top, yet gravity still accelerates it downward.",
+      "check": {
+        "ask": "An elevator moves straight up and slows down. A rider stands on a scale inside. How does the normal force from the scale compare with the rider’s weight?",
+        "options": [
+          "Less than the weight",
+          "Equal to the weight",
+          "Greater than the weight"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Slowing while moving up means downward acceleration. A downward net force requires the weight to exceed the upward normal force.",
+          "Equal forces would leave velocity unchanged. The rider is slowing down, so the vertical net force cannot be zero.",
+          "A larger normal force would give upward acceleration and increase the rider’s upward speed."
+        ]
+      }
+    }
+  },
+  "2.5": {
+    "zh": {
+      "hook": "用绳连接两辆车，为什么绳的张力小于外加拉力？",
+      "idea": "物体的加速度由它所受的合外力和质量决定。对质量不变的物体，$\\sum\\vec F=m\\vec a$。合力指向哪边，加速度就指向哪边，同样的合力作用在更大的质量上，加速度更小。",
+      "when": "沿直线相连的物体若被绷紧、不可伸长的绳约束，间距不变，加速度相同。先看整体求共同加速度，再单独看一辆车求张力。",
+      "example": "水平光滑轨道上，左侧 A 车质量 $2\\,\\mathrm{kg}$，右侧 B 车质量 $3\\,\\mathrm{kg}$，两车由绷紧且不可伸长的轻绳连接。用 $15\\,\\mathrm{N}$ 的水平力向右拉 B。求两车的加速度和绳的张力。",
+      "alt": "左侧 2 千克的 A 车与右侧 3 千克的 B 车由轻绳连接，B 受向右 15 牛的外力。下方只画水平力，张力向右拉 A、向左拉 B，B 还受向右的外力。",
+      "steps": [
+        {
+          "title": "把两车和轻绳作为整体",
+          "why": "取向右为正。两车间距固定，加速度相同。绳与车之间的作用是内力，竖直方向上重力和支持力平衡，所以整体只剩向右的水平拉力。",
+          "math": [
+            "M=m_A+m_B",
+            "M=2+3=5\\,\\mathrm{kg}",
+            "\\sum F_x=+15\\,\\mathrm{N}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用总质量求共同加速度",
+          "why": "这 15 牛要让两辆车一起加速。在整体的水平方程中，合外力除以总质量就是加速度。",
+          "math": [
+            "15=(2+3)a",
+            "a=\\frac{15}{5}=+3\\,\\mathrm{m/s^2}"
+          ],
+          "result": "两车的加速度都向右。若在纵轴画合力、横轴画加速度，直线斜率就是两车的总质量。"
+        },
+        {
+          "title": "只看没有被直接拉的 A",
+          "why": "把系统缩小到 A 车，绳的拉力就变成唯一的水平外力。它只需要让 A 的 2 千克质量获得刚才的加速度。",
+          "math": [
+            "T=m_Aa",
+            "T=2(3)=6\\,\\mathrm{N}"
+          ],
+          "result": "绳的张力是 6 牛。"
+        },
+        {
+          "title": "用 B 车独立核对",
+          "why": "轻绳两端张力大小相同。B 受到向右的 15 牛外力，也受到绳向左的 6 牛拉力，水平合力是两者之差。",
+          "math": [
+            "\\sum F_{B,x}=15-6=9\\,\\mathrm{N}",
+            "m_Ba=3(3)=9\\,\\mathrm{N}"
+          ],
+          "result": "两种算法给出的合力相同。如果张力等于 15 牛，B 的合力就会为零，无法和 A 一起加速。"
+        }
+      ],
+      "trap": "绳两端的张力大小相等，只说明同一根轻绳怎样拉两辆车。人对 B 的外加拉力是另一个力，大小要由 B 的合力方程联系起来。",
+      "check": {
+        "ask": "光滑水平轨道上，左边 $2\\,\\mathrm{kg}$ 的 A 车与右边 $3\\,\\mathrm{kg}$ 的 B 车由绷紧、不可伸长的轻绳相连。若用 $15\\,\\mathrm{N}$ 向左拉 A，张力多大？",
+        "options": [
+          "$6\\,\\mathrm{N}$",
+          "$9\\,\\mathrm{N}$",
+          "$15\\,\\mathrm{N}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "6 牛是 2 千克 A 车所需的合力。现在 A 还受到外加拉力，张力要看只靠绳拉动的 B。",
+          "整体的加速度大小为 $\\frac{15}{2+3}=3\\,\\mathrm{m/s^2}$。B 只靠绳向左加速，所以 $T=3(3)=9\\,\\mathrm{N}$。",
+          "若张力为 15 牛，A 受到的左右两力刚好相互抵消，它就不能随 B 一起加速。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Why can the tension between two carts be less than the applied pull?",
+      "idea": "For a body of constant mass, Newton’s second law gives $\\sum\\vec F=m\\vec a$. Acceleration points along the net external force. The same net force produces less acceleration on a larger mass.",
+      "when": "For two carts moving along the same line, a taut, inextensible string keeps their separation fixed and their accelerations equal. Use the pair to find acceleration, then isolate one cart to find tension.",
+      "example": "On a frictionless level track, cart A on the left has mass $2\\,\\mathrm{kg}$ and cart B on the right has mass $3\\,\\mathrm{kg}$. A taut, massless, inextensible string connects them. A horizontal force of $15\\,\\mathrm{N}$ pulls B to the right. Find both accelerations and the tension.",
+      "alt": "A 2 kg cart A on the left is tied to a 3 kg cart B on the right. An applied 15 N force pulls B right. The lower diagrams show horizontal forces only. Tension pulls A right and B left, and the applied pull acts right on B.",
+      "steps": [
+        {
+          "title": "Take both carts and string together",
+          "why": "Take right as positive. Fixed separation gives the carts the same acceleration. String–cart forces are internal and the vertical forces balance, leaving only the applied pull as a horizontal external force.",
+          "math": [
+            "M=m_A+m_B",
+            "M=2+3=5\\,\\mathrm{kg}",
+            "\\sum F_x=+15\\,\\mathrm{N}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Divide by the total mass",
+          "why": "The 15 N pull accelerates both carts together. Divide the net external force on the pair by their combined mass.",
+          "math": [
+            "15=(2+3)a",
+            "a=\\frac{15}{5}=+3\\,\\mathrm{m/s^2}"
+          ],
+          "result": "Both carts accelerate right. On a graph of net force vertically against acceleration horizontally, the slope is their total mass."
+        },
+        {
+          "title": "Isolate cart A",
+          "why": "For A alone, tension is the only horizontal external force. It accelerates A’s 2 kg at the rate found above.",
+          "math": [
+            "T=m_Aa",
+            "T=2(3)=6\\,\\mathrm{N}"
+          ],
+          "result": "The tension is 6 N."
+        },
+        {
+          "title": "Check the other cart",
+          "why": "The massless string has equal tension at both ends. B has the 15 N pull to the right and 6 N from the string to the left. Subtract to get B’s net force.",
+          "math": [
+            "\\sum F_{B,x}=15-6=9\\,\\mathrm{N}",
+            "m_Ba=3(3)=9\\,\\mathrm{N}"
+          ],
+          "result": "The two values agree. A tension of 15 N would leave B with zero net force, inconsistent with the carts accelerating together."
+        }
+      ],
+      "trap": "Equal tension refers to the two ends of the massless string. The applied force on B comes from a separate interaction. Relate it to tension through B’s net force.",
+      "check": {
+        "ask": "On a frictionless level track, A of $2\\,\\mathrm{kg}$ on the left and B of $3\\,\\mathrm{kg}$ on the right are linked by a taut, massless, inextensible string. If a $15\\,\\mathrm{N}$ force pulls A left, what is the tension?",
+        "options": [
+          "$6\\,\\mathrm{N}$",
+          "$9\\,\\mathrm{N}$",
+          "$15\\,\\mathrm{N}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "6 N is the net force on the 2 kg cart A. A also receives the applied pull, so use B, which is pulled by tension alone.",
+          "The pair accelerates at $\\frac{15}{2+3}=3\\,\\mathrm{m/s^2}$. Tension alone accelerates B left, so $T=3(3)=9\\,\\mathrm{N}$.",
+          "With 15 N of tension, the two horizontal forces on A would balance. It could not accelerate with B."
+        ]
+      }
+    }
+  },
+  "2.6": {
+    "zh": {
+      "hook": "离地高度是星球半径的两倍时，重力还剩多少？",
+      "idea": "星球在周围形成重力场。某点的重力场强度 $g$ 告诉你每千克质量在那里受到多少引力。对于球对称的星球，引力指向星球中心。物体受到的引力大小等于它的质量乘当地的 $g$。",
+      "when": "质量为 $M$ 的球对称星球，在表面及外部有 $g=\\frac{GM}{r^2}$，$G$ 是万有引力常量。这里的 $r$ 从星球中心量起，高度 $h$ 则从表面量起。",
+      "example": "一颗球对称星球半径为 $R$，表面重力场强度为 $9\\,\\mathrm{N/kg}$。把 $4\\,\\mathrm{kg}$ 的探测器带到离表面 $2R$ 的高度。只考虑这颗星球的引力，求当地的 $g$、探测器所受引力和自由落体加速度。",
+      "alt": "星球中心 O、表面点和 4 千克探测器在同一直线上。中心到表面为 R，表面到探测器为 2R。探测器处的引力箭头指向中心 O，表面场强为 9 牛每千克。",
+      "steps": [
+        {
+          "title": "从星球中心量距离",
+          "why": "探测器所在位置比星球表面远了两个半径。把星球自身的一个半径也算进去，才是引力公式中的距离。",
+          "math": [
+            "r=R+h=R+2R=3R"
+          ],
+          "result": ""
+        },
+        {
+          "title": "比较两处的重力场",
+          "why": "把星球对质量 $m$ 的引力 $F_g=\\frac{GMm}{r^2}$ 除以 $m$ 就得到场强。比较两处场强时，星球相同，$GM$ 可以约去。",
+          "math": [
+            "\\frac{g}{g_0}=\\frac{\\frac{GM}{r^2}}{\\frac{GM}{R^2}}",
+            "\\frac{g}{g_0}=\\left(\\frac{R}{3R}\\right)^2=\\frac19",
+            "g=\\frac{9}{9}=1\\,\\mathrm{N/kg}"
+          ],
+          "result": "到中心的距离变为 3 倍，场强降到表面的九分之一。"
+        },
+        {
+          "title": "由每千克的受力求总引力",
+          "why": "当地每千克受到 1 牛引力，探测器的质量是 4 千克。",
+          "math": [
+            "F_g=mg=4(1)=4\\,\\mathrm{N}"
+          ],
+          "result": "引力大小为 4 牛，指向星球中心。"
+        },
+        {
+          "title": "再求只受引力时的加速度",
+          "why": "自由落体时合力就是引力。用引力除以质量，得到加速度的大小，方向和引力相同。",
+          "math": [
+            "a=\\frac{F_g}{m}=\\frac{mg}{m}=g",
+            "a=\\frac{4}{4}=1\\,\\mathrm{m/s^2}"
+          ],
+          "result": "加速度指向星球中心。引力质量与惯性质量相等，因此探测器质量加倍，引力和惯性也同时加倍，加速度不变。"
+        }
+      ],
+      "trap": "在轨道上感觉失重，通常因为人和飞船一起自由落体，地板几乎不用支撑人。即使秤读数接近零，引力仍在改变运动方向。",
+      "check": {
+        "ask": "A、B 两颗星球的质量分布均为球对称，B 的质量是 A 的 2 倍，半径也是 A 的 2 倍。B 的表面重力场强度是 A 的几倍？",
+        "options": [
+          "$2$",
+          "$1$",
+          "$\\frac{1}{2}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "只考虑了星球质量加倍。半径加倍还会让分母变为 4 倍。",
+          "质量在分子中只出现一次，半径在分母中要平方，两者不能直接抵消。",
+          "表面场强正比于 $\\frac{M}{R^2}$。分子变为 2 倍，分母变为 4 倍，比值为 $\\frac{2}{4}=\\frac{1}{2}$。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How strong is gravity two planetary radii above the surface?",
+      "idea": "A planet creates a gravitational field around it. Field strength $g$ tells how much gravitational force each kilogram feels at a point. For a spherical planet, the field points toward the center and the force magnitude is the object’s mass times the local $g$.",
+      "when": "At or outside a spherically symmetric planet of mass $M$, $g=\\frac{GM}{r^2}$, where $G$ is the universal gravitational constant. Measure $r$ from the center and altitude $h$ from the surface.",
+      "example": "A spherically symmetric planet of radius $R$ has surface gravity $9\\,\\mathrm{N/kg}$. A $4\\,\\mathrm{kg}$ probe is taken to an altitude of $2R$. Considering only this planet’s gravity, find the local field strength, force on the probe, and free-fall acceleration.",
+      "alt": "The planet’s center O, a surface point, and a 4 kg probe lie on a line. The center-to-surface distance is R and the surface-to-probe distance is 2R. Gravity on the probe points back toward O. Surface field strength is 9 N/kg.",
+      "steps": [
+        {
+          "title": "Measure from the center",
+          "why": "The probe is two radii beyond the surface. Add the radius inside the planet to get the distance used in the field equation.",
+          "math": [
+            "r=R+h=R+2R=3R"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Compare the two fields",
+          "why": "Dividing the gravitational force $F_g=\\frac{GMm}{r^2}$ by the probe mass $m$ gives field strength. Both locations share the same planet, so $GM$ cancels in the ratio.",
+          "math": [
+            "\\frac{g}{g_0}=\\frac{\\frac{GM}{r^2}}{\\frac{GM}{R^2}}",
+            "\\frac{g}{g_0}=\\left(\\frac{R}{3R}\\right)^2=\\frac19",
+            "g=\\frac{9}{9}=1\\,\\mathrm{N/kg}"
+          ],
+          "result": "Tripling the distance from the center reduces the field to one ninth of its surface value."
+        },
+        {
+          "title": "Scale the force by the mass",
+          "why": "At this location each kilogram feels 1 N of gravity. The probe has a mass of 4 kg.",
+          "math": [
+            "F_g=mg=4(1)=4\\,\\mathrm{N}"
+          ],
+          "result": "The force is 4 N toward the center."
+        },
+        {
+          "title": "Find the free-fall acceleration",
+          "why": "In free fall, gravity is the net force. Divide by the probe mass to get acceleration magnitude. Its direction matches the force.",
+          "math": [
+            "a=\\frac{F_g}{m}=\\frac{mg}{m}=g",
+            "a=\\frac{4}{4}=1\\,\\mathrm{m/s^2}"
+          ],
+          "result": "Acceleration points toward the center. Gravitational and inertial mass are equal. Doubling the probe mass doubles both force and inertia, leaving acceleration unchanged."
+        }
+      ],
+      "trap": "An orbiting astronaut and spacecraft fall together, so the floor barely needs to push on the astronaut. A scale can read nearly zero while gravity keeps changing the direction of motion.",
+      "check": {
+        "ask": "Planet B has twice the mass and twice the radius of planet A. Both are spherically symmetric. What is the ratio of B’s surface gravity to A’s?",
+        "options": [
+          "$2$",
+          "$1$",
+          "$\\frac{1}{2}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "This accounts only for doubling the mass. Doubling the radius multiplies the denominator by four.",
+          "Mass enters to the first power, but radius is squared in the denominator. The two factors do not cancel.",
+          "Surface gravity scales with $\\frac{M}{R^2}$. Doubling mass and quadrupling the denominator gives a ratio of $\\frac{2}{4}=\\frac{1}{2}$."
+        ]
+      }
+    }
+  },
+  "2.7": {
+    "zh": {
+      "hook": "拉力还没让箱子滑动，摩擦力到底有多大？",
+      "idea": "静摩擦力阻止接触面之间发生相对滑动，大小会随需要改变，直到达到上限。已经滑动时，滑动摩擦力沿接触面，方向与接触点的相对滑动方向相反。",
+      "when": "先假设没有滑动，算出维持这一状态需要多大摩擦力，再与 $\\mu_s N$ 比较。若需要的力超过上限，物体开始滑动后改用 $f_k=\\mu_k N$。",
+      "example": "一只 $4\\,\\mathrm{kg}$ 的箱子静止在水平地面上，静摩擦因数为 $0.50$，动摩擦因数为 $0.30$。先水平向右拉 $14\\,\\mathrm{N}$，再把拉力增至 $22\\,\\mathrm{N}$ 并保持。取 $g=10\\,\\mathrm{m/s^2}$。分别求两阶段的摩擦力和加速度。",
+      "alt": "两行表示同一个 4 千克箱子在同一地面上的两个阶段。上图向右拉力为 14 牛，向左摩擦箭头等长。下图向右拉力为 22 牛，向左摩擦箭头较短。静摩擦因数 0.50，动摩擦因数 0.30。",
+      "steps": [
+        {
+          "title": "先求支持力和静摩擦上限",
+          "why": "拉力水平，竖直方向只有支持力和重力，箱子没有竖直加速度。用支持力乘静摩擦因数，求出地面最多能提供的静摩擦力。",
+          "math": [
+            "N=mg=4(10)=40\\,\\mathrm{N}",
+            "f_{s,\\max}=\\mu_sN",
+            "f_{s,\\max}=0.50(40)=20\\,\\mathrm{N}"
+          ],
+          "result": "20 牛是上限，实际需要多少还要看拉力。"
+        },
+        {
+          "title": "检验 14 牛能否被抵消",
+          "why": "取向右为正。要让箱子继续静止，向左的静摩擦力必须和向右的拉力等大。先用水平合力为零求出所需大小。",
+          "math": [
+            "14-f_s=0",
+            "f_s=14\\,\\mathrm{N}<20\\,\\mathrm{N}",
+            "a_1=0"
+          ],
+          "result": "地面能提供所需的 14 牛向左摩擦力，箱子不动。"
+        },
+        {
+          "title": "检验 22 牛会不会引起滑动",
+          "why": "要维持静止，现在需要 22 牛向左的静摩擦力，超过了上限。箱子开始向右滑，改用动摩擦因数。",
+          "math": [
+            "22\\,\\mathrm{N}>20\\,\\mathrm{N}",
+            "f_k=\\mu_kN=0.30(40)",
+            "f_k=12\\,\\mathrm{N}"
+          ],
+          "result": "滑动摩擦力为 12 牛，方向向左。"
+        },
+        {
+          "title": "用滑动后的合力求加速度",
+          "why": "拉力向右，滑动摩擦力向左，先相减求合力，再除以箱子的质量。",
+          "math": [
+            "\\sum F_x=22-12=10\\,\\mathrm{N}",
+            "a_2=\\frac{10}{4}=+2.5\\,\\mathrm{m/s^2}"
+          ],
+          "result": "拉力大于滑动摩擦力，加速度向右。若无摩擦，加速度会达到 $\\frac{22}{4}=5.5\\,\\mathrm{m/s^2}$，比现在大。"
+        }
+      ],
+      "trap": "只在即将滑动的临界状态下取 $f_s=\\mu_s N$。如果拉力只有 14 牛却画 20 牛向左的摩擦力，就会算出箱子自己向左加速。",
+      "check": {
+        "ask": "一只箱子相对地面向右滑行，速率 $1\\,\\mathrm{m/s}$。箱子下面的传送带相对地面向右运动，速率 $3\\,\\mathrm{m/s}$。两者之间有摩擦，此刻传送带对箱子的摩擦力指向哪里？",
+        "options": [
+          "向右",
+          "向左",
+          "摩擦力为零"
+        ],
+        "correct": 0,
+        "feedback": [
+          "箱子相对传送带的速度为 $1-3=-2\\,\\mathrm{m/s}$，相对带面向左滑，所以带面对它的摩擦力向右。",
+          "箱子相对地面向右，但带面比箱子更快。摩擦力阻碍的是箱子相对带面向左的滑动。",
+          "两者都向右运动，但速率不同，接触处正在相对滑动，因此有滑动摩擦力。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How much friction acts before a box starts sliding?",
+      "idea": "Static friction prevents relative slipping between surfaces and adjusts up to a limit. Once the surfaces slide, kinetic friction acts along the surface opposite the relative sliding at the contact.",
+      "when": "First assume no slip and calculate the friction needed to maintain that condition. Compare it with $\\mu_s N$. If the required force exceeds the limit, use $f_k=\\mu_k N$ once sliding starts.",
+      "example": "A $4\\,\\mathrm{kg}$ box starts at rest on a level floor. The static and kinetic friction coefficients are $0.50$ and $0.30$. Pull horizontally right with $14\\,\\mathrm{N}$, then increase the pull to $22\\,\\mathrm{N}$ and hold it there. Use $g=10\\,\\mathrm{m/s^2}$. Find the friction force and acceleration in each stage.",
+      "alt": "Two rows show the same 4 kg box on the same floor. In the upper row a rightward 14 N pull and a leftward friction arrow have equal lengths. Below, the 22 N pull is longer than the opposing friction arrow. The static and kinetic coefficients are 0.50 and 0.30.",
+      "steps": [
+        {
+          "title": "Find the normal force and static limit",
+          "why": "The pull is horizontal, so only the normal force and weight act vertically. They balance because there is no vertical acceleration. Multiply the normal force by the static coefficient to find the limit.",
+          "math": [
+            "N=mg=4(10)=40\\,\\mathrm{N}",
+            "f_{s,\\max}=\\mu_sN",
+            "f_{s,\\max}=0.50(40)=20\\,\\mathrm{N}"
+          ],
+          "result": "20 N is the largest available static friction. The pull determines how much is needed here."
+        },
+        {
+          "title": "Test whether 14 N can be balanced",
+          "why": "Choose right as positive. To keep the box at rest, leftward static friction must match the rightward pull. Set the net horizontal force to zero to find the required magnitude.",
+          "math": [
+            "14-f_s=0",
+            "f_s=14\\,\\mathrm{N}<20\\,\\mathrm{N}",
+            "a_1=0"
+          ],
+          "result": "The floor can supply 14 N of friction to the left, so the box stays put."
+        },
+        {
+          "title": "Test the 22 N pull",
+          "why": "Remaining at rest would now require 22 N of static friction to the left, more than the limit. The box starts sliding right, so switch to the kinetic coefficient.",
+          "math": [
+            "22\\,\\mathrm{N}>20\\,\\mathrm{N}",
+            "f_k=\\mu_kN=0.30(40)",
+            "f_k=12\\,\\mathrm{N}"
+          ],
+          "result": "Kinetic friction is 12 N to the left."
+        },
+        {
+          "title": "Use the net force during sliding",
+          "why": "Subtract the leftward kinetic friction from the rightward pull, then divide the resulting force by the box’s mass.",
+          "math": [
+            "\\sum F_x=22-12=10\\,\\mathrm{N}",
+            "a_2=\\frac{10}{4}=+2.5\\,\\mathrm{m/s^2}"
+          ],
+          "result": "The pull exceeds kinetic friction, so acceleration points right. Without friction it would be larger, at $\\frac{22}{4}=5.5\\,\\mathrm{m/s^2}$."
+        }
+      ],
+      "trap": "Use $f_s=\\mu_s N$ at impending slip. Assigning 20 N of friction to the left against a 14 N pull would predict the resting box accelerating backward on its own.",
+      "check": {
+        "ask": "A box moves right at $1\\,\\mathrm{m/s}$ relative to the ground on a conveyor belt moving right at $3\\,\\mathrm{m/s}$ relative to the ground. The surfaces have nonzero friction. Which way does friction from the belt act on the box?",
+        "options": [
+          "Right",
+          "Left",
+          "Friction is zero"
+        ],
+        "correct": 0,
+        "feedback": [
+          "The box’s velocity relative to the belt is $1-3=-2\\,\\mathrm{m/s}$. It slips left on the belt, so the belt exerts friction to the right.",
+          "The box moves right relative to the ground, but the belt moves faster. Friction opposes the box’s leftward slip relative to the belt.",
+          "Both move right but at different speeds. There is relative sliding at the contact, so kinetic friction acts."
+        ]
+      }
+    }
+  },
+  "2.8": {
+    "zh": {
+      "hook": "竖直弹簧下的物体静止时，弹力为什么不为零？",
+      "idea": "弹簧受拉伸时向回拉，受压缩时向外推，力总朝着恢复原长的方向。竖直悬挂的物体静止时，弹簧必须保持一定的伸长，才能向上托住物体的重量。",
+      "when": "在弹簧的线性范围内，$F_s=-kx$。$x$ 是相对原长的有符号形变量，$k$ 表示每形变一米所需的力，负号表示弹力与形变方向相反。",
+      "example": "一根竖直轻弹簧原长 $20\\,\\mathrm{cm}$。挂上 $0.20\\,\\mathrm{kg}$ 的物块，静止时长 $24\\,\\mathrm{cm}$。再向下拉到长 $28\\,\\mathrm{cm}$ 后由静止释放。弹簧始终满足胡克定律，取 $g=10\\,\\mathrm{m/s^2}$。求劲度系数和释放瞬间的弹力、加速度。",
+      "alt": "同一根弹簧从同一高度悬挂，左图无负载时长 20 厘米，中图挂 0.20 千克物块静止时长 24 厘米，右图带同一物块拉长至 28 厘米。虚线标出原长时下端的位置。",
+      "steps": [
+        {
+          "title": "由原长算平衡伸长量",
+          "why": "取向下为正。弹簧拉长了多少，要用当前长度减去原长。为了得到牛每米为单位的劲度系数，把厘米换成米。",
+          "math": [
+            "x_{\\mathrm{eq}}=24-20=4\\,\\mathrm{cm}",
+            "x_{\\mathrm{eq}}=0.04\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用静止条件求劲度系数",
+          "why": "静止时合力为零，向下的重力与向上的弹力大小相等。因此可以用重力除以平衡伸长量，求出每米伸长对应的力。",
+          "math": [
+            "mg=0.20(10)=2\\,\\mathrm{N}",
+            "kx_{\\mathrm{eq}}=mg",
+            "k=\\frac{2}{0.04}=50\\,\\mathrm{N/m}"
+          ],
+          "result": "平衡时弹力为 2 牛，向上。若换用不同质量做实验，把重力画在纵轴、平衡伸长量画在横轴，斜率就是劲度系数。"
+        },
+        {
+          "title": "回到原长计算释放时的弹力",
+          "why": "释放时，弹簧已经比原长多了 8 厘米。总伸长量为正，所以弹力的分量为负。",
+          "math": [
+            "x=28-20=8\\,\\mathrm{cm}",
+            "x=0.08\\,\\mathrm{m}",
+            "F_s=-kx=-50(0.08)",
+            "F_s=-4\\,\\mathrm{N}"
+          ],
+          "result": "此时伸长量是平衡时的两倍，向上的弹力也加倍至 4 牛。"
+        },
+        {
+          "title": "把重力和弹力相加",
+          "why": "松手后只剩重力和弹力，向下为正。把两个带符号的力相加，再除以质量求加速度。",
+          "math": [
+            "\\sum F=mg+F_s",
+            "\\sum F=2-4=-2\\,\\mathrm{N}",
+            "a=\\frac{-2}{0.20}=-10\\,\\mathrm{m/s^2}"
+          ],
+          "result": "加速度大小为 $10\\,\\mathrm{m/s^2}$，方向向上。虽然松手瞬间速度为零，弹力大于重力，物块随即向上运动。"
+        }
+      ],
+      "trap": "从 24 厘米拉到 28 厘米，多出的 4 厘米是相对平衡位置的位移。用它乘劲度系数，得到的是合力大小。求弹簧自身的力要从 20 厘米原长量起。",
+      "check": {
+        "ask": "水平弹簧左端固定，右端连着物块。取向右为正。劲度系数为 $200\\,\\mathrm{N/m}$，弹簧比原长压缩了 $3\\,\\mathrm{cm}$。弹簧对物块的力是多少？",
+        "options": [
+          "$-6\\,\\mathrm{N}$",
+          "$+600\\,\\mathrm{N}$",
+          "$+6\\,\\mathrm{N}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "受压时右端向左移动，弹簧会把物块向右推回。力的分量应为正。",
+          "方向正确，但劲度系数用的是牛每米。3 厘米要先换成 0.03 米。",
+          "压缩时 $x=-0.03\\,\\mathrm{m}$，所以 $F_s=-200(-0.03)=+6\\,\\mathrm{N}$，向右。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Why does a spring still pull on a hanging mass at rest?",
+      "idea": "A stretched spring pulls back and a compressed spring pushes out. The spring force tends to restore the natural length. A hanging mass at rest needs an upward spring force to balance its weight, so the spring stays stretched.",
+      "when": "In the spring’s linear range, $F_s=-kx$. Measure signed deformation $x$ from the natural length. Stiffness $k$ gives force per meter of deformation, and the minus sign makes the spring force oppose the deformation.",
+      "example": "A vertical spring of negligible mass has a natural length of $20\\,\\mathrm{cm}$. A $0.20\\,\\mathrm{kg}$ mass hangs at rest with the spring $24\\,\\mathrm{cm}$ long. Pull it down to a length of $28\\,\\mathrm{cm}$ and release from rest. Hooke’s law holds throughout. Use $g=10\\,\\mathrm{m/s^2}$. Find the stiffness, spring force and acceleration just after release.",
+      "alt": "Three views share a common support height. The spring is 20 cm long unloaded, 24 cm long with a 0.20 kg mass at equilibrium, and 28 cm long with the same mass at release. A dashed line marks the unloaded lower end.",
+      "steps": [
+        {
+          "title": "Measure the equilibrium extension",
+          "why": "Choose down as positive. Subtract the natural length from the current length to get extension. Convert centimeters to meters so that stiffness comes out in newtons per meter.",
+          "math": [
+            "x_{\\mathrm{eq}}=24-20=4\\,\\mathrm{cm}",
+            "x_{\\mathrm{eq}}=0.04\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Use equilibrium to find stiffness",
+          "why": "At rest the downward weight and upward spring force balance. Divide the weight by the equilibrium extension to find the force per meter of stretch.",
+          "math": [
+            "mg=0.20(10)=2\\,\\mathrm{N}",
+            "kx_{\\mathrm{eq}}=mg",
+            "k=\\frac{2}{0.04}=50\\,\\mathrm{N/m}"
+          ],
+          "result": "At equilibrium the spring pulls upward with 2 N. For a series of hanging masses, plot weight vertically against equilibrium extension horizontally. The slope is the stiffness."
+        },
+        {
+          "title": "Measure from the natural length again",
+          "why": "At release the spring is 8 cm longer than its natural length. The total extension is positive, giving a negative spring-force component.",
+          "math": [
+            "x=28-20=8\\,\\mathrm{cm}",
+            "x=0.08\\,\\mathrm{m}",
+            "F_s=-kx=-50(0.08)",
+            "F_s=-4\\,\\mathrm{N}"
+          ],
+          "result": "The extension has doubled from equilibrium, so the upward force has doubled to 4 N."
+        },
+        {
+          "title": "Combine weight and spring force",
+          "why": "Once the hand lets go, only weight and the spring force remain. With down positive, add their signed components and divide by mass.",
+          "math": [
+            "\\sum F=mg+F_s",
+            "\\sum F=2-4=-2\\,\\mathrm{N}",
+            "a=\\frac{-2}{0.20}=-10\\,\\mathrm{m/s^2}"
+          ],
+          "result": "Acceleration is $10\\,\\mathrm{m/s^2}$ upward. The mass starts with zero velocity, but the spring pulls harder than gravity and the mass begins to rise."
+        }
+      ],
+      "trap": "The extra 4 cm beyond the 24 cm equilibrium length measures displacement from equilibrium. Multiplying that by stiffness gives the net force magnitude here. For the spring force alone, measure from the 20 cm natural length.",
+      "check": {
+        "ask": "A horizontal spring is fixed at its left end and attached to a block on the right. Take right as positive. The stiffness is $200\\,\\mathrm{N/m}$ and the spring is compressed $3\\,\\mathrm{cm}$ from its natural length. What force does it exert on the block?",
+        "options": [
+          "$-6\\,\\mathrm{N}$",
+          "$+600\\,\\mathrm{N}$",
+          "$+6\\,\\mathrm{N}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Compression moves the right end left. The spring pushes the block back to the right, so the force is positive.",
+          "The direction is right, but stiffness is in newtons per meter. Convert 3 cm to 0.03 m first.",
+          "Compression gives $x=-0.03\\,\\mathrm{m}$, so $F_s=-200(-0.03)=+6\\,\\mathrm{N}$, pointing right."
+        ]
+      }
+    }
+  },
+  "2.9": {
+    "zh": {
+      "hook": "汽车越过凸坡顶，车速多大时会刚好离开路面？",
+      "idea": "车沿圆弧运动时，速度沿切线，方向一直在变。改变速度方向需要指向圆心的加速度 $a_r=\\frac{v^2}{r}$。如果速率也在变，还会有沿切线的加速度。",
+      "when": "先在当前位置找到圆心，取朝向圆心为正。把各个实际力朝这个方向的分量相加，得到 $\\sum F_{\\mathrm{in}}=\\frac{mv^2}{r}$。只有匀速绕完整一圈时，才可用周长除以周期 $T$ 得到每一处的速率 $v=\\frac{2\\pi r}{T}$。",
+      "example": "一辆 $500\\,\\mathrm{kg}$ 的小车驶过半径 $10\\,\\mathrm{m}$ 的凸圆弧坡顶，速率为 $6\\,\\mathrm{m/s}$。把车看成质点，在坡顶忽略一切切向力，取 $g=10\\,\\mathrm{m/s^2}$。求坡顶的向心加速度、路面支持力和刚好失去接触的临界速率。",
+      "alt": "车在凸圆弧最高点向右以 6 米每秒行驶，圆心 O 在正下方 10 米处。右侧受力图中，重力竖直向下，路面支持力向上且较短。",
+      "steps": [
+        {
+          "title": "朝圆心确定正方向",
+          "why": "车在坡顶的速度水平向右，圆心却在车的正下方。取向下为径向正方向，用此刻的速率求向心加速度。",
+          "math": [
+            "a_r=\\frac{v^2}{r}=\\frac{6^2}{10}",
+            "a_r=3.6\\,\\mathrm{m/s^2}"
+          ],
+          "result": "向心加速度竖直向下。"
+        },
+        {
+          "title": "用实际力列径向方程",
+          "why": "重力朝向圆心，支持力背离圆心。取两者的大小相减，就是使车沿圆弧转向所需的合力。",
+          "math": [
+            "mg-N=ma_r",
+            "500(10)-N=500(3.6)",
+            "5000-N=1800"
+          ],
+          "result": ""
+        },
+        {
+          "title": "解出路面支持力",
+          "why": "把支持力移到等号右边，再减去所需的向心合力。路面只需抵消一部分重力。",
+          "math": [
+            "N=5000-1800=3200\\,\\mathrm{N}"
+          ],
+          "result": "支持力向上，小于 5000 牛的重力，剩下的合力正好向下。支持力为正，车仍能贴着路面。"
+        },
+        {
+          "title": "找到支持力恰好为零的速度",
+          "why": "车速越大，需要的向下合力越大，向上的支持力就越小。路面只能推车，不能向下拉车，所以临界时支持力恰好降到零，重力独自提供向心力。",
+          "math": [
+            "mg=\\frac{mv_c^2}{r}",
+            "v_c^2=gr",
+            "v_c=\\sqrt{10(10)}=10\\,\\mathrm{m/s}"
+          ],
+          "result": "临界速率是 10 米每秒。若再快，维持圆弧运动就需要负的支持力，车将脱离路面。"
+        }
+      ],
+      "trap": "向心力是实际力沿径向的合力。受力图上已有重力和支持力，再画一支向心力箭头就会把同一作用计算两次。",
+      "check": {
+        "ask": "小车沿圆形轨道内侧通过最低点，圆心在车的正上方，速率不为零。竖直方向只有重力和轨道支持力。支持力与重力相比怎样？",
+        "options": [
+          "小于重力",
+          "大于重力",
+          "等于重力"
+        ],
+        "correct": 1,
+        "feedback": [
+          "此时圆心在上方。若支持力更小，合力就会向下，车无法沿轨道向上转弯。",
+          "最低点朝上为径向正方向，$N-mg=\\frac{mv^2}{r}>0$，所以支持力大于重力。",
+          "两力相等会让径向合力为零。小车即使速率不变，速度方向仍在变，需要向上的合力。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "At what speed does a car just lose contact at the top of a hill?",
+      "idea": "Along a circular arc, velocity is tangent to the path and its direction keeps changing. The inward acceleration $a_r=\\frac{v^2}{r}$ accounts for that change of direction. A changing speed also requires a tangential acceleration.",
+      "when": "Locate the center at the point of interest and take inward as positive. Add the inward components of the actual forces to get $\\sum F_{\\mathrm{in}}=\\frac{mv^2}{r}$. For uniform circular motion, circumference divided by period $T$ gives the speed everywhere, $v=\\frac{2\\pi r}{T}$.",
+      "example": "A $500\\,\\mathrm{kg}$ car passes the crest of a circular hill of radius $10\\,\\mathrm{m}$ at $6\\,\\mathrm{m/s}$. Model the car as a particle, neglect tangential forces at the crest, and use $g=10\\,\\mathrm{m/s^2}$. Find its radial acceleration, the normal force, and the threshold speed for losing contact at the crest.",
+      "alt": "A car travels right at 6 m/s at the crest of a convex circular hill. Center O lies 10 m directly below. In the force diagram, weight points down and the shorter normal-force arrow points up.",
+      "steps": [
+        {
+          "title": "Find the inward direction",
+          "why": "At the crest, velocity points right while the center lies directly below. Choose down as radially positive and use the speed at this instant.",
+          "math": [
+            "a_r=\\frac{v^2}{r}=\\frac{6^2}{10}",
+            "a_r=3.6\\,\\mathrm{m/s^2}"
+          ],
+          "result": "The radial acceleration points vertically down."
+        },
+        {
+          "title": "Sum the actual radial forces",
+          "why": "Weight acts inward and the normal force acts outward. Their difference supplies the inward force needed to follow the curve.",
+          "math": [
+            "mg-N=ma_r",
+            "500(10)-N=500(3.6)",
+            "5000-N=1800"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Solve for the normal force",
+          "why": "Move the normal force to the right and subtract the required inward force from the weight. The road balances only part of the weight.",
+          "math": [
+            "N=5000-1800=3200\\,\\mathrm{N}"
+          ],
+          "result": "The 3200 N upward normal force is less than the 5000 N weight, leaving a downward net force. The positive normal force means contact is possible."
+        },
+        {
+          "title": "Set the contact force to zero",
+          "why": "More speed requires more downward force, so the upward normal force falls. The road can push but cannot pull the car downward. At the threshold the normal force reaches zero and gravity alone supplies the inward force.",
+          "math": [
+            "mg=\\frac{mv_c^2}{r}",
+            "v_c^2=gr",
+            "v_c=\\sqrt{10(10)}=10\\,\\mathrm{m/s}"
+          ],
+          "result": "The threshold is 10 m/s. Greater speed would require a negative normal force to maintain the arc, so the car loses contact."
+        }
+      ],
+      "trap": "Centripetal force names the net inward contribution of the actual forces. Adding a separate centripetal-force arrow alongside weight and the normal force would count that contribution twice.",
+      "check": {
+        "ask": "A cart passes the lowest point inside a circular track at nonzero speed. The center lies directly above it. Only gravity and the normal force act vertically. How does the normal force compare with the weight?",
+        "options": [
+          "Less than the weight",
+          "Greater than the weight",
+          "Equal to the weight"
+        ],
+        "correct": 1,
+        "feedback": [
+          "The center is above. A smaller normal force would leave a downward net force, which cannot bend the path upward.",
+          "At the bottom, upward is inward. Since $N-mg=\\frac{mv^2}{r}>0$, the normal force exceeds the weight.",
+          "Equal forces would give zero radial force. Even at constant speed the velocity direction changes, requiring an upward force."
+        ]
+      }
+    }
+  }
+}

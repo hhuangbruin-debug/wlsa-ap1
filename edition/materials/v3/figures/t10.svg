@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<rect x="0" y="0" width="520" height="300" fill="#fff" stroke-width="2" rx="0"/>
+<rect x="20" y="131" width="475" height="9" fill="#e7efff" stroke-width="2" rx="0"/>
+<path d="M20 131 L495 131" stroke="#142a48" stroke-width="2.7"/>
+<circle cx="72.68" cy="123" r="7" fill="#fff" stroke="#142a48" stroke-width="2"/>
+<circle cx="72.68" cy="123" r="2.6" fill="#142a48" stroke-width="2"/>
+<circle cx="139.32" cy="123" r="7" fill="#fff" stroke="#142a48" stroke-width="2"/>
+<circle cx="139.32" cy="123" r="2.6" fill="#142a48" stroke-width="2"/>
+<rect x="46.5" y="63" width="119" height="54" fill="#e7efff" stroke="#245be0" stroke-width="2.5" rx="5"/>
+<text x="106" y="97" text-anchor="middle" font-size="22" font-weight="600" fill="#142a48">2 kg</text>
+<circle cx="266.68" cy="123" r="7" fill="#fff" stroke="#142a48" stroke-width="2"/>
+<circle cx="266.68" cy="123" r="2.6" fill="#142a48" stroke-width="2"/>
+<circle cx="333.32" cy="123" r="7" fill="#fff" stroke="#142a48" stroke-width="2"/>
+<circle cx="333.32" cy="123" r="2.6" fill="#142a48" stroke-width="2"/>
+<rect x="240.5" y="63" width="119" height="54" fill="#e1f5ef" stroke="#087b70" stroke-width="2.5" rx="5"/>
+<text x="300" y="97" text-anchor="middle" font-size="22" font-weight="600" fill="#142a48">3 kg</text>
+<path d="M165.5 89 L240.5 89" stroke="#507097" stroke-width="3.2"/>
+<path d="M359.5 89 L469.7 89" stroke="#bd4c17" stroke-width="4.2"/>
+<path d="M479.5 89 L465.5 95.16 L468.02 89 L465.5 82.84 Z" stroke="#bd4c17" stroke-width="0.8" fill="#bd4c17"/>
+<text x="419" y="69" text-anchor="middle" font-size="22" font-weight="600" fill="#bd4c17">15 N</text>
+<text x="106" y="46" text-anchor="middle" font-size="24" font-weight="600" fill="#245be0" font-style="italic">A</text>
+<path d="M106 145 L106 208" stroke="#93a8c4" stroke-width="1.8" stroke-dasharray="5 5"/>
+<text x="106" y="261" text-anchor="middle" font-size="23" font-weight="600" fill="#245be0" font-style="italic">A</text>
+<text x="300" y="46" text-anchor="middle" font-size="24" font-weight="600" fill="#087b70" font-style="italic">B</text>
+<path d="M300 145 L300 208" stroke="#93a8c4" stroke-width="1.8" stroke-dasharray="5 5"/>
+<text x="300" y="261" text-anchor="middle" font-size="23" font-weight="600" fill="#087b70" font-style="italic">B</text>
+<path d="M106 222 L145.6 222" stroke="#245be0" stroke-width="4"/>
+<path d="M154 222 L142 227.28 L144.16 222 L142 216.72 Z" stroke="#245be0" stroke-width="0.8" fill="#245be0"/>
+<path d="M300 222 L260.4 222" stroke="#245be0" stroke-width="4"/>
+<path d="M252 222 L264 216.72 L261.84 222 L264 227.28 Z" stroke="#245be0" stroke-width="0.8" fill="#245be0"/>
+<path d="M300 222 L410.2 222" stroke="#bd4c17" stroke-width="4"/>
+<path d="M420 222 L406 228.16 L408.52 222 L406 215.84 Z" stroke="#bd4c17" stroke-width="0.8" fill="#bd4c17"/>
+<circle cx="106" cy="222" r="6" fill="#142a48" stroke-width="2"/>
+<circle cx="300" cy="222" r="6" fill="#142a48" stroke-width="2"/>
+<text x="137" y="204" text-anchor="middle" font-size="23" font-weight="600" fill="#245be0" font-style="italic">T</text>
+<text x="268" y="204" text-anchor="middle" font-size="23" font-weight="600" fill="#245be0" font-style="italic">T</text>
+<text x="369" y="204" text-anchor="middle" font-size="22" font-weight="600" fill="#bd4c17">15 N</text>
+</svg>

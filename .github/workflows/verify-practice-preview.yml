@@ -39,7 +39,7 @@ jobs:
            const browser=await chromium.launch({channel:'chrome'});
            try{
             const checks=[];
-            for(const [lang,width,height,id,name] of [['en',1470,686,'WK-1','Desktop'],['en',390,844,'WK-1','Mobile'],['en',1470,686,'WFK-1','FreeResponse'],['en',390,844,'WD-11','SelectTwo'],['zh',1470,686,'WK-2','Chinese'],['en',1470,686,'WC-12','Table'],['en',390,844,'WK-5','Five']]){
+            for(const [lang,width,height,id,name] of [['en',1470,686,'WK-12','Desktop'],['en',390,844,'WK-12','Mobile'],['en',1470,686,'WFK-1','FreeResponse'],['en',390,844,'WD-11','SelectTwo'],['zh',1470,686,'WK-2','Chinese'],['en',1470,686,'WC-12','Table'],['en',390,844,'WK-5','Letters'],['en',1470,686,'WK-1','Kinematics']]){
              const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
              page.setDefaultTimeout(7000);
              const errors=[];
@@ -47,7 +47,7 @@ jobs:
              await page.goto('http://127.0.0.1:8701/?lang='+lang+'#practice/item/'+id);
              await page.locator('.pt-work').waitFor();
              await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.querySelectorAll('.pt-grid img'),e=>e.decode()))});
-             if(id==='WK-1')await page.locator('[data-act=elimination]').click();
+             if(id==='WK-12')await page.locator('[data-act=elimination]').click();
              await page.mouse.move(0,0);
              const metrics=await page.evaluate(()=>{
               const selectors=['.pt-top','.pt-section-info h1','.pt-section-info button','.pt-clock','.pt-clock button','.pt-tools','.pt-tools>*','.pt-separator','.pt-separator span','.pt-strip','.pt-star','.pt-eliminate','.pt-prompt','.pt-figure-tools','.pt-choice button[data-option]','.pt-letter','[data-strike]','.pt-bottom','.pt-navigator','.pt-actions .btn'];
@@ -58,10 +58,20 @@ jobs:
              });
              console.log('Layout',name,JSON.stringify(metrics));
              await page.screenshot({path:'preview/'+name+'.png',animations:'disabled'});
-             if(id==='WK-1'){
+             if(id==='WK-12'){
               assert.equal(metrics['.pt-top'][0][3],width===390?132:80);
               assert.equal(metrics['.pt-bottom'][0][3],64);
               assert.equal(metrics['.pt-clock'][0][0]+54,width/2);
+              if(width===1470){
+               assert.deepEqual(metrics['.pt-strip'][0],[777,113,653,37]);
+               assert.deepEqual(metrics['.pt-separator'][0],[733,80,4,542]);
+               assert.deepEqual(metrics['.pt-eliminate'][0],[1392,117,28,26]);
+               assert.deepEqual(metrics['.pt-actions .btn'],[[1266,634,78,40],[1352,634,78,40]]);
+               assert.deepEqual(metrics['.pt-choice button[data-option]'].map(r=>[r[0],r[2],r[3]]),Array(4).fill([777,604,48]));
+              }else{
+               assert.equal(metrics['.pt-strip'][0][0],18);
+               assert.deepEqual(metrics['.pt-strip'][0].slice(2),[354,33]);
+              }
               await page.locator('[data-scale="25"]').click();
               assert.equal(await page.locator('.pt-figure-tools span').textContent(),'125%');
               await page.locator('[data-scale="0"]').click();
@@ -85,12 +95,18 @@ jobs:
              await page.locator('[data-act=highlight]').click();
              const target=page.locator('.pt-sheet .pt-crop,.pt-sheet .pt-slices .pt-scan').first();
              await target.scrollIntoViewIfNeeded();
-             const box=await target.boundingBox();
-             await page.mouse.move(box.x+30,box.y+6);
+             const box=await target.evaluate(node=>{
+              const r=node.getBoundingClientRect(),top=document.querySelector('.pt-top').getBoundingClientRect().bottom;
+              const bottom=document.querySelector('.pt-bottom').getBoundingClientRect().top;
+              const y=Math.max(r.top,top),h=Math.min(r.bottom,bottom)-y;
+              return {x:r.left,y:y+Math.max(0,h/2-10),width:r.width,height:h}
+             });
+             console.log('Highlight area',name,box);
+             await page.mouse.move(box.x+Math.min(30,box.width/4),box.y+4);
              await page.mouse.down();
-             await page.mouse.move(box.x+90,box.y+18);
+             await page.mouse.move(box.x+Math.min(90,box.width*.85),box.y+Math.min(16,box.height-1));
              await page.mouse.up();
-             await page.locator('.pt-ink').first().waitFor();
+             await page.locator('.pt-grid .pt-ink').first().waitFor();
              await page.locator('[data-tool=notes]').click();
              await page.locator('[data-act=undoHighlight]').click();
              assert.equal(await page.locator('.pt-work .pt-ink').count(),0);
@@ -129,7 +145,7 @@ jobs:
              if(name==='Desktop'||name==='Mobile'){
               const failures=await page.evaluate(async()=>{
                const mistakes=[];
-               for(const q of PRACTICE.filter(q=>q.kind==='MCQ'&&q.id!=='WK-1')){
+               for(const q of PRACTICE.filter(q=>q.kind==='MCQ'&&q.id!=='WK-12')){
                 await new Promise(resolve=>{
                  window.addEventListener('hashchange',resolve,{once:true});
                  location.hash='#practice/item/'+q.id;

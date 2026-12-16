@@ -129,6 +129,12 @@ english["models"] = directory(manuscript, en_book, "en")
 layout = json.loads(Path("materials/practice-layout.json").read_text())
 for question in practice:
     for key, width, height in question["q"]:
+        figure = layout["figures"].get(key, {})
+        areas = figure.get("intro", []) + figure.get("after", [])
+        if "bounds" in figure:
+            areas.append(figure["bounds"])
+        for x, y, w, h in areas:
+            assert 0 <= x < x + w <= width and 0 <= y < y + h <= height, question["id"]
         view = layout["scans"].get(key)
         if not view:
             continue

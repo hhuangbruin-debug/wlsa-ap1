@@ -491,7 +491,7 @@ const practiceUI=(()=>{
   const image=`<span class="pt-scan" data-slice="${i}" ${offset}>
    <img draggable="false" width="${w}" height="${h}" src="local-practice/slices/${key}.webp" alt="${cut?'':t('Question','题目')+' · '+q.id}">
    ${overlay}${paintMarks(q.id,i)}</span>`;
-  return cut?`<span class="pt-crop" style="--original-width:${cw}px;aspect-ratio:${cw}/${ch}">${image}</span>`:image
+  return cut?`<span class="pt-crop" style="--original-width:${cw}px;--original-height:${ch}px;aspect-ratio:${cw}/${ch}">${image}</span>`:image
  }
  function pieces(q,i,rects,wrap){
   return `<span class="pt-fragments${wrap?' pt-flow':''}" lang="en">${rects.map(rect=>scan(q,i,rect)).join('')}</span>`
@@ -516,7 +516,7 @@ const practiceUI=(()=>{
   return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5M6 10.5h9${sign>0?'M10.5 6v9':''}"/></svg>`
  }
  function figure(content,style=''){
-  return `<figure class="pt-figure" ${style}>
+  return `<figure class="pt-figure${style?' pt-diagram':''}" ${style}>
    <div class="pt-figure-tools">
     <button data-scale="25" aria-label="${t('Zoom in','放大')}">${magnify(1)}</button>
     <button data-scale="-25" aria-label="${t('Zoom out','缩小')}">${magnify(-1)}</button>
@@ -543,8 +543,9 @@ const practiceUI=(()=>{
   if(!layout)return figure(region(q));
   const context=PRACTICE_FIGURES[q.q[0][0]];
   if(context){
-   const [,,w,h]=context.bounds;
-   return pieces(q,0,context.intro,true)+figure(scan(q,0,context.bounds),`style="--aspect:${w/h}"`)
+   const {intro,bounds,after}=context;
+   const diagram=bounds?figure(scan(q,0,bounds),`style="--aspect:${bounds[2]/bounds[3]}"`):'';
+   return (intro?pieces(q,0,intro,true):'')+diagram+(after?pieces(q,0,after,true):'')
   }
   const content=q.q.map(([key],i)=>{
    if(PRACTICE_LAYOUT[key]!==layout)return scan(q,i);
@@ -956,14 +957,15 @@ const practiceUI=(()=>{
   if(typeof navigator==='undefined'||!navigator.getBattery)return;
   battery??=navigator.getBattery().catch(()=>null);
   battery.then(b=>{
-   const el=$('.pt-battery');
-   if(!b||!el)return;
+   if(!b)return;
    function update(){
+    const el=$('.pt-battery');
+    if(!el||!Number.isFinite(b.level))return;
     const level=Math.round(b.level*100);
     el.innerHTML=`${level}%<i><span style="width:${level}%"></span></i>`
    }
    update();
-   b.onlevelchange=update
+   if(!b.onlevelchange)b.onlevelchange=update
   })
  }
  function question(a){
@@ -979,7 +981,7 @@ const practiceUI=(()=>{
   const action=step.graded?nextActions(a,q):mc?
    `<button class="btn blue" data-act="submit" title="${t('Check answer','提交答案')}" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Next','下一步')}</button>`:
    step.shown?cta('miss',t('Review','需复习'),'quiet')+cta('pass',t('Understood','已掌握')):cta('reveal',t('Next','下一步'));
-  const single=mc&&q.q.length===1&&!!layoutOf(q);
+  const single=mc&&q.q.length===1&&!!layoutOf(q)&&!PRACTICE_FIGURES[q.q[0][0]];
   const guide=show&&hasSolution(q)?solution(q,step):'';
   showBattery();
   return `<div class="pt-work" data-question="${q.id}">
@@ -996,7 +998,7 @@ const practiceUI=(()=>{
      ${toolButton('more',icons.more)}
     </div>
    </div>
-   <div class="pt-grid${single?' pt-single':''}">
+   <div class="pt-grid${mc?'':' pt-frq'}${single?' pt-single':''}">
     ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="${t('Question','题目')}">
      <article class="pt-sheet">${partControls(q,step)}${mc?stimulus(q):region(q)}</article>
      ${guide}
@@ -1024,7 +1026,7 @@ const practiceUI=(()=>{
     </button>
     <div class="pt-actions">${step.graded&&soloMode||!mc&&step.shown&&!step.graded?'':previous}${action}</div>
    </div>
-   <div class="pt-print">${region(q)}${guide.replace(' id="ptSolution"','')}</div>
+   <div class="pt-print">${region(q)}${guide?region(q,true):''}</div>
   </div>`
  }
  function endRound(){

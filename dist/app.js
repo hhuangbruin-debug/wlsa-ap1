@@ -8,7 +8,7 @@ const U=labels.map((name,i)=>({name,en:isEnglish?'':titles[i],id:'u'+(i+1),n:i+1
 const groups={MR:['数学推导','Mathematical Routines','从物理定律出发，列出约束，消去中间量，最后检查单位和极限。'],TBR:['表征转换','Translation Between Representations','用斜率、面积、方向或端点，把图像、语言和方程联系起来。'],ED:['实验设计与分析','Experimental Design and Analysis','说明改变什么、怎样测、怎样减小不确定度。解释拟合线斜率或截距的含义。'],QQT:['定性与定量分析','Qualitative/Quantitative Translation','先用物理语言预测，再用代数推导。说明结果中的哪一项支持或修正了预测。']};
 const nav={home:'复习总览',concepts:'核心概念',models:'重点模型',practice:'专项练习',formulas:'公式速查'},kind={t:'考点',m:'模型',u:'单元'};
 const DB=[...U,...T,...M],id=k=>DB.find(t=>t.id===k),unit=x=>U[+(x.n||x.ref[0])-1],topic=x=>T.find(t=>t.ref===x.ref),name=x=>x.name||topic(x).name+' · '+x.type;
-const wm='Henry Huang · WLSA Shanghai Academy',stamp=`<span class="wm">${wm}</span>`,official='https://apcentral.collegeboard.org/courses/ap-physics-1',pdf='https://apcentral.collegeboard.org/media/pdf/ap-physics-1-';
+const wm='Henry Huang · WLSA Shanghai Academy',students=`<span class="studentByline" lang="en">Student Collaborators: <span>Kenneth Yao</span>, <span>Silas Hao</span>, <span>Victor Dong</span></span>`,stamp=`<span class="wm">${wm}${students}</span>`,official='https://apcentral.collegeboard.org/courses/ap-physics-1',pdf='https://apcentral.collegeboard.org/media/pdf/ap-physics-1-';
 const img=s=>typeof embedded==='undefined'?'art/'+s:embedded['art/'+s],download=typeof embedded==='undefined'?`<a download="AP_Physics_1_2027.zip" href="AP_Physics_1_2027.zip?v=${release||'2'}">下载离线版</a>`:'';
 const ic=(s,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[s]}</svg>`;
 const btn=(h,label,icon='',c='blue')=>`<a class="btn ${c}" href="#${h}">${icon?ic(icon):''}${label}</a>`;
@@ -27,7 +27,7 @@ function frame(){
  $('header').innerHTML=`<div class="shell bar"><a class="brand" href="#home"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="104" height="45"><span>AP Physics 1</span></a>
  <nav aria-label="主导航">${Object.entries(nav).map(([k,t])=>`<a class="${k===active?'active':''}" href="#${k}">${t}</a>`).join('')}</nav>
  <div class="tools"><button class="find" data-do="search" aria-label="打开搜索">${ic('Search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button><a href="#saved" class="favs" aria-label="我的收藏">${ic('Bookmark',20)}<span>我的收藏</span></a><button class="language" type="button" data-do="language" aria-label="${isEnglish?'Switch to Chinese':'切换至英文'}" title="${isEnglish?'Switch to Chinese':'切换至英文'}"><span aria-hidden="true">${isEnglish?'中文':'EN'}</span></button><button data-do="menu" class="burger" aria-label="展开导航" aria-expanded="false">${ic('Menu',23)}</button></div></div>`;
- $('footer').innerHTML=`<div><b>${wm} · V3.0</b><p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a>${download}</div>`
+ $('footer').innerHTML=`<div><b>${wm} · V3.0</b>${students}<p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a>${download}</div>`
 }
 function home(){
  let t=T.find(t=>!done(t));if(id(state.last)&&!done(id(state.last)))t=id(state.last);

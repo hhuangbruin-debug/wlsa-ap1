@@ -35,14 +35,16 @@ data = dict(
 )
 refs = [f"{i}.{j + 1}" for i, n in enumerate([5, 9, 5, 4, 6, 6, 4, 4], 1) for j in range(n)]
 assert refs == [t["ref"] for t in data["topics"]]
-# The private workbook and the rendered bank are intentionally local-only.
-if not all(
+# Re-import only when the source audit is available on this machine.
+if all(
     Path(".local-physics/check/" + src + "-" + file + ".json").is_file()
     for src in ("wb", "cb")
     for file in ("render", "hashes")
 ):
-    raise SystemExit("Run the local Physics 1 import first. See LOCAL_PRACTICE.md.")
-practice = compile_bank()
+    practice = compile_bank()
+else:
+    practice = json.loads((P / "local-practice/bank.json").read_text())
+    assert len(practice) == len({q["id"] for q in practice}) == 1851
 notes = json.loads(Path("materials/local_explanations.json").read_text())
 for line in Path("materials/key_explanations.txt").read_text().splitlines():
     key, answer, zh, en = line.split("|")

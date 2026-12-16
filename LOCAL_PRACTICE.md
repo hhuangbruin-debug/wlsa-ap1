@@ -10,7 +10,7 @@
 
 在 Finder 双击 [打开 AP Physics 1.command](./打开%20AP%20Physics%201.command)，或在预览服务运行时打开 [专项练习](http://127.0.0.1:8127/#practice)。启动文件只在本机回环地址提供 `dist`，会复用相同版本的服务。启动新服务时请保留终端窗口，按 Control+C 可以停止它。若 8127 被其他程序占用，启动文件会选一个临时端口并提示。
 
-想离线用，可解压 [AP_Physics_1_2027.zip](./dist/AP_Physics_1_2027.zip)，打开 `AP_Physics_1_Henry_Huang.html`。保留整个解压目录，题图在旁边的 `local-practice/slices` 目录里。原始 Workbook、整份 AP Classroom 题册和学生记录均不在 ZIP 中。题图和评分页仅供本机使用，本版没有发布到远端。
+想离线用，可解压 [AP_Physics_1_2027.zip](./dist/AP_Physics_1_2027.zip)，打开 `AP_Physics_1_Henry_Huang.html`。保留整个解压目录，题图在旁边的 `local-practice/slices` 目录里。原始 Workbook、整份 AP Classroom 题册和学生记录均不在 ZIP 中。题图和评分页随 V3.0 分支提供，离线 ZIP 由构建生成。
 
 V3.0 保留原目录和 8127 端口。改版前的 V2.0 在同级目录 `../WLSA AP physics V2.0`，保留原代码、题源、缓存及离线包，省略 Git 元数据、虚拟环境和测试临时文件。要并排对照，在 V3.0 根目录另开一个终端，运行下列命令后打开 [V2.0 重点模型](http://127.0.0.1:8126/#models)。两个端口的浏览器记录相互独立。
 
@@ -58,7 +58,7 @@ python3 "../WLSA AP physics V2.0/打开 AP Physics 1.command" --port 8126 --no-o
 | 合计 | 1,631 | 220 | 1,851 |
 
 - 从 2,138 条候选题目合并 287 条重复或近同版本。题面、选项顺序和答案取自同一版本。相同题干下的不同问法可保留为变式。上表按最终采用的版本计数。各考点可重复引用同一道 FRQ 的不同小问，各行考点数量不宜相加。
-- 导出记录中的页码按 PDF 第一页为 1 计算。`.local-physics/catalog.csv` 记录题号、来源文件、答题页、答案页、难度、别名和小问映射，**含答案**。`dist/local-practice/bank.json` 也是含答案的本机数据，前端自动判分适合自主练习。
+- 导出记录中的页码按 PDF 第一页为 1 计算。`.local-physics/catalog.csv` 记录题号、来源文件、答题页、答案页、难度、别名和小问映射，**含答案**。`dist/local-practice/bank.json` 也是含答案的公开数据，前端自动判分适合自主练习。
 - 253 道评分页只给出答案的 MCQ 附有本站双语解析，另有 3 道的原评分页公式被切断，已补充推导。原英文题面、图表与评分页以图片保留，可放大题面。教学性补充与原页分开标识。
 - Workbook 的动力学选择题从 45 跳到 47，未凭解答虚构第 46 题。3 题保留跳号字母，3 题按原顺序重排重复选项字母，2 题的原图缺失，页面明确给出本版采用的条件。两道课堂斜面题的表格导出异常，页面根据原文恢复条件。
 - 旧题型训练、分层练习、竞赛拓展和旧题号均已退出运行中的题库。原始素材和初始代码备份仍留在本地，供回溯。构建不会读取旧题库、`questions` 贡献模板或旧站 ZIP。
@@ -67,14 +67,14 @@ python3 "../WLSA AP physics V2.0/打开 AP Physics 1.command" --port 8126 --no-o
 
 V3.0 的中英文讲义在 `materials/v3/concepts*.json` 和 `materials/v3/models.json`。概念图在 `materials/v3/figures/`，模型图的绘制参数在 `tools/study/models.py`。`tools/study/book.py` 校验并编译讲义和图。`materials/relationships.json` 维护考点关联与变量范围，`materials/relationships.js` 负责计算。页面和打印样式在 `materials/v3/lessons.js` 及 `materials/v3/lessons.css`，动态演示在 `dist/lab.js`。
 
-以下命令在项目根目录运行。使用现有缓存构建需要 Python 3.11 或以上和 Pandoc。若已经运行本地服务，只需构建并刷新页面。
+以下命令在项目根目录运行。仓库已包含 `dist/local-practice` 中的题目索引和配图。常规构建无需原始 Workbook 或提取缓存，只需要 Python 3.11 或以上和 Pandoc。若已经运行本地服务，只需构建并刷新页面。
 
 ```sh
 python3 build.py
 python3 -m http.server 8127 --bind 127.0.0.1 --directory dist
 ```
 
-原始课堂文件在 `AP physics 1 CB官方题目/` 的子目录里。Workbook 副本须放在 `.local-physics/source/workbook1.pdf`。仅重新生成页面时不用重跑提取。首次准备独立环境、缺少缓存或更换原 PDF 时可依次运行下列命令。已有 `.local-physics/env` 时略过前两行。
+原始课堂文件在 `AP physics 1 CB官方题目/` 的子目录里。Workbook 副本须放在 `.local-physics/source/workbook1.pdf`。仅重新生成页面时不用重跑提取。仅在需要从原 PDF 重新提取题库时，可依次运行下列命令。已有 `.local-physics/env` 时略过前两行。
 
 ```sh
 uv venv --python 3.13 .local-physics/env

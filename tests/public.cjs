@@ -19,13 +19,28 @@ for(const lang of ['zh','en']){
  for(const q of JSON.parse(fs.readFileSync('edition/workbook.json'))){
   const html=visit('practice/item/'+q.id);
   const visible=html.split('<div class="pt-print">')[0];
-  for(const [key] of q.q)assert(visible.includes(key+'.webp'),q.id+' missing scan');
+  assert(visible.includes('data-reading="stem"'),q.id+' missing typeset stem');
+  assert(visible.includes('class="pt-line"'),q.id+' missing native text');
+  assert(!visible.includes('class="pt-slices'),q.id+' showed an uncut page');
+  assert(!visible.includes('pt-fragments')&&!visible.includes('[[choice|'),q.id+' unfinished text');
+  assert(html.split('<div class="pt-print">')[1].includes('data-reading="stem"'),q.id+' missing print text');
+  for(const part of Object.keys(q.positions||{}))
+   assert(visible.includes('data-question-part="'+part+'"'),q.id+' missing part '+part);
+  for(const [,alt] of visible.matchAll(/<img [^>]*alt="([^"]*)"/g))assert(alt.trim(),q.id+' diagram needs alt text');
+  if(q.id==='WK-12'){
+   assert(visible.includes('Car Y is behind car X.')&&visible.includes('the areas under both curves are equal'));
+   assert(visible.includes('<math ')&&visible.includes('<msub>'));
+   assert(!visible.includes(q.q.at(-1)[0]+'.webp'),'text-only page loaded as a scan')
+  }
+  if(q.id==='WFK-1')assert(visible.includes('the sprinter’s constant acceleration'));
+  if(q.id==='WFP-5')assert(visible.includes('<table>')&&visible.includes('<th scope="col">'));
   assert(!visible.includes('id="ptSolution"'),q.id+' showed the guide early');
   if(q.kind==='MCQ'){
    const choices=[...visible.matchAll(/data-option="([A-Z])"[^>]*>([\s\S]*?)<\/button>/g)];
    assert.equal(choices.map(m=>m[1]).join(''),q.choices,q.id+' option order');
    for(const [,letter,content] of choices){
-    assert(content.includes('pt-crop')||content.includes('<span lang="en">'),q.id+' missing choice '+letter)
+    assert(content.includes('data-reading="'+letter+'"'),q.id+' missing choice '+letter);
+    assert(content.includes('pt-crop')||content.includes('class="pt-line"'),q.id+' empty choice '+letter)
    }
   }else assert(visible.includes('id="ptDraft"'),q.id+' missing response field')
  }

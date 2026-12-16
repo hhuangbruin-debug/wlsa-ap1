@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 import shutil
+from tools.practice_text import read_transcripts, compile_transcripts
 from tools.study.book import (
     compile_lessons,
     compile_trials,
@@ -84,6 +85,7 @@ for group, rows in data.items():
         english[group].append(x)
 
 eq = {}
+transcripts = read_transcripts(practice, eq)
 manuscript, drawings = raw_lessons(data["topics"])
 diagrams = prepare(manuscript, drawings, eq)
 trials = read_trials(refs, manuscript, eq)
@@ -125,28 +127,6 @@ zh_book = compile_lessons(manuscript, eq, "zh")
 en_book = compile_lessons(manuscript, eq, "en")
 data["models"] = directory(manuscript, zh_book, "zh")
 english["models"] = directory(manuscript, en_book, "en")
-# Image viewports only. Never mix display coordinates into workbook or scoring data.
-layout = json.loads(Path("materials/practice-layout.json").read_text())
-for question in practice:
-    for key, width, height in question["q"]:
-        figure = layout["figures"].get(key, {})
-        areas = figure.get("intro", []) + figure.get("after", [])
-        if "bounds" in figure:
-            areas.append(figure["bounds"])
-        for x, y, w, h in areas:
-            assert 0 <= x < x + w <= width and 0 <= y < y + h <= height, question["id"]
-        view = layout["scans"].get(key)
-        if not view:
-            continue
-        assert list(view["choices"]) == list(question["choices"]), question["id"]
-        assert 0 <= view["end"] <= height
-        boxes = [box for choice in view["choices"].values() for box in choice]
-        boxes.extend(view.get("lines", []))
-        if "mask" in view:
-            boxes.append(view["mask"])
-        for x, y, w, h in boxes:
-            assert 0 <= x < x + w <= width and 0 <= y < y + h <= height, question["id"]
-
 relationships = compile_trials(trials, eq)
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
@@ -165,10 +145,8 @@ relationships = compile_trials(trials, eq)
     + ";\n"
     + "const PRACTICE="
     + packed(practice)
-    + ", PRACTICE_LAYOUT="
-    + packed(layout["scans"])
-    + ", PRACTICE_FIGURES="
-    + packed(layout["figures"])
+    + ", PRACTICE_TEXT="
+    + packed(compile_transcripts(transcripts, eq))
     + ", TOPIC_NAMES="
     + packed(topics_index)
     + ";\n"

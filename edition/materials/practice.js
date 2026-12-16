@@ -432,6 +432,14 @@ const practiceUI=(()=>{
    saveCurrent();
    for(const b of $$('[data-part]'))b.setAttribute('aria-pressed',String(b.dataset.part===letter));
   }
+  if(!answer){
+   $$('.pt-current-part').forEach(n=>n.classList.remove('pt-current-part'));
+   const target=letter&&$('.pt-sheet [data-question-part="'+letter+'"]');
+   if(!target)return jumpTo(side);
+   target.classList.add('pt-current-part');
+   target.scrollIntoView({block:'start',behavior:'instant'});
+   return
+  }
   const image=pos&&$$(side+' .pt-slices img')[pos[0]];
   if(!image)return jumpTo(side);
   const target=image.getBoundingClientRect();
@@ -445,26 +453,21 @@ const practiceUI=(()=>{
   sheet.append(marker);
   marker.scrollIntoView({block:'start',behavior:'instant'})
  }
- // Errata in the supplied Workbook. Keep every numerical value and original
- // answer key intact. Only repeated labels are typeset again, in source order.
- const relabelled={
-  'WK-45':['car #2 and car #3 had the same average speed','car #2','all three cars had the same average speed','car #3'],
-  'WE-3':['90 J','72 J','16 J','zero'],
-  'WG-18':['Only a decreasing gravitational force that acts downward','Only a constant gravitational force that acts downward','Both a constant gravitational force that acts downward and a decreasing force that acts upward','No forces act on the ball.']
- };
+ // Preserve the original workbook corrections in the enlarged scan view.
+ const relabelled=new Set(['WK-45','WE-3','WG-18']);
  const given={
   'WK-7':t('The trajectory is missing from the page. Assume an upward launch at an acute angle, positive y upward and negligible air resistance.',
    '原页缺少轨迹图。按斜向上抛出、竖直向上为正、忽略空气阻力作答。'),
   'WD-31':t('Figure A and figure B are missing from the page. In A the plate is horizontal, in B it is tilted. The pull is parallel to the plate in both cases.',
    '原页缺少两幅图。A 中钢板水平，B 中钢板倾斜，两种情况下拉力都平行于钢板。')
  };
- function workbookNote(q){
+ function workbookNote(q,original=false){
   if(q.src!=='wb')return '';
-  const options=relabelled[q.id],hint=given[q.id];
+  const hint=given[q.id];
   const lang=isEnglish?'en':'zh-CN';
-  if(options)return `<div class="pt-repaired">
-   <ol type="A">${options.map(s=>`<li>${s}</li>`).join('')}</ol>
-   <p lang="${lang}">${t('The printed choices repeat a letter. Labels follow the original option order.','原页有重复字母。这里按选项原顺序标为 A–D。')}</p></div>`;
+  if(relabelled.has(q.id))return `<div class="pt-repaired">
+   ${original?`<ol type="A">${[...q.choices].map(k=>`<li>${reading(q,k,false)}</li>`).join('')}</ol>`:''}
+   <p lang="${lang}">${t('Choice labels follow the workbook’s corrected order.','选项按站内勘误的顺序排列。')}</p></div>`;
   if(hint)return `<div class="pt-repaired" lang="${lang}"><p><b>${t('Site clarification','本站补充条件')}</b>　${hint}</p></div>`;
   if(!/^ABCDE?$/.test(q.choices)&&q.kind==='MCQ')return `<div class="pt-repaired" lang="${lang}"><p>${t('The source skips a letter. Use the labels as printed.','原页选项字母跳号，按题面所印字母选择。')}</p></div>`;
   return ''
@@ -475,43 +478,52 @@ const practiceUI=(()=>{
   // These page regions meet inside a figure shared with the next column.
   const joined=!answer&&['WT-7','WT-8','WD-32'].includes(q.id);
   return `<div class="pt-slices${joined?' pt-joined':''}" lang="en">${items.map(([key,w,h],i)=>
-   `<span class="pt-scan" data-slice="${i}"><img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${answer?'':paintMarks(q.id,i)}</span>`).join('')}${answer?'':workbookNote(q)}</div>`
+   `<span class="pt-scan" data-slice="${i}"><img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${answer?'':paintMarks(q.id,i)}</span>`).join('')}${answer?'':workbookNote(q,true)}</div>`
  }
  const hasSolution=q=>!!(q.a.length||LOCAL_EXPLANATIONS[q.id]);
- // Coordinates are in source pixels. An image change invalidates its layout
- // automatically, leaving the complete original visible as a fallback.
- function layoutOf(q){
-  return q.q.map(([key])=>PRACTICE_LAYOUT[key]).find(Boolean)
- }
- function scan(q,i,cut,mask){
-  const [key,w,h]=q.q[i];
-  const [x,y,cw,ch]=cut||[0,0,w,h];
+ // Only diagrams use image coordinates. Every line, choice and table cell
+ // comes from the same escaped, typeset blocks for practice, review and print.
+ function drawing(q,{slice:i,bounds,alt,mask}){
+  const [key,w,h]=q.q[i], [x,y,cw,ch]=bounds;
   const overlay=mask?`<span class="pt-mask" style="left:${mask[0]/w*100}%;top:${mask[1]/h*100}%;width:${mask[2]/w*100}%;height:${mask[3]/h*100}%"></span>`:'';
-  const offset=cut?`style="position:absolute;left:${-100*x/cw}%;top:${-100*y/ch}%;width:${100*w/cw}%"`:'';
-  const image=`<span class="pt-scan" data-slice="${i}" ${offset}>
-   <img draggable="false" width="${w}" height="${h}" src="local-practice/slices/${key}.webp" alt="${cut?'':t('Question','题目')+' · '+q.id}">
-   ${overlay}${paintMarks(q.id,i)}</span>`;
-  return cut?`<span class="pt-crop" style="--original-width:${cw}px;--original-height:${ch}px;aspect-ratio:${cw}/${ch}">${image}</span>`:image
+  return `<span class="pt-crop" style="--original-width:${cw}px;aspect-ratio:${cw}/${ch}">
+   <span class="pt-scan" data-slice="${i}" style="position:absolute;left:${-100*x/cw}%;top:${-100*y/ch}%;width:${100*w/cw}%">
+    <img draggable="false" width="${w}" height="${h}" src="local-practice/slices/${key}.webp" alt="${esc(alt)}">
+    ${overlay}${paintMarks(q.id,i)}</span></span>`
  }
- function pieces(q,i,rects,wrap){
-  return `<span class="pt-fragments${wrap?' pt-flow':''}" lang="en">${rects.map(rect=>scan(q,i,rect)).join('')}</span>`
- }
- function optionBody(q,letter){
-  const layout=layoutOf(q);
-  if(layout){
-   const i=q.q.findIndex(([key])=>PRACTICE_LAYOUT[key]===layout);
-   return pieces(q,i,layout.choices[letter],layout.wrap?.includes(letter))
+ function reading(q,field,interactive=true){
+  const row=PRACTICE_TEXT[q.id],option=field.length===1;
+  const blocks=option?row.choices[field]:row[field];
+  if(!blocks.length)return '';
+  let body='';
+  for(let i=0;i<blocks.length;i++){
+   const block=blocks[i];
+   if(typeof block==='string'){
+    body+=block;
+    continue
+   }
+   let content=drawing(q,block),height=block.bounds[3];
+   // A diagram may cross a boundary between two original page regions.
+   const next=blocks[i+1];
+   if(next?.slice===block.slice+1&&next.bounds[2]===block.bounds[2]&&next.bounds[1]===0){
+    content+=drawing(q,next);
+    height+=next.bounds[3];
+    i++
+   }
+   if(option)body+=content;
+   else if(interactive)body+=figure(content,`style="--aspect:${block.bounds[2]/height}"`);
+   else body+=`<div class="pt-static-figure" style="--size:${block.bounds[2]}px">${content}</div>`
   }
-  const correction=relabelled[q.id]?.[q.choices.indexOf(letter)];
-  return correction?`<span lang="en">${esc(correction)}</span>`:''
+  const tag=option?'span':'div';
+  return `<${tag} class="pt-reading" lang="en" data-reading="${field}">${body}</${tag}>`
  }
- function prompt(q){
-  const layout=layoutOf(q);
-  if(!layout||layout.joined||!layout.end)return '';
-  const i=q.q.length-1;
-  if(layout.lines)return pieces(q,i,layout.lines,true);
-  return `<div class="pt-stem">${scan(q,i,[0,0,q.q[i][1],layout.end],layout.mask)}</div>`
+ function paper(q){
+  const options=[...q.choices].map(letter=>
+   `<div class="pt-static-choice"><b>(${letter})</b>${reading(q,letter,false)}</div>`).join('');
+  return `<div class="pt-paper">${reading(q,'context',false)}${reading(q,'stem',false)}
+   ${workbookNote(q)}${q.key.length===2?`<p>${t('Select two answers','选择两项')}</p>`:''}${options}</div>`
  }
+
  function magnify(sign){
   return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5M6 10.5h9${sign>0?'M10.5 6v9':''}"/></svg>`
  }
@@ -538,23 +550,6 @@ const practiceUI=(()=>{
   fig.querySelector('.pt-figure-tools span').textContent=scale+'%';
   for(const b of fig.querySelectorAll('[data-scale]'))b.disabled=scale===400&&b.dataset.scale==='25'||scale===50&&b.dataset.scale==='-25'
  }
- function stimulus(q){
-  const layout=layoutOf(q);
-  if(!layout)return figure(region(q));
-  const context=PRACTICE_FIGURES[q.q[0][0]];
-  if(context){
-   const {intro,bounds,after}=context;
-   const diagram=bounds?figure(scan(q,0,bounds),`style="--aspect:${bounds[2]/bounds[3]}"`):'';
-   return (intro?pieces(q,0,intro,true):'')+diagram+(after?pieces(q,0,after,true):'')
-  }
-  const content=q.q.map(([key],i)=>{
-   if(PRACTICE_LAYOUT[key]!==layout)return scan(q,i);
-   if(layout.joined)return scan(q,i,[0,0,q.q[i][1],layout.end],layout.mask);
-   return ''
-  }).join('');
-  return figure(`<div class="pt-slices${layout.joined?' pt-joined':''}">${content}</div>`)
- }
-
  function choices(q,step){
   const title=q.key.length===2?t('Select two answers','选择两项'):t('Select one answer','选择一项');
   return `<div class="pt-picks">
@@ -564,7 +559,7 @@ const practiceUI=(()=>{
     const removed=!step.graded&&step.removed?.includes(letter);
     return `<div class="pt-choice${removed?' pt-removed':''}">
      <button type="button" class="${css}" data-option="${letter}" aria-pressed="${!!chosen}" ${step.graded?'disabled':''}>
-      <span class="pt-letter">${letter}</span>${optionBody(q,letter)}${css?ic(css==='wrong'?'CircleX':'CircleCheck',20):''}
+      <span class="pt-letter">${letter}</span>${reading(q,letter)}${css?ic(css==='wrong'?'CircleX':'CircleCheck',20):''}
      </button>
      ${step.elimination&&!step.graded?`<button type="button" data-strike="${letter}" aria-pressed="${!!removed}" aria-label="${removed?t('Restore ','恢复 '):t('Eliminate ','排除 ')}${letter}">${removed?t('Undo','撤销'):`<span>${letter}</span>`}</button>`:''}
     </div>`
@@ -575,6 +570,7 @@ const practiceUI=(()=>{
   const q=byId.get(step.id),picks=$('.pt-picks');
   if(picks){
    picks.outerHTML=choices(q,step);
+   restoreTextMarks(q.id);
    if(focus)$(focus)?.focus({preventScroll:true})
   }
   $('[data-act="submit"]').disabled=step.answer?.length!==q.key.length
@@ -806,7 +802,7 @@ const practiceUI=(()=>{
    case 'notes':
     body=`<label for="ptNote">${q.id} · ${t('My notes','我的笔记')}</label>
      <textarea id="ptNote" maxlength="4000" placeholder="${t('Write a note…','写下笔记…')}">${esc(load('note-'+q.id,''))}</textarea>
-     <p>${t('Drag across the question image to highlight a region.','在题图上拖动以高亮选区。')}</p>
+     <p>${t('Select text or drag across a diagram. On a touch screen, select the text and tap Apply.','可选中文字或在图上拖动。触屏上选中文字后点「应用」。')}</p>
      <div class="pt-dialog-actions"><button class="btn quiet" data-act="undoHighlight" ${highlights(q.id).length?'':'disabled'}>${t('Undo highlight','撤销高亮')}</button>
      ${cta('highlight',t('Highlight','高亮'))}</div>`;
     break;
@@ -834,7 +830,7 @@ const practiceUI=(()=>{
     title=t('Question ','第 ')+(index+1)+t('',' 题')+' · '+prev.id;
     const status=entry.skip?t('Skipped','已跳过'):prev.kind==='FRQ'?entry.ok?t('Understood','已掌握'):t('Review','需复习'):
      t('Your answer','你的答案')+'　'+esc(entry.answer)+'　·　'+prev.key;
-    body=`<p>${status}</p>${region(prev)}${entry.draft?`<p class="pt-past-draft">${esc(entry.draft)}</p>`:''}
+    body=`<p>${status}</p>${paper(prev)}${entry.draft?`<p class="pt-past-draft">${esc(entry.draft)}</p>`:''}
      ${entry.skip?'':`<details><summary>${t('Scoring guide','评分参考')}</summary>${region(prev,true)}</details>`}
      <div class="pt-dialog-actions"><button class="btn quiet" data-tool="navigator">${toolNames.navigator}</button>
      <button class="btn blue" data-do="close">${t('Return to question','返回作答')}</button></div>`;
@@ -860,11 +856,69 @@ const practiceUI=(()=>{
   (dlg.querySelector('input,textarea,[aria-current]')||dlg.querySelector('button[data-do=close]'))?.focus({preventScroll:true})
  }
 
- // Fractional coordinates keep highlights anchored to the original scan.
+ // Keep older image marks in source coordinates. Text highlights are saved
+ // as offsets within a paragraph, so a change in font or viewport is harmless.
  function highlights(id){
   const list=load('highlights-'+id,[]);
-  return Array.isArray(list)?list.filter(h=>h&&[h.i,h.x,h.y,h.w,h.h].every(Number.isFinite)):[]
+  return Array.isArray(list)?list.filter(h=>h&&(Array.isArray(h.ranges)||
+   [h.i,h.x,h.y,h.w,h.h].every(Number.isFinite))):[]
  }
+ function markableLines(){
+  return $$('.pt-grid .pt-reading :is(.pt-line,th,td)')
+ }
+ function restoreTextMarks(id){
+  const marks=highlights(id).flatMap(h=>h.ranges||[]);
+  if(!marks.length)return;
+  const lines=markableLines();
+  for(const m of marks){
+   const line=lines[m?.line];
+   if(!line||!m.text||line.textContent.slice(m.start,m.end)!==m.text)continue;
+   const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT),nodes=[];
+   while(walker.nextNode())nodes.push(walker.currentNode);
+   let pos=0;
+   for(const node of nodes){
+    const start=Math.max(0,m.start-pos),end=Math.min(node.length,m.end-pos);
+    pos+=node.length;
+    if(start>=end)continue;
+    const math=node.parentElement.closest('math');
+    if(math){math.classList.add('pt-highlight');continue}
+    if(node.parentElement.closest('mark'))continue;
+    const range=document.createRange();
+    range.setStart(node,start);range.setEnd(node,end);
+    range.surroundContents(document.createElement('mark'))
+   }
+  }
+ }
+ function highlightSelection(){
+  if(!$('.pt-marking'))return;
+  const sel=window.getSelection();
+  if(!sel.rangeCount||sel.isCollapsed)return;
+  const range=sel.getRangeAt(0),ranges=[];
+  markableLines().forEach((line,index)=>{
+   if(!range.intersectsNode(line))return;
+   function at(node,offset,fallback){
+    if(!line.contains(node))return fallback;
+    const prefix=document.createRange();
+    prefix.selectNodeContents(line);
+    prefix.setEnd(node,offset);
+    return prefix.toString().length
+   }
+   const start=at(range.startContainer,range.startOffset,0);
+   const end=at(range.endContainer,range.endOffset,line.textContent.length);
+   const text=line.textContent.slice(start,end);
+   if(text.trim())ranges.push({line:index,start,end,text})
+  });
+  if(!ranges.length)return;
+  const id=current().current.id;
+  saveLocal('highlights-'+id,[...highlights(id),{ranges}]);
+  sel.removeAllRanges();
+  restoreTextMarks(id);
+  finishHighlight()
+ }
+ document.addEventListener('mouseup',e=>{
+  if(e.button===0&&$('.pt-marking'))highlightSelection()
+ });
+
  function paintMarks(id,i){
   return highlights(id).filter(h=>h.i===i).map(h=>
    `<span aria-hidden="true" class="pt-ink" style="left:${100*h.x}%;top:${100*h.y}%;width:${100*h.w}%;height:${100*h.h}%"></span>`).join('')
@@ -878,7 +932,10 @@ const practiceUI=(()=>{
   const work=$('.pt-work');
   finishHighlight();
   work.classList.add('pt-marking');
-  work.querySelector('.pt-sheet').insertAdjacentHTML('afterbegin',`<button class="pt-mark-hint" data-act="cancelHighlight">${t('Drag to highlight · Cancel','拖动高亮 · 取消')}${ic('X',15)}</button>`);
+  work.querySelector('.pt-sheet').insertAdjacentHTML('afterbegin',`<div class="pt-mark-hint">
+   <span>${t('Select text or drag on a figure','选中文字或在图上拖动')}</span>
+   <button data-act="applyHighlight">${t('Apply','应用')}</button>
+   <button data-act="cancelHighlight">${t('Cancel','取消')}</button></div>`);
   jumpTo('.pt-sheet')
  }
  function markSlice(e,slice){
@@ -922,7 +979,8 @@ const practiceUI=(()=>{
  }
  document.addEventListener('pointerdown',e=>{
   if(e.button!==0||!e.isPrimary)return;
-  const slice=e.target.closest('.pt-marking :is(.pt-sheet,.pt-prompt) [data-slice]');
+  if(e.target.closest('[data-act=applyHighlight]')){e.preventDefault();return}
+  const slice=e.target.closest('.pt-marking .pt-grid [data-slice]');
   if(slice)return markSlice(e,slice);
   const handle=e.target.closest('.pt-separator');
   if(!handle)return;
@@ -981,7 +1039,8 @@ const practiceUI=(()=>{
   const action=step.graded?nextActions(a,q):mc?
    `<button class="btn blue" data-act="submit" title="${t('Check answer','提交答案')}" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Next','下一步')}</button>`:
    step.shown?cta('miss',t('Review','需复习'),'quiet')+cta('pass',t('Understood','已掌握')):cta('reveal',t('Next','下一步'));
-  const single=mc&&q.q.length===1&&!!layoutOf(q)&&!PRACTICE_FIGURES[q.q[0][0]];
+  const single=mc&&!PRACTICE_TEXT[q.id].context.length;
+  requestAnimationFrame(()=>restoreTextMarks(q.id));
   const guide=show&&hasSolution(q)?solution(q,step):'';
   showBattery();
   return `<div class="pt-work" data-question="${q.id}">
@@ -1000,7 +1059,7 @@ const practiceUI=(()=>{
    </div>
    <div class="pt-grid${mc?'':' pt-frq'}${single?' pt-single':''}">
     ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="${t('Question','题目')}">
-     <article class="pt-sheet">${partControls(q,step)}${mc?stimulus(q):region(q)}</article>
+     <article class="pt-sheet">${partControls(q,step)}${reading(q,mc?'context':'stem')}</article>
      ${guide}
     </div>
     <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="${t('Resize question panel','调整题目宽度')}"><span></span></div>`}
@@ -1010,7 +1069,7 @@ const practiceUI=(()=>{
        ${mc&&!step.graded?`<button class="pt-eliminate" data-act="elimination" aria-label="${t('Eliminate choices','排除选项')}" title="${t('Eliminate choices','排除选项')}" aria-pressed="${!!step.elimination}">ABC</button>`:''}
       </div>
       ${undo}
-      ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${prompt(q)}${layoutOf(q)?workbookNote(q):''}</div>${choices(q,step)}`:step.graded?'':selfCheck(q,step)}
+      ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:step.graded?'':selfCheck(q,step)}
       ${step.graded?verdict(a,q):''}
       ${!mc&&step.shown&&!step.graded?cta('solution',t('Go to guide','定位评分参考'),'quiet'):''}
       ${!mc&&step.shown&&q.positions?cta('prompt',t('Back to part','返回对应小问'),'quiet'):''}
@@ -1026,7 +1085,7 @@ const practiceUI=(()=>{
     </button>
     <div class="pt-actions">${step.graded&&soloMode||!mc&&step.shown&&!step.graded?'':previous}${action}</div>
    </div>
-   <div class="pt-print">${region(q)}${guide?region(q,true):''}</div>
+   <div class="pt-print">${paper(q)}${guide?region(q,true):''}</div>
   </div>`
  }
  function endRound(){
@@ -1149,7 +1208,11 @@ const practiceUI=(()=>{
   if(d.strike)return strike(d.strike);
   if(d.restore)return undoDismiss(d.restore);
   if(d.part)return jumpPart(d.part,d.side==='a');
-  if(d.option)return choose(d.option);
+  if(d.option){
+   const selection=window.getSelection?.();
+   if($('.pt-marking')||e.detail&&selection&&!selection.isCollapsed&&button.contains(selection.anchorNode))return;
+   return choose(d.option)
+  }
   if(d.unit||d.switch){browse.unit=+(d.unit||d.switch);browse.term='';updateList(true);return}
   if(Object.hasOwn(d,'kind')){
    browse.kind=d.kind;
@@ -1163,7 +1226,8 @@ const practiceUI=(()=>{
     $('.pt-clock [role=timer]').textContent=timerText();
     button.textContent=clockHidden?t('Show','显示'):t('Hide','隐藏');break;
    case 'printQuestion':dlg.close();window.print();break;
-   case 'highlight':startHighlight();break;
+   case 'highlight':startHighlight();break
+   case 'applyHighlight':highlightSelection();break;
    case 'cancelHighlight':finishHighlight();break;
    case 'undoHighlight':{
     const id=current().current.id,marks=highlights(id);

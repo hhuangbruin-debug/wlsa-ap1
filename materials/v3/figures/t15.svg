@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Arial, sans-serif" fill="#142a48" stroke-linecap="round" stroke-linejoin="round">
+<line x1="24" y1="208" x2="496" y2="208" stroke="#142a48" stroke-width="3.2"/>
+<line x1="24" y1="215" x2="496" y2="215" stroke="#75879e" stroke-width="1.3"/>
+<circle cx="68.5" cy="197.28" r="9.72" fill="#142a48"/>
+<circle cx="68.5" cy="197.28" r="3.89" fill="#ffffff"/>
+<circle cx="131.5" cy="197.28" r="9.72" fill="#142a48"/>
+<circle cx="131.5" cy="197.28" r="3.89" fill="#ffffff"/>
+<rect x="47.5" y="137.45" width="105" height="54" fill="#e7efff" stroke="#245be0" stroke-width="2.5" rx="5"/>
+<text x="100" y="171.45" fill="#142a48" font-size="21" text-anchor="middle" font-weight="600">1 kg</text>
+<text x="100" y="128.45" fill="#245be0" font-size="22" text-anchor="middle" font-weight="600" font-style="italic">A</text>
+<circle cx="382.2" cy="197.28" r="9.72" fill="#142a48"/>
+<circle cx="382.2" cy="197.28" r="3.89" fill="#ffffff"/>
+<circle cx="457.8" cy="197.28" r="9.72" fill="#142a48"/>
+<circle cx="457.8" cy="197.28" r="3.89" fill="#ffffff"/>
+<rect x="357" y="137.45" width="126" height="54" fill="#e4f5f0" stroke="#087b70" stroke-width="2.5" rx="5"/>
+<text x="420" y="171.45" fill="#142a48" font-size="21" text-anchor="middle" font-weight="600">2 kg</text>
+<text x="420" y="128.45" fill="#087b70" font-size="22" text-anchor="middle" font-weight="600" font-style="italic">B</text>
+<line x1="100" y1="88" x2="250.4" y2="88" stroke="#245be0" stroke-width="4.4"/>
+<polygon points="260,88 244,80.32 244,95.68" fill="#245be0"/>
+<line x1="420" y1="88" x2="349.6" y2="88" stroke="#087b70" stroke-width="4.4"/>
+<polygon points="340,88 356,95.68 356,80.32" fill="#087b70"/>
+<text x="180" y="69" fill="#245be0" font-size="23" text-anchor="middle" font-weight="600">4 m/s</text>
+<text x="380" y="69" fill="#087b70" font-size="23" text-anchor="middle" font-weight="600">2 m/s</text>
+<line x1="210" y1="255" x2="302.8" y2="255" stroke="#142a48" stroke-width="2.4"/>
+<polygon points="310,255 298,249.24 298,260.76" fill="#142a48"/>
+<text x="333" y="262" fill="#142a48" font-size="21" text-anchor="middle" font-weight="500">+x</text>
+</svg>

@@ -1,0 +1,253 @@
+M11-19|B|匀减速到静止时，平均速率是初速率的一半。$\frac{20\,\mathrm{m}}{4\,\mathrm{s}}$ = 5 m/s，所以初速率是 10 m/s。|With constant braking to rest, the average speed is half the initial speed. Double $\frac{20\,\mathrm{m}}{4\,\mathrm{s}}$ to get 10 m/s.
+M11-20|D|取两时刻之间的割线斜率。位置从约 2 m 增到 8 m，历时 1 s，平均速度为 6 m/s。|Use the secant slope. Position increases from about 2 m to 8 m in 1 s, giving 6 m/s.
+M11-21|E|直线运动可以变速，简谐运动有回复加速度，圆周运动会改变速度方向。三种运动都不能保证加速度恒为零。|Straight motion can change speed, oscillation has a restoring acceleration, and circular motion changes direction. None guarantees zero acceleration.
+M11-22|C|位置图的斜率代表速度。C 附近斜率从负值迅速变到接近零，单位时间内速度变化最大。|Velocity is the position graph’s slope. Near C that slope changes most rapidly, from negative to nearly zero.
+M11-24|D|选取中点两侧很近的两个位置，测两处的速度和通过这段的时间，用 $\frac{\Delta v}{\Delta t}$ 估计中点加速度。|Measure speeds just before and after the midpoint and the time between them. Over this short interval, $\frac{\Delta v}{\Delta t}$ estimates the instantaneous acceleration.
+M11-26|D|比较各段首尾连线斜率的绝对值。CD 最陡，其次为 AB、DE，BC 水平，平均加速度为零。|Compare absolute secant slopes on the velocity graph. CD is steepest, followed by AB and DE. The flat segment BC gives zero.
+M13-5|E|离手后只有重力。物体上升、到达最高点和下落时，加速度都保持为竖直向下的 g。|Gravity is the only force in flight. Acceleration is constant and downward even at the highest point.
+M13-6|E|水平初速度不改变重力加速度。忽略空气阻力，水平方向加速度为零，竖直方向始终向下。|A horizontal launch adds no horizontal acceleration. Gravity gives the same constant downward acceleration throughout the flight.
+M13-14|D|两球离开桌面时竖直初速度都为零，下落高度也相同。飞行时间只由高度和 g 决定。|Both spheres leave the table with zero vertical speed and drop the same height. Their earlier ramp times do not affect the fall.
+M13-15|C|相同加速度下，速度变化量减半，所需时间也减半。12 s × $\frac{15}{30}$ = 6 s。|At fixed acceleration the time scales with the velocity change. Halving the target speed halves 12 s to 6 s.
+M13-16|E|两球的竖直运动完全相同。都以零竖直初速度从同一高度下落，重力加速度和落地时间相同。|Both start with zero vertical velocity at the same height. Equal gravitational accelerations give equal flight times.
+M13-20|D|瞬时加速度是速度图的切线斜率。先用平滑曲线拟合带噪声的数据，再在 0.7 s 处取斜率。|Fit a smooth sinusoid to the noisy velocity data. Its tangent slope at 0.7 s estimates instantaneous acceleration.
+M13-21|B|速率取速度的绝对值。曲线上 1.0 s 和 1.1 s 处的速率约为 5 和 10 cm/s，增加约 5 cm/s。|Read absolute velocities. Speed increases from about 5 cm/s at 1.0 s to 10 cm/s at 1.1 s.
+M13-23|C|取沿斜面向下为正。小球先以负速度上坡，速度过零后下坡，加速度一直为正且近似恒定。|Choose downhill as positive. The marble rolls uphill with negative velocity, stops, then rolls downhill under constant positive acceleration.
+M13-24|B|把小猫和篮子看成整体。小猫的动作只产生内力，整体质心只受重力作用，加速度向下且大小为 g。|For the kitten and basket together, the kitten’s pushes are internal. Only gravity accelerates the center of mass, downward at g.
+M13-25|E|刹停时 0 = v² + 2aΔx。减速度不变，停车距离正比于初速率的平方，初速加倍使距离变为 4x。|From 0 = v² + 2aΔx, stopping distance scales with the square of initial speed at fixed deceleration. Doubling the speed gives 4x.
+M13-26|B|竖直方向从静止下落，125 m = $\frac{1}{2}$gt²，得到 t 约为 5 s。水平速度只影响射程。|Use the vertical drop, 125 m = $\frac{1}{2}$gt², to find about 5 s. Horizontal speed affects the range.
+M13-27|D|由静止下滑有 x = x₀ + $\frac{1}{2}$g sinθ · t²。以 t² 为横轴，直线斜率等于 $\frac{1}{2}$g sinθ，可反求倾角。|Plot position against t². The slope is half the acceleration, $\frac{1}{2}$g sinθ, which determines the tilt angle.
+M13-28|B|高度随时间是开口向下的抛物线。最高点的斜率为零，起点和终点在同一高度。|Constant downward acceleration gives a concave-down parabola with a horizontal tangent at the top and equal initial and final heights.
+M13-29|D|v = 2.0 − 0.50t，在 4 s 时变为零。5 s 之后速度和加速度都向负方向，所以速率增加。|Velocity is 2.0 − 0.50t and reverses after 4 s. Beyond 5 s, velocity and acceleration are both negative, so speed increases.
+M13-30|B|在真空中，两球都由静止下落同样高度，v² = 2gh 与质量无关。动量和能量还取决于质量。|In a vacuum, v² = 2gh gives equal speeds for equal drops from rest. Momentum and energy also depend on mass.
+M13-31|C|制动力做的功抵消初动能。用第一组数据得 F = $\frac{\tfrac12\times 1500\times 10^2}{6.1}$ ≈ 12,300 N。|Braking work removes the initial kinetic energy. The first row gives F = $\frac{\tfrac12\times 1500\times 10^2}{6.1}$ ≈ 12,300 N.
+M13-36|E|从静止开始匀加速，位移为 $\frac{1}{2}$at²。X 的加速时间是 Y 的两倍，位移是四倍。|From rest, displacement is $\frac{1}{2}$at². With the same acceleration, twice the time gives four times the displacement.
+M13-38|C|两次作用力等大、等时，沿正 x 和正 y 方向产生相等的速度增量。撤力后速度保持在右上方 45°。|Equal forces applied for equal times give equal positive x and y velocity components. The velocity remains at 45° after both forces stop.
+M13-40|B|速度图的有向面积给出位移。到 20 s 时净位移为 100 m，此后以 −20 m/s 运动，再过 5 s 回到原点。|Signed area gives +100 m at 20 s. With velocity −20 m/s afterward, the object returns to the origin at 25 s.
+M13-41|E|圆盘右端的瞬时切向速度向上。它和向右的弹出速度叠加，球离开后沿右上方直线运动。|At the right edge, counterclockwise rotation gives an upward tangential velocity. Add the rightward launch velocity for a straight path diagonally upward.
+M13-46|C|第 1 段斜率为 2 m/s²，故拉力为 1 N。第 2 段斜率为 −1.5 m/s²，净力为 −0.75 N，所以摩擦力为 1.75 N。|Segment 1 gives T = 0.50 × 2 = 1 N. Segment 2 gives T − f = 0.50 × (−1.5) N, so f = 1.75 N.
+M13-47|A|三段时长均为 2 s，位移等于速度图下的面积。用梯形面积算出各段位移依次为 4、5、6 m。|Each segment lasts 2 s. The areas under the velocity graph are 4 m, 5 m and 6 m, respectively.
+M13-48|A|路程等于速度图与时间轴间的面积，负速度区也取正值。AB 的面积略大于 BC 的矩形面积，其余两段更小。|Compare unsigned areas under the velocity graph. AB slightly exceeds the rectangle under BC, and both remaining triangles are smaller.
+M13-53|E|平抛的竖直初速度为零。由 h = $\frac{1}{2}$gt² 解出 t = $\sqrt{\frac{2h}{g}}$，与水平初速无关。|The initial vertical velocity is zero. Solving h = $\frac{1}{2}$gt² gives t = $\sqrt{\frac{2h}{g}}$ regardless of horizontal speed.
+M13-60|B|速度图在时间轴上方与下方的面积大小相同，有向面积之和为零，因此终点和起点重合。|The areas above and below the time axis cancel. Zero net displacement means the object returns to its starting position.
+M13-63|B|两物体都向下运动，速率都以 g 为斜率增大。B 已有向下初速，故两条直线平行且 B 在上方。|Both speeds increase at rate g. B starts with a positive speed, so its line lies above and parallel to A’s.
+M13-68|A|落地时竖直速率的平方等于初始竖直速率的平方加 2gh₀。1、2 的竖直初速大小相同，3 的竖直初速为零。|The final vertical speed squared equals the initial vertical speed squared plus 2gh₀. Rocks 1 and 2 start with equal vertical magnitudes, both greater than rock 3’s.
+M13-72|C|无摩擦，减少的重力势能全部变为动能。用竖直落差 10 m 算 v = √(2gh) ≈ 14 m/s。|With no friction, mgh = $\frac{1}{2}$mv². The vertical drop is 10 m, giving v ≈ 14 m/s.
+M13-73|D|从位移图读瞬时速率，先在 0.65 s 处求拟合曲线的切线斜率，再取绝对值。此处曲线向上。|Instantaneous speed is the magnitude of the displacement curve’s tangent slope. The fitted curve is rising at 0.65 s.
+M13-74|B|0.35 s 到 0.40 s 之间物体沿一个方向靠近最低点，位移读数从约 −2 cm 变到 −4 cm，路程约 2 cm。|Between 0.35 s and 0.40 s the displacement drops from roughly −2 cm to −4 cm without reversing, a distance of about 2 cm.
+M14-15|B|最高点只有竖直速度为零，水平速度保持 20 cos60° = 10 m/s。|At the top the vertical component vanishes. The remaining horizontal speed is 20 cos60° = 10 m/s.
+M14-16|B|物块在最高点瞬时静止，但重力沿斜面的分量仍然存在。加速度沿斜面向下，大小为 g sin30° ≈ 5 m/s²。|At the turning point the speed is zero but gravity still accelerates the block downhill at g sin30° ≈ 5 m/s².
+M14-17|C|由下落高度 20 m 得飞行时间约 2 s。水平方向以 10 m/s 匀速运动，射程约为 20 m。|A vertical drop of 20 m takes about 2 s. At 10 m/s horizontally, the rock travels about 20 m.
+M14-18|C|物块离轨后做抛体运动。最高点只剩水平速度 3.0 cos30° ≈ 2.6 m/s。|After leaving the track the block is a projectile. At the top its speed is the horizontal component, 3.0 cos30° ≈ 2.6 m/s.
+M14-19|B|小球向右上方运动，阻力指向左下方。阻力和重力合成后向左下方，竖直分量就已大于重力，加速度大小超过 g。|Drag points down and left. Its downward component adds to gravity, so the total acceleration points down and left with magnitude greater than g.
+M14-20|E|由斜面几何关系 sinθ = $\frac{10}{20}$。合力为沿斜面向下的 mg sinθ，约为 10 N。|The slope gives sinθ = $\frac{10}{20}$. The net force down the frictionless ramp is mg sinθ ≈ 10 N.
+M14-21|C|沿斜面向上为正。施力的平行分量是 F cosφ，重力分量和摩擦力都向下，合力为 F cosφ − mg sinθ − f。|Resolve along the incline. The applied component is F cosφ uphill. Gravity and friction oppose it, giving F cosφ − mg sinθ − f.
+M14-22|C|受力期间，向西的速度分量保持不变，向北的速度分量逐渐增大。两个方向叠加形成抛物线。|During contact the westward velocity stays constant while a northward component builds up. These perpendicular motions give a parabola.
+M22-2|A|推力已经撤去。重力竖直向下，支持力垂直斜面向外，滑动摩擦力与上滑方向相反。|The push has ended. Weight points vertically down, the normal is perpendicular to the ramp, and kinetic friction points downhill.
+M22-3|C|此时绳的拉力水平指向圆心，重力竖直向下。向心力是指向圆心的合力分量，无须再画一支箭头。|Tension points left toward the center and weight points down. The inward component already supplies the centripetal force.
+M22-10|C|只看箱 2。缆绳向右拉，左边的绳向左拉，箱 3 的接触力和地面的摩擦力也都向左。|Isolate crate 2. The cable pulls right. The rope, contact from crate 3, and friction from the road all act left.
+M23-1|C|跑步时脚向后推地面，地面通过向前的静摩擦力推动人。|The foot pushes backward on the track. Static friction from the track pushes the runner forward.
+M23-6|D|两物块之间的接触力是一对作用力和反作用力。竖直方向的力平衡，因此 B 的合力大小也是 F。|The horizontal contact forces are a Newton’s third-law pair. Vertical forces cancel, so B’s net force also has magnitude F.
+M23-10|D|碰撞过程中两物体给对方的力始终等大反向。这一关系与质量、速度及两者的乘积无关。|Each object exerts an equal and opposite contact force on the other throughout the collision, regardless of mass or speed.
+M23-14|C|球对地板和地板对球的接触力来自同一次相互作用，大小相等、方向相反。球反弹时该关系仍然成立。|The two contact forces form a third-law pair, equal in magnitude and opposite in direction even as the ball reverses velocity.
+M23-31|A|两块间的接触力等大。弹簧压缩最深时 Y 即将向上运动，加速度向上，故 X 的支持力大于 Y 的重力。|The contact forces are equal. At maximum compression Y accelerates upward, so the upward contact force exceeds its weight.
+M23-32|D|拖拉机在三种情形下施力大小都为 F。每个物体对拖拉机的反作用力也都是 F，运动状态由各自的合力决定。|Each pull has magnitude F, so each reaction on the tractor has magnitude F. Other forces account for different accelerations.
+M24-1|E|最高点的瞬时速度为零，动量和动能也为零。重力依旧存在，球以 g 向下加速。|At the top, velocity, momentum and kinetic energy vanish for an instant. Gravity still causes downward acceleration g.
+M24-2|E|斜绳拉力的水平分量平衡 T，竖直分量平衡 Mg，因此 $\frac{Mg}{T}$ = tanθ。令 T 达到上限，解出最大质量。|The angled tension balances T horizontally and Mg vertically. Their ratio is $\frac{Mg}{T}$ = tanθ. Use the limiting horizontal tension to find the maximum mass.
+M24-3|D|梯子静止，水平方向合力为零。沿水平方向只有地面的摩擦力和墙的支持力，两者大小相等。|Horizontal equilibrium requires the floor’s friction to balance the wall’s normal force. They are the only horizontal forces.
+M24-4|D|匀速直线运动要求合力为零。前两个力合成指向西北，因此第三个力向东南，大小为 √(10² + 10²) = 10√2 N。|The two known forces add to 10√2 N northwest. Constant velocity requires a third force of 10√2 N southeast.
+M24-5|D|细绳方向形成 5–12–13 直角三角形。光滑墙面没有竖直摩擦力，重力等于拉力的竖直分量 2.6 × $\frac{12}{13}$ = 2.4 N。|The string makes a 5–12–13 triangle. With no wall friction, its vertical tension component balances the weight, 2.6 × $\frac{12}{13}$ = 2.4 N.
+M24-8|C|看位置图的斜率是否恒定。I 匀速，II 静止，合力都为零。III 的斜率在变，合力不为零。|Constant slope means constant velocity. I moves uniformly and II stays at rest. Only III has a changing slope and a nonzero net force.
+M24-15|C|静止时沿斜面方向的合力为零。静摩擦力恰好平衡 Mg sinθ，只有达到临界状态时才需要使用最大静摩擦力。|The block is at rest, so static friction balances the downslope component Mg sinθ. Maximum static friction applies only at impending slip.
+M24-24|A|平动平衡只要求力的矢量和为零。三支大小不同、方向不同的力也可以首尾相接组成闭合三角形。|Translational equilibrium requires zero vector sum. Three forces of unequal magnitudes can still form a closed triangle.
+M24-27|B|竖直方向平衡，两端拉力之和等于板和人的总重力。左端拉力为 125 + 500 − 250 = 375 N。|Vertical balance requires the two tensions to support the board and person. Left tension is 125 + 500 − 250 = 375 N.
+M24-28|D|角度从竖直方向量起。球没有竖直加速度，只有上绳提供向上的分量，因此 T₁ cosθ = mg。|The angle is measured from vertical. Only the upper string supplies an upward component, so vertical balance gives T₁ cosθ = mg.
+M24-29|A|两绳水平分量互相抵消，竖直分量之和为 mg。因此第二根绳的两个分量大小分别是 T₁ cosθ₁ 和 mg − T₁ sinθ₁。|Horizontal components cancel and vertical components sum to mg. String 2 must provide T₁ cosθ₁ horizontally and mg − T₁ sinθ₁ vertically.
+M24-41|E|重力约 20 N，向上拉力为 10 N，合力约 10 N 向下。除以 2 kg 得加速度约 5 m/s² 向下。|Weight is about 20 N downward and tension is 10 N upward. The downward net force of about 10 N gives 5 m/s².
+M24-43|C|重力为 80 N，质量约为 8 kg。水平方向合力是测力计读数 32 N，因此 a ≈ $\frac{32}{8}$ = 4 m/s²。|The 80 N weight corresponds to about 8 kg. The scale pulls horizontally with 32 N, giving a ≈ 4 m/s².
+M24-46|C|把两物块视作整体，系统沿绳方向的驱动力为 2g，总质量 6 kg。加速度为 $\frac{2g}{6}$ ≈ 3.3 m/s²。|Treat both blocks as a system. The hanging weight drives 6 kg of mass, so a = $\frac{2g}{6}$ ≈ 3.3 m/s².
+M24-48|B|单独看 2 kg 物块，它所受的水平合力就是 2 N 的接触力。两块共同加速度为 $\frac{2}{2}$ = 1 m/s²。|Isolate the 2 kg block. The 2 N contact force is its only horizontal force, so both blocks accelerate at 1 m/s².
+M24-49|B|爆炸内力不改变质心轨迹。落地时两个等质量碎片的位置平均值为 R，一个在 2R，另一个就在起点。|Internal forces preserve the center-of-mass trajectory. The two equal masses land at positions averaging R. If one is at 2R, the other is at zero.
+M24-50|A|电梯向上减速，加速度向下。对人来说，向下的重力大于向上的支持力。|Slowing while moving upward means downward acceleration. The passenger’s weight must exceed the upward normal force.
+M24-59|A|两次碰撞都没有水平外力。系统总动量和总质量不变，故质心速度都保持不变，即便两车粘在一起。|Neither collision has an external horizontal impulse. Total momentum and mass stay fixed, so the center-of-mass speed is unchanged even when the carts stick.
+M24-61|D|滑动摩擦力为 0.20 × 40 = 8 N，方向向左。质量约 4 kg，所以加速度约为 2 m/s² 向左。|Kinetic friction is 0.20 × 40 = 8 N leftward. With mass about 4 kg, the acceleration is about 2 m/s² leftward.
+M24-62|B|悬挂块 C 静止，绳张力等于它的重力。B 也静止，因此 A 对 B 的水平支持力大小等于这段绳的张力。|Hanging block C is at rest, so tension equals its weight. The contact force from A on B balances that same tension.
+M24-79|B|绳子能提供的最大拉力为 50 N，扣除重力 30 N 后净力为 20 N。质量约 3 kg，故最大加速度约 6.7 m/s²。|At the breaking limit the net upward force is 50 − 30 = 20 N. The block is about 3 kg, giving 6.7 m/s².
+M24-80|A|斜拉力向左的分量为 30 cos60° = 15 N。减去向右的 10 N，净力为 5 N，除以 10 kg 得 0.5 m/s²。|The leftward component is 30 cos60° = 15 N. Subtract the rightward 10 N and divide by 10 kg for 0.5 m/s².
+M24-81|D|抛出容器时，两名宇航员由绷紧的绳相连，一起向左反冲。接住后整个系统共同运动，总动量仍为零，因此一起静止。|The taut cable makes both astronauts recoil left as the container goes right. After the catch they move together, and zero total momentum brings them to rest.
+M24-97|C|桌面光滑，没有水平外力。尺子虽会转动，质心的水平速度始终为零，因此沿竖直线下落。|With no horizontal external force, the center of mass keeps its initial zero horizontal speed. It falls vertically while the stick rotates.
+M24-98|D|质心每 2 秒仍前进相同距离。1 号质量是 2 号的两倍，所以 2 号在质心前方的距离是 1 号落后距离的两倍，对应 D。|The center of mass travels the same distance in each 2 s interval. The lighter skater must be twice as far ahead of it as skater 1 is behind, at D.
+M24-99|B|接触力是一对相互作用力，大小相等。电梯向上减速，B 的加速度向下，因此它所受支持力小于其重力。|The two contact forces are equal by Newton’s third law. B accelerates downward, so its upward contact force is smaller than its weight.
+M24-104|E|在 P 点下方只有质量 M。取向下为正，Mg − T = Ma，解得 T = M(g − a)。|Isolate the lower mass M. Taking downward as positive gives Mg − T = Ma and hence T = M(g − a).
+M24-105|C|由下落距离和时间求 a = $\frac{2h}{t^2}$。再用 mₐg = (mₐ + mᵦ)a 求 B 的质量，所以还需 A 的质量和下落距离。|Find a = $\frac{2h}{t^2}$ from the drop and time. Then use mₐg = (mₐ + mᵦ)a. The remaining measurements are A’s mass and its drop distance.
+M26-2|D|卫星离地心比地表更远。g = $\frac{GM}{r^2}$ 随距离增大而减小，但仍然提供卫星的向心加速度。|At altitude the satellite is farther from Earth’s center. $\frac{GM}{r^2}$ is smaller than at the surface and still supplies centripetal acceleration.
+M26-5|B|表面重力场正比于 $\frac{M}{R^2}$。质量和半径都变成两倍，场强变为 $\frac{2}{2^2}$ = $\frac{1}{2}$，重力变为 250 N。|Surface gravity scales as $\frac{M}{R^2}$. Doubling mass and radius gives a factor $\frac{2}{2^2}$ = $\frac{1}{2}$, so the weight is 250 N.
+M26-6|D|同种钢球半径变为三倍，每球质量变为 27 倍，接触时球心距离变为三倍。引力变为 $\frac{27^2}{3^2}$ = 81 倍。|Tripling radius at fixed density multiplies each mass by 27 and the separation by 3. The force scales by $\frac{27^2}{3^2}$ = 81.
+M26-7|E|初始距离是星球半径 R，最终到球心的距离是 4R。按平方反比，引力变为 $\frac{W}{16}$。|The center-to-center distance grows from R to 4R. The inverse-square law reduces the force to $\frac{W}{16}$.
+M26-8|E|星球质量减半、半径也减半，表面重力场变为 $\frac{\tfrac12}{(\tfrac12)^2}$ = 2 倍。原来 800 N 的重力变为 1600 N。|Halving mass and radius multiplies surface gravity by $\frac{\tfrac12}{(\tfrac12)^2}$ = 2. The astronaut weighs 1600 N.
+M26-13|B|引力变成地表的三分之一，说明 ($\frac{R}{r}$)² = $\frac{1}{3}$，故到地心的距离 r = √3 R。|A force one third of the surface value means ($\frac{R}{r}$)² = $\frac{1}{3}$. The distance from Earth’s center is √3 R.
+M26-14|C|令引力等于圆周运动所需的向心力，$\frac{GMm}{r^2}$ = $\frac{mv^2}{r}$。约去卫星质量，得 r = $\frac{GM}{v^2}$。|Set gravitational force equal to the required centripetal force, $\frac{GMm}{r^2}$ = $\frac{mv^2}{r}$. The satellite mass cancels, leaving r = $\frac{GM}{v^2}$.
+M26-16|D|飞船到地球和月球的距离相同，引力大小此时正比于天体质量。地球质量更大，合力指向地球。|At equal distances, the gravitational forces scale with the attracting masses. Earth is more massive, so the net force points toward Earth.
+M26-48|A|场强比值为 $\frac{2}{3^2}$ = $\frac{2}{9}$。用地表约 9.8 N/kg 乘以这个比例，得到约 2.2 N/kg。|The field is $\frac{2}{3^2}$ = $\frac{2}{9}$ of Earth’s surface field. Multiplying by 9.8 N/kg gives about 2.2 N/kg.
+M26-59|A|比较 $\frac{m}{r^2}$ 得 $\frac{F_1}{F_2}$ = $\frac{9}{8}$。圆轨道速率为 $\sqrt{\frac{GM}{r}}$，所以半径较小的卫星 1 也更快。|Comparing $\frac{m}{r^2}$ gives $\frac{F_1}{F_2}$ = $\frac{9}{8}$. Circular speed is $\sqrt{\frac{GM}{r}}$, so satellite 1 is also faster in its smaller orbit.
+M27-4|E|拉力水平，支持力仍为 mg。物块已经滑动，滑动摩擦力为 μₖN，拉力再增大也不改变这两项。|The horizontal pull leaves N = mg unchanged. The block is already sliding, so kinetic friction μₖN also remains constant.
+M27-6|A|慢慢抬高斜面，记下木块即将滑动时的临界角。此时静摩擦达到上限，μₛ = tanθ，用量角器即可。|Raise the incline to the threshold of slipping. At that angle μₛ = tanθ, so a protractor suffices.
+M27-12|E|竖直向下的 15 N 增大了支持力。N ≈ 20 + 15 = 35 N，滑动摩擦力为 0.2 × 35 = 7 N。|The extra 15 N presses the block down. The normal is about 35 N, so kinetic friction is 0.2 × 35 = 7 N.
+M27-20|A|第 2 段的滑动摩擦系数为 2μₖ，垂直斜面的支持力为 Mg cosθ。两者相乘得 2μₖMg cosθ。|Section 2 has coefficient 2μₖ and the normal force is Mg cosθ. Their product gives the kinetic friction, 2μₖMg cosθ.
+M27-28|A|弹簧由 0.20 m 恢复到 0.30 m。力与长度图下的三角形面积给出释放的能量，$\frac{1}{2}$ × 0.10 × 60 = 3 J。|The spring expands from 0.20 m to 0.30 m. The triangular area under the force curve is $\frac{1}{2}$ × 0.10 × 60 = 3 J.
+M27-30|E|在振动的平衡位置，弹簧力抵消沿斜面的重力分量。由 kx₀ = mg sinθ 得 k = $\frac{mg \sin\theta}{x_0}$。|At equilibrium, spring force balances the downhill component of weight. Thus kx₀ = mg sinθ and k = $\frac{mg \sin\theta}{x_0}$.
+M27-45|C|新增的重力约 500 N，由两根相同的弹簧平分。每根增加的伸长为 $\frac{250}{10{,}000}$ m = $\frac{1}{40}$ m。|The two springs share the additional 500 N equally. Each extends by $\frac{250}{10{,}000}$ m = $\frac{1}{40}$ m.
+M29-1|A|圆环顶端取向下为正。重力和支持力共同提供 100 × $\frac{6^2}{3}$ = 1200 N 的向心力，支持力约为 200 N。|At the top both weight and the normal point inward. The required 1200 N minus about 1000 N of weight leaves 200 N.
+M29-2|E|在水平弯道上，摩擦力提供 $\frac{mv^2}{r}$。同样的车速率变为一半，所需摩擦力变为 $\frac{F}{4}$。|Friction supplies $\frac{mv^2}{r}$ on a flat curve. Halving the speed at fixed mass and radius reduces the required friction to $\frac{F}{4}$.
+M29-3|D|在圆环左侧，支持力指向圆心，重力沿切线向下。加速度同时有指向圆心和向下的分量。|On the left side the track pushes inward and gravity acts downward along the tangent. Acceleration has both components.
+M29-4|A|匀速圆周运动中速度方向持续改变，因此存在大小为 $\frac{v^2}{r}$、方向指向圆心的加速度。|Constant speed around a circle still changes the velocity direction. The acceleration $\frac{v^2}{r}$ points toward the center.
+M29-6|B|一圈路程为 2πR，速率为 $\frac{2\pi R}{T}$。代入 a = $\frac{v^2}{R}$ 得 $\frac{4\pi ^2R}{T^2}$。|One orbit covers 2πR in time T. Substituting v = $\frac{2\pi R}{T}$ into a = $\frac{v^2}{R}$ gives $\frac{4\pi ^2R}{T^2}$.
+M29-8|E|速率等于周长除以周期，引力为 $\frac{GMm}{r^2}$。两者结合得 T² 正比于 r³，轨道越大周期越长。|Speed is circumference divided by period and gravity is $\frac{GMm}{r^2}$. Equating gravity to $\frac{mv^2}{r}$ gives T² proportional to r³. All three statements follow.
+M29-9|D|比较 $\frac{mv^2}{r}$。大车质量是两倍，速率为一半，所以所需摩擦力是小车的 2 × ($\frac{1}{2}$)² = $\frac{1}{2}$。|Compare $\frac{mv^2}{r}$ at the same radius. Twice the mass and half the speed give a force ratio of 2 × ($\frac{1}{2}$)² = $\frac{1}{2}$.
+M29-30|A|匀速圆周运动的速率不变，因此 $\frac{1}{2}$mv² 不变。速度、动量和加速度的方向都在改变。|Speed stays constant, so kinetic energy $\frac{1}{2}$mv² stays constant. Velocity, momentum and acceleration change direction.
+M29-32|A|两颗行星彼此的引力是系统内力。恒星的引力使双星质心朝恒星加速，图中从 X 指向左下方。|The planets’ mutual forces are internal. Their center of mass accelerates toward the star, down and left from X.
+M29-33|E|球在水平面内做圆周运动。合力水平指向圆心，在图示最左端就是向右。|The net force is horizontal and points toward the center. At the leftmost position it points right.
+M29-37|A|在最低点，向心加速度向上。由 N − mg = $\frac{mv^2}{r}$ 可知支持力大于重力。|At the bottom, centripetal acceleration points upward. Since N − mg = $\frac{mv^2}{r}$, the normal force exceeds the weight.
+M29-45|D|物块在最高点仍紧贴轨道，重力和非零的支持力都指向圆心。因此 a = g + N/m，大于 g。|At the top, both gravity and a positive normal force point inward. The acceleration g + N/m exceeds g.
+M29-46|A|竖直方向平衡，水平方向的合力提供向心加速度。合力大小为 $\frac{mv^2}{r}$，两根绳的水平分量都要计入。|Vertical forces balance. The horizontal components of both tensions together supply the required net force $\frac{mv^2}{r}$.
+M29-50|A|相同轨道半径下，T² = $\frac{4\pi ^2r^3}{GM}$。公转周期越长，中心恒星的质量越小。|For the same radius, T² = $\frac{4\pi ^2r^3}{GM}$. A longer period requires a less massive central star.
+M29-52|E|在圆环右侧，轨道向左推物块，重力向下。两者的合力同时有向左和向下的分量。|On the right side of the loop the track pushes left while gravity pulls down. Both components contribute to the net force.
+M29-54|B|同一中心天体的圆轨道速率与半径的平方根成反比。轨道半径变为 9 倍，速率变为原来的 $\frac{1}{3}$。|Orbital speed about the same body varies as $\frac{1}{\sqrt r}$. Increasing the radius ninefold divides the speed by three.
+M31-2|D|微小位移所做的功等于沿运动方向的力乘以位移。把各小段相加，就是力与位移图下的面积。|Multiply the force along the motion by each small displacement and sum. This is the area under the force versus displacement curve.
+M31-3|B|相同物块由静止出发，功越大末速越大。B 图下的面积为 3 × 0.5 + 6 × 0.5 = 4.5 J，在四图中最大。|Starting from rest, the largest work gives the largest final speed. B has the greatest area, 3 × 0.5 + 6 × 0.5 = 4.5 J.
+M31-4|C|两次位移相同，比较整个区间的平均力。力 1 在大部分区间都较小，图下面积较小，做功也较少。|The displacement is the same. Force 1 has the smaller average value over the whole interval, so its area and work are smaller.
+M31-7|C|第一段的加速度是 2 m/s²。去掉第二段的摩擦后，加速度不变，速度从 4 增至 8 m/s，所以 ΔK＝$\frac{1}{2}$×0.50×(8²−4²)＝12 J。|The initial slope gives 2 m/s². Without friction that continues, taking the speed from 4 to 8 m/s. Hence ΔK = $\frac{1}{2}$(0.50)(8²−4²) = 12 J.
+M31-8|B|合力对位移图的带符号面积是净功。前 2 m 做功 20 J，后 2 m 做功 −10 J，动能增加 10 J。|The signed area under the force graph gives the net work. The two contributions are 20 J and −10 J, so K increases by 10 J.
+M31-10|B|净功等于动能变化。动能取决于速率的平方，所以速率减小时净功为负。|Net work is the change in kinetic energy. Since K depends on speed squared, decreasing speed signals negative net work.
+M31-16|B|第一秒只有 x 速度增加。第二秒 x 速度不变，y 速度从零线性增长，因此动能再次从水平切线开始向上弯。撤力后动能不变。|During the second second, the x velocity stays constant while the y velocity grows from zero. Its squared contribution starts with zero slope and curves up. K stays flat after the force stops.
+M31-19|B|原先匀速说明摩擦力是 5 N。增大拉力后净功为 (12−5)×2＝14 J，这就是增加的动能。|The steady initial speed implies 5 N of friction. The net work after the increase is (12−5)×2 = 14 J, equal to the gain in K.
+M31-20|D|两次提升的高度相同，初末动能相同且忽略摩擦。沿斜面所需的力较小，作用距离按相同比例增大，做功均为 mgh。|With the same height gain, no friction and equal endpoint kinetic energies, the student supplies mgh either way. The ramp trades force for distance.
+M31-21|C|球斜向上飞时重力做负功，竖直分速度减小，水平分速度不变，所以动能减小。|On the ascent gravity does negative work. The vertical speed falls while the horizontal component stays constant, reducing K.
+M31-34|A|沿斜面下滑 x 对应的竖直下降量是 x sinθ，所以重力做功为 mgx sinθ。|The vertical drop over distance x is x sinθ. Gravity therefore does work mgx sinθ.
+M31-35|A|沿斜面向下移 d，向左的力做功 Fd cos30°，向上的力做功 −Fd sin30°。外力净功为正，机械能超过 E₀。|Over distance d, the leftward force does Fd cos30° of work and the upward force does −Fd sin30°. Their net work is positive, raising the mechanical energy above E₀.
+M31-39|D|力的大小等于势能曲线斜率的绝对值。相同横向距离内 LM 的势能变化最大，力也最大。|Force magnitude equals the absolute slope of U against x. LM has the largest change in U per unit distance.
+M31-40|A|从 d 到 3d 的两个三角形面积大小相等、符号相反。剩下 0 到 d 的矩形，净功为 F₀d。|The two triangular areas between d and 3d cancel. Only the rectangle from 0 to d remains, giving F₀d.
+M31-41|D|只看人施加的力和位移的夹角。箱子向下位移，人的力向上，故人的功为负，即使箱子正在加速。|The person's force points up while the box moves down. The person does negative work even if the box gains speed.
+M31-42|E|由 K＝$\frac{1}{2}$mv²，质量比是 6，速率比是 2，所以动能比为 6×2²＝24。|The masses have ratio 6 and the speeds ratio 2. From K = $\frac{1}{2}$mv², the kinetic energy ratio is 6×2² = 24.
+M31-43|A|重力做功只取决于始末高度。岩石回到发射高度，所以上升和下降时重力做的功正好抵消。|Gravity's work depends only on the change in height. Returning to launch height makes its total work zero.
+M31-48|C|将单位换成米和千克。由 $\frac{1}{2}$mv²＝Fd＝0.7×0.40 J 得 v＝$\sqrt{\frac{0.56}{0.0025}}$≈15 m/s。|Convert to metres and kilograms. From $\frac{1}{2}$mv² = 0.7×0.40 J, v = $\sqrt{\frac{0.56}{0.0025}}$ ≈ 15 m/s.
+M33-1|E|离开弹簧时，压缩储存的 $\frac{1}{2}$kx² 全部转化为动能。压缩量加倍，得到的动能变成 4 倍。|The stored energy $\frac{1}{2}$kx² becomes kinetic energy at separation. Doubling the compression quadruples that energy.
+M33-2|D|初动能为 $\frac{GMm}{4R}$，总能量为 −$\frac{3GMm}{4R}$。沿径向到达最远处时速率为零，令 −$\frac{GMm}{r}$ 等于总能量，得 r＝$\frac{4R}{3}$。|The initial K is $\frac{GMm}{4R}$, giving total energy −$\frac{3GMm}{4R}$. At the radial turning point K is zero, so −$\frac{GMm}{r}$ gives r = $\frac{4R}{3}$.
+M33-3|C|碰撞损失的能量相当于少上升 $\frac{0.60}{0.20g}$≈0.30 m。反弹高度约为 1.5−0.30＝1.2 m。|The lost energy corresponds to a height loss of $\frac{0.60}{0.20g}$ ≈ 0.30 m. The rebound height is about 1.2 m.
+M33-28|B|弹簧从原长共伸长 0.10 m。储存的总弹性势能是 $\frac{1}{2}$×200×0.10²＝1.0 J。|The total extension from the natural length is 0.10 m. The stored energy is $\frac{1}{2}$×200×0.10² = 1.0 J.
+M34-3|A|空气阻力全程与运动方向相反，持续耗散机械能。回到同一高度时势能相同，所以速率比抛出时小。|Drag does negative work on both legs. At the original height the potential energy is unchanged, so the returning speed is lower.
+M34-4|B|轨道光滑，越低的位置动能越大。按高度从低到高依次为 B、E、C、D，这就是速率从大到小的顺序。|Mechanical energy is conserved. From lowest to highest the positions are B, E, C, D, so that is also the order from fastest to slowest.
+M34-5|C|离桌后重力通过质心，对质心的力矩为零，转动动能不变。下落使竖直速率增加，平动动能增加。|In flight gravity exerts no torque about the centre of mass, so rotational K stays constant. The increasing vertical speed raises translational K.
+M34-6|D|两者质量和下降高度都相同，纯滚动时静摩擦不做功，所以获得的总动能均为 mgh。转动惯量影响能量如何分配。|Both bodies lose the same mgh and static friction does no work in pure rolling. Their total K is equal, though the split between translation and rotation differs.
+M34-7|C|圆柱质心的高度降低，重力势能减小。纯滚动时这部分能量转化为平动与转动动能。|The centre of mass drops, decreasing gravitational potential energy. With rolling without slipping, this energy becomes translational and rotational kinetic energy.
+M34-8|D|取向右为正。由动量守恒，共同速度为 −$\frac{v}{3}$。初动能为 $\frac{3Mv^2}{2}$，末动能为 $\frac{Mv^2}{6}$，损失 $\frac{4Mv^2}{3}$。|Taking right as positive, momentum conservation gives a final velocity of −$\frac{v}{3}$. Subtract $\frac{Mv^2}{6}$ from the initial $\frac{3Mv^2}{2}$ to get a loss of $\frac{4Mv^2}{3}$.
+M34-10|D|落地动能占初始势能的比例为 $\frac{v^2}{2gh}$≈0.16，余下约 84% 被空气阻力耗散。|The final fraction of the initial energy is $\frac{v^2}{2gh}$ ≈ 0.16. Air resistance dissipates the remaining 84%.
+M34-12|D|书匀速下降，动能不变，重力势能降低。人的手向上用力而书向下移动，对系统做负功。|K stays constant as the book descends steadily, while gravitational potential energy falls. The upward hand force does negative work on the system.
+M34-13|A|火箭上升且加速，动能和地球与火箭之间的引力势能都增加，两者之和也增加。发动机将燃料的化学能转为机械能。|As the rocket gains speed and height, both K and gravitational potential energy rise. Their sum increases as the engine converts chemical energy.
+M34-14|A|重力势能和动能之和是机械能。摩擦把其中一部分转化为内能，机械能的减少量等于耗散量。|Friction converts part of K + U into thermal energy. The drop in mechanical energy equals the amount dissipated.
+M34-18|C|离轨时仍离地 0.40 m，动能来自下降的高度。由 mg(H−0.40)＝$\frac{1}{2}$m×3.0² 得 H≈0.86 m。|The block leaves the track 0.40 m above the floor. Setting mg(H−0.40) = $\frac{1}{2}$m(3.0)² gives H ≈ 0.86 m.
+M34-47|A|火星靠近太阳时，距离 r 变小，势能 −$\frac{GMm}{r}$ 降低。机械能守恒，动能随之增加。|As Mars approaches the Sun, r decreases and −$\frac{GMm}{r}$ becomes more negative. Conservation of energy gives an increase in K.
+M34-49|B|在位置 4，两星距离最小，系统的引力势能最低，总动能最大。两星质量相同且绕共同质心运动，故此时二者速率都最大。|At position 4 the stars are closest. Their potential energy is lowest and total K greatest. Equal masses moving about their common centre have equal speeds, both maximal here.
+M34-53|D|石块抛出时已有水平动能 $\frac{1}{2}$mv₀²，下落又获得 mgh 的动能。着地前两项相加。|The initial horizontal motion contributes $\frac{1}{2}$mv₀². Gravity adds mgh on the way down, so the final K is their sum.
+M34-59|B|由 $\frac{1}{2}$mv²＝mgh 得 h＝$\frac{v^2}{2g}$。两人初速一样，质量消去，所以第二人也上升 1.8 m。|From $\frac{1}{2}$mv² = mgh, the rise is $\frac{v^2}{2g}$. Mass cancels, so the second athlete also rises 1.8 m.
+M34-60|D|理想绳的拉力始终垂直于运动，不做功。最高点的上升量 $\frac{v^2}{2g}$ 只由初速决定，二人相同。|Tension is perpendicular to the motion and does no work. The rise $\frac{v^2}{2g}$ depends on the starting speed, which is the same for both.
+M34-63|C|只取行星时，恒星对它做功，动能先增后减。取恒星和行星为系统时，引力是内力，束缚轨道的总机械能恒为负值。|For the planet alone, gravity does work as it approaches and recedes, raising then lowering K. For the star–planet system, total energy is constant and negative on a bound orbit.
+M34-67|B|A 与 C 等高，物块和地球的引力势能相同。弹簧对物块做正功，物块在 A 静止、到 C 时仍在运动。|A and C have equal height and gravitational potential energy. The spring adds energy to the block, so it reaches C moving after starting at rest at A.
+M34-69|C|实际下降高度是 1.0−0.8＝0.2 m。用 mgΔh＝$\frac{1}{2}$mv² 得 v≈2 m/s。|The drop is 1.0−0.8 = 0.2 m. From mgΔh = $\frac{1}{2}$mv², the speed is about 2 m/s.
+M34-73|B|摩擦做功等于机械能的变化。动能变化为 $\frac{1}{2}$×10×(4²−10²)＝−420 J，势能增加约 200 J，相加约 −220 J。|Friction does work equal to ΔK + ΔU. Here ΔK = $\frac{1}{2}$(10)(4²−10²) = −420 J and ΔU ≈ 200 J, giving about −220 J.
+M34-74|C|忽略阻力，绳的拉力不做功。摆球和地球之间的引力势能与动能相互转化，总能量不变。|With no drag, tension does no work. Energy passes between gravitational potential and kinetic forms, keeping the total constant.
+M35-1|D|向上加速时拉力 T＝m(g+a)≈120 N。电机的瞬时功率为 Tv≈120×3＝360 W。|Upward acceleration requires T = m(g+a) ≈ 120 N. The instantaneous motor power is Tv ≈ 120×3 = 360 W.
+M35-2|A|力与时间相同，两个物块获得相同动量 p。动能 $\frac{p^2}{2m}$ 与质量成反比，质量小的物块在相同时间内获得更多能量。|Equal impulses produce equal final momenta p. Since K = $\frac{p^2}{2m}$, the lighter block gains more energy in the same time and receives more average power.
+M35-8|E|推力与速度方向相同，直接用 P＝Fv＝900×4＝3600 W。|The force points along the velocity, so P = Fv = 900×4 = 3600 W.
+M41-3|B|摩擦力约为 0.20×12×10＝24 N。在 2 s 内的冲量大小约为 48 N·s，即动量的变化量大小。|Friction is about 0.20×12×10 = 24 N. Its impulse over 2 s has magnitude 48 N·s, equal to the magnitude of Δp.
+M41-4|C|球原先静止，冲量大小等于末动量大小 mv＝0.4×5＝2 N·s。角度只影响各分量。|Starting from rest, the ball gains momentum of magnitude mv = 0.4×5 = 2 N·s. The launch angle only changes its components.
+M41-5|A|冲量定理给出 Δp＝FΔt。恒力和作用时间已知，可直接相乘。|The impulse–momentum theorem gives Δp = FΔt for a constant force acting over the stated time.
+M41-6|B|摆球从高处下摆时速率增大，动量大小随之增大。动量沿圆弧切线，方向也不断改变。|As the bob descends it gains speed and momentum magnitude. Its momentum follows the tangent, which changes direction along the arc.
+M41-7|D|平均力等于冲量除以作用时间，$\frac{5.0}{0.25}$＝20 N。|Average force is impulse divided by contact time, $\frac{5.0}{0.25}$ = 20 N.
+M41-8|B|前 2 s 的力与时间图面积接近三角形 $\frac{1}{2}$×2×10＝10 N·s，接着 2 s 约为 20 N·s。总冲量约 30 N·s。|Over the first 2 s the area is about $\frac{1}{2}$×2×10 = 10 N·s. The next 2 s add about 20 N·s, for a total near 30 N·s.
+M41-9|C|把相邻数据点连成线段，用 4 个宽 1 s 的梯形估算面积，总冲量约 58 N·s，最接近 60 N·s。|Join adjacent points and sum four trapezoids of width 1 s. Their total area is about 58 N·s, closest to 60 N·s.
+M41-10|D|位置图在 2 s 前后的斜率分别为 2 和 −1 m/s，因此 Δp＝6×(−1−2)＝−18 kg·m/s。|The slopes of the position graph before and after 2 s are 2 and −1 m/s. Thus Δp = 6(−1−2) = −18 kg·m/s.
+M41-12|B|动量变化等于力与时间图的面积。Y 的峰值加倍、作用时间减半，两个三角形面积相同。|Momentum change is area under F against t. Y has twice the height and half the base, so the two triangular areas are equal.
+M41-15|B|位置图的斜率大小表示速率。只有 III 的斜率大小越来越大，动量大小也随之增加。|The magnitude of the position graph's slope gives speed. Only III has an increasing slope magnitude, hence increasing momentum magnitude.
+M41-17|B|两船质量相同，船 2 的速度增加量超过船 1 的减少量，总动量增加。缆绳只能在系统内部传递动量，因而需要发动机提供外部冲量。|For equal masses, ship 2 gains more speed than ship 1 loses. The total momentum rises, requiring an external impulse beyond the internal cable forces.
+M41-18|C|两条速度曲线的斜率近似恒定且相加为正。两船质量相同，所以总动量以恒定速率增加，合外力为恒定正值。|The two velocity slopes are nearly constant with a positive sum. For equal masses this means a constant positive rate of change of total momentum.
+M41-20|A|取向右为正。三角形面积给出冲量 $\frac{1}{2}$×0.008×500＝2 N·s。初动量为 −0.50 kg·m/s，末速度为 $\frac{2-0.50}{0.050}$＝30 m/s。|Taking right as positive, the triangle gives $\frac{1}{2}$×0.008×500 = 2 N·s. Initial momentum is −0.50 kg·m/s, so final velocity is $\frac{2-0.50}{0.050}$ = 30 m/s.
+M41-25|C|力与时间图给出冲量，可以求末动量。沿运动过程对力与位移求带符号面积则得到功，可以求末动能。已知质量和初速，两种方法都可求末速率。|Area under force against time gives impulse and final momentum. Signed work along the path gives final kinetic energy. With mass and initial speed known, either method gives the rebound speed.
+M41-48|C|两球一起自由落下，质量为 m 的球每秒增加 5 kg·m/s 的动量，质量为 2m 的球增加两倍。系统 3 s 的动量大小为 (5+10)×3＝45 kg·m/s。|Both spheres fall with g. If the lighter sphere gains momentum at 5 N, the heavier gains it at 10 N. Together they gain (5+10)×3 = 45 kg·m/s.
+M41-50|B|动量变化量的大小为 3×(5−3)＝6 kg·m/s。用时 0.5 s，所以平均摩擦力大小为 $\frac{6}{0.5}$＝12 N。|Momentum changes in magnitude by 3(5−3) = 6 kg·m/s in 0.5 s. The average friction magnitude is $\frac{6}{0.5}$ = 12 N.
+M41-54|D|动量图的斜率等于合力。斜率先从零逐渐增大，2 至 4 s 近似恒定且为正，之后再次增大。|The slope of the momentum graph is net force. It starts near zero and grows, stays roughly constant and positive from 2 to 4 s, then grows again.
+M41-66|B|推力沿正方向，动量增加。力与时间图下方的面积近似三角形，冲量约为 $\frac{1}{2}$F₀t₁。|The force acts in the positive direction, adding momentum. The area under the graph is roughly triangular, giving an impulse near $\frac{1}{2}$F₀t₁.
+M41-74|B|横轴上方的面积略大于下方的面积，净冲量约为正的几百 N·s。除以 4000 kg，速率约增加 0.1 m/s。|The positive area slightly exceeds the negative area, leaving a few hundred N·s of positive impulse. Dividing by 4000 kg gives a speed increase near 0.1 m/s.
+M41-76|B|反弹前后速率相同，动量大小 mv 不变。运动方向反转，因此动量方向反转，冲量大小为 2mv。|Equal speeds imply equal momentum magnitudes mv. The direction reverses, so the change in momentum has magnitude 2mv.
+M43-3|E|取向南为正，初动量为 12×2＝24 kg·m/s。狗跳向北后动量为 −10 kg·m/s，滑板速度为 $\frac{24+10}{2}$＝17 m/s，向南。|Taking south as positive, initial momentum is 12×2 = 24 kg·m/s. The dog's final momentum is −10 kg·m/s, leaving the board moving south at $\frac{24+10}{2}$ = 17 m/s.
+M43-4|E|落地到静止的动量变化一定。气垫延长减速时间，由 F合,平均＝$\frac{\Delta p}{\Delta t}$ 可知平均合力变小。|The same momentum change occurs over a longer interval on the air mattress. From average net force = $\frac{\Delta p}{\Delta t}$, the average stopping force falls.
+M43-6|C|两次放下的物体初始水平动量都为零。最终水平动量始终是 Mv，最终总质量始终是 M+3m，放入顺序不影响末速度。|Both added objects bring zero horizontal momentum. Final momentum Mv and final mass M+3m are the same in either order, so the final speed is unchanged.
+M43-7|D|冰面上水平方向无合外力，总动量守恒。系统总质量不变，所以质心速度保持为抛出前的速度。|There is no horizontal external force. With total momentum and mass unchanged, the centre of mass keeps its original velocity.
+M43-8|B|粘在一起后两人共速。由 60×3＝(60+m)×2 解得另一人质量 m＝30 kg。|After they hold on to each other they share a speed. From 60×3 = (60+m)×2, the second mass is 30 kg.
+M43-9|A|水平方向总动量保持为零，因此两物体的水平动量大小相等、方向相反。只取水平分量 10 cos60°，得到 $\frac{0.05\times 5}{1.0}$＝0.25 m/s。|Total horizontal momentum stays zero. The two horizontal momenta are equal and opposite. Using the horizontal component 10 cos60° gives $\frac{0.05\times 5}{1.0}$ = 0.25 m/s.
+M43-32|B|由 mₐv₀＝(mₐ+mᵦ)$\frac{v_0}{3}$ 得 mᵦ＝2mₐ，所以 B 更重。|Conservation of momentum gives mₐv₀ = (mₐ+mᵦ)$\frac{v_0}{3}$. Hence mᵦ = 2mₐ and B is heavier.
+M43-33|A|两球初动量大小分别为 Mv 和 2M×$\frac{v}{2}$，方向相反，和为零。粘在一起后共同速度为零。|The initial momenta Mv and 2M($\frac{v}{2}$) are opposite and equal. With zero total momentum the joined balls come to rest.
+M43-37|A|两人从静止互推，动量大小相等、方向相反。由 K＝$\frac{p^2}{2m}$，同一动量大小下，较重的 A 动能较小。|Starting from rest, the skaters gain equal and opposite momenta. From K = $\frac{p^2}{2m}$, the heavier skater A has less kinetic energy.
+M43-44|D|向上和向右的动量合成为指向右上、大小为 √2 mV 的矢量。为使总动量仍为零，第三块必须向左下，速率为 $\frac{\sqrt{2}V}{3}$。|The first two momenta add to √2 mV toward the upper right. To keep total momentum zero, the 3m piece moves toward the lower left with speed $\frac{\sqrt{2}V}{3}$.
+M43-45|B|没有水平合外力，质心速度不变。碰后两物块都以 +1.0 m/s 运动，这也就是全过程的质心速度。|No external horizontal force changes the centre-of-mass velocity. Both blocks move at +1.0 m/s after impact, so that was the centre-of-mass velocity throughout.
+M43-46|A|碰后两物块共速，相对运动消失。这是完全非弹性碰撞，一部分动能转化为内能。|The blocks leave with a common velocity and no relative motion. In this perfectly inelastic collision some kinetic energy becomes internal energy.
+M43-47|D|两物块受到的冲量大小相同。物块 1 的速度改变了 3 m/s，物块 2 只改变了 2 m/s，所以物块 2 质量较大。|The interaction impulses have equal magnitudes. Block 1 changes velocity by 3 m/s and block 2 by only 2 m/s, so block 2 has the greater mass.
+M43-50|B|初动量为零，两物体分开后动量大小相同。5mₐ＝2mᵦ，故 $\frac{m_A}{m_B}$＝$\frac{2}{5}$。|Zero initial momentum requires equal final momentum magnitudes. Thus 5mₐ = 2mᵦ, giving $\frac{m_A}{m_B}$ = $\frac{2}{5}$.
+M43-52|C|释放弹簧只改变内部相对运动，水平方向无外力，质心仍以 2 m/s 向右运动。|The spring changes only the relative motion. With no external horizontal force, the centre of mass continues right at 2 m/s.
+M43-53|C|弹簧作用力属于内力。水平方向总动量和总质量不变，质心速率始终为 v。|The spring forces are internal. Total horizontal momentum and total mass stay fixed, so the centre-of-mass speed remains v.
+M43-55|C|竖直下落的雨水带来的水平动量为零。车与雨水的总水平动量不变，车内质量增大，因此车速减小。|The rain arrives with zero horizontal momentum. As the moving mass increases at fixed total horizontal momentum, the cart slows down.
+M43-56|A|初始 y 动量为零。取向上为正，0.2×1+0.1vᵧ＝0，得 vᵧ＝−2 m/s，即向下 2 m/s。|Taking up as positive, conservation of y momentum gives 0.2×1 + 0.1vᵧ = 0. Thus vᵧ = −2 m/s, or 2 m/s down.
+M43-60|C|水平方向无合外力，初动量为零。两人推开后的动量矢量之和仍为零，故两人的动量大小相等。|The initial horizontal momentum is zero and there is no external horizontal force. The two final momenta must sum to zero, so their magnitudes are equal.
+M43-64|C|以质心为轴，较重的球重力是另一球的两倍，力臂只有一半。两力矩大小相等、方向相反，杆保持水平。|About the centre of mass, the heavier sphere has twice the weight and half the lever arm. The opposing torques cancel, keeping the rod level.
+M43-65|D|取向右为正，总动量为 1.0×2−0.5×4＝0。两团泥粘在一起后静止，总动能为 0 J。|Taking right as positive gives total momentum 1.0×2−0.5×4 = 0. The joined clay comes to rest, so its final kinetic energy is 0 J.
+M43-66|C|由动量守恒得到共同速度 $\frac{2\times 5}{2+3}$＝2 m/s。初动能为 25 J，末动能为 10 J，因此动能减少。|Momentum gives a shared speed $\frac{2\times 5}{2+3}$ = 2 m/s. Initial K is 25 J and final K is 10 J, a decrease.
+M43-67|A|碰后两车共速，由 mv₁+4mv₂＝5mv 即可求出 v。粘连碰撞中一部分动能转化为内能。|Momentum gives the single unknown from mv₁ + 4mv₂ = 5mv. The sticking collision converts part of the initial kinetic energy into internal energy.
+M43-69|A|两车连接后总质量为 4m，动量仍为 mv，故速率降至 $\frac{v}{4}$。末动能为 $\frac{1}{2}$(4m)($\frac{v}{4}$)²，只有原来的四分之一。|The joined mass is 4m and momentum remains mv. Speed falls to $\frac{v}{4}$ and K becomes $\frac{1}{2}$(4m)($\frac{v}{4}$)², one quarter of its initial value.
+M43-70|B|天花板光滑，碰撞时水平速度不变。弹性碰撞使竖直速度瞬间反向且大小不变，碰撞前后竖直速度图的斜率都为 −g。|The smooth ceiling leaves horizontal velocity unchanged. The elastic impact reverses vertical velocity with equal magnitude. The vertical graph has slope −g on both sides of impact.
+M43-72|C|没有外力，系统总动量不变。两粒子粘连后相对运动消失，部分动能转化为内能，所以 ΔK 为负。|With no external force, total momentum is unchanged. Sticking removes relative motion, converting part of the kinetic energy into internal energy, so ΔK is negative.
+M43-77|C|孤立系统的总动量在弹性和非弹性碰撞中都守恒。弹性碰撞还要求碰撞前后总动能相同。|An isolated system conserves momentum in both elastic and inelastic collisions. Elastic collisions additionally conserve total kinetic energy.
+M43-86|B|反弹速率等于落地速率。在忽略空气阻力时，上升高度与下落高度都等于 $\frac{v^2}{2g}$，所以返回原高度。|Equal speeds just before and after the bounce give equal fall and rise distances $\frac{v^2}{2g}$, neglecting air resistance.
+M43-88|D|设两球末速度为 u、w。动量守恒给出 u+3w＝v，弹性碰撞的分离速率满足 w−u＝v。解得 u＝−$\frac{v}{2}$、w＝$\frac{v}{2}$。|Let the final velocities be u and w. Momentum gives u + 3w = v and elastic separation gives w−u = v. Solving yields u = −$\frac{v}{2}$ and w = $\frac{v}{2}$.
+M43-101|B|由 mv₁＝(M+m)v₂ 得 v₂＝[$\frac{m}{M+m}$]v₁，因此 v₂ 对 v₁ 作图的斜率为 $\frac{m}{M+m}$。|Momentum gives mv₁ = (M+m)v₂. The slope of v₂ against v₁ is therefore $\frac{m}{M+m}$.
+M43-103|A|先用能量守恒，下降高度为 3.6 sin30°＝1.8 m，A 到底端约为 6 m/s。再用动量守恒，粘连后的速度约为 $\frac{2\times 6}{2+3}$＝2.4 m/s。|The drop is 3.6 sin30° = 1.8 m, giving A about 6 m/s by energy conservation. Momentum then gives a shared speed near $\frac{2\times 6}{2+3}$ = 2.4 m/s.
+M51-22|C|两球等质量，速度曲线的平均值给出质心速度，乘总质量可算动量变化。两条曲线之差的周期 T 还给出角速率 $\frac{2\pi}{T}$。|Average the two velocities to obtain the centre-of-mass velocity and use total mass to find Δp. The period T of the velocity difference gives angular speed $\frac{2\pi}{T}$.
+M53-1|D|梁和物块的重力都作用在中点时，把支撑绳也接到中点。对墙端取力矩得绳的竖直分力为 2Mg，正好平衡总重，墙端竖直分力为零。|With both weights and the support attached at the midpoint, torque balance about the wall requires a vertical cable component of 2Mg. This balances the whole weight, leaving zero vertical wall force.
+M53-5|A|杆的转动惯量相同，角加速度由合力矩决定。A 的力垂直作用在最远端，力矩为 FL，超过其他各图的合力矩。|The rod has the same inertia in each trial. A perpendicular force at the far end in A gives torque FL, the largest net torque and angular acceleration.
+M53-6|B|平衡要求两边的重力矩相等。0.50 kg 物体的力臂必须是 1.0 kg 物体的两倍，图 B 分别为 4 格和 2 格。|Equal opposing torques require the 0.50 kg mass to have twice the lever arm of the 1.0 kg mass. In B the arms span four and two divisions.
+M53-9|C|竖直重力的力臂是水平距离。左上方 M 的力臂为 R cos60°＝$\frac{R}{2}$。由 mgR+$\frac{MgR}{2}$＝2MgR 得 m＝$\frac{3M}{2}$。|The upper mass M has horizontal lever arm R cos60° = $\frac{R}{2}$. Torque balance mgR + $\frac{MgR}{2}$ = 2MgR gives m = $\frac{3M}{2}$.
+M53-10|C|以 W 为轴，两端向上的力产生净逆时针力矩 Fd。补一个顺时针力矩 Fd，需在 V 向上或在 X 向下施力。|About W the two upward end forces give a net counterclockwise torque Fd. An upward force at V or a downward force at X supplies the needed clockwise Fd.
+M53-12|B|对左端取力矩，250×4＝125×2+500x。解得人离左端 x＝1.5 m。|Taking torques about the left end gives 250×4 = 125×2 + 500x. The person sits 1.5 m from that end.
+M53-13|C|左右力矩平衡要求 120×3＝4F，解得 F＝90 N。|The opposing torques balance when 120×3 = 4F, giving F = 90 N.
+M53-38|B|图 B 中两力等大、反向、共线，合力为零，对任一点的合力矩也为零，满足两种平衡条件。|In B the forces are equal, opposite and collinear. Both net force and net torque about any point vanish.
+M55-1|D|保持作用时间为 5 s，改变力的大小就能单独改变力矩 τ＝rF。测得末角速度后用 L＝Iω 比较角动量。|Keep the duration fixed at 5 s and vary force to change torque rF. Measure the final angular velocity and use L = Iω to compare angular momenta.
+M55-2|A|支点 P 处的力无力矩。右端的力臂较大，合力矩为顺时针。杆最初逆时针转，刚施力时仍逆时针，但转速降低。|The force at P has zero torque. The longer right arm produces a net clockwise torque. The rod initially continues counterclockwise while slowing down.
+M55-3|D|角冲量为 rFΔt＝1 N·m·s，只能确定角动量的增量。求角速度还需要转动惯量 I，因为 ω＝$\frac{\Delta L}{I}$。|The angular impulse rFΔt = 1 N·m·s fixes the angular momentum gain. Computing angular speed from rest also requires I, since ω = $\frac{\Delta L}{I}$.
+M55-13|A|由静止开始，$\frac{\omega_f}{t}=\alpha=\frac{\tau_{\mathrm{applied}}-\tau_{\mathrm{friction}}}{I}$。外加力矩要先克服摩擦力矩，所以图线斜率为正且横轴截距为正。|From rest, $\frac{\omega_f}{t}=\alpha=\frac{\tau_{\mathrm{applied}}-\tau_{\mathrm{friction}}}{I}$. The line has positive slope and crosses the horizontal axis at a positive applied torque.
+M61-17|D|木块下滑时重力势能全部转为平动动能。滚动的球还分出一部分给转动动能，所以质心加速度较小，木块先到。|For the sliding block all the lost potential energy becomes translational K. The rolling sphere also gains rotational K, so it accelerates more slowly and arrives later.
+M63-25|C|题目问角动量的变化。角冲量 ΔL＝τ平均Δt＝5.0×4.0＝20 kg·m²/s，方向为逆时针。|The change in angular momentum equals the angular impulse, 5.0×4.0 = 20 kg·m²/s counterclockwise.
+M63-33|C|角动量的变化率等于力矩。用一格作距离单位，四个力的力矩大小依次为 40×4、60×3、30×2、150×1，最大的是 60 N 对应的力矩。|Torque gives the rate of change of angular momentum. In equal spacing units the products are 40×4, 60×3, 30×2 and 150×1. The 60 N force gives the largest product.
+M63-38|D|碰撞后 A 停下，B 获得水平动量 Mv。此时动量与半径 R 垂直，B 相对 P 的角冲量大小为 RMv。|A stops, transferring horizontal momentum Mv to B. This is perpendicular to the radius R, so the angular impulse on B about P is RMv.
+M63-53|A|取转盘和黏土为系统，碰撞时相对转轴的外力矩为零。黏土的初始角动量已计入总量，粘上前后系统总角动量相同。|The disk and clay have zero external torque about the axle. The clay's initial angular momentum already counts in the system total, which is unchanged by sticking.
+M63-54|B|没有外力矩，总角动量 Iω 守恒。孩子向中心移动可以减小 I，因而使角速度增大。|Without external torque Iω stays constant. Moving closer to the centre decreases I and raises the angular speed.
+M63-69|B|火星远离太阳时，−$\frac{GMm}{r}$ 增大。引力始终沿径向，相对太阳的力矩为零，因此角动量不变。|As Mars recedes, −$\frac{GMm}{r}$ increases. Gravity acts radially, so it produces no torque about the Sun and angular momentum stays constant.
+M63-70|B|引力指向行星，相对行星的力矩为零。在 A、B 两点速度与半径垂直，所以 rₐvₐ＝rᵦvᵦ。|Gravity points toward the planet and exerts zero torque about it. At A and B the velocity is perpendicular to the radius, giving rₐvₐ = rᵦvᵦ.
+M63-77|A|两盘合并时总角动量 L 守恒。转动惯量加倍，由 K＝$\frac{L^2}{2I}$ 得末转动动能为原来的一半。|With no external torque the disks conserve L. Their combined inertia doubles, so K = $\frac{L^2}{2I}$ falls to half its initial value.
+M65-28|B|圆轨道上引力提供向心力，由 $\frac{GMm}{R^2}$＝$\frac{mv^2}{R}$ 得 v²＝$\frac{GM}{R}$，代入 $\frac{1}{2}$mv² 得 $\frac{GMm}{2R}$。|Equating $\frac{GMm}{R^2}$ to $\frac{mv^2}{R}$ gives v² = $\frac{GM}{R}$. Substituting in $\frac{1}{2}$mv² yields $\frac{GMm}{2R}$.
+M71-1|D|B 的周期是 A 的两倍。弹簧相同，由 T＝$2\pi\sqrt{\frac{m}{k}}$ 可知 B 质量更大。在相同的非零位移处，B 的加速度大小 $\frac{kx}{m}$ 更小。|B has twice A's period. For equal spring constants, T = $2\pi\sqrt{\frac{m}{k}}$ implies B has greater mass, hence smaller acceleration magnitude at a given nonzero displacement.
+M71-5|D|3 kg 时平衡伸长 12 cm，所以 4 kg 时平衡伸长 16 cm。从原长静止释放，另一端点在平衡位置下方 16 cm，共伸长 32 cm。|The equilibrium extension scales from 12 cm at 3 kg to 16 cm at 4 kg. Release from the natural length gives an equal 16 cm excursion below equilibrium, or 32 cm total.
+M71-20|E|理想弹簧振子的周期 T＝$2\pi\sqrt{\frac{m}{k}}$，只取决于质量和劲度系数，与振幅无关。|For an ideal spring T = $2\pi\sqrt{\frac{m}{k}}$. Only mass and spring constant affect the period, independently of amplitude.
+M71-21|A|T＝$2\pi\sqrt{\frac{m}{k}}$。增大质量会使周期变长，增大劲度系数会使周期变短，改变振幅不影响周期。|From T = $2\pi\sqrt{\frac{m}{k}}$, greater mass lengthens the period and a greater spring constant shortens it. Amplitude leaves it unchanged.
+M71-22|D|摆长和摆角不变，周期及最大加速度都不变。新球质量更大，下降同样的高度时，转化为动能的 mgΔh 更大。|The length and release angle stay fixed, so the period and maximum acceleration are unchanged. More mass gives greater maximum K = mgΔh for the same drop.
+M71-24|A|小角度单摆的周期 T＝$2\pi\sqrt{\frac{\ell}{g}}$。同一地点只需保持摆长不变，球的质量减半也不影响周期。|At small angles T = $2\pi\sqrt{\frac{\ell}{g}}$. Keeping the same length at the same location preserves the period even if the mass is halved.
+M71-25|E|把单摆周期公式改写为 g＝$\frac{4\pi ^2\ell}{T^2}$。代入 ℓ＝2 m 和 T＝2 s，得 g≈19.7 m/s²。|Rearrange the pendulum period to g = $\frac{4\pi ^2\ell}{T^2}$. With ℓ = 2 m and T = 2 s this gives about 19.7 m/s².
+M71-26|E|周期相等意味着 $\frac{m_1}{k}$＝$\frac{\ell}{g}$，所以 k＝$\frac{m_1g}{\ell}$。单摆周期与摆球质量 m₂ 无关。|Equal periods require $\frac{m_1}{k}$ = $\frac{\ell}{g}$, so k = $\frac{m_1g}{\ell}$. The pendulum's mass m₂ drops out.
+M71-28|D|相邻两个位移峰值约在 0.20 s 和 0.70 s，周期为 0.50 s，频率 f＝$\frac{1}{T}$＝2.0 Hz。|Successive displacement peaks occur at about 0.20 s and 0.70 s. Thus T = 0.50 s and f = $\frac{1}{T}$ = 2.0 Hz.
+M71-29|D|取速度图相邻两个同向峰值，间隔约 0.63 s。频率约为 $\frac{1}{0.63}$＝1.6 Hz。|Two successive positive velocity peaks are roughly 0.63 s apart. The frequency is about $\frac{1}{0.63}$ = 1.6 Hz.
+M71-59|A|由弹簧振子的频率公式得 k＝m(2πf)²。代入 0.10 kg、5.0 Hz，得 k≈99 N/m。|The spring frequency gives k = m(2πf)². With 0.10 kg and 5.0 Hz, k is about 99 N/m.
+M71-60|E|按小角度近似，单摆频率 f＝$\frac{\sqrt{\frac{g}{\ell}}}{2\pi}$。代入 g≈10 m/s²、ℓ＝2 m 得 $\frac{\sqrt{5}}{2\pi}$ Hz。|In the small-angle approximation f = $\frac{\sqrt{\frac{g}{\ell}}}{2\pi}$. With g ≈ 10 m/s² and length 2 m this is $\frac{\sqrt{5}}{2\pi}$ Hz.
+M73-1|D|正弦函数的相位每增加 2π 就重复一次，故 ωT＝2π，周期为 $\frac{2\pi}{\omega}$。|The sine repeats when its phase advances by 2π. Thus ωT = 2π and the period is $\frac{2\pi}{\omega}$.
+M73-16|A|第一次经过平衡位置时 x＝0，余弦的相位第一次达到 $\frac{\pi}{2}$。解 16πt＝$\frac{\pi}{2}$，得 t＝$\frac{1}{32}$ s。|At the first equilibrium crossing x = 0. The cosine first vanishes at phase $\frac{\pi}{2}$, so 16πt = $\frac{\pi}{2}$ gives t = $\frac{1}{32}$ s.
+M73-18|C|到达端点时，位移大小最大。由 a＝−ω²x 和 U＝$\frac{1}{2}$kx²，加速度大小和势能也同时最大，此时速度为零。|At a turning point the displacement magnitude is largest. From a = −ω²x and U = $\frac{1}{2}$kx², acceleration magnitude and potential energy also peak there while velocity is zero.
+M73-23|A|两个振子通过各自的平衡位置时，系统的总势能都最小，速率和动能都最大。|At equilibrium the total potential energy of each oscillator is minimal, so the speed and kinetic energy are maximal.
+M73-35|C|摆球下落的高度是 ℓ(1−cosθ)＝2×0.1＝0.2 m。最低点速率为 √(2gΔh)≈2 m/s。|The bob drops ℓ(1−cosθ) = 2×0.1 = 0.2 m. Its maximum speed at the bottom is √(2gΔh) ≈ 2 m/s.
+M73-50|D|动能 K＝总能量−$\frac{1}{2}$kx²，是开口向下的抛物线。在平衡位置动能最大，在两个端点均为零。|K equals the total energy minus $\frac{1}{2}$kx². This gives a downward-opening parabola, maximum at equilibrium and zero at both turning points.
+M83-42|A|水管每秒流出体积 πr²v。用池子容积除以体积流量，注满时间为 $\frac{LWH}{\pi r^2v}$。|The pipe supplies volume πr²v per second. Dividing the pool volume by this flow rate gives a filling time $\frac{LWH}{\pi r^2v}$.

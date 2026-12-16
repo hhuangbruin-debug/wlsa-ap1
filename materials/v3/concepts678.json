@@ -1,0 +1,1906 @@
+{
+  "6.1": {
+    "zh": {
+      "hook": "圆盘一边前进一边自转，动能怎么算？",
+      "idea": "圆盘上每一点都跟着圆心前进，还绕圆心转动。把整个圆盘的动能拆成两份，一份看质心走得多快，另一份看它绕质心转得多快。",
+      "when": "分开算时，转动惯量取绕质心轴的 $I_{\\mathrm{cm}}$。若刚体绕一根固定轴转，也可直接用该轴的 $I$，一次算出全部动能 $\\frac{1}{2}I\\omega^2$。",
+      "example": "质量 $2.0\\,\\mathrm{kg}$、半径 $0.50\\,\\mathrm{m}$ 的均匀圆盘平放在光滑水平桌上。圆心向右运动，速率为 $3.0\\,\\mathrm{m/s}$，圆盘同时顺时针自转，角速率为 $4.0\\,\\mathrm{rad/s}$。已知 $I_{\\mathrm{cm}}=\\frac{1}{2}MR^2$，求平动动能、转动动能和总动能。",
+      "alt": "俯视一个质量 2.0 千克、半径 0.50 米的圆盘。圆心速度箭头向右，大小为每秒 3.0 米。圆盘沿顺时针方向每秒转过 4.0 弧度。",
+      "steps": [
+        {
+          "title": "先只看圆心",
+          "why": "暂时忽略自转。计算平动动能时，想象把全部质量集中在圆心，让它以圆心的速率运动。",
+          "math": [
+            "K_{\\mathrm{tr}}=\\frac{1}{2}Mv_{\\mathrm{cm}}^2",
+            "=\\frac{1}{2}(2.0)(3.0)^2",
+            "=9.0\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "再看相对圆心的转动",
+          "why": "自转轴穿过圆心，垂直于盘面。转动惯量描述质量相对这根轴的分布，先把半径平方再代入。",
+          "math": [
+            "I_{\\mathrm{cm}}=\\frac{1}{2}(2.0)(0.50)^2",
+            "=0.25\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用角速率求自转动能",
+          "why": "计算自转动能时，转动惯量相当于平动公式中的质量，角速率相当于平动速率。",
+          "math": [
+            "K_{\\mathrm{rot}}=\\frac{1}{2}I_{\\mathrm{cm}}\\omega^2",
+            "=\\frac{1}{2}(0.25)(4.0)^2",
+            "=2.0\\,\\mathrm{J}"
+          ],
+          "result": "角速度要平方，所以改成同样快的逆时针自转，这一项也不变。"
+        },
+        {
+          "title": "把两项相加",
+          "why": "动能是标量，平动和自转都贡献正的动能，两个方向无需相互抵消。",
+          "math": [
+            "K=K_{\\mathrm{tr}}+K_{\\mathrm{rot}}",
+            "=9.0\\,\\mathrm{J}+2.0\\,\\mathrm{J}",
+            "=11\\,\\mathrm{J}"
+          ],
+          "result": "若圆盘只平移，自转项就为零，总动能会少 2.0 焦耳。"
+        }
+      ],
+      "trap": "圆盘在桌面上平放着滑行，平移与自转可以各自改变。只有沿轮缘无滑动滚动时，才由 $v_{\\mathrm{cm}}=R|\\omega|$ 把两者联系起来。",
+      "check": {
+        "ask": "一块刚体的平动动能为 $6\\,\\mathrm{J}$，绕质心的转动动能为 $2\\,\\mathrm{J}$。质心速率和转动惯量不变，角速率加倍后总动能是多少？",
+        "options": [
+          "$10\\,\\mathrm{J}$",
+          "$14\\,\\mathrm{J}$",
+          "$32\\,\\mathrm{J}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "角速率加倍，平方后变成原来的四倍。自转动能从 2 焦耳增至 8 焦耳。",
+          "平动仍占 6 焦耳，自转占 2 的四倍，即 8 焦耳，合计 14 焦耳。",
+          "把总动能乘四会连平动也放大。质心速率没变，平动仍是 6 焦耳。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How much energy does a disk have as it slides and spins?",
+      "idea": "Every point on the disk moves with the center and also circles it. The disk’s kinetic energy splits into the energy of the moving center of mass and the energy of spin about that center.",
+      "when": "Use $I_{\\mathrm{cm}}$ for the spin term. For a body turning about a fixed axis, using the inertia $I$ about that axis in $\\frac{1}{2}I\\omega^2$ gives the entire kinetic energy in one step.",
+      "example": "A uniform disk of mass $2.0\\,\\mathrm{kg}$ and radius $0.50\\,\\mathrm{m}$ lies flat on a frictionless table. Its center moves right at $3.0\\,\\mathrm{m/s}$ while it spins clockwise at $4.0\\,\\mathrm{rad/s}$. Given $I_{\\mathrm{cm}}=\\frac{1}{2}MR^2$, find the translational, rotational and total kinetic energies.",
+      "alt": "Top view of a 2.0 kg disk of radius 0.50 m. Its center moves 3.0 m/s to the right. A clockwise arrow shows a spin of 4.0 rad/s.",
+      "steps": [
+        {
+          "title": "Follow the center",
+          "why": "For translation, picture all the mass concentrated at the center, moving at the center’s speed. Leave the spin for the next step.",
+          "math": [
+            "K_{\\mathrm{tr}}=\\frac{1}{2}Mv_{\\mathrm{cm}}^2",
+            "=\\frac{1}{2}(2.0)(3.0)^2",
+            "=9.0\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Find the inertia about the center",
+          "why": "The spin axis passes through the center perpendicular to the disk. Its rotational inertia tells us how the mass is distributed about this axis. Square the radius in the given expression.",
+          "math": [
+            "I_{\\mathrm{cm}}=\\frac{1}{2}(2.0)(0.50)^2",
+            "=0.25\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Calculate the spin energy",
+          "why": "Rotational inertia plays the role of mass in the spin energy. Angular speed takes the place of linear speed.",
+          "math": [
+            "K_{\\mathrm{rot}}=\\frac{1}{2}I_{\\mathrm{cm}}\\omega^2",
+            "=\\frac{1}{2}(0.25)(4.0)^2",
+            "=2.0\\,\\mathrm{J}"
+          ],
+          "result": "Squaring the angular speed gives the same energy for an equally fast counterclockwise spin."
+        },
+        {
+          "title": "Add the two energies",
+          "why": "Kinetic energy is a scalar. Translation and spin each contribute a positive amount, so their directions cause no cancellation.",
+          "math": [
+            "K=K_{\\mathrm{tr}}+K_{\\mathrm{rot}}",
+            "=9.0\\,\\mathrm{J}+2.0\\,\\mathrm{J}",
+            "=11\\,\\mathrm{J}"
+          ],
+          "result": "Without spin, the rotational term would vanish and the disk would have 2.0 J less energy."
+        }
+      ],
+      "trap": "The disk slides on its flat face. Its spin and translation are independent. The relation $v_{\\mathrm{cm}}=R|\\omega|$ requires rolling on the rim without slipping on a stationary surface.",
+      "check": {
+        "ask": "A rigid body has $6\\,\\mathrm{J}$ of translational energy and $2\\,\\mathrm{J}$ of spin energy about its center of mass. Its angular speed doubles at fixed center speed and inertia. What is its new total kinetic energy?",
+        "options": [
+          "$10\\,\\mathrm{J}$",
+          "$14\\,\\mathrm{J}$",
+          "$32\\,\\mathrm{J}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "Angular speed is squared. Doubling it raises spin energy from 2 J to 8 J.",
+          "Translation stays at 6 J. Spin contributes four times 2 J, giving 14 J in all.",
+          "Multiplying the total by four also increases the translation term. The unchanged center speed keeps that term at 6 J."
+        ]
+      }
+    }
+  },
+  "6.2": {
+    "zh": {
+      "hook": "力矩一会儿推、一会儿刹，动能怎么变？",
+      "idea": "力矩使轮子沿原来的转向加速时，外界在给轮子能量。轮子继续转、力矩却反向时，外界就从轮子取走能量。",
+      "when": "定轴刚体受恒力矩时，功为 $W=\\tau\\Delta\\theta$，角度用弧度。力矩变化时，把转角分成小段，每段的功加起来就是力矩对转角图的带符号面积。",
+      "example": "飞轮绕固定轴始终沿正方向转动，初动能为 $5\\,\\mathrm{J}$。合外力矩随转角分段线性变化，依次经过图中的三点 $(0,4)$、$(2,0)$、$(4,-2)$，横轴单位为弧度，纵轴单位为牛顿米。转至 $2\\,\\mathrm{rad}$ 和 $4\\,\\mathrm{rad}$ 时动能各是多少？",
+      "alt": "合力矩对转角图。从 0 到 2 弧度，合力矩由正 4 牛顿米线性降到零，图线在轴上方。从 2 到 4 弧度，力矩由零线性降到负 2 牛顿米，图线在轴下方。",
+      "steps": [
+        {
+          "title": "先算横轴上方的功",
+          "why": "横轴是转角，轮子沿正方向转过 2 弧度。力矩和转向相同，做正功。图形是三角形，面积为底乘高的一半。",
+          "math": [
+            "W_1=+\\frac{1}{2}(2)(4)",
+            "=+4\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "把功加到原来的动能上",
+          "why": "合外力矩的功等于转动动能的变化量 $\\Delta K$。把第一段的增量加到初动能上。",
+          "math": [
+            "K_2=K_0+W_1",
+            "=(5+4)\\,\\mathrm{J}=9\\,\\mathrm{J}"
+          ],
+          "result": "这里力矩刚好降到零，轮子还在转。动能在此由增加转为减少，达到最大值。"
+        },
+        {
+          "title": "给横轴下方的面积加负号",
+          "why": "第二段转角仍增加，力矩已反向。下方三角形的底是 4 减 2，高的大小是 2，功取负值。",
+          "math": [
+            "W_2=-\\frac{1}{2}(4-2)(2)",
+            "=-2\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用第二段的起点继续算",
+          "why": "第二段开始时已有 9 焦耳。加上负功，就得到末动能。",
+          "math": [
+            "K_4=K_2+W_2",
+            "=(9-2)\\,\\mathrm{J}=7\\,\\mathrm{J}"
+          ],
+          "result": "上方三角形比下方多 2 焦耳，末动能也比初动能多 2 焦耳。"
+        }
+      ],
+      "trap": "先读横轴。力矩–转角图的带符号面积给出功，力矩–时间图的带符号面积给出角冲量。若问瞬时功率，就看每秒转过多少弧度，用 $P=\\tau\\omega$。",
+      "check": {
+        "ask": "规定逆时针为正。车轮此刻的角速度为 $-4\\,\\mathrm{rad/s}$，制动力矩为 $+3\\,\\mathrm{N\\,m}$。这个力矩的瞬时功率是多少？",
+        "options": [
+          "$+12\\,\\mathrm{W}$",
+          "$-0.75\\,\\mathrm{W}$",
+          "$-12\\,\\mathrm{W}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "正力矩和负角速度相乘为负。制动力矩正在取走动能。",
+          "每转过一弧度，力矩做功的大小是 3 焦耳。要乘每秒转过的弧度数，才能得到每秒做功。",
+          "$P=(+3)(-4)=-12\\,\\mathrm{W}$。负号表示制动力矩使车轮损失能量。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How much energy does a changing torque add and take away?",
+      "idea": "A torque in the direction of rotation adds energy to a wheel. If the wheel keeps turning while the torque reverses, the torque takes energy away.",
+      "when": "For constant torque about a fixed axis, work is $W=\\tau\\Delta\\theta$ with angles in radians. For a varying torque, summing the work over short angular intervals gives the signed area on a torque versus angle graph.",
+      "example": "A flywheel turns in the positive direction about a fixed axis throughout. It starts with $5\\,\\mathrm{J}$ of kinetic energy. The net external torque follows straight segments through $(0,4)$, $(2,0)$ and $(4,-2)$, with angle in radians and torque in newton meters. Find its kinetic energy at $2\\,\\mathrm{rad}$ and $4\\,\\mathrm{rad}$.",
+      "alt": "Net torque versus angle. From 0 to 2 rad, a line above the axis falls from 4 N m to zero. From 2 to 4 rad, a line below the axis falls from zero to negative 2 N m.",
+      "steps": [
+        {
+          "title": "Measure the area above the axis",
+          "why": "The horizontal axis measures angle. The first 2 radians of motion and the torque have the same sign, so work is positive. The triangle has half the area of a rectangle of the same base and height.",
+          "math": [
+            "W_1=+\\frac{1}{2}(2)(4)",
+            "=+4\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Update the kinetic energy",
+          "why": "The work of the net external torque equals the change $\\Delta K$ in rotational kinetic energy. Add the first gain to the initial energy.",
+          "math": [
+            "K_2=K_0+W_1",
+            "=(5+4)\\,\\mathrm{J}=9\\,\\mathrm{J}"
+          ],
+          "result": "The torque reaches zero while the wheel is still turning. Energy changes from increasing to decreasing here, so this is its maximum."
+        },
+        {
+          "title": "Find the negative work",
+          "why": "The angle still increases in the second interval but the torque opposes the motion. Use the width 4 minus 2 and the height magnitude 2, then assign negative work.",
+          "math": [
+            "W_2=-\\frac{1}{2}(4-2)(2)",
+            "=-2\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Start from the energy at 2 radians",
+          "why": "The wheel starts this interval with 9 joules. Add the negative work to find the final energy.",
+          "math": [
+            "K_4=K_2+W_2",
+            "=(9-2)\\,\\mathrm{J}=7\\,\\mathrm{J}"
+          ],
+          "result": "The positive area exceeds the negative area in magnitude by 2 J. The wheel finishes with 2 J more than it had initially."
+        }
+      ],
+      "trap": "Check the horizontal axis. Signed area on a torque–angle graph gives work. On a torque–time graph it gives angular impulse. For instantaneous power, use the angle covered per second in $P=\\tau\\omega$.",
+      "check": {
+        "ask": "Take counterclockwise as positive. A wheel turns at $-4\\,\\mathrm{rad/s}$ under a braking torque of $+3\\,\\mathrm{N\\,m}$. What is the instantaneous power of this torque?",
+        "options": [
+          "$+12\\,\\mathrm{W}$",
+          "$-0.75\\,\\mathrm{W}$",
+          "$-12\\,\\mathrm{W}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Positive torque times negative angular velocity is negative. The brake removes kinetic energy.",
+          "The torque does 3 J of work in magnitude per radian. Multiply by radians per second to get work per second.",
+          "$P=(+3)(-4)=-12\\,\\mathrm{W}$. The negative sign means the brake takes energy from the wheel."
+        ]
+      }
+    }
+  },
+  "6.3": {
+    "zh": {
+      "hook": "小球沿直线运动，为什么也有角动量？",
+      "idea": "从固定点看，直线经过你身旁的物体也在改变方位。它的动量越大，运动直线离你越远，关于这个点的角动量就越大。",
+      "when": "先定参考轴和正转向。平面内运动的质点用 $|L|=mv r_\\perp$，其中 $r_\\perp$ 是轴到速度所在直线的垂距，绕固定轴转动的刚体用 $L=I\\omega$。",
+      "example": "俯视光滑水平桌面，质量 $0.50\\,\\mathrm{kg}$ 的小滑块以 $4.0\\,\\mathrm{m/s}$ 向右运动。起初它在 O 点右方 $0.40\\,\\mathrm{m}$、上方 $0.30\\,\\mathrm{m}$，随后受到向左的水平合力 $2.0\\,\\mathrm{N}$，持续 $0.50\\,\\mathrm{s}$。以过 O 垂直桌面的轴为参考，逆时针为正，求初、末角动量。",
+      "alt": "俯视图中，小滑块沿 O 上方 0.30 米处的水平直线向右运动，初位置在 O 右侧 0.40 米，斜距 0.50 米。向右速度为每秒 4.0 米，向左合力为 2.0 牛顿。",
+      "steps": [
+        {
+          "title": "找速度线到 O 的垂距",
+          "why": "把速度箭头向两边延长。它是水平线，从 O 竖直向上画到这条线，得到最短距离。斜着连到滑块的 0.50 米用不上。",
+          "math": [
+            "r_\\perp=0.30\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "判定初角动量的正负",
+          "why": "想象一根从 O 指向滑块的指针。滑块向右走时，指针顺时针转，角动量为负。给动量大小乘上刚才的垂距，再加负号。",
+          "math": [
+            "L_i=-mv_i r_\\perp",
+            "=-(0.50)(4.0)(0.30)",
+            "=-0.60\\,\\mathrm{kg\\,m^2/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "求合力矩给的角冲量",
+          "why": "向左的力在 O 上方产生逆时针力矩。滑块始终沿水平线运动，这个力的力臂保持 0.30 米。合力矩乘作用时间，就是角动量的变化量。若力矩变化，要用这段时间内的平均合力矩。",
+          "math": [
+            "\\tau=+(2.0)(0.30)",
+            "=+0.60\\,\\mathrm{N\\,m}",
+            "\\Delta L=\\tau\\Delta t",
+            "=(+0.60)(0.50)",
+            "=+0.30\\,\\mathrm{kg\\,m^2/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "把变化量加到初值上",
+          "why": "角冲量为正，抵消了一部分负角动量。把两项带着符号相加。",
+          "math": [
+            "L_f=L_i+\\Delta L",
+            "=-0.60+0.30",
+            "=-0.30\\,\\mathrm{kg\\,m^2/s}"
+          ],
+          "result": "线动量也可核对。初动量向右 $2\\,\\mathrm{kg\\,m/s}$，向左的冲量为 $1\\,\\mathrm{N\\,s}$，还剩一半向右。因此角动量大小减半，方向没变。"
+        }
+      ],
+      "trap": "换参考点可能改变垂距。若 O 就在运动直线上，$r_\\perp=0$，滑块即使很快，关于 O 的角动量也是零。",
+      "check": {
+        "ask": "轮子初角动量为 $+5\\,\\mathrm{kg\\,m^2/s}$。合外力矩在 $3\\,\\mathrm{s}$ 内从零线性变到 $-2\\,\\mathrm{N\\,m}$。关于同一轴的末角动量是多少？",
+        "options": [
+          "$+2\\,\\mathrm{kg\\,m^2/s}$",
+          "$-1\\,\\mathrm{kg\\,m^2/s}$",
+          "$+8\\,\\mathrm{kg\\,m^2/s}$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "力矩对时间图是轴下方的三角形，角冲量为 $-\\frac{1}{2}(3)(2)=-3\\,\\mathrm{N\\,m\\,s}$。末值为 $5-3=2$。",
+          "只有末时刻才达到 $-2\\,\\mathrm{N\\,m}$。力矩线性变化，平均值为 $-1\\,\\mathrm{N\\,m}$，因此只减少 3 个单位。",
+          "合力矩为负，角冲量也为负。它会减小原来的正角动量。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Can a puck moving in a straight line have angular momentum?",
+      "idea": "Seen from a fixed point, a passing puck changes direction in your field of view even on a straight path. Greater momentum or a greater perpendicular distance to the path gives more angular momentum about that point.",
+      "when": "Choose an axis and a positive sense of rotation. For a particle moving in a plane use $|L|=mv r_\\perp$, where $r_\\perp$ is the perpendicular distance from the axis to the line of motion. For a rigid body rotating about a fixed axis use $L=I\\omega$.",
+      "example": "Viewed from above, a $0.50\\,\\mathrm{kg}$ puck slides right at $4.0\\,\\mathrm{m/s}$ on a frictionless table. It starts $0.40\\,\\mathrm{m}$ right of O and $0.30\\,\\mathrm{m}$ above O on the diagram. A net force of $2.0\\,\\mathrm{N}$ acts left for $0.50\\,\\mathrm{s}$. Find the initial and final angular momenta about the vertical axis through O. Take counterclockwise as positive.",
+      "alt": "Top view. A puck moves at 4.0 m/s to the right on a line 0.30 m above O. Initially it is 0.40 m right of O and 0.50 m from O along the diagonal. A 2.0 N force points left.",
+      "steps": [
+        {
+          "title": "Measure perpendicular to the path",
+          "why": "Extend the velocity arrow into a horizontal line. A vertical segment from O to this line gives the shortest distance. The 0.50 m diagonal goes to the puck itself.",
+          "math": [
+            "r_\\perp=0.30\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Sign the initial angular momentum",
+          "why": "Imagine a pointer from O to the puck. As the puck moves right, the pointer turns clockwise, so angular momentum is negative. Multiply momentum by the perpendicular distance and apply that sign.",
+          "math": [
+            "L_i=-mv_i r_\\perp",
+            "=-(0.50)(4.0)(0.30)",
+            "=-0.60\\,\\mathrm{kg\\,m^2/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Compute the angular impulse",
+          "why": "The leftward force above O gives a counterclockwise torque. The puck stays on its horizontal path, keeping the same 0.30 m lever arm. Net torque times duration gives the change in angular momentum. Use the average net torque if it varies over time.",
+          "math": [
+            "\\tau=+(2.0)(0.30)",
+            "=+0.60\\,\\mathrm{N\\,m}",
+            "\\Delta L=\\tau\\Delta t",
+            "=(+0.60)(0.50)",
+            "=+0.30\\,\\mathrm{kg\\,m^2/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Add the change to the initial value",
+          "why": "The positive impulse cancels part of the negative angular momentum. Add the two signed values.",
+          "math": [
+            "L_f=L_i+\\Delta L",
+            "=-0.60+0.30",
+            "=-0.30\\,\\mathrm{kg\\,m^2/s}"
+          ],
+          "result": "Check using linear momentum. The initial $2\\,\\mathrm{kg\\,m/s}$ to the right loses $1\\,\\mathrm{N\\,s}$ to the leftward impulse. Half remains, still rightward, so angular momentum also halves in magnitude without reversing."
+        }
+      ],
+      "trap": "Changing the origin can change the perpendicular distance. If O lies on the path, $r_\\perp=0$ and angular momentum about O vanishes even at high speed.",
+      "check": {
+        "ask": "A wheel starts with angular momentum $+5\\,\\mathrm{kg\\,m^2/s}$. Its net external torque changes linearly from zero to $-2\\,\\mathrm{N\\,m}$ over $3\\,\\mathrm{s}$. What is the final angular momentum about the same axis?",
+        "options": [
+          "$+2\\,\\mathrm{kg\\,m^2/s}$",
+          "$-1\\,\\mathrm{kg\\,m^2/s}$",
+          "$+8\\,\\mathrm{kg\\,m^2/s}$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "The triangle below the time axis gives impulse $-\\frac{1}{2}(3)(2)=-3\\,\\mathrm{N\\,m\\,s}$. The final value is $5-3=2$.",
+          "The torque only reaches $-2\\,\\mathrm{N\\,m}$ at the end. Its average is $-1\\,\\mathrm{N\\,m}$, so angular momentum decreases by 3 units.",
+          "The net torque is negative, giving a negative impulse that reduces the original positive angular momentum."
+        ]
+      }
+    }
+  },
+  "6.4": {
+    "zh": {
+      "hook": "收回手臂转得更快，多出的动能来自哪里？",
+      "idea": "把手中的重物靠近转轴，转动惯量会减小。若外界没有给系统角冲量，总角动量保持不变，转速就会提高。拉回重物时，人体可以把化学能转化为转动动能。",
+      "when": "先确定系统和转轴，再检查外力矩。若初末两态各部分都一起转，而且关于该轴的外角冲量可忽略，就能用 $I_i\\omega_i=I_f\\omega_f$。",
+      "example": "学生坐在可绕竖直轴自由转动的凳上，两手各握一个 $1.0\\,\\mathrm{kg}$ 的小球。人和凳的转动惯量视为恒定的 $1.0\\,\\mathrm{kg\\,m^2}$。初角速率为 $2.0\\,\\mathrm{rad/s}$。学生把两球到轴的距离从 $1.0\\,\\mathrm{m}$ 都收至 $0.50\\,\\mathrm{m}$ 后保持不动。忽略轴摩擦，求末角速率与转动动能增量。",
+      "alt": "两个俯视图中，小球分居轴两侧，每个质量 1.0 千克。初态每球距轴 1.0 米，整体逆时针每秒转过 2.0 弧度。末态每球距轴 0.50 米，仍逆时针转动。",
+      "steps": [
+        {
+          "title": "把人、凳和两球一起圈入系统",
+          "why": "手对小球的拉力属于内力。重力和竖直支持力对竖直轴的力矩为零，轴摩擦也忽略，因此系统关于该轴的总角动量守恒。",
+          "math": [
+            "L_i=L_f"
+          ],
+          "result": ""
+        },
+        {
+          "title": "逐项算初末转动惯量",
+          "why": "每个小球贡献 $mr^2$，两个就乘 2。只改变两球到轴的距离，人和凳合起来的 $I_0$ 保持不变。",
+          "math": [
+            "I=I_0+2mr^2",
+            "I_i=1+2(1)(1)^2",
+            "=3.0\\,\\mathrm{kg\\,m^2}",
+            "I_f=1+2(1)(0.50)^2",
+            "=1.5\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "两球各自的转动惯量变为四分之一，整个系统的转动惯量变为一半。"
+        },
+        {
+          "title": "用角动量守恒求末角速率",
+          "why": "在初态和末态，小球都与人、凳一起转。两边分别写成转动惯量乘角速度，再除以末转动惯量。",
+          "math": [
+            "I_i\\omega_i=I_f\\omega_f",
+            "\\omega_f=\\frac{I_i}{I_f}\\omega_i",
+            "=\\frac{3.0}{1.5}(2.0)",
+            "=4.0\\,\\mathrm{rad/s}"
+          ],
+          "result": "转动惯量减半，角速率加倍，两者的乘积确实没变。"
+        },
+        {
+          "title": "单独比较两次动能",
+          "why": "收臂后 $I$ 变小，$\\omega$ 变大。把初、末两组数值分别代入 $K=\\tfrac12 I\\omega^2$，再相减。",
+          "math": [
+            "K_i=\\frac{1}{2}(3)(2)^2=6\\,\\mathrm{J}",
+            "K_f=\\frac{1}{2}(1.5)(4)^2=12\\,\\mathrm{J}",
+            "\\Delta K=12\\,\\mathrm{J}-6\\,\\mathrm{J}",
+            "=+6\\,\\mathrm{J}"
+          ],
+          "result": "两球初末的速率 $r\\omega$ 都是 2 m/s，合计动能都为 4 J。增加的 6 J 在哪里？人和凳的动能从 $6-4=2\\,\\mathrm J$ 变到 $12-4=8\\,\\mathrm J$。收臂时，肌肉做功把体内化学能转化成了转动动能。"
+        }
+      ],
+      "trap": "角动量守恒时，动能仍可变化。将 $\\omega=\\frac{L}{I}$ 代入动能式可得 $K=\\frac{L^2}{2I}$。同样的角动量下，转动惯量越小，动能越大。",
+      "check": {
+        "ask": "一团黏土从正上方竖直落到旋转水平圆盘的边缘并粘住。忽略绕竖直轴的外角冲量。与粘住前相比，盘和黏土系统的轴向总角动量与圆盘的角速率怎样变化？",
+        "options": [
+          "角动量减小，角速率减小",
+          "角动量不变，角速率不变",
+          "角动量不变，角速率减小"
+        ],
+        "correct": 2,
+        "feedback": [
+          "盘会慢下来，但盘与黏土之间的摩擦属于内力。黏土得到的角动量来自圆盘，总量保持不变。",
+          "黏土下落时没有切向速度，绕竖直轴的角动量为零。若粘住后盘仍保持原角速率，黏土就要凭空多出一份角动量。",
+          "外角冲量可忽略，轴向总角动量不变。这份角动量起初全在盘上，粘住后要由盘和黏土共同分担，所以盘的角速率下降。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "When you pull your arms in and spin faster, where does the energy come from?",
+      "idea": "Pulling weights closer to the axis reduces rotational inertia. With no net external angular impulse, angular momentum stays constant, so the spin speeds up. The person can supply extra kinetic energy from stored chemical energy.",
+      "when": "Choose a system and an axis, then check external torques. If all parts turn together in each end state and net external angular impulse about that axis is negligible, use $I_i\\omega_i=I_f\\omega_f$.",
+      "example": "A student on a freely rotating stool holds two $1.0\\,\\mathrm{kg}$ point masses. Treat the inertia of the student and stool alone as constant at $1.0\\,\\mathrm{kg\\,m^2}$. Initially they spin at $2.0\\,\\mathrm{rad/s}$. The student pulls both masses from $1.0\\,\\mathrm{m}$ to $0.50\\,\\mathrm{m}$ from the vertical axis and holds them there. Neglect axle friction. Find the final angular speed and the gain in rotational kinetic energy.",
+      "alt": "Two top views show a 1.0 kg mass on either side of the axis. Initial radius 1.0 m at 2.0 rad/s counterclockwise. Final radius 0.50 m, still turning counterclockwise.",
+      "steps": [
+        {
+          "title": "Include the student, stool and both masses",
+          "why": "Pulls between the hands and the masses are internal. Weight and vertical support forces exert no torque about the vertical axis. With negligible axle friction, total angular momentum about that axis is conserved.",
+          "math": [
+            "L_i=L_f"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Add the inertia of both masses",
+          "why": "Each point mass adds $mr^2$. Count two masses and keep the same student-and-stool inertia $I_0$ in both states.",
+          "math": [
+            "I=I_0+2mr^2",
+            "I_i=1+2(1)(1)^2",
+            "=3.0\\,\\mathrm{kg\\,m^2}",
+            "I_f=1+2(1)(0.50)^2",
+            "=1.5\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "Each mass contributes a quarter of its original inertia. The whole system has half its original inertia."
+        },
+        {
+          "title": "Solve for the final spin rate",
+          "why": "At the start and finish, both masses turn with the student and stool. Write angular momentum as inertia times angular velocity and divide by the final inertia.",
+          "math": [
+            "I_i\\omega_i=I_f\\omega_f",
+            "\\omega_f=\\frac{I_i}{I_f}\\omega_i",
+            "=\\frac{3.0}{1.5}(2.0)",
+            "=4.0\\,\\mathrm{rad/s}"
+          ],
+          "result": "Half the inertia times twice the angular speed leaves angular momentum unchanged."
+        },
+        {
+          "title": "Compare the kinetic energies",
+          "why": "As the arms come in, $I$ falls and $\\omega$ rises. Evaluate $K=\\tfrac12 I\\omega^2$ separately for each state, then subtract.",
+          "math": [
+            "K_i=\\frac{1}{2}(3)(2)^2=6\\,\\mathrm{J}",
+            "K_f=\\frac{1}{2}(1.5)(4)^2=12\\,\\mathrm{J}",
+            "\\Delta K=12\\,\\mathrm{J}-6\\,\\mathrm{J}",
+            "=+6\\,\\mathrm{J}"
+          ],
+          "result": "Each ball has speed $r\\omega=2\\,\\mathrm{m/s}$ at both ends of the motion. The balls together have 4 J in each state. The student and stool go from $6-4=2\\,\\mathrm J$ to $12-4=8\\,\\mathrm J$. The student's muscles convert chemical energy into rotational kinetic energy."
+        }
+      ],
+      "trap": "Kinetic energy can change at fixed angular momentum. Substitute $\\omega=\\frac{L}{I}$ into the spin energy to get $K=\\frac{L^2}{2I}$. At the same angular momentum, smaller inertia means greater kinetic energy.",
+      "check": {
+        "ask": "Clay drops vertically onto the rim of a spinning horizontal disk and sticks. Net external angular impulse about the vertical axis is negligible. What happens to the system’s angular momentum about that axis and to the disk’s spin rate?",
+        "options": [
+          "Both decrease",
+          "Both are unchanged",
+          "Angular momentum stays constant and spin rate decreases"
+        ],
+        "correct": 2,
+        "feedback": [
+          "The disk slows, but friction between the disk and clay is internal. The angular momentum gained by the clay comes from the disk, preserving the total.",
+          "The falling clay has no tangential speed and no angular momentum about the spin axis. If the disk kept its speed, the clay would have to gain angular momentum without the disk losing any.",
+          "Negligible external angular impulse preserves total axial angular momentum. The disk initially carries it all. Once the clay sticks, the disk shares it with the clay and spins more slowly."
+        ]
+      }
+    }
+  },
+  "6.5": {
+    "zh": {
+      "hook": "车轮向右跑，地面上的接触点也在向右动吗？",
+      "idea": "轮缘上的点既随轮心前进，又绕轮心转动。把这两份速度按方向相加，就知道轮缘上该点相对地面的速度。最低点相对静止地面的速度为零时，轮子才是纯滚动。",
+      "when": "先看最低点有无相对滑动。只有纯滚动时，才能用 $v_{\\mathrm{cm}}=R|\\omega|$ 消去角速率，把总动能写成 $\\frac{1}{2}(M+\\frac{I_{\\mathrm{cm}}}{R^2})v_{\\mathrm{cm}}^2$。",
+      "example": "车轮半径为 $0.50\\,\\mathrm{m}$，轮心沿粗糙的静止水平地面向右运动，速率为 $3.0\\,\\mathrm{m/s}$，轮子顺时针自转，角速率为 $4.0\\,\\mathrm{rad/s}$。求此刻最低点的对地速度和摩擦力方向。若保持相同轮心速率做纯滚动，角速率和最高点的速率又是多少？",
+      "alt": "侧视图中，车轮半径 0.50 米，轮心每秒向右 3.0 米，顺时针角速率为每秒 4.0 弧度。右侧把最低点的两份速度分开画出，平移向右，自转向左。",
+      "steps": [
+        {
+          "title": "先看最低点相对轮心的速度",
+          "why": "取向右为正。顺时针转动时，轮缘在最高点向右，在最低点向左。相对轮心的速率等于半径乘角速率。",
+          "math": [
+            "v_{\\mathrm{spin,B}}=-R|\\omega|",
+            "=-(0.50)(4.0)",
+            "=-2.0\\,\\mathrm{m/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "加上轮心的速度",
+          "why": "轮心带着整个轮子向右平移。最低点向左的自转速度只能抵消一部分向右的平移速度。",
+          "math": [
+            "v_{\\mathrm{B}}=v_{\\mathrm{cm}}+v_{\\mathrm{spin,B}}",
+            "=3.0-2.0",
+            "=+1.0\\,\\mathrm{m/s}"
+          ],
+          "result": "接触点正在向右滑，所以地面对轮子的滑动摩擦力向左。它使轮心减速，同时对轮心产生顺时针力矩。"
+        },
+        {
+          "title": "换到无滑动的条件",
+          "why": "现在比较另一种状态，轮心速率仍为每秒 3.0 米。令最低点对地速度为零，两份速度必须完全抵消。",
+          "math": [
+            "0=v_{\\mathrm{cm}}-R|\\omega|",
+            "|\\omega|=\\frac{3.0}{0.50}",
+            "=6.0\\,\\mathrm{rad/s}"
+          ],
+          "result": "这是指定轮心速率下需要的角速率。实际打滑时若只有摩擦力沿水平方向作用，轮心速率也会改变。"
+        },
+        {
+          "title": "在最高点改用相加",
+          "why": "纯滚动时，最高点的自转速度与平移速度都向右，大小相等。",
+          "math": [
+            "v_{\\mathrm{T}}=v_{\\mathrm{cm}}+R|\\omega|",
+            "=3.0+3.0",
+            "=+6.0\\,\\mathrm{m/s}"
+          ],
+          "result": "从下到上，最低点、轮心、最高点的对地速率依次为每秒 0、3、6 米。"
+        }
+      ],
+      "trap": "判断滑动摩擦力方向时，要看接触处相对地面的滑动方向。若轮子转得足够快，轮心向右时最低点也可能向左滑。",
+      "check": {
+        "ask": "在静止的粗糙路面上，轮心以 $2\\,\\mathrm{m/s}$ 向右运动。最低点相对轮心以 $5\\,\\mathrm{m/s}$ 向左运动。地面对轮子的摩擦力向哪边？",
+        "options": [
+          "向右",
+          "向左",
+          "没有摩擦力"
+        ],
+        "correct": 0,
+        "feedback": [
+          "最低点的对地速度为 $2-5=-3\\,\\mathrm{m/s}$，正在向左滑，地面对轮子的摩擦力向右。",
+          "向右的是轮心。最低点的左向自转速度更大，接触处在向左滑，摩擦力会阻碍它向左滑。",
+          "两份速度大小不同，无法抵消。接触点正在粗糙路面上滑动，会受到滑动摩擦力。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "A wheel moves right. Which way does its bottom point move?",
+      "idea": "Every point on the rim travels with the center and also moves around it. Add those two velocities to find its ground velocity. Rolling without slipping on a stationary surface requires the bottom point to be instantaneously at rest.",
+      "when": "Check the bottom point for relative slip. Only for pure rolling can you substitute $v_{\\mathrm{cm}}=R|\\omega|$ and express total kinetic energy as $\\frac{1}{2}(M+\\frac{I_{\\mathrm{cm}}}{R^2})v_{\\mathrm{cm}}^2$.",
+      "example": "A wheel of radius $0.50\\,\\mathrm{m}$ moves right at a center speed of $3.0\\,\\mathrm{m/s}$ on rough stationary ground. It spins clockwise at $4.0\\,\\mathrm{rad/s}$. Find the bottom point’s ground velocity and the direction of friction on the wheel. For pure rolling at the same center speed, find the required angular speed and the top point’s ground speed.",
+      "alt": "Side view of a 0.50 m wheel moving right at 3.0 m/s and spinning clockwise at 4.0 rad/s. Separate arrows for the bottom point show rightward translation and leftward spin velocity.",
+      "steps": [
+        {
+          "title": "View the bottom point from the center",
+          "why": "Take right as positive. Clockwise rotation moves the rim right at the top and left at the bottom. Its speed relative to the center is radius times angular speed.",
+          "math": [
+            "v_{\\mathrm{spin,B}}=-R|\\omega|",
+            "=-(0.50)(4.0)",
+            "=-2.0\\,\\mathrm{m/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Add the center velocity",
+          "why": "The entire wheel translates to the right with its center. The leftward spin velocity at the bottom cancels only part of this translation.",
+          "math": [
+            "v_{\\mathrm{B}}=v_{\\mathrm{cm}}+v_{\\mathrm{spin,B}}",
+            "=3.0-2.0",
+            "=+1.0\\,\\mathrm{m/s}"
+          ],
+          "result": "The contact point slips right. Kinetic friction on the wheel acts left, slowing the center and producing clockwise torque about it."
+        },
+        {
+          "title": "Impose no slip in the comparison",
+          "why": "For the comparison, keep the center speed at 3.0 m/s. Set the bottom point’s ground velocity to zero, so the two contributions cancel exactly.",
+          "math": [
+            "0=v_{\\mathrm{cm}}-R|\\omega|",
+            "|\\omega|=\\frac{3.0}{0.50}",
+            "=6.0\\,\\mathrm{rad/s}"
+          ],
+          "result": "This is the spin required at the specified center speed. During actual slipping, friction acting alone horizontally also changes the center speed."
+        },
+        {
+          "title": "Add both velocities at the top",
+          "why": "For pure rolling the top point’s spin and translation velocities are both rightward and equal in magnitude.",
+          "math": [
+            "v_{\\mathrm{T}}=v_{\\mathrm{cm}}+R|\\omega|",
+            "=3.0+3.0",
+            "=+6.0\\,\\mathrm{m/s}"
+          ],
+          "result": "The ground speeds at the bottom, center and top are 0, 3 and 6 m/s, respectively."
+        }
+      ],
+      "trap": "Kinetic friction opposes relative slip at contact. A fast enough clockwise spin can make the bottom slide left even as the center moves right.",
+      "check": {
+        "ask": "A wheel’s center moves right at $2\\,\\mathrm{m/s}$ on rough stationary ground. Relative to the center, the bottom point moves left at $5\\,\\mathrm{m/s}$. Which way does friction act on the wheel?",
+        "options": [
+          "Right",
+          "Left",
+          "There is no friction"
+        ],
+        "correct": 0,
+        "feedback": [
+          "The bottom point’s ground velocity is $2-5=-3\\,\\mathrm{m/s}$. It slips left, so friction on the wheel acts right.",
+          "The center goes right, but the bottom point’s larger leftward spin velocity makes it slip left. Friction opposes that leftward slip.",
+          "The two velocities have unequal magnitudes and cannot cancel. There is kinetic friction because the point slips on rough ground."
+        ]
+      }
+    }
+  },
+  "6.6": {
+    "zh": {
+      "hook": "卫星已经在绕行，还要多快才能逃逸？",
+      "idea": "圆轨道上，引力持续改变速度方向，让卫星沿圆周运动。要逃到无限远，卫星还得有足够的动能来抵消负的引力势能。",
+      "when": "把行星视为质量远大于卫星的球体，忽略阻力和其他天体。以无穷远为势能零点，距行星中心 $r$ 处的势能为 $U=-\\frac{GMm}{r}$，刚好逃逸时总机械能为零。",
+      "example": "行星半径为 $3.0\\times10^6\\,\\mathrm{m}$，已知 $GM=6.4\\times10^{13}\\,\\mathrm{m^3/s^2}$。质量 $2.0\\,\\mathrm{kg}$ 的卫星在离地 $1.0\\times10^6\\,\\mathrm{m}$ 处做匀速圆周运动。求速率、周期和总机械能。若在此处沿原方向瞬间加速，刚好逃逸所需的速率是多少？",
+      "alt": "行星中心为 O。半径 3000 千米，卫星在表面上方 1000 千米的圆轨道上。速度箭头沿轨道切线，引力箭头指向 O，两箭头垂直。",
+      "steps": [
+        {
+          "title": "从行星中心量距离",
+          "why": "图中半径为 3000 千米，离地高度为 1000 千米。先将两者相加，再用米表示中心到卫星的距离。",
+          "math": [
+            "r=R+h",
+            "=(3.0+1.0)\\times10^6\\,\\mathrm{m}",
+            "=4.0\\times10^6\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用引力提供向心加速度",
+          "why": "引力是唯一的力，方向沿半径向内。令它等于质量乘向心加速度，两边约去卫星质量，再乘半径并开正平方根。",
+          "math": [
+            "\\frac{GMm}{r^2}=\\frac{mv^2}{r}",
+            "v^2=\\frac{GM}{r}=\\frac{6.4\\times10^{13}}{4.0\\times10^6}",
+            "=1.6\\times10^7\\,\\mathrm{m^2/s^2}",
+            "v=4.0\\times10^3\\,\\mathrm{m/s}"
+          ],
+          "result": "圆轨道半径越大，单位质量受的引力越弱，所需的圆轨道速率也越小。"
+        },
+        {
+          "title": "用一圈的路程求周期",
+          "why": "卫星做匀速圆周运动，一个周期走完的路程就是圆周长。",
+          "math": [
+            "T=\\frac{2\\pi r}{v}",
+            "=\\frac{2\\pi(4.0\\times10^6)}{4.0\\times10^3}",
+            "\\approx6.3\\times10^3\\,\\mathrm{s}"
+          ],
+          "result": "更高的圆轨道周长更大、速率更小，所以周期更长。"
+        },
+        {
+          "title": "比较动能和负的势能",
+          "why": "把圆轨道的 $v^2=\\frac{GM}{r}$ 代入动能式，可见势能大小恰为动能的两倍。这里卫星质量为 2.0 千克。",
+          "math": [
+            "K=\\frac{1}{2}mv^2=1.6\\times10^7\\,\\mathrm{J}",
+            "U=-\\frac{GMm}{r}=-2K",
+            "E=K+U=-\\frac{GMm}{2r}",
+            "=-1.6\\times10^7\\,\\mathrm{J}"
+          ],
+          "result": "总能量为负，卫星仍受引力束缚。换到更高的圆轨道时，总能量更接近零，反而更高。"
+        },
+        {
+          "title": "让无穷远处的速率刚好为零",
+          "why": "瞬间加速不改变位置，势能保持原值。加速结束后机械能守恒。若到无穷远时动能和势能都为零，此处的新动能就要恰好抵消势能。",
+          "math": [
+            "\\frac{1}{2}mv_{\\mathrm{esc}}^2-\\frac{GMm}{r}=0",
+            "v_{\\mathrm{esc}}^2=\\frac{2GM}{r}=2v^2",
+            "v_{\\mathrm{esc}}=\\sqrt{2}\\,v",
+            "\\approx5.7\\times10^3\\,\\mathrm{m/s}"
+          ],
+          "result": "逃逸需要的动能是原来的两倍，速率只需变为原来的根号二倍。"
+        }
+      ],
+      "trap": "椭圆轨道不能处处套用圆轨道速率。引力指向中心，关于中心的力矩为零，所以角动量守恒。在近、远两端，速度都垂直于半径，可用 $mr_{\\mathrm{near}}v_{\\mathrm{near}}=mr_{\\mathrm{far}}v_{\\mathrm{far}}$。",
+      "check": {
+        "ask": "卫星仅受行星引力，在同一椭圆轨道上从最近点飞向最远点。它的速率和总机械能怎样变化？",
+        "options": [
+          "速率减小，总机械能减小",
+          "速率减小，总机械能不变",
+          "速率不变，总机械能增加"
+        ],
+        "correct": 1,
+        "feedback": [
+          "速率减小使动能减少，但离行星更远时引力势能增加同样多。引力做功只在两者之间转移能量。",
+          "引力是保守力。半径增大时势能变得没那么负，动能相应减小，总和不变。",
+          "卫星沿同一条椭圆轨道飞行，没有发动机给它补充能量。要增加势能，只能减少动能，所以速率会减小。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How much faster than its circular speed must a satellite go to escape?",
+      "idea": "In a circular orbit, gravity continually turns the velocity vector to keep the satellite on its path. To escape to infinity, it needs enough kinetic energy to offset its negative gravitational potential energy.",
+      "when": "Assume a spherical planet much heavier than the satellite, with no drag or other bodies. Taking zero potential at infinity gives $U=-\\frac{GMm}{r}$ at distance $r$ from the center. Total mechanical energy is zero at the escape threshold.",
+      "example": "A planet has radius $3.0\\times10^6\\,\\mathrm{m}$ and $GM=6.4\\times10^{13}\\,\\mathrm{m^3/s^2}$. A $2.0\\,\\mathrm{kg}$ satellite follows a circular orbit $1.0\\times10^6\\,\\mathrm{m}$ above its surface. Find the orbital speed, period and total mechanical energy. What speed immediately after a forward boost here would just allow escape?",
+      "alt": "A planet centered at O has radius 3000 km. The satellite circles 1000 km above the surface. Its tangential velocity and inward gravitational force toward O are perpendicular.",
+      "steps": [
+        {
+          "title": "Measure from the planet’s center",
+          "why": "The diagram shows 3000 km of radius and 1000 km of altitude. Add them and express the center-to-satellite distance in meters.",
+          "math": [
+            "r=R+h",
+            "=(3.0+1.0)\\times10^6\\,\\mathrm{m}",
+            "=4.0\\times10^6\\,\\mathrm{m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Let gravity supply the inward force",
+          "why": "Gravity is the only force and points inward. Set it equal to mass times radial acceleration, cancel the satellite mass, multiply by the radius and take the positive square root.",
+          "math": [
+            "\\frac{GMm}{r^2}=\\frac{mv^2}{r}",
+            "v^2=\\frac{GM}{r}=\\frac{6.4\\times10^{13}}{4.0\\times10^6}",
+            "=1.6\\times10^7\\,\\mathrm{m^2/s^2}",
+            "v=4.0\\times10^3\\,\\mathrm{m/s}"
+          ],
+          "result": "A larger circular orbit has weaker gravity per unit mass and a lower orbital speed."
+        },
+        {
+          "title": "Divide one circumference by speed",
+          "why": "Speed is constant on the circular orbit. The distance traveled in one period is the circumference.",
+          "math": [
+            "T=\\frac{2\\pi r}{v}",
+            "=\\frac{2\\pi(4.0\\times10^6)}{4.0\\times10^3}",
+            "\\approx6.3\\times10^3\\,\\mathrm{s}"
+          ],
+          "result": "A higher circular orbit combines a longer path with a lower speed, increasing the period."
+        },
+        {
+          "title": "Compare kinetic and potential energy",
+          "why": "Substituting the circular value $v^2=\\frac{GM}{r}$ into kinetic energy shows that potential energy is twice as large in magnitude. The satellite mass is 2.0 kg.",
+          "math": [
+            "K=\\frac{1}{2}mv^2=1.6\\times10^7\\,\\mathrm{J}",
+            "U=-\\frac{GMm}{r}=-2K",
+            "E=K+U=-\\frac{GMm}{2r}",
+            "=-1.6\\times10^7\\,\\mathrm{J}"
+          ],
+          "result": "Negative energy means a bound orbit. A higher circular orbit has a total energy closer to zero, hence a higher energy."
+        },
+        {
+          "title": "Set the limiting speed at infinity to zero",
+          "why": "The boost leaves position and potential energy unchanged. Energy is conserved after the boost. If both energies reach zero at infinity, the new kinetic energy here must exactly cancel the potential energy.",
+          "math": [
+            "\\frac{1}{2}mv_{\\mathrm{esc}}^2-\\frac{GMm}{r}=0",
+            "v_{\\mathrm{esc}}^2=\\frac{2GM}{r}=2v^2",
+            "v_{\\mathrm{esc}}=\\sqrt{2}\\,v",
+            "\\approx5.7\\times10^3\\,\\mathrm{m/s}"
+          ],
+          "result": "Escape requires twice the initial kinetic energy, so the speed only needs to increase by a factor of the square root of two."
+        }
+      ],
+      "trap": "The circular speed formula fails on an ellipse. Gravity has zero torque about the planet’s center, so angular momentum is conserved. At the nearest and farthest points, velocity is perpendicular to the radius and $mr_{\\mathrm{near}}v_{\\mathrm{near}}=mr_{\\mathrm{far}}v_{\\mathrm{far}}$.",
+      "check": {
+        "ask": "A satellite travels from the nearest to the farthest point on the same elliptical orbit under gravity alone. What happens to its speed and total mechanical energy?",
+        "options": [
+          "Speed decreases and total energy decreases",
+          "Speed decreases and total energy stays constant",
+          "Speed stays constant and total energy increases"
+        ],
+        "correct": 1,
+        "feedback": [
+          "The loss of kinetic energy is balanced by an equal gain in gravitational potential energy as the satellite moves away.",
+          "Gravity is conservative. As radius increases, potential energy becomes less negative. Kinetic energy drops by the same amount and their sum is unchanged.",
+          "The satellite stays on one ellipse with no engine adding energy. Its gain in potential energy must come from kinetic energy, so it slows down."
+        ]
+      }
+    }
+  },
+  "7.1": {
+    "zh": {
+      "hook": "竖直弹簧伸长了，为什么合力还能为零？",
+      "idea": "弹簧向上拉的力刚好抵消重力时，物块处在平衡位置。从这里再拉开一点，新增的弹力才决定物块往回加速的程度。",
+      "when": "用 $x$ 表示从平衡位置量起的位移。若整个运动中 $a=-\\omega^2x$，其中 $\\omega$ 是恒定的角频率，加速度对位移的图就是过原点的负斜率直线，物体做简谐运动。",
+      "example": "将 $0.50\\,\\mathrm{kg}$ 的物块挂在劲度系数为 $k=100\\,\\mathrm{N/m}$ 的竖直轻弹簧下。物块静止后再向下拉 $2.0\\,\\mathrm{cm}$，由静止释放。取向下为正，$g=10\\,\\mathrm{m/s^2}$，忽略阻力，弹簧始终满足胡克定律。求平衡时的伸长量、释放瞬间的加速度，并说明为什么是简谐运动。",
+      "alt": "三根相同弹簧的示意图从左到右依次显示原长、挂上 0.50 千克物块后的平衡长度、再向下拉 2.0 厘米的长度。平衡时伸长量记为 y₀，额外向下的位移记为 x。",
+      "steps": [
+        {
+          "title": "找到新的平衡位置",
+          "why": "把平衡时相对原长的伸长量记作 $y_0$。物块静止，向下的重力和向上的弹力大小相等。",
+          "math": [
+            "mg=ky_0",
+            "y_0=\\frac{(0.50)(10)}{100}",
+            "=0.050\\,\\mathrm{m}=5.0\\,\\mathrm{cm}"
+          ],
+          "result": "弹簧已经伸长 5.0 厘米时，振动位移才是零。"
+        },
+        {
+          "title": "把总伸长写成两段",
+          "why": "若物块相对平衡点向下移动 $x$，相对原长的总伸长就是 $y_0+x$。重力取正，弹簧的拉力向上取负。",
+          "math": [
+            "F_{\\mathrm{net}}=mg-k(y_0+x)",
+            "=(mg-ky_0)-kx",
+            "=-kx"
+          ],
+          "result": "括号里的两项在平衡时已经相等，所以它们抵消。"
+        },
+        {
+          "title": "检验任意位移下的加速度",
+          "why": "用牛顿第二定律，两边除以质量。$\\frac{k}{m}$ 是正的常数，负号说明加速度总指回平衡点。",
+          "math": [
+            "a=-\\frac{k}{m}x",
+            "\\omega^2=\\frac{100}{0.50}=200\\,\\mathrm{s^{-2}}"
+          ],
+          "result": "位移加倍，加速度大小也加倍，方向始终和位移相反。这就满足简谐运动的判据。"
+        },
+        {
+          "title": "代入释放位置",
+          "why": "从平衡点到释放点的位移是正 2.0 厘米，换成米后代入。",
+          "math": [
+            "x=+0.020\\,\\mathrm{m}",
+            "a=-(200)(0.020)",
+            "=-4.0\\,\\mathrm{m/s^2}"
+          ],
+          "result": "负号表示向上。此时弹簧共伸长 7.0 厘米，向上拉 7 牛顿，超过 5 牛顿的重力，方向吻合。"
+        }
+      ],
+      "trap": "往复运动本身不能证明是简谐运动。必须检查合力与平衡位移是否成负比例。单摆摆角很小时，沿圆弧的回复力才近似满足这个关系。",
+      "check": {
+        "ask": "某振子的加速度对平衡位移的图是过原点的直线，斜率为 $-25\\,\\mathrm{s^{-2}}$。它的角频率是多少？",
+        "options": [
+          "$25\\,\\mathrm{rad/s}$",
+          "$-5\\,\\mathrm{rad/s}$",
+          "$5\\,\\mathrm{rad/s}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "斜率的绝对值是 $\\omega^2$，单位为 $\\mathrm{s^{-2}}$。要开平方才得到角频率。",
+          "斜率中的负号表示加速度与位移反向。角频率描述振动快慢，取正值。",
+          "直线斜率为 $-\\omega^2$，于是 $\\omega=\\sqrt{25}=5\\,\\mathrm{rad/s}$。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How can a stretched vertical spring be in equilibrium?",
+      "idea": "A hanging mass is in equilibrium where the spring’s upward pull balances its weight. Pull it a little farther and the extra spring force determines how strongly it accelerates back.",
+      "when": "Measure displacement $x$ from equilibrium. Simple harmonic motion requires $a=-\\omega^2x$ with constant angular frequency $\\omega$, giving a straight line of negative slope through the origin on an acceleration versus displacement graph.",
+      "example": "A $0.50\\,\\mathrm{kg}$ block hangs at rest from a light vertical spring with $k=100\\,\\mathrm{N/m}$. Pull the block down another $2.0\\,\\mathrm{cm}$ and release it from rest. Take down as positive and $g=10\\,\\mathrm{m/s^2}$. Neglect drag and assume Hooke’s law holds throughout. Find the equilibrium stretch and release acceleration. Explain why the motion is simple harmonic.",
+      "alt": "Three views of one spring show natural length, equilibrium with a 0.50 kg block, and a further 2.0 cm downward pull. The equilibrium extension is y₀. The extra downward displacement is x.",
+      "steps": [
+        {
+          "title": "Locate the equilibrium position",
+          "why": "Call the stretch from natural length at equilibrium $y_0$. At rest, downward weight and upward spring force have equal magnitudes.",
+          "math": [
+            "mg=ky_0",
+            "y_0=\\frac{(0.50)(10)}{100}",
+            "=0.050\\,\\mathrm{m}=5.0\\,\\mathrm{cm}"
+          ],
+          "result": "The oscillator’s displacement is zero when the spring is already stretched 5.0 cm."
+        },
+        {
+          "title": "Separate the two distances",
+          "why": "At displacement $x$ below equilibrium, the total stretch is $y_0+x$. Give downward weight a positive sign and the upward pull a negative sign.",
+          "math": [
+            "F_{\\mathrm{net}}=mg-k(y_0+x)",
+            "=(mg-ky_0)-kx",
+            "=-kx"
+          ],
+          "result": "The two terms in parentheses cancel because the equilibrium forces balance."
+        },
+        {
+          "title": "Test the acceleration at any displacement",
+          "why": "Apply Newton’s second law and divide by mass. The ratio $\\frac{k}{m}$ is a positive constant. The minus sign directs acceleration back toward equilibrium.",
+          "math": [
+            "a=-\\frac{k}{m}x",
+            "\\omega^2=\\frac{100}{0.50}=200\\,\\mathrm{s^{-2}}"
+          ],
+          "result": "Doubling displacement doubles the acceleration magnitude, and the two point in opposite directions. That establishes simple harmonic motion."
+        },
+        {
+          "title": "Evaluate at release",
+          "why": "The release point lies 2.0 cm below equilibrium. Convert this positive displacement to meters before substituting.",
+          "math": [
+            "x=+0.020\\,\\mathrm{m}",
+            "a=-(200)(0.020)",
+            "=-4.0\\,\\mathrm{m/s^2}"
+          ],
+          "result": "The negative sign means upward. A 7.0 cm total stretch gives a 7 N pull, greater than the 5 N weight, confirming the direction."
+        }
+      ],
+      "trap": "Repeating motion alone does not establish simple harmonic motion. Check how net restoring force depends on displacement. A pendulum’s tangential force is approximately proportional to negative arc displacement only at small angles.",
+      "check": {
+        "ask": "An oscillator’s acceleration versus displacement graph is a straight line through the origin with slope $-25\\,\\mathrm{s^{-2}}$. What is its angular frequency?",
+        "options": [
+          "$25\\,\\mathrm{rad/s}$",
+          "$-5\\,\\mathrm{rad/s}$",
+          "$5\\,\\mathrm{rad/s}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "The slope magnitude is $\\omega^2$, with units of $\\mathrm{s^{-2}}$. Take its square root to get angular frequency.",
+          "The negative slope means acceleration opposes displacement. Angular frequency measures how fast a cycle progresses and is positive.",
+          "The line’s slope is $-\\omega^2$, so $\\omega=\\sqrt{25}=5\\,\\mathrm{rad/s}$."
+        ]
+      }
+    }
+  },
+  "7.2": {
+    "zh": {
+      "hook": "摆球两次经过最低点，算一个周期吗？",
+      "idea": "一个周期要回到同一位置，还要恢复同样的速度。摆球从最低点向右出发，下次经过最低点时朝左，只走了半个周期。",
+      "when": "周期 $T$ 是每次完整振动用的时间，频率 $f=\\frac{1}{T}$ 是每秒的振动次数。小角度单摆看摆长和重力，理想弹簧振子看质量和劲度系数。",
+      "example": "单摆摆长 $0.40\\,\\mathrm{m}$，最大摆角 $8^\\circ$。从摆球向右经过最低点时启动计时，在它第 10 次再次向右经过最低点时停表，共 $12.6\\,\\mathrm{s}$。求周期、频率和首次向左经过最低点的时刻。若原地把摆长改为 $1.60\\,\\mathrm{m}$，仍以小角度摆动，周期约为多少？",
+      "alt": "左图的摆长为从悬点到摆球中心的 0.40 米，最大偏角为 8 度。右图为水平位移随时间的变化，P 点向右过零，Q 点向左过零，R 点再次向右过零。",
+      "steps": [
+        {
+          "title": "从同向经过开始计数",
+          "why": "图中 P 是计时起点，记作第零次。到 Q，摆球正向左走。到 R，它才再次向右经过最低点。这样从 P 到 R 算一次。",
+          "math": [
+            "T=\\frac{\\Delta t}{N}",
+            "=\\frac{12.6\\,\\mathrm{s}}{10}=1.26\\,\\mathrm{s}"
+          ],
+          "result": "测十次再求平均，能减小按表时机误差对单个周期的影响。"
+        },
+        {
+          "title": "把每次用时换成每秒次数",
+          "why": "频率是总次数除以总时间，也就是周期的倒数。一次振动超过一秒，每秒就完成不到一次。",
+          "math": [
+            "f=\\frac{1}{T}=\\frac{1}{1.26\\,\\mathrm{s}}",
+            "\\approx0.794\\,\\mathrm{Hz}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "定位第一次反向经过",
+          "why": "摆球从最低点到右端再回到最低点，完成了左右对称运动的一半。Q 正好位于 P 和 R 的时间中点。",
+          "math": [
+            "t_Q=\\frac{T}{2}=\\frac{1.26\\,\\mathrm{s}}{2}",
+            "=0.63\\,\\mathrm{s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "只改摆长，比较周期",
+          "why": "小摆角下，摆长 $\\ell$ 从悬点量到摆球质心。把两个周期相除，同一地点的 $g$ 和共同因子 $2\\pi$ 都会约掉。",
+          "math": [
+            "T\\approx2\\pi\\sqrt{\\frac{\\ell}{g}}",
+            "\\frac{T_2}{T_1}\\approx\\sqrt{\\frac{1.60}{0.40}}=2",
+            "T_2\\approx2(1.26\\,\\mathrm{s})",
+            "=2.52\\,\\mathrm{s}"
+          ],
+          "result": "摆长变为四倍，周期只增至两倍。公式中没有摆球质量，单独换个更重的摆球不会改变小角度周期。"
+        }
+      ],
+      "trap": "分清模型。理想弹簧振子的周期是 $T=2\\pi\\sqrt{\\frac{m}{k}}$，质量越大，回复力让物块改变速度越慢，周期越长。理想单摆在相同摆长和摆角下，换摆球质量不影响周期。小角度是使用简化周期公式的条件。",
+      "check": {
+        "ask": "同一物块换接在劲度系数为原来 4 倍的理想水平弹簧上，仍做简谐运动。频率变为原来的多少？",
+        "options": [
+          "一半",
+          "两倍",
+          "四倍"
+        ],
+        "correct": 1,
+        "feedback": [
+          "劲度系数变大让回复力更强，变为原来一半的是周期。频率与周期互为倒数。",
+          "由 $T\\propto\\frac{1}{\\sqrt{k}}$，劲度系数增至四倍，周期减半，频率加倍。",
+          "对同一物块，$f$ 与 $\\sqrt{k}$ 成正比。劲度系数的倍数还要开平方。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Do two successive passes through the bottom make one period?",
+      "idea": "A full period restores both position and velocity. A bob that passes the bottom moving right will next pass it moving left. Only half a cycle has elapsed.",
+      "when": "Period $T$ is time per full cycle. Frequency $f=\\frac{1}{T}$ counts cycles per second. A small-angle pendulum depends on length and gravity, while an ideal spring oscillator depends on mass and spring stiffness.",
+      "example": "A pendulum of length $0.40\\,\\mathrm{m}$ swings through an amplitude of $8^\\circ$. Start a timer when the bob passes the bottom moving right. Its tenth return to the bottom moving right occurs at $12.6\\,\\mathrm{s}$. Find the period, frequency and first leftward crossing time. Estimate the new period if the length becomes $1.60\\,\\mathrm{m}$ at the same location and small angle.",
+      "alt": "Left, the bob’s center is 0.40 m from the pivot, with maximum deflection 8 degrees. Right, the displacement graph crosses zero moving right at P, left at Q and right again at R.",
+      "steps": [
+        {
+          "title": "Count returns in the same direction",
+          "why": "Count the starting pass P as zero. At Q the bob is going left. At R it is back at the bottom moving right, completing one cycle from P to R.",
+          "math": [
+            "T=\\frac{\\Delta t}{N}",
+            "=\\frac{12.6\\,\\mathrm{s}}{10}=1.26\\,\\mathrm{s}"
+          ],
+          "result": "Timing ten cycles reduces the effect of start and stop timing errors on the measured period."
+        },
+        {
+          "title": "Convert time per cycle to cycles per second",
+          "why": "Frequency is the number of cycles divided by elapsed time, the reciprocal of the period. A cycle longer than one second means fewer than one cycle per second.",
+          "math": [
+            "f=\\frac{1}{T}=\\frac{1}{1.26\\,\\mathrm{s}}",
+            "\\approx0.794\\,\\mathrm{Hz}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Time the first opposite crossing",
+          "why": "Traveling to the right endpoint and back covers one half of the symmetric cycle. Q lies halfway in time between P and R.",
+          "math": [
+            "t_Q=\\frac{T}{2}=\\frac{1.26\\,\\mathrm{s}}{2}",
+            "=0.63\\,\\mathrm{s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Change length and compare periods",
+          "why": "For small swings, measure length $\\ell$ from pivot to bob center. Divide the two period expressions to cancel the common $2\\pi$ and local gravity $g$.",
+          "math": [
+            "T\\approx2\\pi\\sqrt{\\frac{\\ell}{g}}",
+            "\\frac{T_2}{T_1}\\approx\\sqrt{\\frac{1.60}{0.40}}=2",
+            "T_2\\approx2(1.26\\,\\mathrm{s})",
+            "=2.52\\,\\mathrm{s}"
+          ],
+          "result": "Quadrupling length only doubles the period. Bob mass is absent, so a heavier bob alone leaves the small-angle period unchanged."
+        }
+      ],
+      "trap": "Check the oscillator. For an ideal spring, $T=2\\pi\\sqrt{\\frac{m}{k}}$. With more mass the same restoring force changes velocity more slowly, lengthening the period. An ideal pendulum with the same length and release angle has the same period regardless of bob mass. Small angles let us use the simple period formula.",
+      "check": {
+        "ask": "A block is attached to a new ideal horizontal spring with four times the original spring constant. By what factor does its oscillation frequency change?",
+        "options": [
+          "One half",
+          "Twice",
+          "Four times"
+        ],
+        "correct": 1,
+        "feedback": [
+          "The stiffer spring produces a greater restoring force. It is the period that halves. Frequency is its reciprocal.",
+          "Since $T\\propto\\frac{1}{\\sqrt{k}}$, quadrupling stiffness halves the period and doubles the frequency.",
+          "For the same mass, $f$ scales with $\\sqrt{k}$. Take the square root of the stiffness factor."
+        ]
+      }
+    }
+  },
+  "7.3": {
+    "zh": {
+      "hook": "位移图过零时，速度和加速度各是多少？",
+      "idea": "位移图上的高度告诉你物体在哪里，斜率告诉你它正往哪边走、走多快。简谐运动的加速度始终指向平衡点，所以还可以从位移的正负判断加速度的方向。",
+      "when": "先看计时起点。若从正端点静止释放，位移从最大值开始，可写成 $x=A\\cos(\\omega t)$。每隔四分之一周期，物体就在端点和平衡点之间走完一段。",
+      "example": "物块沿水平直线做简谐运动，向右为正。位移图显示，物块在 $t=0$ 从 $+0.20\\,\\mathrm{m}$ 处静止释放，在 $4.0\\,\\mathrm{s}$ 时首次回到这里。求图中 P 点和 Q 点的时刻、位移、速度和加速度。P 是第一次过零处，Q 是第一次到左端处。",
+      "alt": "位移随时间的余弦曲线从正 0.20 米出发，在第 1 秒向下经过 P 点的零位移，第 2 秒到达 Q 点的负 0.20 米，第 4 秒回到起点。P 的切线下降，Q 的切线水平。",
+      "steps": [
+        {
+          "title": "从图上读振幅、周期和角频率",
+          "why": "平衡线到波峰的距离是振幅。相邻两个波峰相隔一个周期。每个完整周期对应相位增加 $2\\pi$ 弧度。除以周期就是角频率，也可用 $\\omega=2\\pi f$。",
+          "math": [
+            "A=0.20\\,\\mathrm{m},\\quad T=4.0\\,\\mathrm{s}",
+            "\\omega=\\frac{2\\pi}{T}=\\frac{\\pi}{2}\\,\\mathrm{rad/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "在 P 点先判方向",
+          "why": "从正端点出发，过四分之一周期到达 P。图线向下穿过零，斜率为负，说明物块向左。此时 $x=0$，合回复力也为零。",
+          "math": [
+            "t_P=\\frac{T}{4}=1.0\\,\\mathrm{s}",
+            "x_P=0,\\quad a_P=-\\omega^2x_P=0"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用最陡的斜率求速度",
+          "why": "余弦位移图对应的速度为 $v=-A\\omega\\sin(\\omega t)$。P 点的相位为 $\\frac{\\pi}{2}$，正弦值为 1，所以速度最负、速率最大。",
+          "math": [
+            "v_P=-A\\omega",
+            "=-(0.20)\\frac{\\pi}{2}",
+            "\\approx-0.31\\,\\mathrm{m/s}"
+          ],
+          "result": "加速度为零表示这一刻速度不再变得更负，物块仍在向左穿过平衡点。"
+        },
+        {
+          "title": "在 Q 点看转向",
+          "why": "再过四分之一周期到左端。图线在最低点有水平切线，速度为零。此时位移最负，加速度指向右，达到正的最大值。",
+          "math": [
+            "t_Q=\\frac{T}{2}=2.0\\,\\mathrm{s}",
+            "x_Q=-0.20\\,\\mathrm{m},\\quad v_Q=0",
+            "a_Q=-\\omega^2x_Q",
+            "=-\\left(\\frac{\\pi}{2}\\right)^2(-0.20)",
+            "\\approx+0.49\\,\\mathrm{m/s^2}"
+          ],
+          "result": "Q 点之后曲线向上，物块开始向右运动，和正加速度一致。"
+        }
+      ],
+      "trap": "别把位移图当成运动轨迹。图线向下穿过横轴，表示沿负方向通过平衡位置。若改从平衡点向右出发，起点高度为零且斜率为正，应写 $x=A\\sin(\\omega t)$。",
+      "check": {
+        "ask": "另一个简谐振子此刻的位移图在时间轴上方，曲线向右下方倾斜。此刻速度和加速度的符号是什么？",
+        "options": [
+          "$v<0,\\ a<0$",
+          "$v<0,\\ a>0$",
+          "$v>0,\\ a<0$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "斜率为负，所以速度为负。位移为正，回复加速度指向负方向。",
+          "速度读对了。加速度看位移的反方向，物体还在平衡点的正侧，所以加速度为负。",
+          "图线在横轴上方表示位移为正。速度看斜率，曲线向下意味着速度为负。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "When displacement crosses zero, what are velocity and acceleration?",
+      "idea": "Height on a displacement graph tells you position relative to equilibrium. Slope tells you the direction and speed of motion. In simple harmonic motion, acceleration has the opposite sign to displacement and is zero at equilibrium.",
+      "when": "Check where timing begins. If released from rest at the positive endpoint, displacement starts at its maximum, so $x=A\\cos(\\omega t)$. Each quarter cycle takes the oscillator from an endpoint to equilibrium or back to an endpoint.",
+      "example": "A block performs horizontal simple harmonic motion with right positive. At $t=0$ it starts from rest at $+0.20\\,\\mathrm{m}$ and returns there for the first time at $4.0\\,\\mathrm{s}$. Find the time, displacement, velocity and acceleration at P, the first zero crossing, and at Q, the first left endpoint.",
+      "alt": "A cosine displacement curve begins at positive 0.20 m. It crosses zero downward at P at 1 s, reaches negative 0.20 m at Q at 2 s and returns at 4 s. The tangent slopes down at P and is horizontal at Q.",
+      "steps": [
+        {
+          "title": "Read amplitude and period, then find angular frequency",
+          "why": "Amplitude is the height of a peak above equilibrium. Two successive peaks are one period apart. One cycle advances the phase by $2\\pi$ radians. Divide that angle by the period, or use $\\omega=2\\pi f$.",
+          "math": [
+            "A=0.20\\,\\mathrm{m},\\quad T=4.0\\,\\mathrm{s}",
+            "\\omega=\\frac{2\\pi}{T}=\\frac{\\pi}{2}\\,\\mathrm{rad/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Read the direction at P",
+          "why": "P lies a quarter cycle after release. The graph crosses zero with a negative slope, so the block moves left. At $x=0$ the net restoring force vanishes.",
+          "math": [
+            "t_P=\\frac{T}{4}=1.0\\,\\mathrm{s}",
+            "x_P=0,\\quad a_P=-\\omega^2x_P=0"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Use the steepest slope for velocity",
+          "why": "For this cosine displacement, $v=-A\\omega\\sin(\\omega t)$. At P the phase is $\\frac{\\pi}{2}$, whose sine is 1. The slope is most negative here and speed is greatest.",
+          "math": [
+            "v_P=-A\\omega",
+            "=-(0.20)\\frac{\\pi}{2}",
+            "\\approx-0.31\\,\\mathrm{m/s}"
+          ],
+          "result": "At zero acceleration the velocity stops getting more negative. The block still crosses equilibrium moving left."
+        },
+        {
+          "title": "Analyze the turn at Q",
+          "why": "One more quarter cycle brings the block to the left endpoint. The horizontal tangent gives zero velocity. Displacement is most negative, so acceleration reaches its largest positive value and points right.",
+          "math": [
+            "t_Q=\\frac{T}{2}=2.0\\,\\mathrm{s}",
+            "x_Q=-0.20\\,\\mathrm{m},\\quad v_Q=0",
+            "a_Q=-\\omega^2x_Q",
+            "=-\\left(\\frac{\\pi}{2}\\right)^2(-0.20)",
+            "\\approx+0.49\\,\\mathrm{m/s^2}"
+          ],
+          "result": "Just after Q the graph rises and the block moves right, consistent with the positive acceleration."
+        }
+      ],
+      "trap": "A displacement graph is a time record. Crossing the axis downward means moving through equilibrium in the negative direction. Starting at equilibrium moving right instead requires a zero initial height and positive slope, as in $x=A\\sin(\\omega t)$.",
+      "check": {
+        "ask": "Another oscillator in simple harmonic motion has a displacement graph above the time axis and sloping downward. What are the signs of its velocity and acceleration?",
+        "options": [
+          "$v<0,\\ a<0$",
+          "$v<0,\\ a>0$",
+          "$v>0,\\ a<0$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Negative slope gives negative velocity. Positive displacement gives negative restoring acceleration.",
+          "The velocity sign is right. Acceleration opposes displacement, and the block is still on the positive side, giving negative acceleration.",
+          "A point above the axis has positive displacement. Read velocity from the slope, which is negative on a falling curve."
+        ]
+      }
+    }
+  },
+  "7.4": {
+    "zh": {
+      "hook": "离开端点后，弹簧的势能去了哪里？",
+      "idea": "在端点，物块刚好停下来，全部机械能都储存在弹簧里。弹簧恢复原长时，它把势能转给物块，物块在平衡点跑得最快。",
+      "when": "理想水平弹簧振子没有摩擦和其他外界做功时，$K+U$ 保持不变。用平衡位置作零点，弹簧势能 $U=\\frac{1}{2}kx^2$ 取决于偏离的距离，与左右方向无关。",
+      "example": "在光滑水平面上，质量 $0.50\\,\\mathrm{kg}$ 的物块与劲度系数 $k=50\\,\\mathrm{N/m}$ 的轻弹簧相连。以平衡点为原点，向右为正。把物块拉到 $+0.20\\,\\mathrm{m}$ 后静止释放。首次经过 $-0.12\\,\\mathrm{m}$ 时，势能、动能和速度各是多少？整个过程中最大速率是多少？",
+      "alt": "弹簧左端固定。物块从右端正 0.20 米静止释放，向左经过平衡点，到达负 0.12 米的 P 点，再向左才到负 0.20 米的端点。图上三个位置共用一条刻度轴。",
+      "steps": [
+        {
+          "title": "从释放点确定总能量",
+          "why": "物块从静止释放，初动能为零。释放点就是右端点，伸长量等于振幅，弹簧势能就是总机械能。",
+          "math": [
+            "E=\\frac{1}{2}kA^2",
+            "=\\frac{1}{2}(50)(0.20)^2",
+            "=1.0\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "算 P 点还存着多少势能",
+          "why": "物块已经穿过平衡点，弹簧被压缩。位移为负，平方后势能为正。",
+          "math": [
+            "U_P=\\frac{1}{2}kx_P^2",
+            "=\\frac{1}{2}(50)(-0.12)^2",
+            "=0.36\\,\\mathrm{J}"
+          ],
+          "result": "压缩量为振幅的 60%，所以势能占总能量的 36%。"
+        },
+        {
+          "title": "把剩余能量分给动能",
+          "why": "系统没有能量损失。从总能量扣掉此处的势能，剩余部分就是物块动能。",
+          "math": [
+            "K_P=E-U_P",
+            "=(1.0-0.36)\\,\\mathrm{J}",
+            "=0.64\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "先算速率，再判方向",
+          "why": "由动能式解出速度的大小。第一次到 P 时还没到左端点，物块仍在向左走，所以速度取负。",
+          "math": [
+            "K_P=\\frac{1}{2}mv_P^2",
+            "|v_P|=\\sqrt{\\frac{2K_P}{m}}",
+            "=\\sqrt{\\frac{2(0.64)}{0.50}}",
+            "v_P=-1.6\\,\\mathrm{m/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用平衡点检查速率上限",
+          "why": "平衡点处弹簧恢复原长，势能为零。全部 1.0 焦耳都变成动能时，速率最大。",
+          "math": [
+            "v_{\\max}=\\sqrt{\\frac{2E}{m}}",
+            "=\\sqrt{\\frac{2(1.0)}{0.50}}",
+            "=2.0\\,\\mathrm{m/s}"
+          ],
+          "result": "P 点还存有势能，速率小于这个上限。每个周期经过平衡点两次，动能也达到两次最大值。"
+        }
+      ],
+      "trap": "同一位置通常会经过两次，两次速率相同、方向相反。能量只给出速率，速度的正负要从运动过程判断。",
+      "check": {
+        "ask": "理想水平弹簧振子的振幅为 $A$。当动能与弹簧势能相等时，离平衡点有多远？",
+        "options": [
+          "$\\frac{A}{2}$",
+          "$A$",
+          "$\\frac{A}{\\sqrt{2}}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "位移减半后，势能只剩总能量的 $(\\frac{1}{2})^2=\\frac{1}{4}$，另外四分之三为动能。",
+          "这是端点，物块瞬间静止，能量全部储存在弹簧中。",
+          "两种能量各占一半，所以 $\\frac{U}{E}=\\frac{x^2}{A^2}=\\frac{1}{2}$。开平方并取距离，得到 $|x|=\\frac{A}{\\sqrt{2}}$。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Where does spring energy go as the block leaves an endpoint?",
+      "idea": "At an endpoint the block stops momentarily and all the mechanical energy is in the spring. As the spring returns to its natural length, it transfers energy to the block, which is fastest at equilibrium.",
+      "when": "For an ideal horizontal spring oscillator with no friction or external work, $K+U$ stays constant. With zero energy at equilibrium, $U=\\frac{1}{2}kx^2$ depends on distance from equilibrium, giving the same value on either side.",
+      "example": "A $0.50\\,\\mathrm{kg}$ block on a frictionless horizontal surface is attached to a light spring with $k=50\\,\\mathrm{N/m}$. Take equilibrium as the origin and right as positive. Release the block from rest at $+0.20\\,\\mathrm{m}$. Find its potential energy, kinetic energy and velocity the first time it passes $-0.12\\,\\mathrm{m}$. What is its maximum speed?",
+      "alt": "The spring is fixed on the left. The block starts at positive 0.20 m and crosses equilibrium to reach P at negative 0.12 m before reaching the left endpoint at negative 0.20 m. Positions use one shared scale.",
+      "steps": [
+        {
+          "title": "Find the total energy at release",
+          "why": "The block starts from rest, so initial kinetic energy vanishes. The starting stretch equals the amplitude at the right endpoint. All the mechanical energy is stored in the spring.",
+          "math": [
+            "E=\\frac{1}{2}kA^2",
+            "=\\frac{1}{2}(50)(0.20)^2",
+            "=1.0\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Find the potential energy still stored at P",
+          "why": "The block has crossed equilibrium, compressing the spring. Its displacement is negative, but the square gives positive potential energy.",
+          "math": [
+            "U_P=\\frac{1}{2}kx_P^2",
+            "=\\frac{1}{2}(50)(-0.12)^2",
+            "=0.36\\,\\mathrm{J}"
+          ],
+          "result": "Compression is 60% of the amplitude, so the spring holds 36% of the total energy."
+        },
+        {
+          "title": "Use the rest as kinetic energy",
+          "why": "No energy has left the system. Subtract the spring energy at this position from the total to get the block’s kinetic energy.",
+          "math": [
+            "K_P=E-U_P",
+            "=(1.0-0.36)\\,\\mathrm{J}",
+            "=0.64\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Find the speed, then choose the sign",
+          "why": "Solve the kinetic energy expression for speed. On its first passage through P the block has yet to reach the left endpoint. It is still moving left, so velocity is negative.",
+          "math": [
+            "K_P=\\frac{1}{2}mv_P^2",
+            "|v_P|=\\sqrt{\\frac{2K_P}{m}}",
+            "=\\sqrt{\\frac{2(0.64)}{0.50}}",
+            "v_P=-1.6\\,\\mathrm{m/s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Check against the maximum speed",
+          "why": "The spring is relaxed at equilibrium, with zero potential energy. Speed is greatest when the full 1.0 J is kinetic.",
+          "math": [
+            "v_{\\max}=\\sqrt{\\frac{2E}{m}}",
+            "=\\sqrt{\\frac{2(1.0)}{0.50}}",
+            "=2.0\\,\\mathrm{m/s}"
+          ],
+          "result": "Some energy remains in the spring at P, so the speed is below this limit. The block passes equilibrium twice per cycle and kinetic energy peaks twice."
+        }
+      ],
+      "trap": "The block generally passes a position twice per cycle at equal speeds in opposite directions. Energy gives the speed. Use the order of motion to choose the velocity sign.",
+      "check": {
+        "ask": "An ideal horizontal spring oscillator has amplitude $A$. How far is it from equilibrium when kinetic and spring potential energies are equal?",
+        "options": [
+          "$\\frac{A}{2}$",
+          "$A$",
+          "$\\frac{A}{\\sqrt{2}}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Half the amplitude gives a potential fraction $(\\frac{1}{2})^2=\\frac{1}{4}$. The other three quarters are kinetic.",
+          "At an endpoint the block is momentarily at rest and the spring stores all the energy.",
+          "Each energy is half the total, so $\\frac{U}{E}=\\frac{x^2}{A^2}=\\frac{1}{2}$. Taking the square root gives the distance $|x|=\\frac{A}{\\sqrt{2}}$."
+        ]
+      }
+    }
+  },
+  "8.1": {
+    "zh": {
+      "hook": "同一种金属做成空心盒，密度会变吗？",
+      "idea": "密度表示每单位体积里有多少质量，取决于粒子的质量和排列疏密。固体粒子大多在固定位置附近振动，液体粒子能相互滑过，气体粒子通常相距更远。液体和气体都能流动，统称流体。",
+      "when": "用 $\\rho=\\frac{m}{V}$ 时先选好对象。材料密度只用材料本身占的体积，密封空心物体的平均密度要用整个外形占的体积。",
+      "example": "一块实心金属样品质量为 $54\\,\\mathrm{g}$，体积为 $20\\,\\mathrm{cm^3}$。同种金属制成密封空心正方体，外边长 $10\\,\\mathrm{cm}$，总质量 $540\\,\\mathrm{g}$，忽略内部空气质量。求金属密度、空腔体积和正方体平均密度。放入密度 $1000\\,\\mathrm{kg/m^3}$ 的水中，水能否托住它使其漂浮？",
+      "alt": "左边的实心金属样品质量 54 克、体积 20 立方厘米。右边是密封正方体的剖面，外边长 10 厘米，总质量 540 克，金属薄壁包围内部空腔。",
+      "steps": [
+        {
+          "title": "先用实心样品认出材料密度",
+          "why": "样品内部没有空腔，全部体积都是金属。把质量除以体积，得到每立方厘米金属的质量。",
+          "math": [
+            "\\rho_{\\mathrm{metal}}=\\frac{54}{20}",
+            "=2.7\\,\\mathrm{g/cm^3}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "由盒子的质量反推金属体积",
+          "why": "忽略空气质量，盒子的质量都来自金属。将密度公式变形，用盒子的质量除以材料密度。",
+          "math": [
+            "V_{\\mathrm{metal}}=\\frac{m}{\\rho_{\\mathrm{metal}}}",
+            "=\\frac{540}{2.7}=200\\,\\mathrm{cm^3}"
+          ],
+          "result": "盒子质量是样品的十倍，金属体积也是样品的十倍。"
+        },
+        {
+          "title": "从外部体积扣掉金属",
+          "why": "正方体占的空间是外边长的三次方。这部分空间由金属壁和空腔两部分组成。",
+          "math": [
+            "V_{\\mathrm{out}}=(10\\,\\mathrm{cm})^3",
+            "=1000\\,\\mathrm{cm^3}",
+            "V_{\\mathrm{air}}=1000-200",
+            "=800\\,\\mathrm{cm^3}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "求整体密度并统一单位",
+          "why": "水无法进入空腔，所以要把 540 克分摊到整个外部体积。换单位时，$1\\,\\mathrm{g}=10^{-3}\\,\\mathrm{kg}$，而 $1\\,\\mathrm{cm^3}=(10^{-2}\\,\\mathrm{m})^3$。",
+          "math": [
+            "\\rho_{\\mathrm{avg}}=\\frac{540}{1000}",
+            "=0.54\\,\\mathrm{g/cm^3}",
+            "=0.54\\,\\frac{10^{-3}}{10^{-6}}\\,\\mathrm{kg/m^3}",
+            "=540\\,\\mathrm{kg/m^3}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "比较同体积的水有多重",
+          "why": "若完全浸没，盒子能排开与外部体积相等的水。水的密度更大，这些水就比盒子重。浮力等于排开水的重力，因此还没完全浸没就足以托住盒子。",
+          "math": [
+            "\\rho_{\\mathrm{avg}}<\\rho_{\\mathrm{water}}"
+          ],
+          "result": "密封盒可以漂浮。金属材料的密度没有改变，降低的是整个盒子的平均密度。"
+        }
+      ],
+      "trap": "体积单位也要立方。$1\\,\\mathrm{m}=100\\,\\mathrm{cm}$，所以 $1\\,\\mathrm{m^3}=10^6\\,\\mathrm{cm^3}$。只乘 100 会把长度关系误用到体积上。",
+      "check": {
+        "ask": "用同一空杯测量不同体积的同种液体。以总体质量为纵轴、液体体积为横轴，直线经过 $(10\\,\\mathrm{cm^3},38\\,\\mathrm{g})$ 和 $(30\\,\\mathrm{cm^3},54\\,\\mathrm{g})$。液体密度是多少？",
+        "options": [
+          "$3.8\\,\\mathrm{g/cm^3}$",
+          "$0.80\\,\\mathrm{g/cm^3}$",
+          "$1.25\\,\\mathrm{g/cm^3}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "38 克还包括杯子的质量。直接除以 10 立方厘米，会把空杯也算作液体。",
+          "两次质量相减会消去杯子的质量。直线斜率为 $\\frac{54-38}{30-10}=0.80\\,\\mathrm{g/cm^3}$。",
+          "体积变化除以质量变化给出每克占的体积。密度要用质量变化除以体积变化。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Can a hollow box and its metal have different densities?",
+      "idea": "Density measures mass per unit volume and depends on particle mass and spacing. In solids, particles vibrate near fixed positions. Liquid particles can move past one another, while gas particles are typically farther apart. Liquids and gases both flow and are called fluids.",
+      "when": "Before using $\\rho=\\frac{m}{V}$, decide what you are measuring. Material density uses the volume of material alone. The average density of a sealed hollow object uses its entire outside volume.",
+      "example": "A solid metal sample has mass $54\\,\\mathrm{g}$ and volume $20\\,\\mathrm{cm^3}$. A sealed hollow cube of the same metal has outside edge $10\\,\\mathrm{cm}$ and mass $540\\,\\mathrm{g}$. Neglect the mass of trapped air. Find the metal density, cavity volume and average density of the cube. Can it float in water of density $1000\\,\\mathrm{kg/m^3}$?",
+      "alt": "Left, solid metal sample of mass 54 g and volume 20 cubic centimeters. Right, cross section of a sealed 540 g cube with outside edge 10 cm and a thin metal shell around an air cavity.",
+      "steps": [
+        {
+          "title": "Measure the solid material’s density",
+          "why": "The sample has no voids. Its entire volume is metal, so dividing mass by volume gives the mass of each cubic centimeter of metal.",
+          "math": [
+            "\\rho_{\\mathrm{metal}}=\\frac{54}{20}",
+            "=2.7\\,\\mathrm{g/cm^3}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Recover the shell volume from its mass",
+          "why": "With air mass neglected, all the cube’s mass comes from its metal shell. Rearrange the density relation and divide its mass by the material density.",
+          "math": [
+            "V_{\\mathrm{metal}}=\\frac{m}{\\rho_{\\mathrm{metal}}}",
+            "=\\frac{540}{2.7}=200\\,\\mathrm{cm^3}"
+          ],
+          "result": "The shell has ten times the sample’s mass and ten times its metal volume."
+        },
+        {
+          "title": "Subtract metal from the outside volume",
+          "why": "Cube the outside edge to get the volume enclosed by the outer surface. It contains both the metal and the cavity.",
+          "math": [
+            "V_{\\mathrm{out}}=(10\\,\\mathrm{cm})^3",
+            "=1000\\,\\mathrm{cm^3}",
+            "V_{\\mathrm{air}}=1000-200",
+            "=800\\,\\mathrm{cm^3}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Find average density in matching units",
+          "why": "Water cannot enter the cavity, so spread the 540 g over the full outside volume. Convert using $1\\,\\mathrm{g}=10^{-3}\\,\\mathrm{kg}$ and $1\\,\\mathrm{cm^3}=(10^{-2}\\,\\mathrm{m})^3$.",
+          "math": [
+            "\\rho_{\\mathrm{avg}}=\\frac{540}{1000}",
+            "=0.54\\,\\mathrm{g/cm^3}",
+            "=0.54\\,\\frac{10^{-3}}{10^{-6}}\\,\\mathrm{kg/m^3}",
+            "=540\\,\\mathrm{kg/m^3}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Compare with an equal volume of water",
+          "why": "When submerged, the cube displaces its outside volume of water. This water is denser and therefore heavier than the cube. Since buoyancy equals the weight of displaced water, partial immersion suffices to support the cube.",
+          "math": [
+            "\\rho_{\\mathrm{avg}}<\\rho_{\\mathrm{water}}"
+          ],
+          "result": "The sealed cube can float. Its metal retains its density, while the cavity lowers the average density of the whole cube."
+        }
+      ],
+      "trap": "Cube the length conversion for volume. Since $1\\,\\mathrm{m}=100\\,\\mathrm{cm}$, the volume conversion is $1\\,\\mathrm{m^3}=10^6\\,\\mathrm{cm^3}$. A factor of 100 converts length alone.",
+      "check": {
+        "ask": "Different volumes of one liquid are weighed in the same cup. A graph of total mass versus liquid volume passes through $(10\\,\\mathrm{cm^3},38\\,\\mathrm{g})$ and $(30\\,\\mathrm{cm^3},54\\,\\mathrm{g})$. What is the liquid density?",
+        "options": [
+          "$3.8\\,\\mathrm{g/cm^3}$",
+          "$0.80\\,\\mathrm{g/cm^3}$",
+          "$1.25\\,\\mathrm{g/cm^3}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "The 38 g includes the cup. Dividing by 10 cubic centimeters assigns the cup’s mass to the liquid.",
+          "Subtracting the two masses cancels the cup. The line’s slope is $\\frac{54-38}{30-10}=0.80\\,\\mathrm{g/cm^3}$.",
+          "Volume change divided by mass change gives volume per gram. For density, divide mass change by volume change."
+        ]
+      }
+    }
+  },
+  "8.2": {
+    "zh": {
+      "hook": "水箱底盖两面都受压，净压力怎么求？",
+      "idea": "压强表示单位面积受到的垂直力。水越深，上方水柱越重，静水压强越大。要找盖板受到的合力，必须分别看两面的压强和受力方向。",
+      "when": "静止、密度均匀的液体中，竖直深度 $h$ 处的绝对压强为 $P=P_0+\\rho gh$，$P_0$ 是液面处的绝对压强。若液面敞开，超过大气压的 $\\rho gh$ 就是表压。",
+      "example": "敞口水箱底部有一块水平薄盖板，面积为 $0.030\\,\\mathrm{m^2}$，距水面 $2.0\\,\\mathrm{m}$。盖板下方和水面上方均为 $100\\,\\mathrm{kPa}$ 的空气。水静止，密度为 $1000\\,\\mathrm{kg/m^3}$，取 $g=10\\,\\mathrm{m/s^2}$。求水侧表压、绝对压强、水对盖板的力以及水和空气对盖板的合力。",
+      "alt": "敞口水箱里，水平底盖在自由液面下 2.0 米处，面积为 0.030 平方米。水面上方和盖板下方气压均为 100 千帕。水从上方向下压盖板，空气从下方向上推。",
+      "steps": [
+        {
+          "title": "从水面往下算增加的压强",
+          "why": "想象一根底面积为 $A$、高为 $h$ 的水柱。重力为 $\\rho Ahg$，除以底面积后，水柱造成的额外压强就是 $\\rho gh$。",
+          "math": [
+            "P_{\\mathrm{gauge}}=\\rho gh",
+            "=(1000)(10)(2.0)\\,\\mathrm{Pa}",
+            "=20000\\,\\mathrm{Pa}=20\\,\\mathrm{kPa}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "加上液面已受的气压",
+          "why": "水面本来就受到大气压。要算水侧绝对压强，必须把这一项和水柱造成的增量相加。",
+          "math": [
+            "P_{\\mathrm{water}}=P_0+\\rho gh",
+            "=(100+20)\\,\\mathrm{kPa}",
+            "=120\\,\\mathrm{kPa}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "把单面的压强换成力",
+          "why": "水平盖板上每一点深度相同，水侧压强处处相同。把千帕换成帕，再乘面积，得到水对上表面的垂直力。",
+          "math": [
+            "F_{\\mathrm{water}}=P_{\\mathrm{water}}A",
+            "=(120000)(0.030)",
+            "=3600\\,\\mathrm{N}"
+          ],
+          "result": "水对盖板的力 $F_1$ 竖直向下。"
+        },
+        {
+          "title": "减去下方空气向上的力",
+          "why": "下表面同样大，空气施加的 $F_2$ 竖直向上。取向下为正，把两面的力按方向相加。",
+          "math": [
+            "F_{\\mathrm{air}}=(100000)(0.030)",
+            "=3000\\,\\mathrm{N}",
+            "F_{\\mathrm{net}}=3600-3000",
+            "=+600\\,\\mathrm{N}"
+          ],
+          "result": "合力为 600 牛顿，向下。两侧共有的大气压抵消，所以也可用表压乘面积核对，$(20000)(0.030)=600\\,\\mathrm{N}$。"
+        }
+      ],
+      "trap": "表压乘面积给出本题的两面合力，因为另一面恰好接触大气。若另一面是真空或加压气体，要重新求两面压强差。",
+      "check": {
+        "ask": "连通的敞口容器内装有静止的水。窄管底部的 A 点和宽槽底部的 B 点位于同一水平面，二者上方都与大气相通。两点压强怎样比较？",
+        "options": [
+          "$P_A=P_B$",
+          "$P_A>P_B$",
+          "$P_A<P_B$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "同一连通静水中，两点距同一水平液面的竖直深度相同，液面压强和水的密度也相同。",
+          "窄管下方面积小，上方同高度水柱的重量也按相同比例变小。重量除以面积后，压强不会变大。",
+          "宽槽中水的总重量可能更大，但单位面积上方同样深的水柱一样重。静水压强由深度决定。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "With pressure on both sides of a hatch, what is the net force?",
+      "idea": "Pressure is normal force per unit area. Deeper water supports a heavier column above it and has higher pressure. To find the net force on a hatch, account for the pressures and force directions on both faces.",
+      "when": "In a stationary liquid of uniform density, absolute pressure at vertical depth $h$ is $P=P_0+\\rho gh$, where $P_0$ is absolute surface pressure. With an open surface, the excess $\\rho gh$ above atmospheric pressure is gauge pressure.",
+      "example": "A horizontal hatch of area $0.030\\,\\mathrm{m^2}$ closes the bottom of an open tank, $2.0\\,\\mathrm{m}$ below the surface. Air above the water and below the hatch is at $100\\,\\mathrm{kPa}$. The water is at rest with density $1000\\,\\mathrm{kg/m^3}$. Use $g=10\\,\\mathrm{m/s^2}$. Find gauge and absolute pressures on the water side, the water force and the net force from water and air.",
+      "alt": "An open tank has a horizontal hatch of area 0.030 square meters at depth 2.0 m. Air pressure is 100 kPa at the free surface and below the hatch. Water pushes down and air pushes up.",
+      "steps": [
+        {
+          "title": "Find the pressure gained below the surface",
+          "why": "Imagine a water column of area $A$ and height $h$. Its weight is $\\rho Ahg$. Divide by area to obtain the extra pressure $\\rho gh$.",
+          "math": [
+            "P_{\\mathrm{gauge}}=\\rho gh",
+            "=(1000)(10)(2.0)\\,\\mathrm{Pa}",
+            "=20000\\,\\mathrm{Pa}=20\\,\\mathrm{kPa}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Add the surface pressure",
+          "why": "Atmospheric pressure already acts at the surface. To get absolute pressure on the water side, add that starting pressure to the increase from the water column.",
+          "math": [
+            "P_{\\mathrm{water}}=P_0+\\rho gh",
+            "=(100+20)\\,\\mathrm{kPa}",
+            "=120\\,\\mathrm{kPa}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Convert one face’s pressure to force",
+          "why": "Every point on the horizontal hatch is at the same depth, so pressure is uniform. Convert kilopascals to pascals and multiply by area to get the normal force on the top face.",
+          "math": [
+            "F_{\\mathrm{water}}=P_{\\mathrm{water}}A",
+            "=(120000)(0.030)",
+            "=3600\\,\\mathrm{N}"
+          ],
+          "result": "The water exerts the downward force $F_1$ shown in the diagram."
+        },
+        {
+          "title": "Subtract the upward air force",
+          "why": "Air pushes upward with force $F_2$ on the same area underneath. Choose down as positive and combine the opposing forces.",
+          "math": [
+            "F_{\\mathrm{air}}=(100000)(0.030)",
+            "=3000\\,\\mathrm{N}",
+            "F_{\\mathrm{net}}=3600-3000",
+            "=+600\\,\\mathrm{N}"
+          ],
+          "result": "The net force is 600 N downward. Atmospheric pressure cancels across the hatch, so gauge pressure times area gives the same answer, $(20000)(0.030)=600\\,\\mathrm{N}$."
+        }
+      ],
+      "trap": "Gauge pressure times area gives the net force here because the opposite face is exposed to the atmosphere. With a vacuum or pressurized gas below, use the actual pressure difference.",
+      "check": {
+        "ask": "A narrow tube and a wide basin are connected and filled with still water. Both are open to the atmosphere. Point A under the narrow tube and point B under the wide basin are at the same height. How do their pressures compare?",
+        "options": [
+          "$P_A=P_B$",
+          "$P_A>P_B$",
+          "$P_A<P_B$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Both points have the same vertical depth below a shared free surface, with the same surface pressure and water density.",
+          "The narrow column has less area and proportionally less weight. Dividing weight by area removes that width dependence.",
+          "The basin may hold more water overall, but a unit-area column at the same depth weighs just as much. Depth sets the pressure."
+        ]
+      }
+    }
+  },
+  "8.3": {
+    "zh": {
+      "hook": "物块静止在水里，浮力一定等于重力吗？",
+      "idea": "物块下表面比上表面更深，水从下方推得更强。把水对各个面的压力合起来，就得到向上的浮力，大小等于被物块排开的水的重力。",
+      "when": "先用 $F_B=\\rho_f gV_{\\mathrm{disp}}$ 求浮力。$\\rho_f$ 是流体密度，$V_{\\mathrm{disp}}$ 是物体浸入流体的体积。再画出其余外力，用牛顿第二定律判断它们如何平衡。",
+      "example": "质量 $1.5\\,\\mathrm{kg}$、体积 $2.0\\times10^{-3}\\,\\mathrm{m^3}$ 的刚性密封方块完全浸没在静水中，由系在池底的竖直轻绳拉住，静止且不接触池壁。水的密度为 $1000\\,\\mathrm{kg/m^3}$，取 $g=10\\,\\mathrm{m/s^2}$，忽略空气浮力。求绳的张力。剪断绳后，方块最终静止漂浮时有多大比例的体积浸在水里？",
+      "alt": "左图是完全浸没的密封方块，细绳从方块底面竖直连到池底。右侧的受力图有一支向上的浮力箭头，以及两支向下的箭头，分别为重力和绳的张力。",
+      "steps": [
+        {
+          "title": "先找排开的水有多重",
+          "why": "方块完全浸没，排水体积就等于方块的全部体积。水的密度乘排水体积得到排水质量，再乘重力加速度。",
+          "math": [
+            "m_{\\mathrm{disp}}=\\rho_f V",
+            "=(1000)(2.0\\times10^{-3})",
+            "=2.0\\,\\mathrm{kg}",
+            "F_B=(2.0)(10)=20\\,\\mathrm{N}"
+          ],
+          "result": "水向上托住方块的力为 20 牛顿。"
+        },
+        {
+          "title": "找出两支向下的力",
+          "why": "方块自身的重力向下。绳子只能拉，固定端在池底，所以它也向下拉方块。",
+          "math": [
+            "F_g=mg=(1.5)(10)",
+            "=15\\,\\mathrm{N}"
+          ],
+          "result": "浮力大于重力，绳子必须补上这部分差额，才能让方块静止。"
+        },
+        {
+          "title": "用静止条件解张力",
+          "why": "向上取正。方块静止，加速度为零，所以三个力的竖直分量之和为零。",
+          "math": [
+            "F_B-F_g-T=0",
+            "T=20\\,\\mathrm{N}-15\\,\\mathrm{N}",
+            "=5.0\\,\\mathrm{N}"
+          ],
+          "result": "剪断绳后，刚开始浮力仍大于重力，方块会向上运动。"
+        },
+        {
+          "title": "漂浮后重新算排水体积",
+          "why": "一部分方块露出水面后，排水量和浮力随之减小。最终静止漂浮时只剩浮力和重力，排开水的质量等于方块的质量。",
+          "math": [
+            "\\rho_f gV_{\\mathrm{sub}}=mg",
+            "V_{\\mathrm{sub}}=\\frac{1.5}{1000}",
+            "=1.5\\times10^{-3}\\,\\mathrm{m^3}",
+            "\\frac{V_{\\mathrm{sub}}}{V}=\\frac{1.5}{2.0}=75\\%"
+          ],
+          "result": "有 75% 的体积浸在水中。此时浮力是原来 20 牛顿的 75%，正好等于 15 牛顿的重力。"
+        }
+      ],
+      "trap": "只受重力和浮力且静止漂浮时，才可由两力平衡直接得到 $\\frac{V_{\\mathrm{sub}}}{V}=\\frac{\\rho_{\\mathrm{obj}}}{\\rho_f}$。若还有绳、手或池底施力，要把它们加入受力图。",
+      "check": {
+        "ask": "在密度均匀的静水中，把一个完全浸没的刚性方块移到更深处，仍然完全浸没且不接触池底。静止后它受到的浮力如何变化？",
+        "options": [
+          "增大",
+          "减小",
+          "不变"
+        ],
+        "correct": 2,
+        "feedback": [
+          "下表面压强确实增大，但上表面压强也增加同样多。上下表面压强差未变。",
+          "上表面受到的向下压力变大，下面向上的压力也变大。刚性方块体积固定，排水量没有变小。",
+          "方块体积不变，又始终完全浸没，排开水的体积与密度均不变。排开水的重力相同，浮力就相同。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "If a block rests in water, must buoyancy equal its weight?",
+      "idea": "The lower face of a block is deeper, so water pushes harder from below. Combining all the water pressure forces gives an upward buoyant force equal to the weight of the displaced water.",
+      "when": "Find buoyancy from $F_B=\\rho_f gV_{\\mathrm{disp}}$, using fluid density $\\rho_f$ and the submerged volume $V_{\\mathrm{disp}}$. Then identify the other forces and use Newton’s second law to see how they combine.",
+      "example": "A rigid sealed block of mass $1.5\\,\\mathrm{kg}$ and volume $2.0\\times10^{-3}\\,\\mathrm{m^3}$ rests fully submerged in still water. A vertical light cord ties it to the bottom, clear of the walls. Water density is $1000\\,\\mathrm{kg/m^3}$ and $g=10\\,\\mathrm{m/s^2}$. Neglect air buoyancy. Find the cord tension. After the cord is cut and the block settles afloat, what fraction of its volume is underwater?",
+      "alt": "A sealed block is entirely below the surface with a vertical cord down to the tank floor. The force diagram has an upward buoyancy arrow and two downward arrows for weight and tension.",
+      "steps": [
+        {
+          "title": "Weigh the displaced water",
+          "why": "Full immersion makes the displaced volume equal to the entire block volume. Multiply by water density for the displaced mass, then by gravitational acceleration for its weight.",
+          "math": [
+            "m_{\\mathrm{disp}}=\\rho_f V",
+            "=(1000)(2.0\\times10^{-3})",
+            "=2.0\\,\\mathrm{kg}",
+            "F_B=(2.0)(10)=20\\,\\mathrm{N}"
+          ],
+          "result": "The water pushes upward with 20 N."
+        },
+        {
+          "title": "Identify both downward forces",
+          "why": "The block’s own weight points down. A cord can only pull, and its anchor is below the block, so its tension also points down.",
+          "math": [
+            "F_g=mg=(1.5)(10)",
+            "=15\\,\\mathrm{N}"
+          ],
+          "result": "Buoyancy exceeds weight. The cord must supply the difference to keep the block at rest."
+        },
+        {
+          "title": "Use equilibrium to solve for tension",
+          "why": "Choose up as positive. The block is at rest with zero acceleration, so the signed vertical components of all three forces sum to zero.",
+          "math": [
+            "F_B-F_g-T=0",
+            "T=20\\,\\mathrm{N}-15\\,\\mathrm{N}",
+            "=5.0\\,\\mathrm{N}"
+          ],
+          "result": "Once the cord is cut, buoyancy initially exceeds weight, so the block starts rising."
+        },
+        {
+          "title": "Recalculate displacement when floating",
+          "why": "As part of the block emerges, displaced volume and buoyancy decrease. At rest afloat, only weight and buoyancy remain, so the displaced water has the same mass as the block.",
+          "math": [
+            "\\rho_f gV_{\\mathrm{sub}}=mg",
+            "V_{\\mathrm{sub}}=\\frac{1.5}{1000}",
+            "=1.5\\times10^{-3}\\,\\mathrm{m^3}",
+            "\\frac{V_{\\mathrm{sub}}}{V}=\\frac{1.5}{2.0}=75\\%"
+          ],
+          "result": "75% of the volume lies underwater. The buoyant force is 75% of the original 20 N, exactly matching the 15 N weight."
+        }
+      ],
+      "trap": "For a block floating at rest under weight and buoyancy alone, balancing the two gives $\\frac{V_{\\mathrm{sub}}}{V}=\\frac{\\rho_{\\mathrm{obj}}}{\\rho_f}$. Include any force from a cord, a hand or the bottom before setting up the balance.",
+      "check": {
+        "ask": "A rigid block fully submerged in still water of uniform density is moved deeper. It remains entirely submerged and clear of the bottom. How does the buoyant force compare once it is at rest again?",
+        "options": [
+          "It increases",
+          "It decreases",
+          "It stays the same"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Bottom pressure increases, but top pressure rises by exactly the same amount. The difference stays unchanged.",
+          "The upper face experiences more downward force, but the lower face also gets more upward force. The rigid block still displaces the same water volume.",
+          "With fixed block volume, full immersion and unchanged water density, the displaced water has the same weight, so buoyancy stays constant."
+        ]
+      }
+    }
+  },
+  "8.4": {
+    "zh": {
+      "hook": "水管变细又往下走，水压一定降低吗？",
+      "idea": "稳定流动时，每秒流进水管和流出的水一样多。管道变细会让水加速，但水流降低高度也会释放重力势能。压强升降取决于这两种变化谁更大。",
+      "when": "对充满水、无分支的管道，稳定且不可压缩的流动满足 $A_1v_1=A_2v_2$。沿同一流线，若忽略黏滞损耗，也没有泵等装置做功，才可用伯努利方程比较两处压强。",
+      "example": "理想水流稳定通过一根充满水的无分支圆管，忽略各截面内的流速差异。截面 1 直径 $8.0\\,\\mathrm{cm}$，流速 $1.0\\,\\mathrm{m/s}$，压强 $120\\,\\mathrm{kPa}$。截面 2 直径 $4.0\\,\\mathrm{cm}$，中心比截面 1 低 $1.0\\,\\mathrm{m}$。两点间无泵，取 $\\rho=1000\\,\\mathrm{kg/m^3}$、$g=10\\,\\mathrm{m/s^2}$。求截面 2 的流速和中心压强。",
+      "alt": "示意图未按比例绘制。水从左上方的宽管流向右下方的细管。截面 1 直径 8.0 厘米，水速每秒 1.0 米，压强 120 千帕。截面 2 直径 4.0 厘米，两截面中心高度相差 1.0 米。",
+      "steps": [
+        {
+          "title": "把直径比换成面积比",
+          "why": "圆形截面的面积为 $A=\\pi(\\frac{d}{2})^2$。两个截面相除时，共同的 $\\frac{\\pi}{4}$ 约掉，所以要把直径比平方。",
+          "math": [
+            "\\frac{A_1}{A_2}=\\left(\\frac{d_1}{d_2}\\right)^2",
+            "=\\left(\\frac{8.0}{4.0}\\right)^2=4"
+          ],
+          "result": ""
+        },
+        {
+          "title": "让每秒流过的体积相等",
+          "why": "在很短的 $\\Delta t$ 内，截面处的水前进 $v\\Delta t$，流过的体积就是截面积乘这段距离。水不可压缩，流动稳定，没有分支和泄漏，所以相同时间内流入、流出的体积相同。",
+          "math": [
+            "\\Delta V=Av\\Delta t",
+            "Q=\\frac{\\Delta V}{\\Delta t}=Av",
+            "A_1v_1=A_2v_2",
+            "v_2=\\frac{A_1}{A_2}v_1",
+            "=4(1.0)=4.0\\,\\mathrm{m/s}"
+          ],
+          "result": "截面积变成原来的四分之一，水必须以四倍的速率流过才能跟上。"
+        },
+        {
+          "title": "把压强变化单独写出来",
+          "why": "伯努利方程把压强、单位体积的动能和重力势能相加。总和沿流线不变，所以把增加的动能和减少的势能移到等式另一边，就得到压强变化。",
+          "math": [
+            "P+\\frac{1}{2}\\rho v^2+\\rho gy=C",
+            "\\Delta P=P_2-P_1",
+            "=\\rho g(y_1-y_2)-\\frac{1}{2}\\rho(v_2^2-v_1^2)"
+          ],
+          "result": ""
+        },
+        {
+          "title": "分别算下降和加速的影响",
+          "why": "竖直向上为正，$y_1-y_2=1.0\\,\\mathrm{m}$。下降一米释放的势能使压强有上升的余地，加速所需的动能占去一部分。",
+          "math": [
+            "\\rho g(y_1-y_2)=1000(10)(1.0)",
+            "=10000\\,\\mathrm{Pa}",
+            "\\frac{1}{2}\\rho(v_2^2-v_1^2)",
+            "=\\frac{1}{2}(1000)(4^2-1^2)",
+            "=7500\\,\\mathrm{Pa}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "比较两项后求截面 2 的压强",
+          "why": "下降带来的增量大于加速需要扣除的量。两者相减，先把压强差换回千帕，再加到截面 1 的压强上。",
+          "math": [
+            "\\Delta P=(10000-7500)\\,\\mathrm{Pa}",
+            "=+2.5\\,\\mathrm{kPa}",
+            "P_2=(120+2.5)\\,\\mathrm{kPa}",
+            "=122.5\\,\\mathrm{kPa}"
+          ],
+          "result": "细管处流速更快，压强也更高。若管道保持水平，第一项就会消失，压强就会降低 7.5 千帕。"
+        }
+      ],
+      "trap": "按题设条件，若两点等高，流速更大处压强就更小。若高度也变了，就要同时比较动能项和高度项。用两点的竖直高度差，别用管道长度。",
+      "check": {
+        "ask": "敞口大水箱在液面下 $1.8\\,\\mathrm{m}$ 处开一个小孔。液面与出口均为大气压，液面下降速率可忽略。按理想流动计算，取 $g=10\\,\\mathrm{m/s^2}$，水刚流出孔时的速率是多少？",
+        "options": [
+          "$0\\,\\mathrm{m/s}$",
+          "$6.0\\,\\mathrm{m/s}$",
+          "$4.2\\,\\mathrm{m/s}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "两处压强相同只消去了压强差。水从液面到孔口下降了 1.8 米，重力势能可以转化为动能。",
+          "压强抵消，液面速度忽略后得到 $\\rho gh=\\frac{1}{2}\\rho v^2$，故 $v=\\sqrt{2gh}=\\sqrt{36}=6.0\\,\\mathrm{m/s}$。",
+          "单位体积的动能是 $\\frac{1}{2}\\rho v^2$。与 $\\rho gh$ 相等时，解出的是 $v^2=2gh$，根号内需要因子 2。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "If a pipe narrows and drops, must the pressure decrease?",
+      "idea": "In steady flow, the same amount of water enters and leaves the pipe each second. Narrowing speeds the water up, while a drop in height releases gravitational potential energy. The pressure change depends on which effect is larger.",
+      "when": "Steady incompressible flow in a full, unbranched pipe obeys $A_1v_1=A_2v_2$. Compare pressures along one streamline with Bernoulli’s equation when viscous losses are negligible and no pump or other device transfers work.",
+      "example": "Water flows steadily through a full unbranched round pipe. Assume ideal flow, uniform speed across each section and no pump. Section 1 has diameter $8.0\\,\\mathrm{cm}$, speed $1.0\\,\\mathrm{m/s}$ and center pressure $120\\,\\mathrm{kPa}$. Section 2 has diameter $4.0\\,\\mathrm{cm}$ and its center is $1.0\\,\\mathrm{m}$ lower. Use $\\rho=1000\\,\\mathrm{kg/m^3}$ and $g=10\\,\\mathrm{m/s^2}$. Find the speed and center pressure at section 2.",
+      "alt": "The schematic shows water flowing from an upper wide pipe on the left to a lower narrow pipe on the right. Dimensions are not to scale. At section 1 the diameter is 8.0 cm, speed 1.0 m/s and pressure 120 kPa. Section 2 is 4.0 cm in diameter and 1.0 m lower at its center.",
+      "steps": [
+        {
+          "title": "Turn the diameter ratio into an area ratio",
+          "why": "For a circular section $A=\\pi(\\frac{d}{2})^2$. The common factor $\\frac{\\pi}{4}$ cancels in the ratio, leaving the diameter ratio squared.",
+          "math": [
+            "\\frac{A_1}{A_2}=\\left(\\frac{d_1}{d_2}\\right)^2",
+            "=\\left(\\frac{8.0}{4.0}\\right)^2=4"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Match the volume passing each second",
+          "why": "In a short time $\\Delta t$, the water at a cross section moves $v\\Delta t$. Multiply this distance by area for the volume that passes. Steady incompressible flow with no leaks or branches carries equal volumes through both sections in the same time.",
+          "math": [
+            "\\Delta V=Av\\Delta t",
+            "Q=\\frac{\\Delta V}{\\Delta t}=Av",
+            "A_1v_1=A_2v_2",
+            "v_2=\\frac{A_1}{A_2}v_1",
+            "=4(1.0)=4.0\\,\\mathrm{m/s}"
+          ],
+          "result": "A quarter of the area needs four times the speed to pass the same volume per second."
+        },
+        {
+          "title": "Isolate the pressure change",
+          "why": "Bernoulli’s equation adds pressure, kinetic energy per volume and gravitational energy per volume. Their sum is constant along the streamline. Move the energy changes to the other side to isolate the pressure change.",
+          "math": [
+            "P+\\frac{1}{2}\\rho v^2+\\rho gy=C",
+            "\\Delta P=P_2-P_1",
+            "=\\rho g(y_1-y_2)-\\frac{1}{2}\\rho(v_2^2-v_1^2)"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Evaluate the drop and speed gain separately",
+          "why": "Take up as positive, so $y_1-y_2=1.0\\,\\mathrm{m}$. The drop frees potential energy per volume. Part of it goes into faster flow.",
+          "math": [
+            "\\rho g(y_1-y_2)=1000(10)(1.0)",
+            "=10000\\,\\mathrm{Pa}",
+            "\\frac{1}{2}\\rho(v_2^2-v_1^2)",
+            "=\\frac{1}{2}(1000)(4^2-1^2)",
+            "=7500\\,\\mathrm{Pa}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Combine the changes at section 2",
+          "why": "The drop contributes more than the speed gain uses. Subtract the two terms, convert the difference to kilopascals and add it to the pressure at section 1.",
+          "math": [
+            "\\Delta P=(10000-7500)\\,\\mathrm{Pa}",
+            "=+2.5\\,\\mathrm{kPa}",
+            "P_2=(120+2.5)\\,\\mathrm{kPa}",
+            "=122.5\\,\\mathrm{kPa}"
+          ],
+          "result": "Flow is faster and pressure is higher in the narrow section. In a horizontal pipe the height contribution would vanish and pressure would drop by 7.5 kPa."
+        }
+      ],
+      "trap": "At equal heights under these flow conditions, a higher speed implies a lower pressure. At different heights, compare both the kinetic and gravitational terms. Use the vertical height change, regardless of pipe length.",
+      "check": {
+        "ask": "A large open tank has a small hole $1.8\\,\\mathrm{m}$ below the water surface. Both the surface and the exiting jet are at atmospheric pressure. Neglect surface speed and losses. With $g=10\\,\\mathrm{m/s^2}$, what is the exit speed?",
+        "options": [
+          "$0\\,\\mathrm{m/s}$",
+          "$6.0\\,\\mathrm{m/s}$",
+          "$4.2\\,\\mathrm{m/s}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "Equal pressures cancel the pressure difference. The 1.8 m drop from surface to outlet still releases potential energy to become kinetic energy.",
+          "Cancel the pressures and neglect surface speed to get $\\rho gh=\\frac{1}{2}\\rho v^2$. Then $v=\\sqrt{2gh}=\\sqrt{36}=6.0\\,\\mathrm{m/s}$.",
+          "Kinetic energy per volume is $\\frac{1}{2}\\rho v^2$. Setting it equal to $\\rho gh$ yields $v^2=2gh$, so the factor of 2 belongs under the square root."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,263 @@
+/* The directory and the worked page share a quiet, two-column textbook layout. */
+.book-directory,.book-lesson,.book-list {
+  --pen:#142a48; --pencil:#465d78; --cobalt:#204fc5; --proof:#087565;
+  --rule:#dee6f1; --faint:#f3f7fe;
+  color:var(--pen);
+}
+.book-top,.book-tools,.book-tools label,.book-section-head,.book-row,
+.book-row>a,.book-trail,.book-trail>div,.book-zoom>div:first-child,.book-more,.book-more a {
+  display:flex; align-items:center;
+}
+.book-top,.book-section-head,.book-trail,.book-zoom>div:first-child {justify-content:space-between}
+.book-top {gap:16px;margin:7px 0 26px}
+.book-tools {gap:10px}
+.book-tools label {background:white; gap:10px; border:1px solid #d5deea; color:var(--pencil); padding:0 14px; border-radius:10px; min-height:46px}
+.book-tools label:focus-within {outline:3px solid #a6c4ff}
+.book-tools input {width:clamp(240px,24vw,350px); border:0; min-width:0; outline:none; color:var(--pen); background:transparent; font-size:1rem}
+.book-tools input::placeholder {color:#667a94}
+.book-tools .btn {height:46px}
+.book-layout {display:grid; grid-template-columns:minmax(255px,24%) minmax(0,1fr); gap:clamp(22px,3vw,48px);align-items:start}
+.book-chapters {display:grid; gap:4px; position:sticky; top:calc(var(--nav) + 16px); max-height:calc(100svh - var(--nav) - 32px); overflow:auto}
+.book-chapters a {padding:12px; line-height:1.42; font-weight:580; display:flex; align-items:baseline; gap:14px; border-radius:9px; color:var(--pencil); font-size:1.025rem}
+.book-chapters a[aria-current],.book-chapters a:hover {background:#e7efff; color:var(--cobalt)}
+.book-chapters a:not([aria-current]) span {color:#647897}
+.book-chapters span {font-size:.96rem; font-variant-numeric:tabular-nums}
+.book-chapters b {font-weight:inherit}
+.book-section+.book-section {margin-top:34px}
+.book-section-head {gap:12px; padding:6px 0 14px}
+.book-section-head h2 {font-size:1.32rem}
+.book-section-head h2 span {color:var(--cobalt);font-size:1.08rem; margin-right:14px}
+.book-section-head>span {font-size:1rem; color:var(--pencil); white-space:nowrap}
+.book-list {background:white; border:1px solid var(--rule); border-radius:15px; overflow:hidden}
+.book-row {gap:12px; padding:0 20px}
+.book-row+.book-row {border-top:1px solid var(--rule)}
+.book-row:has(a:hover),.book-row:focus-within {background:#f8fbff}
+.book-row>a {padding:19px 0; flex:1; gap:clamp(14px,1.8vw,26px); min-width:0}
+.book-row>a:focus-visible {outline-offset:-3px}
+.book-row>a:hover strong {color:var(--cobalt)}
+.book-row>a>div {flex:1}
+.book-code,.book-ref {font-weight:650;color:var(--cobalt);font-variant-numeric:tabular-nums}
+.book-code {width:44px;text-align:center;font-size:1.125rem}
+.book-ref {font-size:1rem; margin-right:12px}
+.book-row strong {display:block; font-size:1.155rem; line-height:1.45}
+.book-prompt {display:block; color:var(--pencil); line-height:1.55; margin-top:4px;font-size:1rem}
+.model-row>a {padding:15px 0}
+.model-row img {width:clamp(130px,14vw,184px); height:auto}
+.book-lab {display:flex; align-items:center; gap:6px; font-weight:580; font-size:.93rem;color:var(--proof)}
+.book-done {color:var(--proof)}
+.book-none {padding:32px 0;font-size:1.1rem;color:var(--pencil)}
+
+.book-select {display:none}
+
+/* A single sheet. Keep the force diagram and equations in view during the algebra. */
+.book-lesson {--pad:clamp(24px,3.1vw,50px);--gutter:clamp(32px,4vw,66px);font-size:1.125rem; line-height:1.8}
+.book-trail {gap:14px; margin:0 0 18px; color:var(--pencil); font-size:1rem}
+.book-trail>div {gap:10px}
+.book-trail .btn {font-size:.95rem; padding:0 14px;height:39px}
+.book-trail a:hover,.book-more a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
+.book-paper {background:white; border:1px solid var(--rule); border-radius:18px; padding:0 var(--pad) var(--pad)}
+.book-intro,.book-walk,.book-apply,.book-core {display:grid; gap:var(--gutter); grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.book-intro {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:center; padding:calc(var(--pad)*.8) 0; border-bottom:1px solid var(--rule)}
+.book-lesson h1 {font-size:clamp(1.9rem,2.4vw,2.4rem); color:var(--ink); line-height:1.3; text-wrap:balance}
+.book-lesson h1 span {margin-right:14px; font-size:.76em; font-weight:620; color:var(--cobalt); font-variant-numeric:tabular-nums}
+.book-lead h2 {font-size:1.26rem; color:var(--cobalt);line-height:1.55; margin:18px 0 10px; font-weight:640}
+.book-term {display:inline-block;white-space:nowrap}
+.book-lesson p {color:#293e58; text-wrap:pretty}
+.book-lesson p+p {margin-top:10px}
+.book-lead .book-when {color:var(--pencil)}
+.book-figure {width:100%; display:block; cursor:zoom-in; position:relative; border-radius:10px; background:white}
+.book-figure img {display:block; width:min(100%,540px); height:auto; margin:auto}
+.book-figure span {position:absolute; top:-8px;right:-9px; color:#526888; width:33px;height:33px; display:grid; place-items:center; border-radius:50%}
+.book-figure:hover span,.book-figure:focus-visible span {color:var(--cobalt);background:var(--pale)}
+.book-walk {align-items:start; padding:calc(var(--pad)*.85) 0 var(--pad)}
+.book-core {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); row-gap:26px; padding:var(--pad) 0; align-items:start}
+.book-core .book-panel {grid-area:1/2/3/3}
+.book-core .book-panel h2 {margin:20px 0 10px}
+.book-core .book-lead {padding-bottom:24px; border-bottom:1px solid var(--rule)}
+.book-panel {align-self:start}
+@media(min-width:901px) and (min-height:730px){
+ .book-panel {position:sticky;top:calc(var(--nav) + 22px)}
+}
+.book-panel h2,.book-quiz h2 {font-size:1.36rem; margin-bottom:16px}
+.book-system {position:relative; margin-top:20px; padding:16px 17px 16px 48px;background:#f2f7ff; border-radius:12px;color:var(--cobalt)}
+.book-system>svg {position:absolute;width:18px;height:calc(100% - 30px); left:16px;top:15px}
+.book-relation {display:flex; gap:5px 14px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:6px 0}
+.book-relation>div,.book-math>div {max-width:100%;overflow:auto hidden; padding:3px 0}
+.book-relation>span {font-size:.935rem; color:var(--pencil); line-height:1.45; font-weight:530}
+.book-lesson math {font-size:1.17em; color:#112d52}
+.book-relation math,.book-math math {display:block;width:max-content; math-style:normal;font-size:1.34rem;text-align:left}
+.book-steps {list-style:none; margin:0;padding:0; min-width:0}
+.book-steps li {padding:0 0 24px; margin-bottom:24px; border-bottom:1px solid var(--rule)}
+.book-steps li:last-child {margin:0;padding:0;border:0}
+.book-steps h3 {display:flex; gap:12px; align-items:baseline;font-size:1.26rem; margin-bottom:10px; line-height:1.46}
+.book-steps h3 span {background:#eaf1ff; color:#1c50c8; text-align:center; border-radius:50%; flex:none; width:29px; line-height:29px; font-size:1rem; font-variant-numeric:tabular-nums}
+.book-math {display:grid; gap:5px; grid-template-columns:minmax(0,1fr); margin:14px 0; padding-left:18px; border-left:3px solid #afc8ff}
+.book-math:last-child {margin-bottom:0}
+.book-steps .book-result {color:#194d4a}
+.book-transfer,.book-apply {border-top:1px solid var(--rule); padding-top:26px}
+.book-transfer summary {display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:1.15rem;line-height:1.6;color:var(--cobalt); font-weight:630; list-style:none}
+.book-transfer summary>span {min-width:0;overflow-wrap:anywhere}
+.book-transfer summary::-webkit-details-marker {display:none}
+.book-transfer summary::after,.book-transfer[open]>summary::after {content:"+";flex:none;font-size:1.6rem;line-height:1;border:0;transform:none;width:auto;height:auto;margin:0}
+.book-transfer[open]>summary::after {content:"−"}
+.book-transfer p {max-width:78ch; margin-top:10px}
+.book-trap {margin-top:24px; border-left:3px solid #e8a56a;padding:0 0 0 16px}
+.book-trap b {color:#a44110;font-size:1.05rem}
+.book-apply {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); align-items:start}
+.book-answers {margin-top:14px;display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.book-answers button {justify-content:start;text-align:left; gap:14px;border:1px solid #ccd8eb;border-radius:10px; padding:11px 15px; line-height:1.6;min-height:52px}
+.book-answers b {color:var(--cobalt)}
+.book-answers button:hover {background:var(--faint);border-color:#94b1ed}
+.book-answers .correct,#checkFeedback .correct {border-color:#4b9a8f;background:#effaf6;color:var(--proof)}
+.book-answers .retry,#checkFeedback .retry {border-color:#e7a278;background:#fff5ec;color:#9d4115}
+#checkFeedback>div {border-radius:11px; margin-top:12px; padding:15px}
+#checkFeedback b {display:flex; align-items:center; gap:9px}
+.book-print-key {display:none}
+.book-apply .scaler {margin:0; border:0;background:var(--faint); border-radius:12px; font-size:1rem}
+.book-apply .scaler h2 {font-size:1.24rem}
+.book-apply .scaler label,.trial-out {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;line-height:1.5}
+.book-apply .scaler label {margin:18px 0 6px}
+.book-apply .scaler strong,.trial-out output {font-weight:640; font-size:1.125rem}
+.book-apply .scaler output {font-variant-numeric:tabular-nums; white-space:nowrap}
+.book-apply .scaler output span {margin-left:6px;color:var(--pencil)}
+.book-apply .scaler input {margin:0;display:block;cursor:ew-resize;height:34px}
+.trial-law {font-size:1.14rem; overflow:auto hidden; padding:4px 0; color:var(--pen)}
+.trial-law math {math-style:normal}
+.trial-out {margin-top:12px;padding-top:13px;border-top:1px solid #d1def4}
+.trial-out output {font-size:1.35rem;color:var(--cobalt)}
+.book-lesson #lab {margin:24px 0 0; padding:20px}
+.book-lesson #lab :is(p,button,small,label) {font-size:1rem}
+.book-lesson #lab .line {justify-content:flex-start;gap:18px}
+.book-lesson #lab .line b {margin-right:auto}
+.book-end {margin:24px 0}
+.book-end .btn {height:auto; min-height:46px; padding:10px 16px; line-height:1.45; white-space:normal; text-align:left}
+.book-more {flex-wrap:wrap; color:var(--pencil); font-size:1rem; gap:8px 22px; margin-top:20px}
+.book-more a {color:var(--cobalt);gap:4px}
+dialog:has(.book-zoom) {width:min(97vw,1150px); max-height:94svh; margin:auto}
+.book-zoom {padding:14px 24px 24px}
+.book-zoom>div:first-child {font-size:1.15rem; padding-bottom:10px; gap:12px}
+.book-zoom button {width:40px; height:40px; flex:none}
+.book-zoom-image {overflow:auto}
+.book-zoom img {display:block; min-width:520px; width:100%; max-height:76svh; object-fit:contain}
+@media(max-width:1100px) {
+ .book-lesson {--pad:25px;--gutter:32px}
+ .book-system {padding:12px 12px 12px 38px}
+ .book-system>svg {left:10px;top:11px;height:calc(100% - 22px)}
+ .book-steps h3 {font-size:1.2rem}
+ .book-chapters a {font-size:1rem}
+ .book-layout {grid-template-columns:minmax(213px,24%) minmax(0,1fr); gap:18px}
+ .book-lab {display:none}
+}
+@media(max-width:900px){
+ .book-layout {display:block}
+ .book-chapters {display:none}
+ .book-select {display:block; width:100%; margin:0 0 20px; height:46px; font-size:1rem; padding:0 12px; background:white; color:var(--cobalt); border:1px solid #cfdcef; border-radius:10px}
+ .book-core .book-panel {grid-area:auto}
+ .book-core .book-panel .book-figure {margin-top:0}
+ .book-core .book-lead {padding:0; border-bottom:0}
+ .book-core {row-gap:22px}
+ .book-lesson {--pad:clamp(16px,4vw,28px);--gutter:22px}
+ .book-intro,.book-walk,.book-apply,.book-core {grid-template-columns:minmax(0,1fr)}
+ .book-intro {padding:var(--pad) 0}
+ .book-walk {padding-top:var(--pad)}
+ .book-panel h2 {margin-bottom:10px}
+ .book-panel .book-figure {margin-top:18px}
+ .book-trap {margin-top:14px}
+ .book-figure img {max-width:500px}
+ .book-panel {padding-bottom:20px;border-bottom:1px solid var(--rule)}
+ .book-directory .book-tools label {flex:1}
+ .book-tools input {width:100%}
+}
+@media(max-width:700px) {
+ .book-top {flex-direction:column; align-items:stretch; gap:12px; margin:0 0 10px}
+ .book-tools {gap:8px}
+ .book-tools label {min-width:0;padding:0 10px}
+ .book-tools .btn {padding:0 10px;max-width:40%;min-height:46px;height:auto;line-height:1.3}
+ .book-section-head h2 {font-size:1.12rem}
+ .book-section-head>span,.book-section-head h2 span {font-size:.95rem}
+ .book-section-head h2 span {margin-right:10px}
+ .book-row {gap:6px;padding:0 9px}
+ .book-row a {gap:10px;padding:14px 0}
+ .book-row strong {font-size:1.08rem}
+ .book-row .mark {width:34px;height:42px;flex-shrink:0}
+ .book-code {font-size:1rem;width:34px}
+ .model-row img {width:clamp(80px,20vw,130px)}
+ .book-ref {margin-right:7px}
+ .book-lesson {font-size:1.02rem;line-height:1.8}
+ .book-lesson h1 {font-size:1.65rem}
+ .book-lesson h2,.book-steps h3 {font-size:1.15rem}
+ .book-lead h2 {margin:12px 0 8px}
+ .book-trail {gap:10px; margin-bottom:12px; font-size:.94rem; line-height:1.38}
+ .book-trail>div {gap:6px}
+ .book-trail a:first-child {white-space:nowrap}
+ .book-trail .print {display:none}
+ .book-trail .mark {width:40px;overflow:hidden;white-space:nowrap;gap:0;font-size:0;flex:none}
+ .book-figure span {top:-12px;right:-10px}
+ .book-relation math,.book-math math {font-size:1.2rem}
+ .book-relation {gap:2px 10px}
+ .book-math {padding-left:11px}
+ .book-steps li {padding-bottom:18px;margin-bottom:18px}
+ .book-lesson #lab {padding:12px 8px}
+ .book-lesson #lab :is(button,small,label) {font-size:.9rem}
+ .book-lesson #lab .readings strong {white-space:normal;line-height:1.4}
+ .book-lesson #lab .line {gap:10px}
+ .book-apply .scaler {padding:12px}
+ .book-apply .scaler label {gap:6px}
+ .trial-law {font-size:1rem}
+ .book-end .actions {align-items:stretch}
+ .book-end .btn:first-child {flex:1 0 100%; justify-content:center; text-align:center}
+ .book-end .btn:not(:first-child){flex:1}
+ .book-zoom {padding:10px}
+}
+@media print {
+ @page study-sheet { size:A4; margin:14mm 13mm }
+ .book-lesson {page:study-sheet;--pad:0;--gutter:12pt;font-size:11pt;line-height:1.42}
+ .book-paper {border:0; padding:0}
+ .book-end,.book-figure span,.book-chapters,.book-select,.book-tools,.book-apply .scaler,.book-lesson #lab,#checkFeedback,.book-transfer[open]>summary::after {display:none!important}
+ body:has(.book-lesson) #print {display:none}
+ .book-trail::after {content:"Henry Huang · WLSA Shanghai Academy";margin-left:auto}
+ .book-lesson:lang(en) {line-height:1.34;font-size:10.75pt}
+ .book-lesson:lang(en) .book-steps li {padding:6pt 0}
+ .book-lesson:lang(en) .book-math {margin:4pt 0;gap:1pt}
+ .book-lesson:lang(en) .book-math>div {padding:.5pt 0}
+ .book-lesson:lang(en) .book-intro {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .book-lesson:lang(en) .book-relation math,.book-lesson:lang(en) .book-math math {font-size:12pt}
+ .book-lesson:lang(en) .book-transfer summary {line-height:1.4}
+ .book-trail {font-size:9pt; margin:0 0 7pt;gap:4pt;break-after:avoid;flex-wrap:wrap}
+ .book-trail>div {gap:4pt}
+ .book-trail svg {width:10pt;height:10pt}
+ .book-lesson h1 {font-size:18pt}
+ .book-lesson h2,.book-lesson h3 {font-size:12.5pt; margin:0 0 4pt; line-height:1.4}
+ .book-lead h2 {margin:7pt 0 4pt}
+ .book-lesson p+p {margin-top:4pt}
+ .book-walk,.book-apply,.book-core {display:block}
+ .book-intro {grid-template-columns:1.06fr 1fr;padding-bottom:9pt}
+ .book-intro,.book-lead,.book-panel,.book-system,.book-steps li,.book-transfer,.book-quiz,.book-figure,.book-trap,.book-row {break-inside:avoid}
+ .book-panel {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:3pt 12pt; position:static; align-items:center; padding:8pt 0;border-bottom:1px solid var(--rule)}
+ .book-walk .book-panel h2 {grid-column:1/-1}
+ .book-core .book-lead {padding-bottom:0;border:none}
+ .book-core .book-panel .book-figure {grid-row:1/3}
+ .book-core .book-panel h2 {margin:0; align-self:end}
+ .book-core .book-panel p {align-self:start}
+ .book-figure {cursor:default}
+ .book-panel .book-figure {margin:0}
+ .book-figure img {width:100%;max-width:234pt!important}
+ .book-system {margin:0;padding:6pt 8pt 6pt 20pt}
+ .book-system>svg {left:5pt;top:6pt;width:10pt;height:calc(100% - 12pt)}
+ .book-relation {padding:3pt 0;gap:0 4pt}
+ .book-relation>span {font-size:10pt}
+ .book-relation>div,.book-math>div {padding:1pt 0;overflow:visible}
+ .book-relation math,.book-math math {font-size:12.5pt}
+ .book-math {gap:2pt;margin:5pt 0; padding-left:10pt}
+ .book-steps li,.book-steps li:last-child {margin:0;padding:7pt 0}
+ .book-steps h3 span {width:18pt;line-height:18pt;font-size:10pt}
+ .book-trap {margin-top:4pt}
+ .book-trap b,.book-transfer summary {font-size:11pt}
+ .book-transfer,.book-apply {margin-top:9pt;padding-top:9pt}
+ .book-transfer p {max-width:none; margin-top:4pt}
+ .book-answers button {font-size:inherit; line-height:1.36}
+ .book-print-key {display:block; margin-top:5pt;color:var(--proof)}
+ .book-answers button {color:inherit!important; background:transparent!important; border:0!important; padding:0; min-height:0}
+ .book-answers {margin-top:5pt;gap:2pt}
+ .book-layout {display:block}
+}

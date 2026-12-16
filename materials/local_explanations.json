@@ -1,0 +1,17 @@
+{
+  "M13-71": {
+    "key": "C",
+    "zh": "已知初速度为零、加速度和位移，直接用不含时间的关系式。\n$v^2=v_0^2+2a\\Delta x=0+2(10)(25)=500\\,\\mathrm{m^2/s^2}$\n因此速率约为 $22.4\\,\\mathrm{m/s}$，选最接近的 $22.0\\,\\mathrm{m/s}$。",
+    "en": "Use the constant-acceleration relation that eliminates time. The car starts from rest.\n$v^2=v_0^2+2a\\Delta x=0+2(10)(25)=500\\,\\mathrm{m^2/s^2}$\nThe speed is about $22.4\\,\\mathrm{m/s}$. The closest choice is $22.0\\,\\mathrm{m/s}$."
+  },
+  "M24-45": {
+    "key": "D",
+    "zh": "斜向上的拉力减小了桌面对箱子的支持力。竖直方向没有加速度，所以 $N=Mg-T\\sin\\theta$。\n水平方向有 $Ma=T\\cos\\theta-\\mu N$。代入支持力，得到\n$a=\\dfrac{T\\cos\\theta-\\mu(Mg-T\\sin\\theta)}{M}$。",
+    "en": "The upward component of the tension reduces the normal force. The vertical acceleration is zero, so $N=Mg-T\\sin\\theta$.\nAlong the horizontal axis, $Ma=T\\cos\\theta-\\mu N$. Substituting for the normal force gives\n$a=\\dfrac{T\\cos\\theta-\\mu(Mg-T\\sin\\theta)}{M}$."
+  },
+  "M43-57": {
+    "key": "A",
+    "zh": "两箱的速度变化大小均为 $2v$，方向相反。两箱受到的冲量大小相等，所以它们的质量相等，记为 $m$。\n碰前总动能为 $\\frac12 m[(4v)^2+v^2]=\\frac{17}{2}mv^2$。\n碰后总动能为 $\\frac12 m[(2v)^2+(3v)^2]=\\frac{13}{2}mv^2$。总动能减少了 $2mv^2$。",
+    "en": "The boxes receive equal and opposite impulses. Their velocity changes are opposite and equal in magnitude to $2v$, so the boxes have equal mass $m$.\nBefore the collision, $K_i=\\frac12 m[(4v)^2+v^2]=\\frac{17}{2}mv^2$.\nAfter the collision, $K_f=\\frac12 m[(2v)^2+(3v)^2]=\\frac{13}{2}mv^2$. The total kinetic energy decreases by $2mv^2$."
+  }
+}

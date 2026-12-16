@@ -1,140 +1,261 @@
+import base64
+import hashlib
+import json
+import re
+import subprocess
+import zipfile
 from pathlib import Path
-import re,json,subprocess,base64,zipfile,hashlib
-P=Path('dist')
-def read(k,fields,n,offset=0):
- arr=[]
- for i,line in enumerate(Path('materials/'+k+'.txt').read_text().splitlines()):
-  row=line.split('|')
-  assert len(row)==len(fields.split()),(k,i)
-  x=dict(zip(fields.split(),row))
-  x['id']=dict(topics='t',models='m',mcq='q',frq='f',plus='q',extended='f',sets='s')[k]+str(offset+i+1)
-  if k in ('mcq','plus'):assert x['key'] in 'ABCD' and len(set(x[a] for a in 'ABCD'))==4
-  arr.append(x)
- assert len(arr)==n
- return arr
-data=dict(topics=read('topics','ref name en idea math use note',43),models=read('models','ref name en idea ask a b c note',24),mcq=read('mcq','ref type ask hint A B C D key explain',32),frq=read('frq','ref type name ask a b c sa sb sc quote rubric',8))
-extra=read('plus','ref type name set ask hint A B C D key explain',68,32)
-more=read('extended','ref type name ask a b c sa sb sc quote rubric',8,8)
-data['sets']=read('sets','slug name stem',10)
-for q in extra:
- q['explain'],q['pitfall']=q['explain'].split('~')
- assert not q['set'] or any(q['set']==h['slug'] for h in data['sets'])
-for s in data['sets']:
- members=[int(q['id'][1:]) for q in extra if q['set']==s['slug']]
- assert len(members) in (2,3) and members==list(range(members[0],members[-1]+1))
-for q in extra+more:q['edition']='2027.2'
-data['mcq'].extend(extra)
-data['frq'].extend(more)
-refs=[f'{i}.{j+1}' for i,n in enumerate([5,9,5,4,6,6,4,4],1) for j in range(n)]
-assert refs==[t['ref'] for t in data['topics']]
-assert set(refs)=={q['ref'] for q in data['mcq']}
-assert all(len([q for q in data['frq'] if q['type']==t])==4 for t in ['TBR','QQT','MR','ED'])
-assert [sum(int(q['ref'][0])==u for q in data['mcq']) for u in range(1,9)]==[12,18,18,12,12,8,8,12]
-# Student questions are separate files. IDs stay stable when a new file is added.
-used={q['id'] for q in data['mcq']+data['frq']}
-for path in sorted(Path('questions').glob('*.json')):
- q=json.loads(path.read_text(encoding='utf-8-sig'))
- is_mc=path.stem.startswith('q')
- fields=('id ref type name ask hint A B C D key explain pitfall' if is_mc else 'id ref type name ask a b c sa sb sc quote rubric').split()
- assert set(q)==set(fields), (path,'check fields',set(q)^set(fields))
- assert all(isinstance(x,str) and x.strip() and not re.search(r'[<>]',x) for x in q.values()),path
- assert q['id']==path.stem and re.fullmatch('[qf][1-9][0-9]{0,5}',q['id']) and q['id'] not in used,path
- assert q['ref'] in refs,path
- if is_mc:
-  assert q['type'] in ['概念辨析','图像分析','比例推理','数值计算'],path
-  assert q['key'] in list('ABCD') and len({q[a].strip() for a in 'ABCD'})==4,path
- else:
-  assert q['type'] in ['ED','MR','TBR','QQT'],path
- used.add(q['id'])
- q['edition']='2027.2'
- data['mcq' if is_mc else 'frq'].append(q)
 
-# English overrides share question IDs, prompts, options, keys and formula fields.
-ui=json.loads(Path('materials/ui.en.json').read_text())
-translations=json.loads(Path('materials/en.json').read_text())
-english={}
-for group,rows in data.items():
- english[group]=[]
- for original in rows:
-  x=original.copy()
-  if 'en' in x:
-   x['name']=x['en']
-   x['en']=''
-  if group=='mcq':x['type']=ui[x['type']]
-  override=translations.get(x['id'],{})
-  assert set(override)<=set('name idea use note ask a b c hint explain pitfall sa sb sc rubric'.split())
-  assert not any(re.search('[<>]',s) for s in override.values())
-  x.update(override)
-  assert not re.search('[一-龥]', ''.join(x.values())), ('Add English fields to materials/en.json',x['id'])
-  if group=='frq':assert len(x['rubric'].split('/'))==len(original['rubric'].split('/')),x['id']
-  english[group].append(x)
+from tools.practice.assemble import compile_bank
+from tools.study.book import (
+    compile_lessons,
+    compile_trials,
+    directory,
+    prepare,
+    raw_lessons,
+    read_trials,
+    typeset,
+)
 
-eq={}
-for a in [*data.values(),*english.values()]:
- for x in a:
-  assert x.get('slug') or x['ref'] in refs
-  for v in x.values():
-   assert v.count('$')%2==0
-   for k in re.findall(r'\$(.*?)\$',v):eq[k]=None
-r=subprocess.run(['pandoc','-f','markdown','-t','html','--mathml','--wrap=none'],capture_output=True,text=True,check=True,input='\n\n'.join('$'+k+'$' for k in eq))
-assert not r.stderr,r.stderr
-m=re.findall(r'<semantics>(.*?)<annotation',r.stdout)
-assert len(m)==len(eq)
-eq=dict(zip(eq,m))
-for group in [*data.values(),*english.values()]:
- for x in group:
-  for k,v in x.items():x[k]=re.sub(r'\$(.*?)\$',lambda z:'<math xmlns="http://www.w3.org/1998/Math/MathML">'+eq[z[1]]+'</math>',v)
-def packed(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
-paths=json.loads(Path('materials/levels.json').read_text())
-assert len(paths['data'])==len(refs)
-for row in paths['data']:
- assert len(row)==11 and len(row[10])==4 and row[7][0] in paths['refs'] and row[7][2]>0
- assert 1<=int(row[0])<=24 and float(row[4])!=0
-(P/'data.js').write_text(Path('materials/language.js').read_text()+'\nconst BANK=isEnglish?'+packed(english)+':'+packed(data)+';\nconst paths='+packed(paths)+';\n'+Path('materials/levels.js').read_text())
-print(len(refs),'topics',len(eq),'expressions',sum(len(x) for x in data.values()),'records')
-if not (P/'app.js').exists() or not (P/'lab.js').exists():quit()
+P = Path("dist")
+
+
+def read(k, fields, n):
+    rows = []
+    for i, line in enumerate(Path("materials/" + k + ".txt").read_text().splitlines()):
+        row = line.split("|")
+        assert len(row) == len(fields.split()), (k, i)
+        rows.append(dict(zip(fields.split(), row), id=("t" if k == "topics" else "m") + str(i + 1)))
+    assert len(rows) == n
+    return rows
+
+
+data = dict(
+    topics=read("topics", "ref name en idea math use note", 43),
+)
+refs = [f"{i}.{j + 1}" for i, n in enumerate([5, 9, 5, 4, 6, 6, 4, 4], 1) for j in range(n)]
+assert refs == [t["ref"] for t in data["topics"]]
+# The private workbook and the rendered bank are intentionally local-only.
+if not all(
+    Path(".local-physics/check/" + src + "-" + file + ".json").is_file()
+    for src in ("wb", "cb")
+    for file in ("render", "hashes")
+):
+    raise SystemExit("Run the local Physics 1 import first. See LOCAL_PRACTICE.md.")
+practice = compile_bank()
+notes = json.loads(Path("materials/local_explanations.json").read_text())
+for line in Path("materials/key_explanations.txt").read_text().splitlines():
+    key, answer, zh, en = line.split("|")
+    assert key not in notes and zh and en
+    notes[key] = {"key": answer, "zh": zh, "en": en}
+by_id = {q["id"]: q for q in practice}
+missing = [q["id"] for q in practice if not q["a"] and q["id"] not in notes]
+assert not missing, ("Every published question needs a guide or a local derivation", missing)
+for key, entry in notes.items():
+    assert set(entry) == {"zh", "en", "key"} and entry["key"] == by_id[key]["key"]
+    assert not re.search("[一-龥]", entry["en"])
+    assert not any(re.search("[<>]", s) for s in entry.values())
+mcq = sum(q["kind"] == "MCQ" for q in practice)
+slices = sorted(
+    {"local-practice/slices/" + z[0] + ".webp" for q in practice for z in q["q"] + q["a"]}
+)
+assert all((P / s).stat().st_size > 0 for s in slices)
+topics_index = {t["ref"]: t["name"] + " " + t["en"] for t in data["topics"]}
+ui = json.loads(Path("materials/ui.en.json").read_text())
+translations = json.loads(Path("materials/en.json").read_text())
+english = {}
+for group, rows in data.items():
+    english[group] = []
+    for original in rows:
+        x = original.copy()
+        if "en" in x:
+            x["name"] = x["en"]
+            x["en"] = ""
+        override = translations.get(x["id"], {})
+        assert set(override) <= set(
+            "name idea use note ask a b c hint explain pitfall sa sb sc rubric".split()
+        )
+        assert not any(re.search("[<>]", s) for s in override.values())
+        x.update(override)
+        assert not re.search("[一-龥]", "".join(x.values())), (
+            "Add English fields to materials/en.json",
+            x["id"],
+        )
+        english[group].append(x)
+
+eq = {}
+manuscript, drawings = raw_lessons(data["topics"])
+diagrams = prepare(manuscript, drawings, eq)
+trials = read_trials(refs, manuscript, eq)
+for a in [*data.values(), *english.values(), list(notes.values())]:
+    for x in a:
+        assert "key" in x or x["ref"] in refs
+        for v in x.values():
+            assert v.count("$") % 2 == 0
+            for k in re.findall(r"\$(.*?)\$", v):
+                eq[k] = None
+r = subprocess.run(
+    ["pandoc", "-f", "markdown", "-t", "html", "--mathml", "--wrap=none"],
+    capture_output=True,
+    text=True,
+    check=True,
+    input="\n\n".join("$" + typeset(k) + "$" for k in eq),
+)
+assert not r.stderr, r.stderr
+m = re.findall(r"<semantics>(.*?)<annotation", r.stdout)
+assert len(m) == len(eq)
+eq = dict(zip(eq, m))
+for group in [*data.values(), *english.values(), list(notes.values())]:
+    for x in group:
+        for k, v in x.items():
+            x[k] = re.sub(
+                r"\$(.*?)\$",
+                lambda z: '<math xmlns="http://www.w3.org/1998/Math/MathML">'
+                + eq[z[1]]
+                + "</math>",
+                v,
+            )
+
+
+def packed(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+zh_book = compile_lessons(manuscript, eq, "zh")
+en_book = compile_lessons(manuscript, eq, "en")
+data["models"] = directory(manuscript, zh_book, "zh")
+english["models"] = directory(manuscript, en_book, "en")
+relationships = compile_trials(trials, eq)
+(P / "data.js").write_text(
+    Path("materials/language.js").read_text()
+    + "\nconst BANK=isEnglish?"
+    + packed(english)
+    + ":"
+    + packed(data)
+    + ";\n"
+    + "const LESSONS=isEnglish?"
+    + packed(en_book)
+    + ":"
+    + packed(zh_book)
+    + ";\n"
+    + "const DIAGRAMS="
+    + packed(diagrams)
+    + ";\n"
+    + "const PRACTICE="
+    + packed(practice)
+    + ", TOPIC_NAMES="
+    + packed(topics_index)
+    + ";\n"
+    + "const LOCAL_EXPLANATIONS="
+    + packed(notes)
+    + ";\n"
+    + "const relationships="
+    + packed(relationships)
+    + ";\n"
+    + Path("materials/relationships.js").read_text()
+)
+print(len(refs), "topics", len(eq), "expressions", sum(len(x) for x in data.values()), "records")
+if not (P / "app.js").exists() or not (P / "lab.js").exists():
+    raise FileNotFoundError("Missing app.js or lab.js in dist.")
+
+
 def uri(p):
- t={'.webp':'image/webp','.svg':'image/svg+xml','.otf':'font/otf','.woff2':'font/woff2'}[p.suffix]
- return 'data:'+t+';base64,'+base64.b64encode(p.read_bytes()).decode()
-assets={str(p.relative_to(P)):uri(p) for s in ['art','fonts'] for p in (P/s).glob('*') if p.suffix in ['.svg','.webp','.otf','.woff2']}
-html=Path('materials/index.html').read_text().replace('{{COUNT}} 道原创训练题',str(len(data['mcq'])+len(data['frq']))+' 道原创训练题')
+    t = {
+        ".webp": "image/webp",
+        ".svg": "image/svg+xml",
+        ".otf": "font/otf",
+        ".woff2": "font/woff2",
+    }[p.suffix]
+    return "data:" + t + ";base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+assets = {
+    str(p.relative_to(P)): uri(p)
+    for s in ["art", "fonts"]
+    for p in (P / s).glob("*")
+    if p.suffix in [".svg", ".webp", ".otf", ".woff2"]
+}
+html = Path("materials/index.html").read_text().replace("{{COUNT}}", str(len(practice)))
+html = html.replace(
+    "</head>",
+    "<style>"
+    + Path("materials/practice.css").read_text()
+    + "\n"
+    + Path("materials/v3/lessons.css").read_text()
+    + "</style></head>",
+)
 # Stamp all linked code, question data, and the ZIP together. Use one digest per release.
 # Localize static labels before execution, including SVG text and accessible names.
-pattern=re.compile('|'.join(map(re.escape,sorted(ui,key=len,reverse=True))))
-def bilingual(target,names):
- zh='\n'.join((P/(name+'.js')).read_text() for name in names)
- en=pattern.sub(lambda match:ui[match[0]],zh)
- assert not re.search('[一-龥]',en), 'Missing English UI label'
- if target=='runtime.js':
-  dashboard=Path('materials/dashboard.js').read_text()
-  assert zh.count('/*STUDY*/')==1
-  zh=zh.replace('/*STUDY*/',dashboard)
-  en=en.replace('/*STUDY*/',dashboard)
- (P/target).write_text('if(isEnglish){(()=>{\n'+en+'\n})();}else{(()=>{\n'+zh+'\n})();}')
-bilingual('runtime.js',['lab','app'])
-bilingual('refresh.js',['updates'])
-files=['styles.css','icons.js','data.js','runtime.js','refresh.js']
-version=hashlib.sha256(html.encode()+b''.join((P/name).read_bytes() for name in files)).hexdigest()[:16]
-online=html.replace('<html lang="zh-CN">','<html lang="zh-CN" data-release="'+version+'">')
-online=online.replace('</body>', '<script src="refresh.js"></script></body>')
-for name in files: online=online.replace('"'+name+'"','"'+name+'?v='+version+'"')
-(P/'index.html').write_text(online)
-(P/'release.json').write_text(json.dumps({'release':version,'mcq':len(data['mcq']),'frq':len(data['frq'])}))
-print("Release",version)
-html=re.sub(r'<link rel="preload".*?>','',html)
-css=(P/'styles.css').read_text()
-for k,v in assets.items():
- css=css.replace('url('+k+')','url('+v+')')
- html=html.replace('href="'+k+'"','href="'+v+'"')
-html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+css+'</style>')
-html=html.replace('<body>','<body><script>const embedded='+json.dumps({k:v for k,v in assets.items() if k.startswith('art/')})+';</script>')
-for script in ['icons','data','runtime']:
- html=html.replace(f'<script src="{script}.js"></script>','<script>'+(P/(script+'.js')).read_text()+'</script>')
-assert '<script src=' not in html
-with zipfile.ZipFile(P/'AP_Physics_1_2027.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
- z.write(P/'AP_Physics_1_Bilingual_Reference.pdf','AP_Physics_1_Bilingual_Reference.pdf')
- z.writestr('AP_Physics_1_Henry_Huang.html',html)
- for p in (P/'fonts').glob('*.txt'):z.write(p,'licenses/'+p.name)
-print('Student download ready.')
+pattern = re.compile("|".join(map(re.escape, sorted(ui, key=len, reverse=True))))
 
 
+def bilingual(target, names):
+    zh = "\n".join((P / (name + ".js")).read_text() for name in names)
+    en = pattern.sub(lambda match: ui[match[0]], zh)
+    assert not re.search("[一-龥]", en), "Missing English UI label"
+    if target == "runtime.js":
+        dashboard = "\n".join(
+            Path("materials/" + s + ".js").read_text()
+            for s in ("dashboard", "selection", "practice", "v3/lessons")
+        )
+        assert zh.count("/*STUDY*/") == 1
+        zh = zh.replace("/*STUDY*/", dashboard)
+        en = en.replace("/*STUDY*/", dashboard)
+    (P / target).write_text(
+        "if(isEnglish){(()=>{\n" + en + "\n})();}else{(()=>{\n" + zh + "\n})();}"
+    )
+
+
+bilingual("runtime.js", ["lab", "app"])
+bilingual("refresh.js", ["updates"])
+files = ["styles.css", "icons.js", "data.js", "runtime.js", "refresh.js"]
+version = hashlib.sha256(
+    html.encode() + b"".join((P / name).read_bytes() for name in files)
+).hexdigest()[:16]
+online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
+online = online.replace("</body>", '<script src="refresh.js"></script></body>')
+for name in files:
+    online = online.replace('"' + name + '"', '"' + name + "?v=" + version + '"')
+(P / "index.html").write_text(online)
+(P / "release.json").write_text(
+    json.dumps(
+        {
+            "release": version,
+            "version": "V3.0",
+            "topics": len(refs),
+            "models": len(data["models"]),
+            "mcq": mcq,
+            "frq": len(practice) - mcq,
+        }
+    )
+)
+print("Release", version)
+html = re.sub(r'<link rel="preload".*?>', "", html)
+css = (P / "styles.css").read_text()
+for k, v in assets.items():
+    css = css.replace("url(" + k + ")", "url(" + v + ")")
+    html = html.replace('href="' + k + '"', 'href="' + v + '"')
+html = html.replace('<link rel="stylesheet" href="styles.css">', "<style>" + css + "</style>")
+html = html.replace(
+    "<body>",
+    "<body><script>const embedded="
+    + json.dumps({k: v for k, v in assets.items() if k.startswith("art/")})
+    + ";</script>",
+)
+for script in ["icons", "data", "runtime"]:
+    html = html.replace(
+        f'<script src="{script}.js"></script>',
+        "<script>" + (P / (script + ".js")).read_text() + "</script>",
+    )
+assert "<script src=" not in html
+with zipfile.ZipFile(
+    P / "AP_Physics_1_2027.zip.tmp", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8
+) as z:
+    z.write(P / "AP_Physics_1_Bilingual_Reference.pdf", "AP_Physics_1_Bilingual_Reference.pdf")
+    z.writestr("AP_Physics_1_Henry_Huang.html", html)
+    for p in (P / "fonts").glob("*.txt"):
+        z.write(p, "licenses/" + p.name)
+    for src in slices:
+        z.write(P / src, src, compress_type=zipfile.ZIP_STORED)
+(P / "AP_Physics_1_2027.zip.tmp").replace(P / "AP_Physics_1_2027.zip")
+print("Offline practice ready.", len(slices), "page regions.")

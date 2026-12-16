@@ -1,0 +1,1758 @@
+{
+  "3.1": {
+    "zh": {
+      "hook": "两车的动量刚好抵消，动能也会抵消吗？",
+      "idea": "平动动能是物体整体运动所具有的能量。质量相同时，速率加倍，动能就变成四倍。速度反向时，平方会消去负号，所以两个物体的动能只能相加。",
+      "when": "先选定参考系，再把每个物体在这个参考系中的速率代入 $K=\\frac12 mv^2$。已知动量大小 $p=mv$ 时，也可以把 $v=\\frac{p}{m}$ 代进去，得到 $K=\\frac{p^2}{2m}$。",
+      "example": "从地面看，$1\\,\\mathrm{kg}$ 的 A 车向右运动，速率为 $4\\,\\mathrm{m/s}$。$2\\,\\mathrm{kg}$ 的 B 车以 $2\\,\\mathrm{m/s}$ 向左运动。求两车的总动量、各自的平动动能和总平动动能。",
+      "alt": "水平轨道上，左侧 A 车质量 1 千克，速度向右 4 米每秒。右侧 B 车质量 2 千克，速度向左 2 米每秒。A 车的速度箭头长度是 B 车的两倍。",
+      "steps": [
+        {
+          "title": "把方向写进动量",
+          "why": "取向右为正。动量等于质量乘速度，两车方向相反，动量相加时要保留负号。",
+          "math": [
+            "p_x=m_Av_A+m_Bv_B",
+            "p_x=1(4)+2(-2)",
+            "p_x=0\\,\\mathrm{kg\\,m/s}"
+          ],
+          "result": "两车的动量大小相等、方向相反。"
+        },
+        {
+          "title": "分别算出两份动能",
+          "why": "每辆车都在运动。先把各自的速度平方，再乘各自质量的一半。",
+          "math": [
+            "K_A=\\tfrac12(1)(4)^2=8\\,\\mathrm{J}",
+            "K_B=\\tfrac12(2)(-2)^2=4\\,\\mathrm{J}"
+          ],
+          "result": "两车动量大小相同，轻车速率更大，动能也更大。"
+        },
+        {
+          "title": "相加并检查比例",
+          "why": "两车的动能都为正。A 的质量只有 B 的一半，速率却是 B 的两倍，合起来使它的动能是 B 的两倍。",
+          "math": [
+            "\\frac{K_A}{K_B}=\\frac12(2)^2=2",
+            "K_{\\mathrm{tot}}=8+4=12\\,\\mathrm{J}"
+          ],
+          "result": "总动量为零只说明质心静止，两车仍共有 12 J 平动动能。"
+        }
+      ],
+      "trap": "不能把两车的总动量代入单个物体的动能公式来求总动能。这样只算到质心整体运动的部分，漏了两车相对质心的运动。",
+      "check": {
+        "ask": "一辆车相对地面以 $6\\,\\mathrm{m/s}$ 向右行驶。观察者以 $3\\,\\mathrm{m/s}$ 同向运动。观察者测得的车的动能是地面测量值的几倍？",
+        "options": [
+          "$1$",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{2}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "质量没变，但观察者测得的速率是两者的速度差，动能随参考系改变。",
+          "相对速率为 $6-3=3\\,\\mathrm{m/s}$。速率减半，动能变成 $(\\frac{1}{2})^2=\\frac{1}{4}$。",
+          "这是速率的比值。动能与速率的平方成正比，还要把这个比值平方。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Can two moving carts have zero total momentum and still have kinetic energy?",
+      "idea": "Translational kinetic energy comes from the motion of a body as a whole. Doubling its speed quadruples this energy. Squaring the velocity removes the sign, so opposite directions cannot cancel kinetic energies.",
+      "when": "Choose a reference frame and use each speed in that frame in $K=\\frac12 mv^2$. Given momentum magnitude $p=mv$, substitute $v=\\frac{p}{m}$ to get $K=\\frac{p^2}{2m}$.",
+      "example": "In the ground frame, cart A of mass $1\\,\\mathrm{kg}$ travels right at $4\\,\\mathrm{m/s}$. Cart B of mass $2\\,\\mathrm{kg}$ travels left at $2\\,\\mathrm{m/s}$. Find their total momentum, each translational kinetic energy and the total translational kinetic energy.",
+      "alt": "On a horizontal track, the 1 kg cart A on the left moves right at 4 m/s. The 2 kg cart B on the right moves left at 2 m/s. A’s velocity arrow is twice as long as B’s.",
+      "steps": [
+        {
+          "title": "Give each momentum a sign",
+          "why": "Take right as positive. Momentum is mass times velocity, so B contributes a negative term.",
+          "math": [
+            "p_x=m_Av_A+m_Bv_B",
+            "p_x=1(4)+2(-2)",
+            "p_x=0\\,\\mathrm{kg\\,m/s}"
+          ],
+          "result": "Their momenta have equal magnitudes and opposite directions."
+        },
+        {
+          "title": "Find the two energies separately",
+          "why": "Both carts are moving. Square each velocity before multiplying by half the corresponding mass.",
+          "math": [
+            "K_A=\\tfrac12(1)(4)^2=8\\,\\mathrm{J}",
+            "K_B=\\tfrac12(2)(-2)^2=4\\,\\mathrm{J}"
+          ],
+          "result": "At equal momentum magnitude, the lighter cart moves faster and has more kinetic energy."
+        },
+        {
+          "title": "Add and check the ratio",
+          "why": "Both energies are positive. A has half the mass and twice the speed, so its energy should be twice B’s.",
+          "math": [
+            "\\frac{K_A}{K_B}=\\frac12(2)^2=2",
+            "K_{\\mathrm{tot}}=8+4=12\\,\\mathrm{J}"
+          ],
+          "result": "Zero total momentum means the center of mass is at rest. The carts still have 12 J of translational kinetic energy."
+        }
+      ],
+      "trap": "Using the total momentum and total mass in the single-body formula gives only the kinetic energy of the center of mass. It leaves out motion relative to that center.",
+      "check": {
+        "ask": "A cart moves right at $6\\,\\mathrm{m/s}$ relative to the ground. An observer moves right at $3\\,\\mathrm{m/s}$. What fraction of the ground-frame kinetic energy does the observer measure?",
+        "options": [
+          "$1$",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{2}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "Mass stays the same. The observer measures a smaller relative speed, which changes the energy.",
+          "The relative speed is $6-3=3\\,\\mathrm{m/s}$. Halving the speed gives an energy fraction of $(\\frac{1}{2})^2=\\frac{1}{4}$.",
+          "That is the speed ratio. Kinetic energy scales with the square of this ratio."
+        ]
+      }
+    }
+  },
+  "3.2": {
+    "zh": {
+      "hook": "合力变成负值后，物体会马上往回走吗？",
+      "idea": "力沿运动方向做正功，逆着运动方向做负功。动能增减取决于所有力做功的代数和。对于质点，合力做的功等于动能的变化量 $W_{\\mathrm{net}}=K_f-K_i$。",
+      "when": "恒力做功 $W=Fd\\cos\\theta$，其中 $\\theta$ 是力与位移的夹角。力随位置变化且物体向 $+x$ 运动时，取 $F_x$ 对 $x$ 图的带符号面积，轴上方为正，下方为负。",
+      "example": "质量为 $2\\,\\mathrm{kg}$ 的滑块从 $x=0$ 处以 $2\\,\\mathrm{m/s}$ 向右滑动。合力沿水平方向，从起点的 $+8\\,\\mathrm{N}$ 随位置线性减小到 $x=6\\,\\mathrm{m}$ 处的 $-4\\,\\mathrm{N}$。它在哪里最快？到 $6\\,\\mathrm{m}$ 处时速率是多少？",
+      "alt": "横轴为位置，纵轴为水平合力。直线从 0 米处的正 8 牛顿降到 6 米处的负 4 牛顿，在 4 米处穿过横轴。两块三角形分别位于轴上方和下方。",
+      "steps": [
+        {
+          "title": "找出合力换向的位置",
+          "why": "图线每向右走 1 m 就下降 2 N，降到零需要 4 m。前一段合力与速度同向，后一段反向。",
+          "math": [
+            "\\frac{\\Delta F_x}{\\Delta x}=\\frac{-4-8}{6-0}",
+            "=-2\\,\\mathrm{N/m}",
+            "x_*=\\frac{8}{2}=4\\,\\mathrm{m}"
+          ],
+          "result": "滑块在 4 m 处由加速转为减速，速率最大。"
+        },
+        {
+          "title": "分开算两块面积",
+          "why": "每块三角形的底是位移，高是力的大小。第二块在横轴下方，做功取负。",
+          "math": [
+            "W_1=\\tfrac12(4)(8)=16\\,\\mathrm{J}",
+            "W_2=-\\tfrac12(2)(4)=-4\\,\\mathrm{J}",
+            "W_{\\mathrm{net}}=16-4=12\\,\\mathrm{J}"
+          ],
+          "result": "图给的是合力，面积已经包含所有力的功。"
+        },
+        {
+          "title": "把净功加到初动能上",
+          "why": "滑块出发时已有动能。到 4 m 处先增加 16 J，再减少 4 J。",
+          "math": [
+            "K_i=\\tfrac12(2)(2)^2=4\\,\\mathrm{J}",
+            "K_f=K_i+W_{\\mathrm{net}}",
+            "K_f=4+12=16\\,\\mathrm{J}"
+          ],
+          "result": "减速段结束时仍有动能，所以途中没有停下或反向。"
+        },
+        {
+          "title": "由末动能求速率",
+          "why": "将末动能等式两边乘以 2 再除以质量。速率取非负的平方根。",
+          "math": [
+            "v_f^2=\\frac{2K_f}{m}",
+            "v_f=\\sqrt{\\frac{2(16)}{2}}=4\\,\\mathrm{m/s}"
+          ],
+          "result": "净功为正，末速率确实大于初速率。"
+        }
+      ],
+      "trap": "合力为零只说明这一瞬间加速度为零。要判断滑块有没有停下，应检查动能是否降到了零。",
+      "check": {
+        "ask": "物体水平向右移动 $3\\,\\mathrm{m}$。大小为 $10\\,\\mathrm{N}$ 的恒力指向右上方，与水平向右成 $60^\\circ$。这个力做了多少功？",
+        "options": [
+          "$30\\,\\mathrm{J}$",
+          "$-15\\,\\mathrm{J}$",
+          "$15\\,\\mathrm{J}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "只有力与位移同向时才能直接相乘。竖直分量没有对应的竖直位移。",
+          "水平分量向右，与位移同向，做功应为正。",
+          "沿位移的分量为 $10\\cos60^\\circ=5\\,\\mathrm{N}$，乘以 $3\\,\\mathrm{m}$ 得 $15\\,\\mathrm{J}$。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Does a negative net force make a moving object reverse immediately?",
+      "idea": "A force along the motion does positive work. A force against it does negative work. Add the work of all forces, keeping the signs, to find whether kinetic energy rises or falls. For a particle, $W_{\\mathrm{net}}=K_f-K_i$.",
+      "when": "For a constant force, $W=Fd\\cos\\theta$, where $\\theta$ is the angle between force and displacement. For a varying force during motion toward $+x$, count area above the axis on an $F_x$ versus $x$ graph as positive and area below as negative.",
+      "example": "A $2\\,\\mathrm{kg}$ block starts at $x=0$ moving right at $2\\,\\mathrm{m/s}$. The horizontal net force decreases linearly with position from $+8\\,\\mathrm{N}$ at the start to $-4\\,\\mathrm{N}$ at $x=6\\,\\mathrm{m}$. Where is the block fastest, and what is its speed at $6\\,\\mathrm{m}$?",
+      "alt": "Net horizontal force versus position is a straight line from 8 N at 0 m to negative 4 N at 6 m. It crosses zero at 4 m, forming a triangle above the axis and one below.",
+      "steps": [
+        {
+          "title": "Locate the force reversal",
+          "why": "The force falls by 2 N per meter, so it reaches zero after 4 m. It points along the velocity before that point and against it just afterward.",
+          "math": [
+            "\\frac{\\Delta F_x}{\\Delta x}=\\frac{-4-8}{6-0}",
+            "=-2\\,\\mathrm{N/m}",
+            "x_*=\\frac{8}{2}=4\\,\\mathrm{m}"
+          ],
+          "result": "The block switches from speeding up to slowing down at 4 m, where its speed peaks."
+        },
+        {
+          "title": "Count the two areas",
+          "why": "Each triangle has a displacement as its base and a force magnitude as its height. The second area contributes negative work.",
+          "math": [
+            "W_1=\\tfrac12(4)(8)=16\\,\\mathrm{J}",
+            "W_2=-\\tfrac12(2)(4)=-4\\,\\mathrm{J}",
+            "W_{\\mathrm{net}}=16-4=12\\,\\mathrm{J}"
+          ],
+          "result": "The graph already accounts for every force through the net force."
+        },
+        {
+          "title": "Add net work to the initial energy",
+          "why": "The block starts with kinetic energy. It gains 16 J by 4 m, then loses 4 J.",
+          "math": [
+            "K_i=\\tfrac12(2)(2)^2=4\\,\\mathrm{J}",
+            "K_f=K_i+W_{\\mathrm{net}}",
+            "K_f=4+12=16\\,\\mathrm{J}"
+          ],
+          "result": "Kinetic energy stays positive through the entire slowing phase. The block never stops or reverses."
+        },
+        {
+          "title": "Recover the final speed",
+          "why": "Multiply the kinetic energy equation by two and divide by mass. Take the nonnegative square root for speed.",
+          "math": [
+            "v_f^2=\\frac{2K_f}{m}",
+            "v_f=\\sqrt{\\frac{2(16)}{2}}=4\\,\\mathrm{m/s}"
+          ],
+          "result": "Positive net work agrees with a final speed above the initial speed."
+        }
+      ],
+      "trap": "Zero net force means zero acceleration at that instant. To check for a stop, see whether kinetic energy reaches zero.",
+      "check": {
+        "ask": "An object moves $3\\,\\mathrm{m}$ horizontally right. A constant $10\\,\\mathrm{N}$ force points $60^\\circ$ above the rightward horizontal. How much work does this force do?",
+        "options": [
+          "$30\\,\\mathrm{J}$",
+          "$-15\\,\\mathrm{J}$",
+          "$15\\,\\mathrm{J}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Multiplying the full force by distance requires alignment. There is no vertical displacement for the vertical component.",
+          "The horizontal force component points right along the displacement, so the work is positive.",
+          "The component along the displacement is $10\\cos60^\\circ=5\\,\\mathrm{N}$. Multiplying by $3\\,\\mathrm{m}$ gives $15\\,\\mathrm{J}$."
+        ]
+      }
+    }
+  },
+  "3.3": {
+    "zh": {
+      "hook": "怎么从势能曲线看出物体受力的方向？",
+      "idea": "势能来自物体之间的相对位置。保守力做正功时，相应的势能减少，$W_c=-\\Delta U$。因此在势能图上，力指向势能降低的一侧，曲线越陡，力的大小越大。",
+      "when": "弹簧的 $x$ 从原长量起，$U_s=\\frac12 kx^2$。近地面用 $\\Delta U_g=mg\\Delta y$。若高度变化大到不能把 $g$ 看作常量，球形天体外取无穷远为零，用 $U_g=-\\frac{GMm}{r}$，$r$ 从球心量起。",
+      "example": "水平光滑桌上，滑块连着劲度系数为 $100\\,\\mathrm{N/m}$ 的理想弹簧，向右为正。图中切线经过 $(0.10\\,\\mathrm{m},0\\,\\mathrm{J})$ 和 $(0.30\\,\\mathrm{m},4\\,\\mathrm{J})$。由图求 $x=+0.20\\,\\mathrm{m}$ 处的弹力，再求滑块从该处回到原长时弹力做的功。平衡点稳定吗？",
+      "alt": "弹簧势能曲线以原点为最低点，左右对称。在横坐标正 0.20 米、纵坐标 2 焦耳的 P 点画有一条向右上方倾斜的切线。切线上标出了 0.10 米处的 0 焦耳和 0.30 米处的 4 焦耳。",
+      "steps": [
+        {
+          "title": "读切线斜率",
+          "why": "要求某一点的力，需要该点附近势能随位置的变化率。取 P 点切线上标出的两个橙色点，纵向变化除以横向变化。",
+          "math": [
+            "\\frac{4-0}{0.30-0.10}=20\\,\\mathrm{J/m}"
+          ],
+          "result": "向右移动一点，势能会上升。"
+        },
+        {
+          "title": "把斜率变成有方向的力",
+          "why": "向右移动时势能增加，弹力就做负功，所以力是切线斜率的相反数。每米一焦耳等于一牛顿。",
+          "math": [
+            "F_x=-20\\,\\mathrm{N}",
+            "-kx=-100(0.20)\\,\\mathrm{N}",
+            "=-20\\,\\mathrm{N}"
+          ],
+          "result": "弹力向左，和胡克定律的预测一致。"
+        },
+        {
+          "title": "用势能的减少量求功",
+          "why": "在蓝色势能曲线上，P 点为 2 J，原点为 0 J。弹力随位置改变，所以用势能的减少量求整段功。",
+          "math": [
+            "U_i=\\tfrac12(100)(0.20)^2",
+            "U_i=2\\,\\mathrm{J},\\quad U_f=0",
+            "W_s=-(0-2)=+2\\,\\mathrm{J}"
+          ],
+          "result": "滑块向左运动，弹力也向左，功应为正。"
+        },
+        {
+          "title": "检查最低点的两侧",
+          "why": "原点处切线水平，弹力为零。稍向右偏，弹力向左。稍向左偏，曲线斜率为负，弹力向右。",
+          "math": [],
+          "result": "两侧的力都指回原点，所以这是稳定平衡点。"
+        }
+      ],
+      "trap": "势能的数值取决于零点。把整条曲线上移不会改变斜率或高度差，力和功都会保持不变。",
+      "check": {
+        "ask": "小球只受一个水平保守力。某处的 $U(x)$ 曲线向右下方倾斜，小球此时正向左运动。这一瞬间小球的速率怎样变化？",
+        "options": [
+          "减小",
+          "增大",
+          "不变"
+        ],
+        "correct": 0,
+        "feedback": [
+          "斜率为负，力向右。力与向左的速度相反，动能减小。",
+          "图线上向右才是下坡。小球实际向左走，势能增加，动能减少。",
+          "斜率不为零，水平方向有力。它与速度反向，速率正在改变。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How does a potential energy graph tell you which way the force points?",
+      "idea": "Potential energy depends on the relative positions of interacting objects. Positive work by a conservative force reduces the corresponding potential energy, $W_c=-\\Delta U$. The force points downhill on a potential curve. A steeper slope means a larger force.",
+      "when": "For a spring, measure $x$ from its natural length and use $U_s=\\frac12 kx^2$. Near Earth use $\\Delta U_g=mg\\Delta y$. When gravity varies significantly outside a spherical body, use $U_g=-\\frac{GMm}{r}$ with zero at infinity and $r$ measured from the center.",
+      "example": "A block on a frictionless horizontal table is attached to an ideal spring with $k=100\\,\\mathrm{N/m}$. Right is positive. The tangent shown passes through $(0.10\\,\\mathrm{m},0\\,\\mathrm{J})$ and $(0.30\\,\\mathrm{m},4\\,\\mathrm{J})$. Use the graph to find the spring force at $x=+0.20\\,\\mathrm{m}$ and its work as the block returns to $x=0$. Is the equilibrium stable?",
+      "alt": "The symmetric spring potential curve has a minimum at the origin. An upward-sloping tangent at P, 0.20 m and 2 J, passes through the marked points 0.10 m and 0 J, and 0.30 m and 4 J.",
+      "steps": [
+        {
+          "title": "Read the tangent slope",
+          "why": "To find force at one position, measure the local change in potential per unit distance. Use the two orange points on the tangent at P to compute rise over run.",
+          "math": [
+            "\\frac{4-0}{0.30-0.10}=20\\,\\mathrm{J/m}"
+          ],
+          "result": "A small move to the right raises the potential energy."
+        },
+        {
+          "title": "Convert slope to signed force",
+          "why": "For a small rightward displacement the spring does negative work, so the force equals the negative of the tangent slope. One joule per meter is one newton.",
+          "math": [
+            "F_x=-20\\,\\mathrm{N}",
+            "-kx=-100(0.20)\\,\\mathrm{N}",
+            "=-20\\,\\mathrm{N}"
+          ],
+          "result": "The force points left, in agreement with Hooke’s law."
+        },
+        {
+          "title": "Use the energy drop for work",
+          "why": "On the blue potential curve, P is at 2 J and the origin is at 0 J. The force changes with position, so use the drop in potential to get its total work.",
+          "math": [
+            "U_i=\\tfrac12(100)(0.20)^2",
+            "U_i=2\\,\\mathrm{J},\\quad U_f=0",
+            "W_s=-(0-2)=+2\\,\\mathrm{J}"
+          ],
+          "result": "Motion and force both point left, consistent with positive work."
+        },
+        {
+          "title": "Test both sides of the minimum",
+          "why": "At zero displacement the tangent is horizontal and the force vanishes. A small shift right gives a leftward force. A small shift left gives a negative slope and a rightward force.",
+          "math": [],
+          "result": "On either side the force points back toward the origin, so equilibrium is stable."
+        }
+      ],
+      "trap": "The energy value depends on the chosen zero. Shifting the whole graph upward changes neither slopes nor height differences, so forces and work stay the same.",
+      "check": {
+        "ask": "A ball moves left under a single horizontal conservative force. At its position the potential energy curve slopes downward to the right. What happens to its speed at that instant?",
+        "options": [
+          "It decreases.",
+          "It increases.",
+          "It stays constant."
+        ],
+        "correct": 0,
+        "feedback": [
+          "The slope is negative, so the force points right against the leftward motion. Kinetic energy decreases.",
+          "Going downhill on this graph means moving right. The ball is going left, gaining potential and losing kinetic energy.",
+          "A nonzero slope gives a horizontal force. It opposes the velocity, changing the speed."
+        ]
+      }
+    }
+  },
+  "3.4": {
+    "zh": {
+      "hook": "滑块经过粗糙面，减少的机械能去了哪里？",
+      "idea": "先圈出一起研究的物体，这个范围就是系统。能量可以通过外力做功或传热进出系统，也可以在系统内部换一种形式。把滑块和轨道都圈进来，摩擦会使它们的内能增加。",
+      "when": "取外界做正功、热量传入为正，系统总能量的变化满足 $\\Delta E=W_{\\mathrm{ext}}+Q$。要直接令初末机械能 $K+U$ 相等，先确认没有净能量进出，也没有机械能转成内能等其他形式。",
+      "example": "$1\\,\\mathrm{kg}$ 的滑块视为质点，从比水平面高 $2\\,\\mathrm{m}$ 的光滑斜轨上由静止滑下，平滑进入长 $4\\,\\mathrm{m}$ 的粗糙水平段，受到恒定的 $3\\,\\mathrm{N}$ 滑动摩擦力。取 $g=10\\,\\mathrm{m/s^2}$，忽略空气阻力及与外界的热交换。求内能增加量和滑块离开粗糙段时的速率。",
+      "alt": "滑块从左上方沿光滑斜轨下降 2 米，在 B 点进入水平粗糙段，再向右滑行 4 米到 C 点。粗糙段上摩擦力为 3 牛顿，指向左。",
+      "steps": [
+        {
+          "title": "圈定系统，选好零点",
+          "why": "选滑块、地球和轨道为系统。重力和接触力都来自系统内部，外界没有输入或带走能量。取水平段为重力势能零点，把起点内能记作基准。",
+          "math": [
+            "K_A=0,\\quad U_C=0",
+            "K_A+U_A=K_C+U_C+\\Delta E_{\\mathrm{int}}"
+          ],
+          "result": "起点的重力势能最终分到动能和新增的内能中。"
+        },
+        {
+          "title": "算到坡底时有多少动能",
+          "why": "光滑段没有摩擦生热，重力势能全部转为动能。高度要量竖直落差。",
+          "math": [
+            "K_B=U_A=mgh",
+            "K_B=(1)(10)(2)=20\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "只算粗糙段的内能增加",
+          "why": "滑块相对固定轨道滑动 4 m。摩擦力大小乘相对滑动距离，得到系统内能的增加量。",
+          "math": [
+            "\\Delta E_{\\mathrm{int}}=f_k d",
+            "\\Delta E_{\\mathrm{int}}=3(4)=12\\,\\mathrm{J}"
+          ],
+          "result": "12 J 小于坡底的 20 J，滑块能通过整个粗糙段。"
+        },
+        {
+          "title": "用剩下的能量求末速率",
+          "why": "水平段上重力势能不变。从坡底动能里减去新增的内能，剩下的就是末动能。",
+          "math": [
+            "K_C=20-12=8\\,\\mathrm{J}",
+            "\\tfrac12 mv_C^2=8\\,\\mathrm{J}",
+            "v_C=\\sqrt{\\frac{2(8)}{1}}=4\\,\\mathrm{m/s}"
+          ],
+          "result": "末动能 8 J 加上内能增加的 12 J，恰好等于最初的 20 J。"
+        }
+      ],
+      "trap": "把轨道算进系统后，摩擦生热已经记在内能里。再把摩擦当作外力扣一次功，就会把同一份能量扣掉两次。",
+      "check": {
+        "ask": "一个物块沿固定的粗糙水平面滑行 $3\\,\\mathrm{m}$，摩擦力恒为 $2\\,\\mathrm{N}$，没有其他水平力。只研究物块的平动动能，它改变了多少？",
+        "options": [
+          "$0$",
+          "$-6\\,\\mathrm{J}$",
+          "$+6\\,\\mathrm{J}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "物块与地面的总能量可以守恒，但摩擦使物块本身减速，平动动能会减少。",
+          "摩擦与位移反向，竖直方向的力不做功。合力做功为 $-2(3)=-6\\,\\mathrm{J}$，正好是动能变化量。",
+          "正 6 J 是物块和地面合计的内能增加量。物块的动能相应减少。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Where does the missing mechanical energy go on a rough track?",
+      "idea": "Choose the objects to track together as your system. Work and heat can transfer energy across its boundary, and energy can change form inside it. If the system includes both a block and the track, friction increases their internal energy.",
+      "when": "Count work done on the system and heat entering it as positive in $\\Delta E=W_{\\mathrm{ext}}+Q$. To equate the initial and final mechanical energies $K+U$, check for zero net transfer and no conversion between mechanical and other forms of energy.",
+      "example": "A $1\\,\\mathrm{kg}$ block, treated as a particle, starts from rest $2\\,\\mathrm{m}$ above a horizontal track. A smooth ramp leads into a rough horizontal section $4\\,\\mathrm{m}$ long with constant kinetic friction of $3\\,\\mathrm{N}$. Use $g=10\\,\\mathrm{m/s^2}$. Neglect air resistance and heat exchange with the surroundings. Find the increase in internal energy and the exit speed.",
+      "alt": "A block descends 2 m from the upper left along a smooth ramp to B. It slides 4 m rightward to C across a rough level track. A 3 N friction force points left.",
+      "steps": [
+        {
+          "title": "Choose a system and a zero level",
+          "why": "Include the block, Earth and track. Gravity and contact forces are internal, and no energy enters or leaves. Set gravitational potential to zero on the level track and measure internal energy changes from the start.",
+          "math": [
+            "K_A=0,\\quad U_C=0",
+            "K_A+U_A=K_C+U_C+\\Delta E_{\\mathrm{int}}"
+          ],
+          "result": "The initial gravitational energy ends up in kinetic energy and the increase in internal energy."
+        },
+        {
+          "title": "Find the kinetic energy at the bottom",
+          "why": "The smooth ramp produces no frictional heating. All the lost gravitational energy becomes kinetic energy. Use the vertical drop for height.",
+          "math": [
+            "K_B=U_A=mgh",
+            "K_B=(1)(10)(2)=20\\,\\mathrm{J}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Account for heating on the rough part",
+          "why": "The block slides 4 m relative to the fixed track. Multiply the friction magnitude by that sliding distance to find the increase in internal energy.",
+          "math": [
+            "\\Delta E_{\\mathrm{int}}=f_k d",
+            "\\Delta E_{\\mathrm{int}}=3(4)=12\\,\\mathrm{J}"
+          ],
+          "result": "The 12 J required is less than the 20 J available, so the block clears the rough section."
+        },
+        {
+          "title": "Turn the remaining energy into speed",
+          "why": "Gravitational potential stays constant along the level section. Subtract the increase in internal energy from the kinetic energy at the bottom.",
+          "math": [
+            "K_C=20-12=8\\,\\mathrm{J}",
+            "\\tfrac12 mv_C^2=8\\,\\mathrm{J}",
+            "v_C=\\sqrt{\\frac{2(8)}{1}}=4\\,\\mathrm{m/s}"
+          ],
+          "result": "The final 8 J of kinetic energy plus the 12 J increase in internal energy accounts for all 20 J."
+        }
+      ],
+      "trap": "With the track inside the system, the internal energy increase already accounts for friction. Subtracting frictional work as an external transfer too would count the same loss twice.",
+      "check": {
+        "ask": "A block slides $3\\,\\mathrm{m}$ across a fixed rough level surface. The only horizontal force is constant friction of $2\\,\\mathrm{N}$. What is the change in the translational kinetic energy of the block alone?",
+        "options": [
+          "$0$",
+          "$-6\\,\\mathrm{J}$",
+          "$+6\\,\\mathrm{J}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "Energy of the combined system can be conserved even while friction slows the block and reduces its kinetic energy.",
+          "Friction opposes displacement and the vertical forces do no work. The net work $-2(3)=-6\\,\\mathrm{J}$ equals the change in kinetic energy.",
+          "Positive 6 J is the combined internal energy gain of block and surface. The block loses that much kinetic energy."
+        ]
+      }
+    }
+  },
+  "3.5": {
+    "zh": {
+      "hook": "拉力不变，为什么越拉越快时功率也变大？",
+      "idea": "功回答转移了多少能量，功率回答转移得有多快。平均功率是整段做功除以用时，$1\\,\\mathrm{W}=1\\,\\mathrm{J/s}$。瞬时功率描述某一刻每秒转移能量的速率。",
+      "when": "一段时间用 $\\bar P=\\frac{W}{\\Delta t}$。某一瞬间用 $P=Fv\\cos\\theta$，因为只有沿速度的力分量做功，$\\theta$ 是力与速度的夹角。",
+      "example": "一个 $5\\,\\mathrm{kg}$ 的箱子在光滑水平地面上从静止开始运动。绳子以 $20\\,\\mathrm{N}$ 的恒力斜向右上拉，与水平面成 $60^\\circ$。箱子在 $3\\,\\mathrm{s}$ 内水平移动 $9\\,\\mathrm{m}$，末速率为 $6\\,\\mathrm{m/s}$。求拉力在这段时间的平均功率和最后一刻的瞬时功率。",
+      "alt": "箱子在 3 秒内向右移动 9 米，末速度向右，大小 6 米每秒。20 牛顿的拉力箭头向右上方，与水平虚线成 60 度。",
+      "steps": [
+        {
+          "title": "找出沿运动方向的拉力",
+          "why": "箱子只有水平位移。拉力的水平分量是直角三角形中靠近给定角的那条直角边。",
+          "math": [
+            "F_x=F\\cos60^\\circ",
+            "F_x=20(0.5)=10\\,\\mathrm{N}"
+          ],
+          "result": "绳子的竖直分量不做功。"
+        },
+        {
+          "title": "算整段做功和平均功率",
+          "why": "恒定的水平分量每拉动 1 m 就做 10 J 的功。把总功平均分到 3 s 中。",
+          "math": [
+            "W=F_xd=10(9)=90\\,\\mathrm{J}",
+            "\\bar P=\\frac{W}{\\Delta t}=\\frac{90}{3}=30\\,\\mathrm{W}"
+          ],
+          "result": "只有拉力做功。箱子的动能增加了 $\\frac12(5)(6)^2=90\\,\\mathrm{J}$，与总功吻合。"
+        },
+        {
+          "title": "换成末时刻的速度",
+          "why": "在很短的时间内，做功等于水平力乘这段位移。再除以这段时间，位移与时间之比就给出瞬时速度的近似值。",
+          "math": [
+            "P_f=F_xv_f",
+            "P_f=10(6)=60\\,\\mathrm{W}"
+          ],
+          "result": "平均速率是 $\\frac{9}{3}$ = 3 m/s。末速率是它的两倍，水平分力不变，末功率也应是平均功率的两倍。"
+        }
+      ],
+      "trap": "即使力一直存在，箱子刚起步、速率仍为零时，瞬时功率也为零。判断某一刻的功率要用同一时刻的力和速度。",
+      "check": {
+        "ask": "汽车在水平路面加速。发动机传给车的机械功率恒定，牵引力与速度同向。车速由一个非零值变成两倍，牵引力如何变化？",
+        "options": [
+          "变成两倍",
+          "保持不变",
+          "变成一半"
+        ],
+        "correct": 2,
+        "feedback": [
+          "力和速率都加倍会让 $Fv$ 变成四倍，与恒功率矛盾。",
+          "力不变而速率加倍，单位时间内做的功就会加倍。",
+          "力与速度同向时 $F=\\frac{P}{v}$。每秒走的距离变成两倍，力就要减半才能保持每秒做功不变。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "How can a constant pull deliver more power as a crate speeds up?",
+      "idea": "Work tells you how much energy was transferred. Power tells you how fast. Average power divides work by elapsed time, with $1\\,\\mathrm{W}=1\\,\\mathrm{J/s}$. Instantaneous power measures the rate at one moment.",
+      "when": "For a whole interval use $\\bar P=\\frac{W}{\\Delta t}$. At one instant use $P=Fv\\cos\\theta$, where $\\theta$ is the angle between force and velocity. Only the force component along the motion does work.",
+      "example": "A $5\\,\\mathrm{kg}$ crate starts from rest on a smooth level floor. A rope pulls steadily with $20\\,\\mathrm{N}$ at $60^\\circ$ above the horizontal. The crate moves $9\\,\\mathrm{m}$ horizontally in $3\\,\\mathrm{s}$, reaching $6\\,\\mathrm{m/s}$. Find the average power of the pull over the interval and its instantaneous power at the end.",
+      "alt": "The crate moves 9 m right in 3 s. Its final velocity is 6 m/s to the right. A 20 N pull points upward and right at 60 degrees to the dashed horizontal.",
+      "steps": [
+        {
+          "title": "Project the pull along the motion",
+          "why": "The displacement is horizontal. The horizontal force component is the side adjacent to the given angle.",
+          "math": [
+            "F_x=F\\cos60^\\circ",
+            "F_x=20(0.5)=10\\,\\mathrm{N}"
+          ],
+          "result": "The vertical component does no work."
+        },
+        {
+          "title": "Find the work and average power",
+          "why": "The constant horizontal component does 10 J of work per meter. Divide the total work by the 3 s interval.",
+          "math": [
+            "W=F_xd=10(9)=90\\,\\mathrm{J}",
+            "\\bar P=\\frac{W}{\\Delta t}=\\frac{90}{3}=30\\,\\mathrm{W}"
+          ],
+          "result": "Only the pull does work. The crate gains $\\frac12(5)(6)^2=90\\,\\mathrm{J}$ of kinetic energy, matching the work."
+        },
+        {
+          "title": "Use the speed at the final instant",
+          "why": "Over a tiny interval, work is the horizontal force times displacement. Dividing by the interval gives force times the average velocity over that interval, which approaches the instantaneous velocity.",
+          "math": [
+            "P_f=F_xv_f",
+            "P_f=10(6)=60\\,\\mathrm{W}"
+          ],
+          "result": "The average speed is $\\frac{9}{3}$ = 3 m/s. The final speed is twice that, so the same horizontal pull delivers twice the average power at the end."
+        }
+      ],
+      "trap": "The power of a pull is zero at the instant a crate starts from rest, even with a finite force. Use the force and velocity at the same moment.",
+      "check": {
+        "ask": "A car speeds up on a level road with constant mechanical power delivered to the car. Its driving force points along its velocity. When its nonzero speed doubles, what happens to the driving force?",
+        "options": [
+          "It doubles.",
+          "It stays the same.",
+          "It halves."
+        ],
+        "correct": 2,
+        "feedback": [
+          "Doubling both force and speed would quadruple $Fv$, violating constant power.",
+          "At the same force, moving twice as far each second doubles the work per second.",
+          "With the force parallel to velocity, $F=\\frac{P}{v}$. Twice the distance each second requires half the force to keep the work per second fixed."
+        ]
+      }
+    }
+  },
+  "4.1": {
+    "zh": {
+      "hook": "一辆车快，一辆车重，质心到底往哪边走？",
+      "idea": "动量 $\\vec p=m\\vec v$ 把质量和速度一起考虑，方向与速度相同。把所有物体的动量按方向相加，就能判断整个系统的质心往哪边走。",
+      "when": "只要知道同一时刻、同一参考系下的速度，就能用 $\\vec v_{\\mathrm{cm}}=\\frac{\\vec p_{\\mathrm{tot}}}{M}$。分母 $M$ 是总质量，所有质量都取正值。",
+      "example": "水平轨道上，两车正相向运动。左侧 A 车质量为 $3\\,\\mathrm{kg}$，向右速率为 $2\\,\\mathrm{m/s}$。右侧 B 车质量为 $1\\,\\mathrm{kg}$，向左速率为 $4\\,\\mathrm{m/s}$。此刻两车的总动量和质心速度各是多少？",
+      "alt": "A 车质量为 3 千克，速度向右 2 米每秒。B 车质量为 1 千克，速度向左 4 米每秒。标为 CM 的点位于两车之间，距 A 车中心为两车中心间距的四分之一。",
+      "steps": [
+        {
+          "title": "给速度加上方向",
+          "why": "取向右为正。A 的速度为正，B 的速度为负。把每辆车的质量乘以它自己的速度。",
+          "math": [
+            "p_A=3(+2)=+6\\,\\mathrm{kg\\,m/s}",
+            "p_B=1(-4)=-4\\,\\mathrm{kg\\,m/s}"
+          ],
+          "result": "B 虽然更快，A 更重，动量大小超过 B。"
+        },
+        {
+          "title": "合并两车的动量",
+          "why": "相反方向的动量会抵消一部分。把两个带符号的数相加，保留结果的正负号。",
+          "math": [
+            "p_{\\mathrm{tot}}=p_A+p_B",
+            "p_{\\mathrm{tot}}=6-4=+2\\,\\mathrm{kg\\,m/s}"
+          ],
+          "result": "总动量向右，所以质心也应当向右运动。"
+        },
+        {
+          "title": "用总质量求质心速度",
+          "why": "若把两车的全部质量集中在质心，让它带着系统的总动量运动，就有总质量乘质心速度等于总动量。",
+          "math": [
+            "M=3+1=4\\,\\mathrm{kg}",
+            "Mv_{\\mathrm{cm}}=p_{\\mathrm{tot}}",
+            "v_{\\mathrm{cm}}=\\frac{+2}{4}=+0.5\\,\\mathrm{m/s}"
+          ],
+          "result": "质心向右运动，速度落在两车的 −4 m/s 和 +2 m/s 之间，且更接近重车的速度。"
+        }
+      ],
+      "trap": "只有质量相同的两辆车，质心速度才总等于两车速度的算术平均值。质量不同时，重车的速度所占权重更大。",
+      "check": {
+        "ask": "质量为 $2\\,\\mathrm{kg}$ 和 $6\\,\\mathrm{kg}$ 的两车在一直线上运动。轻车以 $3\\,\\mathrm{m/s}$ 向左运动。若质心静止，重车的速度是多少？",
+        "options": [
+          "向右 $1\\,\\mathrm{m/s}$",
+          "向右 $3\\,\\mathrm{m/s}$",
+          "向左 $1\\,\\mathrm{m/s}$"
+        ],
+        "correct": 0,
+        "feedback": [
+          "轻车的动量为 $-6\\,\\mathrm{kg\\,m/s}$。重车需要同样大小的向右动量，速率为 $\\frac{6}{6}=1\\,\\mathrm{m/s}$。",
+          "同速率反向时，重车的动量大小是轻车的三倍，质心会向右运动。",
+          "大小虽然合适，但两车都向左，动量会累加。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "One cart is faster and the other heavier. Which way does the center move?",
+      "idea": "Momentum $\\vec p=m\\vec v$ combines mass and velocity and points along the velocity. Adding the individual momentum vectors tells you which way the center of mass moves.",
+      "when": "Use velocities at the same instant in the same frame. Then $\\vec v_{\\mathrm{cm}}=\\frac{\\vec p_{\\mathrm{tot}}}{M}$, where $M$ is the sum of the masses. Each mass counts positively.",
+      "example": "Two carts approach each other on a level track. Cart A on the left has mass $3\\,\\mathrm{kg}$ and moves right at $2\\,\\mathrm{m/s}$. Cart B on the right has mass $1\\,\\mathrm{kg}$ and moves left at $4\\,\\mathrm{m/s}$. Find their total momentum and the velocity of their center of mass at this instant.",
+      "alt": "Cart A, 3 kg, moves right at 2 m/s. Cart B, 1 kg, moves left at 4 m/s. The point marked CM lies a quarter of the way from A’s center to B’s.",
+      "steps": [
+        {
+          "title": "Set a sign for each velocity",
+          "why": "Choose right as positive. A has positive velocity and B has negative velocity. Multiply each mass by its own signed velocity.",
+          "math": [
+            "p_A=3(+2)=+6\\,\\mathrm{kg\\,m/s}",
+            "p_B=1(-4)=-4\\,\\mathrm{kg\\,m/s}"
+          ],
+          "result": "B moves faster, but A’s greater mass gives it the larger momentum magnitude."
+        },
+        {
+          "title": "Combine the momenta",
+          "why": "Opposite momenta partially cancel. Add the signed values and keep the sign of the sum.",
+          "math": [
+            "p_{\\mathrm{tot}}=p_A+p_B",
+            "p_{\\mathrm{tot}}=6-4=+2\\,\\mathrm{kg\\,m/s}"
+          ],
+          "result": "The total momentum points right, so the center of mass must move right."
+        },
+        {
+          "title": "Divide by the total mass",
+          "why": "Imagine placing the full mass at the center of mass and giving it the system’s momentum. Its mass times its velocity must equal the total momentum.",
+          "math": [
+            "M=3+1=4\\,\\mathrm{kg}",
+            "Mv_{\\mathrm{cm}}=p_{\\mathrm{tot}}",
+            "v_{\\mathrm{cm}}=\\frac{+2}{4}=+0.5\\,\\mathrm{m/s}"
+          ],
+          "result": "The center moves right at 0.5 m/s. Its velocity lies between −4 m/s and +2 m/s and is closer to that of the heavier cart."
+        }
+      ],
+      "trap": "An ordinary average of the two velocities works in general only for equal masses. The heavier cart has more influence on the center-of-mass velocity.",
+      "check": {
+        "ask": "Two carts of masses $2\\,\\mathrm{kg}$ and $6\\,\\mathrm{kg}$ move along a line. The lighter cart moves left at $3\\,\\mathrm{m/s}$. What velocity must the heavier cart have for the center of mass to be stationary?",
+        "options": [
+          "$1\\,\\mathrm{m/s}$ right",
+          "$3\\,\\mathrm{m/s}$ right",
+          "$1\\,\\mathrm{m/s}$ left"
+        ],
+        "correct": 0,
+        "feedback": [
+          "The light cart has momentum $-6\\,\\mathrm{kg\\,m/s}$. The heavier cart needs an equal rightward momentum, so its speed is $\\frac{6}{6}=1\\,\\mathrm{m/s}$.",
+          "At equal speeds the heavier cart carries three times the momentum magnitude, moving the center to the right.",
+          "The speed is appropriate, but with both carts moving left their momenta add in the same direction."
+        ]
+      }
+    }
+  },
+  "4.2": {
+    "zh": {
+      "hook": "球碰墙后会反弹吗？怎样从力和时间的图像判断？",
+      "idea": "冲量衡量一段时间内力使动量改变了多少。合力越大、持续越久，沿同一方向积累的冲量就越大。合冲量等于末动量减初动量，$\\vec J_{\\mathrm{net}}=\\vec p_f-\\vec p_i$。",
+      "when": "在合力对时间的图上，用带符号面积求冲量。平均合力是能在相同时间内产生相同冲量的恒力，$F_{\\mathrm{avg}}=\\frac{J_{\\mathrm{net}}}{\\Delta t}$。",
+      "example": "$0.20\\,\\mathrm{kg}$ 的球以 $5\\,\\mathrm{m/s}$ 的水平速度向右撞墙。取向右为正。水平合力从零线性降至 $10\\,\\mathrm{ms}$ 时的 $-160\\,\\mathrm{N}$，再线性回到 $20\\,\\mathrm{ms}$ 时的零。求水平冲量、离墙时的水平速度和碰撞期间的平均水平合力。",
+      "alt": "横轴为时间，单位是毫秒。水平合力在 0 毫秒和 20 毫秒均为零，在 10 毫秒为负 160 牛顿，三点连成一块位于时间轴下方的三角形。",
+      "steps": [
+        {
+          "title": "把毫秒换成秒",
+          "why": "冲量的单位是牛顿秒。图中整个三角形的底是接触总时间，1 毫秒等于千分之一秒。",
+          "math": [
+            "\\Delta t=20\\times10^{-3}\\,\\mathrm{s}",
+            "\\Delta t=0.020\\,\\mathrm{s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "算时间轴下的面积",
+          "why": "接触时的水平力向左，三角形面积要带负号。用底乘高再除以 2。",
+          "math": [
+            "J_x=-\\tfrac12(0.020)(160)",
+            "J_x=-1.6\\,\\mathrm{N\\,s}"
+          ],
+          "result": "每牛顿秒相当于 1 kg·m/s，可以直接把冲量加到动量上。"
+        },
+        {
+          "title": "用末动量的符号判断反弹",
+          "why": "球先有向右的动量。把向左的冲量加上去，再除以球的质量，得到离墙时的水平速度。",
+          "math": [
+            "p_i=0.20(5)=1.0\\,\\mathrm{kg\\,m/s}",
+            "p_f=p_i+J_x",
+            "p_f=1.0-1.6=-0.6\\,\\mathrm{kg\\,m/s}",
+            "v_f=\\frac{-0.6}{0.20}=-3\\,\\mathrm{m/s}"
+          ],
+          "result": "向左的冲量足以抵消全部初动量，还有余量让球向左反弹。"
+        },
+        {
+          "title": "让等面积矩形代替三角形",
+          "why": "同样的接触时间内，矩形的高度就是平均力。用带符号的面积除以底。",
+          "math": [
+            "F_{\\mathrm{avg},x}=\\frac{-1.6}{0.020}",
+            "F_{\\mathrm{avg},x}=-80\\,\\mathrm{N}"
+          ],
+          "result": "三角形面积是同底同高矩形的一半，所以平均力大小正好是峰值的一半。"
+        }
+      ],
+      "trap": "力与时间图下面积的单位是 N·s，给出冲量。力与位置图下面积的单位是 N·m，给出功。取面积前先读横轴。",
+      "check": {
+        "ask": "两个相同的球以相同的速度撞上不同的缓冲垫，都停下且没有反弹。第二块垫子使接触时间变为原来的三倍。第二次的平均合力大小是第一次的几倍？",
+        "options": [
+          "$3$",
+          "$1$",
+          "$\\frac{1}{3}$"
+        ],
+        "correct": 2,
+        "feedback": [
+          "两次动量变化相同。时间变长，如果平均力也变大，冲量就会超过停球所需的值。",
+          "相同的是冲量。平均力若不变，三倍的时间会产生三倍的冲量。",
+          "两个球初动量相同，末动量也都为零，因此冲量相等。由 $|F_{\\mathrm{avg}}|=\\frac{|J|}{\\Delta t}$，时间变为三倍，平均力大小变为三分之一。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Will the ball rebound? How can you tell from a force–time graph?",
+      "idea": "Impulse measures how much a force changes momentum over time. A stronger force acting in the same direction for longer gives a larger impulse. Net impulse equals final minus initial momentum, $\\vec J_{\\mathrm{net}}=\\vec p_f-\\vec p_i$.",
+      "when": "Find impulse from the signed area on a net force versus time graph. The average net force is the constant force giving the same impulse in the same time, $F_{\\mathrm{avg}}=\\frac{J_{\\mathrm{net}}}{\\Delta t}$.",
+      "example": "A $0.20\\,\\mathrm{kg}$ ball hits a wall with horizontal velocity $5\\,\\mathrm{m/s}$ to the right. Take right as positive. The net horizontal force falls linearly from zero to $-160\\,\\mathrm{N}$ at $10\\,\\mathrm{ms}$, then rises linearly to zero at $20\\,\\mathrm{ms}$. Find the horizontal impulse, final horizontal velocity and average horizontal net force.",
+      "alt": "The time axis is in milliseconds. The horizontal force is zero at 0 and 20 ms and negative 160 N at 10 ms. Straight segments enclose a triangle below the time axis.",
+      "steps": [
+        {
+          "title": "Convert milliseconds to seconds",
+          "why": "Impulse is measured in newton seconds. Use the full contact time for the triangle’s base. Each millisecond is one thousandth of a second.",
+          "math": [
+            "\\Delta t=20\\times10^{-3}\\,\\mathrm{s}",
+            "\\Delta t=0.020\\,\\mathrm{s}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Measure the area below the axis",
+          "why": "The force points left throughout contact, so the triangular area carries a minus sign. Multiply base by height and divide by two.",
+          "math": [
+            "J_x=-\\tfrac12(0.020)(160)",
+            "J_x=-1.6\\,\\mathrm{N\\,s}"
+          ],
+          "result": "A newton second equals 1 kg·m/s, so the impulse can be added directly to the momentum."
+        },
+        {
+          "title": "Check the sign of final momentum",
+          "why": "Start with the ball’s positive momentum. Add the leftward impulse and divide the result by the mass to find the final horizontal velocity.",
+          "math": [
+            "p_i=0.20(5)=1.0\\,\\mathrm{kg\\,m/s}",
+            "p_f=p_i+J_x",
+            "p_f=1.0-1.6=-0.6\\,\\mathrm{kg\\,m/s}",
+            "v_f=\\frac{-0.6}{0.20}=-3\\,\\mathrm{m/s}"
+          ],
+          "result": "The impulse cancels all the initial momentum and leaves some leftward momentum, so the ball rebounds."
+        },
+        {
+          "title": "Replace the triangle with an equal-area rectangle",
+          "why": "For the same contact time, the rectangle’s height gives the average force. Divide the signed area by its base.",
+          "math": [
+            "F_{\\mathrm{avg},x}=\\frac{-1.6}{0.020}",
+            "F_{\\mathrm{avg},x}=-80\\,\\mathrm{N}"
+          ],
+          "result": "A triangle has half the area of the full rectangle, so the average force magnitude is half the peak."
+        }
+      ],
+      "trap": "Read the horizontal axis before using area. Force times time gives impulse in N·s. Force along a displacement times distance gives work in N·m.",
+      "check": {
+        "ask": "Two identical balls hit different cushions with the same initial velocity. Both stop without rebounding. The second cushion triples the stopping time. How does the second average net force magnitude compare with the first?",
+        "options": [
+          "Three times as large",
+          "The same",
+          "One third as large"
+        ],
+        "correct": 2,
+        "feedback": [
+          "Both changes in momentum are the same. A longer time and a larger average force would give too much impulse.",
+          "Impulse stays the same. Keeping the average force fixed for three times as long would triple the impulse.",
+          "The two trials have matching initial and final momenta, so they require the same impulse. From $|F_{\\mathrm{avg}}|=\\frac{|J|}{\\Delta t}$, tripling the time divides the force magnitude by three."
+        ]
+      }
+    }
+  },
+  "4.3": {
+    "zh": {
+      "hook": "弹簧把两车弹开，为什么轻车跑得更快？",
+      "idea": "两个物体互相推时，这对相互作用力引起的动量变化等大反向。要改变整个系统的总动量，需要来自系统外的净冲量。",
+      "when": "逐个方向检查 $\\Delta p_{\\mathrm{sys},x}=J_{\\mathrm{ext},x}$。某方向的合外冲量为零时，该方向总动量守恒。若外冲量远小于相互作用产生的冲量，可以近似守恒。",
+      "example": "水平光滑轨道上，A、B 两车的质量分别为 $2\\,\\mathrm{kg}$ 和 $3\\,\\mathrm{kg}$，起初都静止。两车间夹着一根压缩的轻弹簧。释放后，A 以 $3\\,\\mathrm{m/s}$ 向左离开弹簧。求 B 离开弹簧时的速度，以及弹簧对 B 的冲量。忽略空气阻力。",
+      "alt": "上图两车静止，压缩弹簧在中间。下图 2 千克的 A 车向左以 3 米每秒运动，3 千克的 B 车向右，速率待求。",
+      "steps": [
+        {
+          "title": "把弹簧和两车圈在一起",
+          "why": "弹簧推车的力是内力。重力和支持力竖直，水平方向没有外力。弹簧质量可忽略，两车最初都静止。",
+          "math": [
+            "J_{\\mathrm{ext},x}=0",
+            "p_{f,x}=p_{i,x}=0"
+          ],
+          "result": "释放后两车的水平动量必须等大反向。"
+        },
+        {
+          "title": "由 A 的动量求 B 的速度",
+          "why": "取向右为正。A 的速度为负，B 要带走相反的动量。再把 B 的动量除以它的质量。",
+          "math": [
+            "p_A=2(-3)=-6\\,\\mathrm{kg\\,m/s}",
+            "p_B=-p_A=+6\\,\\mathrm{kg\\,m/s}",
+            "v_B=\\frac{+6}{3}=+2\\,\\mathrm{m/s}"
+          ],
+          "result": "B 向右运动。两车动量大小相同，重车 B 的速率较小。"
+        },
+        {
+          "title": "单看 B，求弹簧的冲量",
+          "why": "只把 B 当作研究对象时，弹簧是唯一给它水平冲量的外物。用 B 的末动量减去它自己的初动量。",
+          "math": [
+            "J_{B,x}=p_{B,f}-p_{B,i}",
+            "J_{B,x}=6-0=+6\\,\\mathrm{N\\,s}"
+          ],
+          "result": "弹簧给 A 的冲量为 −6 N·s，两车的动量变化相加为零。"
+        }
+      ],
+      "trap": "系统动量守恒不要求每辆车的动量不变。释放后两车都有动能，能量来自压缩弹簧中储存的弹性势能。",
+      "check": {
+        "ask": "两车系统在一次碰撞前的总动量为向右 $8\\,\\mathrm{kg\\,m/s}$。碰撞期间，系统受到向左 $2\\,\\mathrm{N\\,s}$ 的合外冲量。碰后总动量是多少？",
+        "options": [
+          "向右 $8\\,\\mathrm{kg\\,m/s}$",
+          "向右 $6\\,\\mathrm{kg\\,m/s}$",
+          "向右 $10\\,\\mathrm{kg\\,m/s}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "车间相互作用的冲量会抵消，外冲量仍会改变总动量。",
+          "向右为正，初动量加上外冲量得到 $8+(-2)=6\\,\\mathrm{kg\\,m/s}$。",
+          "外冲量向左，与原总动量反向，两者大小应该相减。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Why does the lighter cart move faster when a spring pushes two carts apart?",
+      "idea": "When two objects push on each other, their mutual forces cause equal and opposite changes in momentum. Changing the pair’s total momentum requires a net external impulse.",
+      "when": "Check each axis using $\\Delta p_{\\mathrm{sys},x}=J_{\\mathrm{ext},x}$. Total momentum is conserved along an axis with zero net external impulse. If that impulse is tiny compared with the interaction impulse, conservation is a good approximation.",
+      "example": "Carts A and B of masses $2\\,\\mathrm{kg}$ and $3\\,\\mathrm{kg}$ start at rest on a smooth level track with a compressed spring of negligible mass between them. After release A moves left at $3\\,\\mathrm{m/s}$. Find B’s velocity after separation and the impulse the spring delivered to B. Neglect air resistance.",
+      "alt": "In the upper view the two carts are at rest with a compressed spring between them. Below, the 2 kg cart A moves left at 3 m/s and the 3 kg cart B moves right at an unknown speed.",
+      "steps": [
+        {
+          "title": "Include both carts and the spring",
+          "why": "The spring forces are internal. Weight and the track forces are vertical, so there is no horizontal external force. The spring has negligible mass and both carts start at rest.",
+          "math": [
+            "J_{\\mathrm{ext},x}=0",
+            "p_{f,x}=p_{i,x}=0"
+          ],
+          "result": "After release the carts must have equal and opposite horizontal momenta."
+        },
+        {
+          "title": "Use A’s momentum to find B’s velocity",
+          "why": "Take right as positive. A has negative velocity, so B must carry positive momentum of equal magnitude. Divide B’s momentum by its mass.",
+          "math": [
+            "p_A=2(-3)=-6\\,\\mathrm{kg\\,m/s}",
+            "p_B=-p_A=+6\\,\\mathrm{kg\\,m/s}",
+            "v_B=\\frac{+6}{3}=+2\\,\\mathrm{m/s}"
+          ],
+          "result": "B moves right. For equal momentum magnitudes, the heavier cart B has the smaller speed."
+        },
+        {
+          "title": "Isolate B to find the spring impulse",
+          "why": "For B alone, the spring provides the only horizontal external impulse. Subtract B’s own initial momentum from its final momentum.",
+          "math": [
+            "J_{B,x}=p_{B,f}-p_{B,i}",
+            "J_{B,x}=6-0=+6\\,\\mathrm{N\\,s}"
+          ],
+          "result": "A receives −6 N·s. The two momentum changes add to zero."
+        }
+      ],
+      "trap": "Conservation for the system allows each cart’s momentum to change. The moving carts gain kinetic energy from the stored energy of the compressed spring.",
+      "check": {
+        "ask": "Before a collision two carts have total momentum $8\\,\\mathrm{kg\\,m/s}$ to the right. During contact the net external impulse on the pair is $2\\,\\mathrm{N\\,s}$ to the left. What is the final total momentum?",
+        "options": [
+          "$8\\,\\mathrm{kg\\,m/s}$ right",
+          "$6\\,\\mathrm{kg\\,m/s}$ right",
+          "$10\\,\\mathrm{kg\\,m/s}$ right"
+        ],
+        "correct": 1,
+        "feedback": [
+          "The mutual impulses cancel, but the external impulse still changes total momentum.",
+          "Taking right as positive, add the external impulse to get $8+(-2)=6\\,\\mathrm{kg\\,m/s}$.",
+          "The leftward impulse opposes the initial momentum, so their magnitudes subtract."
+        ]
+      }
+    }
+  },
+  "4.4": {
+    "zh": {
+      "hook": "小车撞完弹开了，就一定是弹性碰撞吗？",
+      "idea": "判断碰撞是否有弹性，要把所有物体的动能加起来，比较碰撞前后的总和。总动能不变是弹性碰撞，减少则是非弹性碰撞。若碰后粘在一起，就属于完全非弹性碰撞。",
+      "when": "碰撞期间某方向的合外冲量可忽略，就能用该方向的动量守恒求未知速度。再比较总动能，不能在判断弹性之前就假设动能守恒。",
+      "example": "在光滑水平轨道上，$1\\,\\mathrm{kg}$ 的 A 车以 $6\\,\\mathrm{m/s}$ 向右撞上静止的 $2\\,\\mathrm{kg}$ 的 B 车。A 以 $2\\,\\mathrm{m/s}$ 向左反弹。忽略水平外冲量和车轮转动，求碰后 B 的速度并判断这次碰撞是否有弹性。若改成粘连，结果会怎样？",
+      "alt": "上图中 1 千克的 A 车向右以 6 米每秒接近静止的 2 千克 B 车。下图中 A 车以 2 米每秒向左反弹，B 车向右，速度待求。",
+      "steps": [
+        {
+          "title": "确定守恒的量",
+          "why": "把两车看成一个系统。碰撞中的相互作用力给两车的冲量等大反向。水平外冲量可忽略，总水平动量守恒。取向右为正。",
+          "math": [
+            "p_i=1(6)+2(0)=+6\\,\\mathrm{kg\\,m/s}",
+            "p_f=p_i"
+          ],
+          "result": "碰后两车的动量加起来仍应向右。"
+        },
+        {
+          "title": "给反弹速度加上负号",
+          "why": "碰后 A 向左，动量为负。从总动量里减去 A 的动量，得到 B 的动量，再除以 B 的质量。",
+          "math": [
+            "p_{A,f}=1(-2)=-2\\,\\mathrm{kg\\,m/s}",
+            "p_{B,f}=6-(-2)=8\\,\\mathrm{kg\\,m/s}",
+            "v_{B,f}=\\frac{8}{2}=+4\\,\\mathrm{m/s}"
+          ],
+          "result": "B 向右的动量必须大于初始总动量，才能抵消 A 向左的部分。"
+        },
+        {
+          "title": "分别加总碰前、碰后的动能",
+          "why": "碰前只有 A 在动，碰后两车都在动。速度平方后，反弹的 A 也贡献正动能。",
+          "math": [
+            "K_i=\\tfrac12(1)(6)^2=18\\,\\mathrm{J}",
+            "K_{A,f}=\\tfrac12(1)(-2)^2=2\\,\\mathrm{J}",
+            "K_{B,f}=\\tfrac12(2)(4)^2=16\\,\\mathrm{J}",
+            "K_f=2+16=18\\,\\mathrm{J}"
+          ],
+          "result": "两次总动能相等，所以这次反弹是弹性碰撞。"
+        },
+        {
+          "title": "改成粘连，检查动能差",
+          "why": "初始总动量不变。两车若粘住，共有一个速度，把总动量除以总质量即可。再算这时的动能。",
+          "math": [
+            "u=\\frac{6}{1+2}=+2\\,\\mathrm{m/s}",
+            "K_f=\\tfrac12(3)(2)^2=6\\,\\mathrm{J}",
+            "K_i-K_f=18-6=12\\,\\mathrm{J}"
+          ],
+          "result": "完全非弹性碰撞后两车一起向右，仍有 6 J 动能。其余 12 J 转化为形变、内能和声等形式。"
+        }
+      ],
+      "trap": "两种碰法都满足总动量守恒，保留下来的总动能却不同。只看动量，无法判断弹性。",
+      "check": {
+        "ask": "两辆车在光滑水平轨道上相撞后分开。总动量保持不变，总动能由 $10\\,\\mathrm{J}$ 降到 $8\\,\\mathrm{J}$。这次碰撞属于哪一类？",
+        "options": [
+          "非弹性，但没有完全粘连",
+          "弹性碰撞",
+          "完全非弹性碰撞"
+        ],
+        "correct": 0,
+        "feedback": [
+          "总动能减少了 2 J，所以碰撞是非弹性的。碰后两车分开，排除了完全非弹性碰撞。",
+          "总动量守恒并不能保证弹性。这里碰后总动能小于碰前。",
+          "完全非弹性碰撞要求碰后有共同速度并粘在一起。这里两车已经分开。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Does a rebound guarantee an elastic collision?",
+      "idea": "To test for elasticity, add up the kinetic energies of all objects before impact and compare with the total afterward. Equal totals indicate an elastic collision. A decrease indicates an inelastic collision. Sticking is perfectly inelastic.",
+      "when": "When external impulse along an axis is negligible, conserve momentum on that axis to find a missing velocity. Then compare kinetic energies. Assuming equal kinetic energies at the start would assume the very thing you need to test.",
+      "example": "On a smooth level track, cart A of mass $1\\,\\mathrm{kg}$ moves right at $6\\,\\mathrm{m/s}$ and strikes stationary cart B of mass $2\\,\\mathrm{kg}$. A rebounds left at $2\\,\\mathrm{m/s}$. Neglect horizontal external impulse and wheel rotation. Find B’s final velocity and test whether the collision is elastic. What changes if the carts stick instead?",
+      "alt": "Above, cart A of mass 1 kg moves right at 6 m/s toward stationary cart B of mass 2 kg. Below, A rebounds left at 2 m/s while B moves right at an unknown speed.",
+      "steps": [
+        {
+          "title": "Identify what is conserved",
+          "why": "Take both carts as the system. Their mutual impulses cancel. Negligible horizontal external impulse means total horizontal momentum is conserved. Take right as positive.",
+          "math": [
+            "p_i=1(6)+2(0)=+6\\,\\mathrm{kg\\,m/s}",
+            "p_f=p_i"
+          ],
+          "result": "The combined momentum must still point right after impact."
+        },
+        {
+          "title": "Use a negative rebound velocity",
+          "why": "A moves left after impact and carries negative momentum. Subtract A’s final momentum from the total to get B’s, then divide by B’s mass.",
+          "math": [
+            "p_{A,f}=1(-2)=-2\\,\\mathrm{kg\\,m/s}",
+            "p_{B,f}=6-(-2)=8\\,\\mathrm{kg\\,m/s}",
+            "v_{B,f}=\\frac{8}{2}=+4\\,\\mathrm{m/s}"
+          ],
+          "result": "B’s rightward momentum must exceed the initial total to offset A’s leftward momentum."
+        },
+        {
+          "title": "Compare the two total kinetic energies",
+          "why": "Only A moves initially. Both carts move afterward. Squaring velocity gives A a positive kinetic energy even after it reverses.",
+          "math": [
+            "K_i=\\tfrac12(1)(6)^2=18\\,\\mathrm{J}",
+            "K_{A,f}=\\tfrac12(1)(-2)^2=2\\,\\mathrm{J}",
+            "K_{B,f}=\\tfrac12(2)(4)^2=16\\,\\mathrm{J}",
+            "K_f=2+16=18\\,\\mathrm{J}"
+          ],
+          "result": "The two totals agree, so this impact is elastic."
+        },
+        {
+          "title": "Repeat the test for sticking",
+          "why": "Start with the same initial momentum. If the carts stick, divide that momentum by the combined mass to find their common velocity. Then compute their new kinetic energy.",
+          "math": [
+            "u=\\frac{6}{1+2}=+2\\,\\mathrm{m/s}",
+            "K_f=\\tfrac12(3)(2)^2=6\\,\\mathrm{J}",
+            "K_i-K_f=18-6=12\\,\\mathrm{J}"
+          ],
+          "result": "After a perfectly inelastic collision the joined carts move right with 6 J of kinetic energy. The other 12 J goes into deformation, heating and sound."
+        }
+      ],
+      "trap": "Both outcomes conserve total momentum but retain different amounts of kinetic energy. Momentum alone cannot tell you whether the collision is elastic.",
+      "check": {
+        "ask": "Two carts collide on a smooth level track and separate. Total momentum is unchanged and total kinetic energy drops from $10\\,\\mathrm{J}$ to $8\\,\\mathrm{J}$. How should the collision be classified?",
+        "options": [
+          "Inelastic, but not perfectly inelastic",
+          "Elastic",
+          "Perfectly inelastic"
+        ],
+        "correct": 0,
+        "feedback": [
+          "The loss of 2 J of kinetic energy makes the impact inelastic. The carts separate, ruling out a perfectly inelastic impact.",
+          "Momentum conservation alone cannot establish elasticity. Total kinetic energy fell during this impact.",
+          "In a perfectly inelastic impact the carts stick and move together. These carts separate."
+        ]
+      }
+    }
+  },
+  "5.1": {
+    "zh": {
+      "hook": "转盘中途反向，角位移和转过的总角度怎么算？",
+      "idea": "先指定正转向。角速度 $\\omega$ 表示角位置改变得多快，角加速度 $\\alpha$ 表示角速度改变得多快。角位移带有方向，转过一整圈对应 $2\\pi$ 弧度。",
+      "when": "角速度对时间图的斜率给出角加速度，带符号面积给出角位移。若角加速度恒定，图线是直线，可以用 $\\omega_f=\\omega_i+\\alpha t$ 和 $\\Delta\\theta=\\omega_i t+\\frac12\\alpha t^2$。",
+      "example": "取逆时针为正。一只转盘的角速度在 $3\\,\\mathrm{s}$ 内从 $-4\\,\\mathrm{rad/s}$ 均匀变到 $+2\\,\\mathrm{rad/s}$。求角加速度、转向改变的时刻、这段时间的角位移和转过的总角度。",
+      "alt": "角速度随时间线性增加。直线从 0 秒时的负 4 弧度每秒，经 2 秒时的零，上升到 3 秒时的正 2 弧度每秒。时间轴上下各有一块三角形。",
+      "steps": [
+        {
+          "title": "用斜率求角加速度",
+          "why": "计算末角速度减初角速度，再除以用时。初角速度是负值，减去它会使差值增大。",
+          "math": [
+            "\\alpha=\\frac{\\omega_f-\\omega_i}{\\Delta t}",
+            "\\alpha=\\frac{2-(-4)}{3}=+2\\,\\mathrm{rad/s^2}"
+          ],
+          "result": "角速度起初为负，正的角加速度使顺时针转动先变慢。"
+        },
+        {
+          "title": "找角速度变号的时刻",
+          "why": "转向改变时角速度经过零点。将该时刻的角速度设为零，利用图线斜率不变求时间。",
+          "math": [
+            "0=\\omega_i+\\alpha t_*",
+            "0=-4+2t_*",
+            "t_*=2\\,\\mathrm{s}"
+          ],
+          "result": "前 2 s 顺时针转，后 1 s 逆时针转。"
+        },
+        {
+          "title": "求两段的角位移",
+          "why": "每段都是三角形，面积为底乘高的一半。时间轴下方对应负角位移，上方对应正角位移。",
+          "math": [
+            "\\Delta\\theta_1=-\\tfrac12(2)(4)=-4\\,\\mathrm{rad}",
+            "\\Delta\\theta_2=\\tfrac12(1)(2)=+1\\,\\mathrm{rad}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "区分净变化和总转角",
+          "why": "角位移要让反向转过的部分抵消。若问一共转了多少角度，两段都取大小再相加。",
+          "math": [
+            "\\Delta\\theta=-4+1=-3\\,\\mathrm{rad}",
+            "|{-4}|+|1|=5\\,\\mathrm{rad}"
+          ],
+          "result": "转盘总共转了 5 rad，净转过 3 rad 顺时针。顺时针那块面积更大，净角位移确实为负。"
+        }
+      ],
+      "trap": "角加速度为正只表示角速度在增大。角速度与角加速度异号时，角速率反而减小。",
+      "check": {
+        "ask": "一只轮子最初以 $+6\\,\\mathrm{rad/s}$ 转动，随后持续受到 $-2\\,\\mathrm{rad/s^2}$ 的角加速度。到 $4\\,\\mathrm{s}$ 这一刻，它怎样运动？取逆时针为正。",
+        "options": [
+          "逆时针转动，越来越慢",
+          "顺时针转动，越来越快",
+          "顺时针转动，越来越慢"
+        ],
+        "correct": 1,
+        "feedback": [
+          "前 3 s 确实如此。3 s 时角速度过零，此后转向已经改变。",
+          "此刻 $\\omega=6-2(4)=-2\\,\\mathrm{rad/s}$，与角加速度同号，顺时针角速率增大。",
+          "负的角加速度会使已经为负的角速度变得更负，角速率在增大。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "If a wheel reverses, how do you count its net angle and total angle turned?",
+      "idea": "Choose a positive rotation direction. Angular velocity $\\omega$ tells how fast angular position changes. Angular acceleration $\\alpha$ tells how fast angular velocity changes. Angular displacement has a sign, and a full turn covers $2\\pi$ radians.",
+      "when": "On an angular velocity versus time graph, slope gives angular acceleration and signed area gives angular displacement. For constant angular acceleration the graph is a line and you can use $\\omega_f=\\omega_i+\\alpha t$ and $\\Delta\\theta=\\omega_i t+\\frac12\\alpha t^2$.",
+      "example": "Take counterclockwise as positive. A turntable’s angular velocity changes uniformly from $-4\\,\\mathrm{rad/s}$ to $+2\\,\\mathrm{rad/s}$ in $3\\,\\mathrm{s}$. Find the angular acceleration, time of reversal, angular displacement and total angle turned.",
+      "alt": "Angular velocity rises linearly from negative 4 rad/s at 0 s through zero at 2 s to positive 2 rad/s at 3 s. The graph forms two triangles on opposite sides of the time axis.",
+      "steps": [
+        {
+          "title": "Use slope for angular acceleration",
+          "why": "Subtract the initial angular velocity from the final value and divide by the time. Subtracting a negative increases the change.",
+          "math": [
+            "\\alpha=\\frac{\\omega_f-\\omega_i}{\\Delta t}",
+            "\\alpha=\\frac{2-(-4)}{3}=+2\\,\\mathrm{rad/s^2}"
+          ],
+          "result": "The initial angular velocity is negative, so the positive acceleration first slows the clockwise rotation."
+        },
+        {
+          "title": "Find the change in sign",
+          "why": "At reversal the angular velocity crosses zero. Set the velocity equal to zero and use the constant slope to solve for time.",
+          "math": [
+            "0=\\omega_i+\\alpha t_*",
+            "0=-4+2t_*",
+            "t_*=2\\,\\mathrm{s}"
+          ],
+          "result": "The wheel turns clockwise for 2 s and counterclockwise for 1 s."
+        },
+        {
+          "title": "Measure each angular displacement",
+          "why": "Each region is a triangle with area equal to half its base times its height. Count area below the time axis as negative and area above as positive.",
+          "math": [
+            "\\Delta\\theta_1=-\\tfrac12(2)(4)=-4\\,\\mathrm{rad}",
+            "\\Delta\\theta_2=\\tfrac12(1)(2)=+1\\,\\mathrm{rad}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Separate net change from total travel",
+          "why": "For displacement, let opposite turns cancel. For total angular travel, add both magnitudes.",
+          "math": [
+            "\\Delta\\theta=-4+1=-3\\,\\mathrm{rad}",
+            "|{-4}|+|1|=5\\,\\mathrm{rad}"
+          ],
+          "result": "The wheel turns through 5 rad in all, with a net 3 rad clockwise. The larger clockwise area confirms the negative displacement."
+        }
+      ],
+      "trap": "Positive angular acceleration means the signed angular velocity is increasing. Opposite signs of angular velocity and angular acceleration indicate decreasing angular speed.",
+      "check": {
+        "ask": "A wheel starts at $+6\\,\\mathrm{rad/s}$ with a constant angular acceleration of $-2\\,\\mathrm{rad/s^2}$. Take counterclockwise as positive. What is the wheel doing at $4\\,\\mathrm{s}$?",
+        "options": [
+          "Turning counterclockwise and slowing down",
+          "Turning clockwise and speeding up",
+          "Turning clockwise and slowing down"
+        ],
+        "correct": 1,
+        "feedback": [
+          "This describes the first 3 s. Angular velocity crosses zero at 3 s, so the wheel has already reversed.",
+          "Now $\\omega=6-2(4)=-2\\,\\mathrm{rad/s}$. Its sign matches the acceleration, so the clockwise speed increases.",
+          "Negative acceleration makes the already negative angular velocity more negative, so the angular speed grows."
+        ]
+      }
+    }
+  },
+  "5.2": {
+    "zh": {
+      "hook": "同一张转盘上，外圈和内圈的点哪些量相同？",
+      "idea": "刚性转盘绕固定轴转动时，所有点在同一时间转过相同角度，共用角速度和角加速度。离轴越远，同样的转角对应的弧长越长，所以外圈的点跑得更快。",
+      "when": "从轴到该点的垂直距离是 $r$。角度以弧度计时，转过的角度大小 $\\theta$ 对应弧长 $s=r\\theta$。速度沿切线，切向加速度改变速率，向心加速度改变速度方向。",
+      "example": "转盘沿逆时针方向加速转动，此刻角速度大小为 $3\\,\\mathrm{rad/s}$，角加速度大小为 $2\\,\\mathrm{rad/s^2}$。A、B 点距轴分别为 $0.20\\,\\mathrm{m}$ 和 $0.40\\,\\mathrm{m}$。此刻 B 在轴心正右方。求两点的线速率、切向和向心加速度大小，并指出 B 点的速度与两个加速度分量的方向。",
+      "alt": "俯视逆时针加速的转盘，O 为轴心。A 位于 O 的正上方，距 O 为 0.20 米。B 在 O 的正右方，距 O 为 0.40 米。A 的速度箭头向左，B 的速度箭头向上。",
+      "steps": [
+        {
+          "title": "由相同转角得到不同线速率",
+          "why": "两点在同一小段时间内转过相同角度，走过的弧长是半径乘转角的大小。把弧长除以时间间隔得到平均速率。时间间隔越短，平均速率就越接近这一刻的速率。",
+          "math": [
+            "s=r|\\Delta\\theta|",
+            "v=r|\\omega|",
+            "v_A=0.20(3)=0.60\\,\\mathrm{m/s}",
+            "v_B=0.40(3)=1.20\\,\\mathrm{m/s}"
+          ],
+          "result": "B 在圆心右侧，沿逆时针方向的切线向上，速度就向上。"
+        },
+        {
+          "title": "看速率改变得多快",
+          "why": "半径不变，角速率每秒的增加量乘半径，就是线速率每秒的增加量。",
+          "math": [
+            "a_t=r|\\alpha|",
+            "a_{t,A}=0.20(2)=0.40\\,\\mathrm{m/s^2}",
+            "a_{t,B}=0.40(2)=0.80\\,\\mathrm{m/s^2}"
+          ],
+          "result": "转盘在加速，所以 B 的切向加速度与速度同向，也向上。"
+        },
+        {
+          "title": "再看速度方向改变得多快",
+          "why": "向心加速度大小等于速率平方除以半径。代入线速率和角速率的关系后，半径约去一个因子。",
+          "math": [
+            "a_r=\\frac{v^2}{r}=r\\omega^2",
+            "a_{r,A}=0.20(3^2)=1.8\\,\\mathrm{m/s^2}",
+            "a_{r,B}=0.40(3^2)=3.6\\,\\mathrm{m/s^2}"
+          ],
+          "result": "B 的向心加速度向左指向 O。B 的半径是 A 的两倍，三个线量的大小也都是两倍。"
+        }
+      ],
+      "trap": "同一转盘上比较两点时，不能在 $\\frac{v^2}{r}$ 中把 $v$ 当成相同的量。两点共用的是角速率，用 $r\\omega^2$ 更容易看出比例。",
+      "check": {
+        "ask": "一张刚性转盘绕固定轴以恒定的非零角速度旋转。边缘一点的加速度如何？",
+        "options": [
+          "只有指向圆心的加速度",
+          "加速度为零",
+          "只有沿切线的加速度"
+        ],
+        "correct": 0,
+        "feedback": [
+          "速率不变，切向加速度为零。速度方向一直改变，所以仍有向心加速度。",
+          "角加速度为零只排除了切向加速度。沿圆周运动时速度方向仍在改变。",
+          "切向加速度会改变速率，这与匀速转动矛盾。维持圆周路径需要向心加速度。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Which quantities do two points on the same spinning disk share?",
+      "idea": "All points on a rigid disk rotating about a fixed axis turn through the same angle in the same time. They share angular velocity and angular acceleration. Farther from the axis the same angle sweeps a longer arc, so the point moves faster.",
+      "when": "Let $r$ be the perpendicular distance to the axis. An angle of magnitude $\\theta$ in radians spans an arc $s=r\\theta$. Velocity is tangent to the circle. Tangential acceleration changes speed and centripetal acceleration changes direction.",
+      "example": "A disk spins counterclockwise and speeds up. At this instant its angular speed is $3\\,\\mathrm{rad/s}$ and its angular acceleration magnitude is $2\\,\\mathrm{rad/s^2}$. Points A and B are $0.20\\,\\mathrm{m}$ and $0.40\\,\\mathrm{m}$ from the axis. B is directly to the right of the center at this instant. Find each point’s speed and both acceleration component magnitudes. Give the directions of the velocity and both acceleration components at B.",
+      "alt": "Top view of a disk speeding up counterclockwise about O. A is 0.20 m directly above O. B is 0.40 m directly right of O. Their velocity arrows point left and up, respectively.",
+      "steps": [
+        {
+          "title": "Turn a shared angle into two speeds",
+          "why": "In a short time both points turn through the same angle. Arc length equals radius times the angle swept in radians. Divide by elapsed time for average speed. Over a sufficiently short interval this approaches the speed at that instant.",
+          "math": [
+            "s=r|\\Delta\\theta|",
+            "v=r|\\omega|",
+            "v_A=0.20(3)=0.60\\,\\mathrm{m/s}",
+            "v_B=0.40(3)=1.20\\,\\mathrm{m/s}"
+          ],
+          "result": "B is to the right of the center. Its counterclockwise tangent, and hence its velocity, points up."
+        },
+        {
+          "title": "Find the rate of change of speed",
+          "why": "Each radius stays fixed. Multiply the increase in angular speed per second by the radius to get the increase in linear speed per second.",
+          "math": [
+            "a_t=r|\\alpha|",
+            "a_{t,A}=0.20(2)=0.40\\,\\mathrm{m/s^2}",
+            "a_{t,B}=0.40(2)=0.80\\,\\mathrm{m/s^2}"
+          ],
+          "result": "The disk is speeding up, so B’s tangential acceleration also points up, along its velocity."
+        },
+        {
+          "title": "Account for the change in direction",
+          "why": "Centripetal acceleration equals speed squared divided by radius. Substituting the speed relation cancels one factor of radius.",
+          "math": [
+            "a_r=\\frac{v^2}{r}=r\\omega^2",
+            "a_{r,A}=0.20(3^2)=1.8\\,\\mathrm{m/s^2}",
+            "a_{r,B}=0.40(3^2)=3.6\\,\\mathrm{m/s^2}"
+          ],
+          "result": "B’s centripetal acceleration points left toward O. Twice the radius gives twice the speed and twice each acceleration magnitude."
+        }
+      ],
+      "trap": "In $\\frac{v^2}{r}$, the two points have different speeds. They share angular speed, which makes the radius dependence clearer in $r\\omega^2$.",
+      "check": {
+        "ask": "A rigid disk turns about a fixed axis with constant nonzero angular velocity. What acceleration does a point on its rim have?",
+        "options": [
+          "Only inward acceleration",
+          "Zero acceleration",
+          "Only tangential acceleration"
+        ],
+        "correct": 0,
+        "feedback": [
+          "Constant speed gives zero tangential acceleration. The changing direction of velocity still requires inward acceleration.",
+          "Zero angular acceleration rules out the tangential component. The velocity is still changing direction.",
+          "Tangential acceleration would change the speed. Keeping a circular path at constant speed requires inward acceleration."
+        ]
+      }
+    }
+  },
+  "5.3": {
+    "zh": {
+      "hook": "斜着拉杆时，哪一段距离才是力臂？",
+      "idea": "力矩描述一个力使物体绕某个轴转动的作用。把力的箭头沿前后两个方向延长，就得到它的作用线。从轴到作用线的最短距离，也就是垂直距离，叫作力臂。",
+      "when": "在垂直于转轴的平面内，设 $r$ 是轴到施力点的距离，$\\theta$ 是从轴指向施力点的矢量与力的夹角。力矩大小可写成 $Fr_\\perp$ 或 $rF\\sin\\theta$，方向另判。",
+      "example": "水平杆左端绕 O 转动。距 O 为 $0.60\\,\\mathrm{m}$ 的 P 点受到一个 $20\\,\\mathrm{N}$ 的力，指向右下方，与杆向右的延长线成 $30^\\circ$。取逆时针为正。求这个力的力臂以及它对 O 的力矩。",
+      "alt": "杆从 O 水平伸向右端 P。力从 P 向右下方倾斜 30 度。其作用线向左上方延长，O 到这条线的垂足为 H。三角形 OHP 在 H 处为直角，OP 长 0.60 米。",
+      "steps": [
+        {
+          "title": "画出真正的力臂",
+          "why": "沿力的方向反向延长到杆上方。从 O 向作用线作垂线，交于 H。三角形 OHP 中，P 处的内角也是 30°，OH 是它的对边。",
+          "math": [
+            "\\sin30^\\circ=\\frac{OH}{OP}",
+            "r_\\perp=0.60\\sin30^\\circ",
+            "r_\\perp=0.30\\,\\mathrm{m}"
+          ],
+          "result": "力臂只有杆上这段距离的一半。"
+        },
+        {
+          "title": "先算大小，再判正负",
+          "why": "力矩大小等于力乘力臂。力在轴的右侧向下拉，杆有顺时针转动的趋势，按题设取负。",
+          "math": [
+            "|\\tau_O|=Fr_\\perp=20(0.30)",
+            "\\tau_O=-6.0\\,\\mathrm{N\\,m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "用垂直于杆的力复核",
+          "why": "水平分量的作用线经过 O，力矩为零。只有向下的分量起转动作用，它的力臂是整段 OP。",
+          "math": [
+            "F_y=-20\\sin30^\\circ=-10\\,\\mathrm{N}",
+            "\\tau_O=0.60(-10)",
+            "\\tau_O=-6.0\\,\\mathrm{N\\,m}"
+          ],
+          "result": "两种算法一致。垂直距离和垂直力分量任选一种，就足以计入夹角的影响。"
+        }
+      ],
+      "trap": "用完整的力乘垂直力臂，或用垂直于杆的力分量乘完整距离。同时缩短力臂又分解力会多乘一次正弦。",
+      "check": {
+        "ask": "同样大小的力原本垂直作用在距轴 $r$ 处。现在施力点移到距轴 $2r$ 处，力与位置矢量的夹角变成 $30^\\circ$。力矩大小如何变化？",
+        "options": [
+          "变成两倍",
+          "变成一半",
+          "保持不变"
+        ],
+        "correct": 2,
+        "feedback": [
+          "距离加倍，但能起转动作用的力分量也变了。只比较距离会漏掉角度变化。",
+          "垂直力分量确实减半，还要乘以加倍后的距离。",
+          "新力臂为 $2r\\sin30^\\circ=r$。力和有效力臂都与原来相同。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "For an angled pull on a bar, which distance is the lever arm?",
+      "idea": "Torque measures the turning effect of a force about an axis. Extend the force arrow in both directions to get its line of action. The shortest distance from the axis to that line is the perpendicular lever arm.",
+      "when": "In the plane perpendicular to the axis, let $r$ be the pivot-to-application distance and $\\theta$ the angle between that radius vector and the force. Use $Fr_\\perp$ or $rF\\sin\\theta$ for torque magnitude, then assign a sign.",
+      "example": "A horizontal bar pivots at its left end O. A force of $20\\,\\mathrm{N}$ acts at P, $0.60\\,\\mathrm{m}$ from O, directed $30^\\circ$ below the rightward extension of the bar. Take counterclockwise as positive. Find the lever arm and signed torque about O due to this force.",
+      "alt": "The bar extends horizontally right from O to P. The force at P points 30 degrees down and right. Its line extends back up and left to H, the foot of a perpendicular from O. Triangle OHP has a right angle at H and hypotenuse OP of length 0.60 m.",
+      "steps": [
+        {
+          "title": "Construct the lever arm",
+          "why": "Extend the line of action backward above the bar. Drop a perpendicular from O to meet it at H. The interior angle at P is also 30°, and OH lies opposite it.",
+          "math": [
+            "\\sin30^\\circ=\\frac{OH}{OP}",
+            "r_\\perp=0.60\\sin30^\\circ",
+            "r_\\perp=0.30\\,\\mathrm{m}"
+          ],
+          "result": "The lever arm is half the pivot-to-application distance."
+        },
+        {
+          "title": "Find the magnitude and assign its sign",
+          "why": "Multiply force by lever arm. The pull acts downward on the right side of the pivot, tending to turn the bar clockwise. That is negative by the chosen convention.",
+          "math": [
+            "|\\tau_O|=Fr_\\perp=20(0.30)",
+            "\\tau_O=-6.0\\,\\mathrm{N\\,m}"
+          ],
+          "result": ""
+        },
+        {
+          "title": "Check with the force perpendicular to the bar",
+          "why": "The horizontal component acts through O, so its torque is zero. Only the downward component turns the bar, with the full length OP as its lever arm.",
+          "math": [
+            "F_y=-20\\sin30^\\circ=-10\\,\\mathrm{N}",
+            "\\tau_O=0.60(-10)",
+            "\\tau_O=-6.0\\,\\mathrm{N\\,m}"
+          ],
+          "result": "The two methods agree. Either projection accounts for the angle once."
+        }
+      ],
+      "trap": "Use the full force with the perpendicular arm, or the perpendicular force component with the full radius. Projecting both quantities introduces an extra sine factor.",
+      "check": {
+        "ask": "A force initially acts perpendicular to the radius at distance $r$ from a pivot. The same magnitude of force now acts at $2r$ at an angle of $30^\\circ$ to the radius. What happens to torque magnitude?",
+        "options": [
+          "It doubles.",
+          "It halves.",
+          "It stays the same."
+        ],
+        "correct": 2,
+        "feedback": [
+          "The distance doubles, but the turning component of the force also changes. Distance alone misses the new angle.",
+          "The perpendicular component does halve, but it acts at twice the radius.",
+          "The new lever arm is $2r\\sin30^\\circ=r$. The force magnitude and effective arm both match their original values."
+        ]
+      }
+    }
+  },
+  "5.4": {
+    "zh": {
+      "hook": "同一根杆换个转轴，为什么转动惯量就变了？",
+      "idea": "转动惯量 $I$ 描述改变物体转动快慢的难易程度。在相同合力矩下，转动惯量越大，角速度改变得越慢。每份质量的贡献取决于它到轴的垂直距离的平方。",
+      "when": "几个质点用 $I=\\sum m_i r_i^2$。若已知过质心的轴对应的 $I_{\\mathrm{cm}}$，换到相距 $d$ 的平行轴可用 $I=I_{\\mathrm{cm}}+Md^2$，其中 $M$ 是总质量。",
+      "example": "长 $1.20\\,\\mathrm{m}$ 的轻杆两端各固定一个 $2.0\\,\\mathrm{kg}$ 的小球。忽略杆的质量，小球视为质点。两条轴都垂直纸面，一条穿过杆的中点 C，另一条穿过左端小球 A。分别求两轴的转动惯量，并用平行轴定理核对。",
+      "alt": "水平轻杆两端的质点 A、B 各为 2.0 千克。质心 C 到每一端都是 0.60 米。A 和 C 处各有一个垂直纸面的转轴标记。",
+      "steps": [
+        {
+          "title": "先绕质心轴计算",
+          "why": "两端质量相同，质心就在中点。每个球到轴的距离都是杆长的一半，两个球的贡献相同。",
+          "math": [
+            "r=\\frac{1.20}{2}=0.60\\,\\mathrm{m}",
+            "I_C=2(2.0)(0.60)^2",
+            "I_C=1.44\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "第一个 2 表示有两个球，第二个 2.0 是每个球的质量。"
+        },
+        {
+          "title": "改绕 A 轴，重新量距离",
+          "why": "左球在轴上，距离变为零。右球到轴的距离变为整根杆长。分别用每个球的质量乘新距离的平方，再相加。",
+          "math": [
+            "I_A=2.0(0)^2+2.0(1.20)^2",
+            "I_A=2.88\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "右球的距离变成两倍，贡献变成四倍。左球贡献变为零，总转动惯量是原来的两倍。"
+        },
+        {
+          "title": "用平行轴定理复核",
+          "why": "两条轴平行，C 轴穿过质心。轴间距离是 AC 的长度，附加项要用两个球的总质量。",
+          "math": [
+            "M=2.0+2.0=4.0\\,\\mathrm{kg}",
+            "d=0.60\\,\\mathrm{m}",
+            "I_A=I_C+Md^2",
+            "I_A=1.44+4.0(0.60)^2",
+            "I_A=2.88\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "与逐个质点计算的结果一致。"
+        }
+      ],
+      "trap": "平行轴定理中的 $d$ 是两条平行轴之间的距离。起点必须是质心轴，不能从任意一条偏离质心的轴再加 $Md^2$。",
+      "check": {
+        "ask": "均匀细杆长为 $L$、质量为 $M$。绕经过中点且垂直于杆的轴，$I_{\\mathrm{cm}}=\\frac{ML^2}{12}$。若平行移动到杆的一端，新的转动惯量是多少？",
+        "options": [
+          "$\\frac{ML^2}{4}$",
+          "$\\frac{ML^2}{3}$",
+          "$\\frac{13ML^2}{12}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "这是附加项 $M(\\frac{L}{2})^2$。杆本身绕质心的转动惯量也要加上。",
+          "轴移动了 $\\frac{L}{2}$，所以 $I=ML^2(\\frac{1}{12}+\\frac{1}{4})=\\frac{ML^2}{3}$。",
+          "用整根杆长作为轴间距会得到这个结果。中点到端点只有 $\\frac{L}{2}$。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Why does moving the axis change the rotational inertia of the same bar?",
+      "idea": "Rotational inertia $I$ measures resistance to changes in rotation. At the same net torque, greater inertia means a slower change in angular velocity. Each mass contributes according to the square of its perpendicular distance from the axis.",
+      "when": "For point masses use $I=\\sum m_i r_i^2$. If you know the inertia $I_{\\mathrm{cm}}$ about a center-of-mass axis, shift to a parallel axis a distance $d$ away using $I=I_{\\mathrm{cm}}+Md^2$, where $M$ is total mass.",
+      "example": "A light rod $1.20\\,\\mathrm{m}$ long carries a $2.0\\,\\mathrm{kg}$ ball at each end. Neglect the rod’s mass and treat the balls as particles. Two axes point out of the page, one through midpoint C and one through the left ball A. Find the inertia about each and check with the parallel-axis theorem.",
+      "alt": "Point masses A and B of 2.0 kg each are at opposite ends of a horizontal light rod. Center of mass C is 0.60 m from each end. Axis symbols at A and C both point out of the page.",
+      "steps": [
+        {
+          "title": "Start with the center-of-mass axis",
+          "why": "Equal end masses put the center of mass at the midpoint. Each ball is half a rod length from the axis and contributes equally.",
+          "math": [
+            "r=\\frac{1.20}{2}=0.60\\,\\mathrm{m}",
+            "I_C=2(2.0)(0.60)^2",
+            "I_C=1.44\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "The first 2 counts the balls. The 2.0 is the mass of each ball."
+        },
+        {
+          "title": "Measure both distances from A",
+          "why": "The left ball lies on the axis and has zero distance. The right ball is now a full rod length away. Square each new distance and weight it by its mass.",
+          "math": [
+            "I_A=2.0(0)^2+2.0(1.20)^2",
+            "I_A=2.88\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "Doubling the right ball’s distance quadruples its contribution. The left contributes zero, so the total doubles."
+        },
+        {
+          "title": "Check the parallel shift",
+          "why": "The axes are parallel and C passes through the center of mass. Use the distance AC for the shift and the combined mass for the extra term.",
+          "math": [
+            "M=2.0+2.0=4.0\\,\\mathrm{kg}",
+            "d=0.60\\,\\mathrm{m}",
+            "I_A=I_C+Md^2",
+            "I_A=1.44+4.0(0.60)^2",
+            "I_A=2.88\\,\\mathrm{kg\\,m^2}"
+          ],
+          "result": "The shifted inertia agrees with the direct sum."
+        }
+      ],
+      "trap": "In the parallel-axis theorem, $d$ is the distance between the two parallel axes. The starting axis must pass through the center of mass. Adding $Md^2$ to an arbitrary off-center inertia is invalid.",
+      "check": {
+        "ask": "A uniform rod of length $L$ and mass $M$ has $I_{\\mathrm{cm}}=\\frac{ML^2}{12}$ about an axis perpendicular to the rod at its midpoint. What is the inertia about a parallel axis through one end?",
+        "options": [
+          "$\\frac{ML^2}{4}$",
+          "$\\frac{ML^2}{3}$",
+          "$\\frac{13ML^2}{12}$"
+        ],
+        "correct": 1,
+        "feedback": [
+          "This is the shift term $M(\\frac{L}{2})^2$. The rod’s inertia about its center must also be included.",
+          "The axis moves by $\\frac{L}{2}$, giving $I=ML^2(\\frac{1}{12}+\\frac{1}{4})=\\frac{ML^2}{3}$.",
+          "This uses a shift of a full rod length. The midpoint and end are only $\\frac{L}{2}$ apart."
+        ]
+      }
+    }
+  },
+  "5.5": {
+    "zh": {
+      "hook": "跷跷板能平衡，支点要提供多大的力？",
+      "idea": "物体要保持静止，既不能开始平动，也不能开始转动。合外力为零让质心速度不变，合外力矩为零让绕固定轴的刚体角速度不变。两项条件都要检查。",
+      "when": "静力平衡时 $\\sum\\vec F=0$ 且 $\\sum\\tau=0$。先选穿过未知支撑力作用线的轴来算力矩，这个力的力臂为零，剩下的未知量更少。",
+      "example": "一块均匀的跷跷板重 $100\\,\\mathrm{N}$，中点 O 处有可自由转动的支点。左侧同学重 $300\\,\\mathrm{N}$，坐在距 O 为 $2.0\\,\\mathrm{m}$ 处。右侧同学重 $400\\,\\mathrm{N}$。要使板保持水平静止，右侧同学应坐在距 O 多远处？支点对板的作用力多大、方向如何？",
+      "alt": "水平板中点 O 处，支撑力向上，板重 100 牛顿向下。左侧 2.0 米处有 300 牛顿向下的重力，右侧距离 d 处有 400 牛顿向下的重力。",
+      "steps": [
+        {
+          "title": "列出绕 O 有效的力",
+          "why": "把板和两人合起来看。支撑力通过 O，均匀板的重力也通过 O，两者对 O 的力矩都为零。取逆时针为正。",
+          "math": [
+            "\\tau_{\\mathrm{L}}=+300(2.0)\\,\\mathrm{N\\,m}",
+            "\\tau_{\\mathrm{R}}=-(400\\,\\mathrm{N})d"
+          ],
+          "result": "左侧向下压使板趋向逆时针转动，右侧向下压使板趋向顺时针转动。"
+        },
+        {
+          "title": "让两侧力矩抵消",
+          "why": "板没有角加速度，两个非零力矩的代数和必须为零。把右侧一项移到等号另一边，除以右侧同学的重力。",
+          "math": [
+            "600\\,\\mathrm{N\\,m}-(400\\,\\mathrm{N})d=0",
+            "d=\\frac{600\\,\\mathrm{N\\,m}}{400\\,\\mathrm{N}}=1.5\\,\\mathrm{m}"
+          ],
+          "result": "右侧同学较重，坐得离轴更近才能产生相同大小的力矩。"
+        },
+        {
+          "title": "列出竖直方向的受力平衡式",
+          "why": "没有其他水平外力，支点的水平分量为零。向上为正，支撑力要抵消左侧同学、板和右侧同学的重力。",
+          "math": [
+            "\\sum F_y=0",
+            "R=(300+100+400)\\,\\mathrm{N}",
+            "R=800\\,\\mathrm{N}"
+          ],
+          "result": "支点竖直向上托住 800 N。板重的力矩为零，但它仍使支撑力多了 100 N。"
+        }
+      ],
+      "trap": "合力为零仍可能发生转动。例如在杆的左端向下压、右端用同样大的力向上推，两个力相互抵消，力矩却同向。",
+      "check": {
+        "ask": "一块原本平衡的均匀跷跷板由中点支撑。现在把重 $50\\,\\mathrm{N}$ 的书包放在支点正上方，两人都不移动。平衡和支撑力怎样变化？",
+        "options": [
+          "仍平衡，支撑力增大 50 N",
+          "仍平衡，支撑力不变",
+          "板开始转动，支撑力增大"
+        ],
+        "correct": 0,
+        "feedback": [
+          "书包的重力通过支点，没有新增力矩。它增加了向下的合重力，支撑力要相应增加。",
+          "零力臂使书包不产生力矩，但它仍有重力，需要额外的支撑力。",
+          "书包的重力作用线穿过支点，没有理由使板向任何一侧转动。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "When a seesaw balances, how much force must its support provide?",
+      "idea": "To stay at rest, a body must neither start translating nor start rotating. Zero net force keeps its center-of-mass velocity constant. Zero net torque keeps a rigid body’s angular velocity constant about a fixed axis. Check both conditions.",
+      "when": "For static equilibrium use $\\sum\\vec F=0$ and $\\sum\\tau=0$. Take torques about a point on an unknown support force’s line of action. Its lever arm vanishes, leaving fewer unknowns.",
+      "example": "A uniform seesaw weighing $100\\,\\mathrm{N}$ pivots freely at its midpoint O. A rider weighing $300\\,\\mathrm{N}$ sits $2.0\\,\\mathrm{m}$ to the left of O. A second rider weighs $400\\,\\mathrm{N}$. How far to the right of O must the second rider sit to keep the board level and at rest? Find the magnitude and direction of the support force.",
+      "alt": "At the center O of the horizontal board the support force points up and the 100 N board weight points down. A 300 N weight acts 2.0 m left of O and a 400 N weight acts at distance d to the right.",
+      "steps": [
+        {
+          "title": "Identify which forces turn the board about O",
+          "why": "Include the board and both riders. The support and the uniform board’s weight both act through O, giving zero torque there. Take counterclockwise as positive.",
+          "math": [
+            "\\tau_{\\mathrm{L}}=+300(2.0)\\,\\mathrm{N\\,m}",
+            "\\tau_{\\mathrm{R}}=-(400\\,\\mathrm{N})d"
+          ],
+          "result": "A downward force on the left tends to rotate the board counterclockwise. One on the right tends to rotate it clockwise."
+        },
+        {
+          "title": "Balance the torques",
+          "why": "For zero angular acceleration, the signed torques must sum to zero. Move the right rider’s term to the other side and divide by that rider’s weight.",
+          "math": [
+            "600\\,\\mathrm{N\\,m}-(400\\,\\mathrm{N})d=0",
+            "d=\\frac{600\\,\\mathrm{N\\,m}}{400\\,\\mathrm{N}}=1.5\\,\\mathrm{m}"
+          ],
+          "result": "The heavier rider must sit closer to the axis to produce the same torque magnitude."
+        },
+        {
+          "title": "Include every weight in the force balance",
+          "why": "There are no other horizontal external forces, so the support has no horizontal component. Take up as positive. The support must balance both riders and the board.",
+          "math": [
+            "\\sum F_y=0",
+            "R=(300+100+400)\\,\\mathrm{N}",
+            "R=800\\,\\mathrm{N}"
+          ],
+          "result": "The support provides 800 N upward. The board’s weight adds 100 N to this force even though it contributes no torque about O."
+        }
+      ],
+      "trap": "Zero net force can still allow rotation. Push down on the left end of a bar and equally hard up on the right. The forces cancel while their torques add.",
+      "check": {
+        "ask": "A balanced uniform seesaw is supported at its center. A $50\\,\\mathrm{N}$ bag is placed directly above the pivot without moving either rider. What happens to the balance and support force?",
+        "options": [
+          "It stays balanced and the support force rises by 50 N.",
+          "It stays balanced with the same support force.",
+          "It starts rotating and the support force rises."
+        ],
+        "correct": 0,
+        "feedback": [
+          "The bag’s weight acts through the pivot and adds no torque. Its extra downward force requires an equal increase in the support force.",
+          "The bag has zero lever arm, but its weight still requires extra support.",
+          "The bag’s line of action passes through the pivot, so it cannot start a turn in either direction."
+        ]
+      }
+    }
+  },
+  "5.6": {
+    "zh": {
+      "hook": "重物拉着轮子转，为什么下落加速度小于重力加速度？",
+      "idea": "合外力矩使物体的角速度发生变化。刚体绕固定轴转动、转动惯量不变时，$\\sum\\tau=I\\alpha$。要让有转动惯量的轮子加速转动，就需要力矩。",
+      "when": "绳子带动轮子时，给重物列平动方程，给轮子列转动方程。轻绳不可伸长且与轮缘不打滑时，绳子伸直段的加速度大小等于轮缘的切向加速度大小 $R|\\alpha|$。",
+      "example": "半径 $R=0.20\\,\\mathrm{m}$ 的轮子绕固定的无摩擦轴转动，轴穿过圆心和质心，转动惯量 $I=0.080\\,\\mathrm{kg\\,m^2}$。不可伸长的轻绳绕在轮上，从右侧竖直垂下，末端挂 $2.0\\,\\mathrm{kg}$ 的重物。由静止释放，绳子绷紧且不打滑。取 $g=10\\,\\mathrm{m/s^2}$，求重物加速度、绳张力和轮的角加速度。",
+      "alt": "轮半径为 0.20 米，一根细绳从右缘垂下，悬挂 2.0 千克重物。绳子对轮缘的拉力向下，使轮顺时针转动。重物单独的受力图中，绳张力向上，重力向下。",
+      "steps": [
+        {
+          "title": "先给重物列平动方程",
+          "why": "重物向下运动，取向下为正。重力向下，张力向上，合力等于质量乘加速度。",
+          "math": [
+            "mg-T=ma",
+            "mg=(2.0)(10)=20\\,\\mathrm{N}"
+          ],
+          "result": "张力一旦大于零，向下的合力就小于重力。"
+        },
+        {
+          "title": "再给轮子列力矩方程",
+          "why": "选顺时针为正，使它与重物下落相对应。轴力和轮重都通过轴心，绳子在轮缘向下拉，与半径垂直，力臂为整个半径。",
+          "math": [
+            "TR=I\\alpha"
+          ],
+          "result": "轮缘受的向下拉力与重物受的向上拉力大小相同。"
+        },
+        {
+          "title": "用不打滑条件消去角加速度",
+          "why": "绳子移动多远，轮缘就转过多长的弧。于是重物的加速度等于轮缘切向加速度。把角加速度写成加速度除以半径，代入力矩方程。",
+          "math": [
+            "a=R\\alpha,\\quad\\alpha=\\frac{a}{R}",
+            "TR=I\\frac{a}{R}",
+            "T=\\frac{I}{R^2}a",
+            "\\frac{I}{R^2}=\\frac{0.080}{0.20^2}=2.0\\,\\mathrm{kg}"
+          ],
+          "result": "这里的系数具有质量单位，表示轮子的转动惯量对下落加速的影响。"
+        },
+        {
+          "title": "联立求重物的加速度",
+          "why": "在重物的方程中用刚求出的式子替换张力。把包含加速度的项移到同一侧，提出公因子。",
+          "math": [
+            "mg-\\frac{I}{R^2}a=ma",
+            "mg=\\left(m+\\frac{I}{R^2}\\right)a",
+            "a=\\frac{20}{2.0+2.0}=5.0\\,\\mathrm{m/s^2}"
+          ],
+          "result": "重物向下加速，加速度小于自由落体时的 10 m/s²。"
+        },
+        {
+          "title": "代回求张力和角加速度",
+          "why": "从重物的受力方程求张力，再用不打滑条件求角加速度。",
+          "math": [
+            "T=m(g-a)=2.0(10-5.0)",
+            "T=10\\,\\mathrm{N}",
+            "\\alpha=\\frac{5.0}{0.20}=25\\,\\mathrm{rad/s^2}"
+          ],
+          "result": "轮子顺时针加速。张力矩为 2.0 N·m，转动惯量乘角加速度也等于 2.0 N·m。"
+        }
+      ],
+      "trap": "直接用重物的重力乘轮半径会高估力矩。重力作用在重物上，轮子受到的是绳子的拉力。重物正在下落加速，所以 $T<mg$。",
+      "check": {
+        "ask": "另一个相同装置中，保持重物质量和轮半径不变，只换成转动惯量更大的轮子。轴仍无摩擦，绳子不打滑。释放后重物的加速度大小和张力怎样变化？",
+        "options": [
+          "加速度减小，张力减小",
+          "加速度增大，张力减小",
+          "加速度减小，张力增大"
+        ],
+        "correct": 2,
+        "feedback": [
+          "加速度减小意味着重物向下的合力减小。重力不变，向上的张力就要增大，才能使 $mg-T$ 减小。",
+          "转动惯量越大，$m+\\frac{I}{R^2}$ 越大。相同重力只能产生更小的下落加速度。",
+          "更大的 $I$ 让 $a=\\frac{mg}{m+\\frac{I}{R^2}}$ 减小。再由 $T=m(g-a)$ 可知张力增大。"
+        ]
+      }
+    },
+    "en": {
+      "hook": "Why does a mass accelerate less than in free fall when it spins a wheel?",
+      "idea": "Net external torque changes angular velocity. For a rigid body rotating about a fixed axis with constant inertia, $\\sum\\tau=I\\alpha$. A wheel with rotational inertia needs torque to speed up.",
+      "when": "For a cord driving a wheel, write a force equation for the mass and a torque equation for the wheel. With a taut, inextensible cord that does not slip, the acceleration magnitude of its straight section equals the rim’s tangential acceleration magnitude $R|\\alpha|$.",
+      "example": "A wheel of radius $R=0.20\\,\\mathrm{m}$ and inertia $I=0.080\\,\\mathrm{kg\\,m^2}$ turns on a fixed frictionless central axle through its center of mass. A light, inextensible cord wound around the wheel hangs vertically from its right edge and supports a $2.0\\,\\mathrm{kg}$ mass. Released from rest, the cord stays taut without slipping. Use $g=10\\,\\mathrm{m/s^2}$. Find the mass’s acceleration, tension and angular acceleration of the wheel.",
+      "alt": "A cord from the right rim of a wheel of radius 0.20 m supports a hanging 2.0 kg mass. The cord pulls down on the rim, turning the wheel clockwise. In a separate force diagram of the mass, tension points up and weight points down.",
+      "steps": [
+        {
+          "title": "Write the force equation for the mass",
+          "why": "Choose downward as positive for the falling mass. Weight acts downward and tension upward. Their signed sum equals mass times acceleration.",
+          "math": [
+            "mg-T=ma",
+            "mg=(2.0)(10)=20\\,\\mathrm{N}"
+          ],
+          "result": "Any positive tension makes the downward net force smaller than the weight."
+        },
+        {
+          "title": "Write the torque equation for the wheel",
+          "why": "Choose clockwise as positive to match downward motion. The axle force and wheel’s weight act through the center. The cord pulls downward at right angles to the radius, giving the full radius as the arm.",
+          "math": [
+            "TR=I\\alpha"
+          ],
+          "result": "The cord exerts the same tension magnitude downward at the rim and upward on the mass."
+        },
+        {
+          "title": "Use no slip to eliminate angular acceleration",
+          "why": "Any length of cord paid out equals the arc length turned at the rim. The mass’s acceleration therefore matches the rim’s tangential acceleration. Substitute acceleration divided by radius into the torque equation.",
+          "math": [
+            "a=R\\alpha,\\quad\\alpha=\\frac{a}{R}",
+            "TR=I\\frac{a}{R}",
+            "T=\\frac{I}{R^2}a",
+            "\\frac{I}{R^2}=\\frac{0.080}{0.20^2}=2.0\\,\\mathrm{kg}"
+          ],
+          "result": "The coefficient has units of mass and describes how the wheel’s inertia resists acceleration."
+        },
+        {
+          "title": "Solve the coupled equations",
+          "why": "Replace tension in the force equation. Move the acceleration terms to one side and factor out the acceleration.",
+          "math": [
+            "mg-\\frac{I}{R^2}a=ma",
+            "mg=\\left(m+\\frac{I}{R^2}\\right)a",
+            "a=\\frac{20}{2.0+2.0}=5.0\\,\\mathrm{m/s^2}"
+          ],
+          "result": "The mass accelerates downward at less than the free-fall value of 10 m/s²."
+        },
+        {
+          "title": "Substitute for tension and angular acceleration",
+          "why": "Use the force equation for tension and the no-slip condition for angular acceleration.",
+          "math": [
+            "T=m(g-a)=2.0(10-5.0)",
+            "T=10\\,\\mathrm{N}",
+            "\\alpha=\\frac{5.0}{0.20}=25\\,\\mathrm{rad/s^2}"
+          ],
+          "result": "The wheel accelerates clockwise. Tension provides 2.0 N·m of torque, matching inertia times angular acceleration."
+        }
+      ],
+      "trap": "Using the hanging weight times the radius overestimates the torque. Gravity acts on the mass, while tension pulls on the wheel. Downward acceleration of the mass requires $T<mg$.",
+      "check": {
+        "ask": "In a similar setup keep the hanging mass and wheel radius fixed but install a wheel of greater rotational inertia. The axle remains frictionless and the cord does not slip. How do the downward acceleration magnitude and tension change?",
+        "options": [
+          "Acceleration decreases and tension decreases.",
+          "Acceleration increases and tension decreases.",
+          "Acceleration decreases and tension increases."
+        ],
+        "correct": 2,
+        "feedback": [
+          "Less acceleration requires less downward net force. Weight is unchanged, so upward tension must rise to reduce $mg-T$.",
+          "Greater inertia increases $m+\\frac{I}{R^2}$. The same weight then produces less downward acceleration.",
+          "Increasing $I$ lowers $a=\\frac{mg}{m+\\frac{I}{R^2}}$. Then $T=m(g-a)$ requires a larger tension."
+        ]
+      }
+    }
+  }
+}

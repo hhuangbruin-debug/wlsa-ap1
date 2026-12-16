@@ -6,3 +6,9 @@ dist/AP_Physics_1_2027.zip
 dist/runtime.js
 dist/refresh.js
 
+
+.local-physics/
+dist/local-practice/
+__pycache__/
+*.pyc
+dist/AP_Physics_1_2027.zip.tmp

@@ -62,7 +62,7 @@
   "t13": {
     "idea": "Within the linear range, spring force opposes deformation and is proportional to its magnitude.",
     "use": "Plot suspended weight mg against equilibrium extension. The slope is the spring constant in N/m.",
-    "note": "A vertical spring extends by mg/k at equilibrium. Distinguish extension from displacement about equilibrium."
+    "note": "A vertical spring extends by $\\frac{mg}{k}$ at equilibrium. Distinguish extension from displacement about equilibrium."
   },
   "t14": {
     "idea": "The inward component of net force changes the direction of velocity. Tangential force changes speed.",
@@ -131,7 +131,7 @@
   },
   "t27": {
     "idea": "Rotational inertia depends on how mass is distributed relative to the axis.",
-    "use": "For a uniform rod about a transverse central axis, I = ML²/12. Shifting to the end adds M(L/2)², giving ML²/3.",
+    "use": "For a uniform rod about a transverse central axis, I = $\\frac{ML^2}{12}$. Shifting to the end adds M($\\frac{L}{2}$)², giving $\\frac{ML^2}{3}$.",
     "note": "Use kg·m². The parallel-axis theorem requires parallel axes with one through the center of mass."
   },
   "t28": {
@@ -186,13 +186,13 @@
   },
   "t38": {
     "idea": "Displacement and velocity differ in phase by a quarter cycle. Acceleration is opposite in sign to displacement.",
-    "use": "Starting at +A, the oscillator crosses equilibrium at T/4 with velocity −Aω and reaches −A at T/2 with zero velocity and maximum positive acceleration.",
+    "use": "Starting at +A, the oscillator crosses equilibrium at $\\frac{T}{4}$ with velocity −Aω and reaches −A at $\\frac{T}{2}$ with zero velocity and maximum positive acceleration.",
     "note": "Choose phase from the initial position and velocity. Use a sine function when starting at equilibrium with positive velocity."
   },
   "t39": {
     "idea": "In ideal simple harmonic motion, kinetic and potential energies interchange while their sum remains constant.",
-    "use": "At x = A/2 the potential fraction is 1/4 and the kinetic fraction is 3/4. Speed is √3/2 of its maximum. Kinetic energy peaks twice per cycle.",
-    "note": "Doubling amplitude quadruples energy without changing the period. The energies are equal at displacement magnitude A/√2."
+    "use": "At x = $\\frac{A}{2}$ the potential fraction is $\\frac{1}{4}$ and the kinetic fraction is $\\frac{3}{4}$. Speed is $\\frac{\\sqrt{3}}{2}$ of its maximum. Kinetic energy peaks twice per cycle.",
+    "note": "Doubling amplitude quadruples energy without changing the period. The energies are equal at displacement magnitude $\\frac{A}{\\sqrt 2}$."
   },
   "t40": {
     "idea": "Density is mass per unit volume and depends on particle masses and spacing.",

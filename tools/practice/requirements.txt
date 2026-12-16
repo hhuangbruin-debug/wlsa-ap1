@@ -1,0 +1,8 @@
+# PDF indexing, rendering, and source checks (Python 3.13)
+PyMuPDF==2.2
+numpy==2.5.5
+Pillow==13.0.0
+RapidFuzz==3.14.7
+
+# Browser tests
+playwright==1.66.0

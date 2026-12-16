@@ -1,0 +1,30 @@
+# Different tasks or versions of the same scenario. Keep individual keys
+# but avoid selecting multiple versions of a shared setup in the same round.
+M13-5 M13-6
+M43-52 M43-53
+M29-44 M34-51
+M24-8 M41-15
+M71-28 M71-29 M13-74
+M51-2 M63-26
+M31-39 M34-54
+M24-112 M34-85
+M29-2 M29-9
+M24-76 M31-1
+M34-14 M34-41
+M24-28 M29-46
+M13-38 M31-16
+M55-4 M63-23
+M55-10 M63-6
+M24-27 M53-12
+M14-18 M34-18
+F3-24 F4-21 F4-22
+F3-15 F3-16 F6-4
+F7-12 F7-19
+F3-7 F4-6
+F6-13 F6-14
+F4-23 F4-32 F7-2
+F2B-12 F5-9 F6-11
+F4-7 F4-8 F4-9
+F4-10 F4-11 F4-12
+F3-10 F3-11
+F3-18 F7-7 F7-8

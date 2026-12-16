@@ -1,5 +1,7 @@
 # AP Physics 1 复习指南
- 
+
+> **当前工作目录为 AP Physics 1 V3.0 本机专用版。** 可直接打开[核心概念](http://127.0.0.1:8127/#concepts)、[重点模型](http://127.0.0.1:8127/#models)或[专项练习](http://127.0.0.1:8127/#practice)，或双击 [打开 AP Physics 1.command](./打开%20AP%20Physics%201.command)。题库、选题规则与本机构建见 [本机使用说明](./LOCAL_PRACTICE.md)。以下保留协作版的历史说明，本机版无需执行发布或上传步骤。
+
 > [!IMPORTANT]
 > **师生与 AI 协作 · For ChatGPT, Codex and all contributors**
 >

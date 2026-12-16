@@ -8,7 +8,7 @@ if (isEnglish) {
  document.documentElement.lang = 'en';
  document.querySelector('dialog').setAttribute('aria-label','Site search');
  document.querySelector('meta[name="description"]').content =
-  'AP Physics 1 review by Henry Huang, WLSA Shanghai Academy. Concepts, equations, interactive models and original practice questions.';
+  'AP Physics 1 review by Henry Huang, WLSA Shanghai Academy. Concepts, equations, interactive models and topic-based practice.';
 }
 function switchLanguage(){
  const url = new URL(location.href);

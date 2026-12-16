@@ -198,7 +198,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "practice", "v3/lessons")
+            for s in ("dashboard", "selection", "practice", "v3/trials", "v3/lessons")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)

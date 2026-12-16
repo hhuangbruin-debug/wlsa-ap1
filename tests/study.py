@@ -134,6 +134,18 @@ SWEEP = r"""async ({english,full})=>{
     }
     $('#reset').click();
     check(text($('#lab .readings'))===initial,'reset');
+    if(key==='m4'){
+     const size=name=>$('#lab [data-force="'+name+'"] path')?.getBBox().width || 0;
+     fill(sliders[0],44);
+     fill(sliders[1],.15);
+     const f=size('fk'),n=size('N'),w=size('mg');
+     check(w>0&&Math.abs(n/w-Math.cos(44*Math.PI/180))<.0001&&Math.abs(f/n-.15)<.0001,'force scale');
+     fill(sliders[1],.30);
+     check(Math.abs(size('fk')-2*f)<.001&&size('N')===n&&size('mg')===w,'friction doubles');
+     fill(sliders[1],0);
+     check(!$('#lab [data-force="fk"]'),'zero friction hidden');
+     $('#reset').click();
+    }
     if(key==='m25'){
      for(const [x,T,X,Y] of [[0,'100','80','140'],[3,'200','160','80'],[4,'233.3','186.7','60']]){
       fill(sliders[0],x);
@@ -163,6 +175,7 @@ SWEEP = r"""async ({english,full})=>{
    check($('.scaler .trial-law math') && $('.scaler input').getAttribute('aria-valuetext'),'equation and units');
    for(const val of [slider.min,slider.max]){
      fill(slider,val);
+     if(x.ref==='2.7')check(all('.trial-forces [data-force]').length===(val===slider.min?0:2),'friction trial');
      check(!/NaN|Infinity|undefined/.test(text($('.scaler'))),'trial edges');
    }
    if(full){

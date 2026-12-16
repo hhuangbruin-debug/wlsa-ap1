@@ -121,6 +121,7 @@
 .book-apply .scaler output {font-variant-numeric:tabular-nums; white-space:nowrap}
 .book-apply .scaler output span {margin-left:6px;color:var(--pencil)}
 .book-apply .scaler input {margin:0;display:block;cursor:ew-resize;height:34px}
+.trial-forces {display:block;width:100%;max-width:400px;margin:12px auto 0}
 .trial-law {font-size:1.14rem; overflow:auto hidden; padding:4px 0; color:var(--pen)}
 .trial-law math {math-style:normal}
 .trial-out {margin-top:12px;padding-top:13px;border-top:1px solid #d1def4}

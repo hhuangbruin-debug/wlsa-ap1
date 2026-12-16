@@ -52,28 +52,5 @@ function trialReadings(ref,tick){
  const ratio=low+tick*step, x=trial.x0*ratio, y=scaleTrials[ref](x);
  const input=scaleNumber(x)+' '+trial.unit;
  const output=scaleNumber(y)+' '+trial.outUnit;
- return [input,ratio.toFixed(2)+' ×',output];
+ return [input,ratio.toFixed(2)+' ×',output,x,y];
 }
-function scaleLab(x){
- const ref=x.ref, trial=relationships[ref], [low,high,step]=trial.range;
- const tick=Math.round((1-low)/step), max=Math.round((high-low)/step);
- const [input,ratio,output]=trialReadings(ref,tick);
- const words=isEnglish?trial.en:trial.zh;
- return `<section class="scaler">
-  <h2>${trLevel('Change one quantity','改一个量试试')}</h2>
-  <p>${words.given}</p>
-  <div class="trial-law">${trial.law}</div>
-  <label for="trialControl"><span>${words.input}</span><output for="trialControl"><strong>${input}</strong> <span>${ratio}</span></output></label>
-  <input type="range" id="trialControl" data-scale="${ref}" min="0" max="${max}" step="1" value="${tick}" aria-label="${words.input}" aria-valuetext="${input}">
-  <div class="trial-out"><span>${words.output}</span><output for="trialControl">${output}</output></div>
- </section>`;
-}
-document.addEventListener('input',e=>{
- const r=e.target;if(!r.matches('[data-scale]'))return;
- const box=r.closest('.scaler'), [input,ratio,output]=trialReadings(r.dataset.scale,Number(r.value));
- const display=box.querySelector('label output');
- r.setAttribute('aria-valuetext',input);
- display.querySelector('strong').textContent=input;
- display.querySelector('span').textContent=ratio;
- box.querySelector('.trial-out output').textContent=output;
-});

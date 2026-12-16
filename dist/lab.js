@@ -9,6 +9,17 @@ function ar(x,y,a,b,c=B,w=3){
  let t=Math.atan2(b-y,a-x),r=Math.min(10,Math.hypot(b-y,a-x)*.45),dx=Math.cos(t)*r,dy=Math.sin(t)*r;
  return line(x,y,a-dx*.7,b-dy*.7,c,w)+path(`M${a},${b} l${-dx+.45*dy},${-dy-.45*dx} l${-.9*dy},${.9*dx} Z`,c,1,c)
 }
+// One fixed number of SVG units per newton throughout each experiment.
+// Components are in screen coordinates (+y down). The tip is the exact endpoint,
+// including short vectors where a normal-sized arrowhead would hide the shaft.
+const forceScale=scale=>(name,x,y,fx,fy,color)=>{
+ const length=scale*Math.hypot(fx,fy);
+ if(length<1e-9)return '';
+ const angle=Math.atan2(fy,fx)*180/Math.PI;
+ const head=Math.min(11,length*.72), half=Math.min(1.8,head*.27);
+ const base=length-head, wing=Math.min(5.2,head*.68);
+ return `<g data-force="${name}" transform="translate(${x} ${y}) rotate(${angle})"><path fill="${color}" d="M0 ${-half} H${base} V${-wing} L${length} 0 L${base} ${wing} V${half} H0 Z"/></g>`;
+};
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),num=(n,d=2)=>String(+n.toFixed(d)).replace('-','−');
 const fig=(body,label)=>`<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}"><defs><radialGradient id="sphere" cx=".32" cy=".24" r=".73"><stop stop-color="#effbff"/><stop offset=".23" stop-color="#73b8ff"/><stop offset=".75" stop-color="#2466e2"/><stop offset="1" stop-color="#103c99"/></radialGradient></defs>${body}</svg>`;
 const ball=(x,y,r)=>dot(x,y,r,'url(#sphere)');
@@ -26,17 +37,28 @@ const labs=[
  else a+=ar(X-vx*2.1,Y+vy*2.1,X,Y,O);
  return [a+ball(X,Y,8),[['最高点',num(h)+' m'],['水平射程',num(r)+' m'],['飞行时间',num(T)+' s']],T]
  }],
- [[['斜面角','°',8,55,1,30],['动摩擦因数','',0,.75,.05,.2]],'质量为 2 kg，g = 10 m/s²，物块正向下滑动。沿下坡方向取正，加速度为负表示减速。箭头仅示意方向。',([d,m])=>{
- let t=d*Math.PI/180,c=Math.cos(t),s=Math.sin(t),n=20*c,f=n*m,acc=10*(s-m*c),x=267+28*s,y=129+28*c;
- let x1=x-Math.min(125,82/s)*c,x2=x+Math.min(174,117/s)*c,y1=y+(x-x1)*s/c,y2=y-(x2-x)*s/c;
- let a=path(`M${x1},${y1} L${x2},${y2} L${x2},${y1}Z`,'#91cdbc',2,'#cfeee7')+line(x1,y1,x2,y2,G,3)+`<g transform="translate(267 129) rotate(${-d})">${box(-39,-28,78,56,'#62cead',6)}</g>`+ar(267,129,267,215,R)+tx(296,209,'mg',R)+ar(267,129,267-91*s,129-91*c,B)+tx(267-108*s,134-109*c,'N',B);
- if(m>0)a+=ar(267,129,267+82*c,129-82*s,O)+tx(267+103*c,134-103*s,'fₖ',O);
- a+=ar(142,68,142-75*c,68+75*s,G)+tx(121-79*c,73+79*s,'v',G)+dot(267,129,4,I)+tx(x2+43,y1,'θ = '+d+'°',A);
+ [[['斜面角','°',8,55,1,30],['动摩擦因数','',0,.75,.05,.2]],'质量为 2 kg，g = 10 m/s²，物块向下滑，沿下坡方向取正，加速度为负时物块减速。力箭头共用比例尺，绿色 v 只表示速度方向。',([d,m])=>{
+ const t=d*Math.PI/180,c=Math.cos(t),s=Math.sin(t),n=20*c,f=n*m,acc=10*(s-m*c),x=267+28*s,y=129+28*c;
+ const x1=x-Math.min(125,(209-y)/s)*c,x2=x+Math.min(174,117/s)*c,y1=y+(x-x1)*s/c,y2=y-(x2-x)*s/c;
+ const scale=5.35,force=forceScale(scale);
+ let a=path(`M${x1},${y1} L${x2},${y2} L${x2},${y1}Z`,'#91cdbc',2,'#cfeee7')+line(x1,y1,x2,y2,G,3)+`<g transform="translate(267 129) rotate(${-d})">${box(-39,-28,78,56,'#8fdcc4',6)}</g>`;
+ a+=dot(267,129,2,I)+force('mg',267,129,0,20,R)+tx(296,233,'mg',R)
+   +force('N',267,129,-n*s,-n*c,B)+tx(251-scale*n*s,134-scale*n*c,'N',B)
+   +force('fk',267,129,f*c,-f*s,O);
+ if(f>0){
+   const offset=Math.max(55,scale*f+17);
+   a+=tx(267+offset*c,134-offset*s,'fₖ',O);
+ }
+ a+=ar(142,68,142-75*c,68+75*s,G)+tx(121-79*c,73+79*s,'v',G)+tx(x2+43,y1,'θ = '+d+'°',A);
  return [a,[['支持力',num(n)+' N'],['滑动摩擦',num(f)+' N'],['加速度',num(acc)+' m/s²']]]
  }],
- [[['释放高度','R',1.5,4,.05,2.5],['圆环半径','m',.5,5,.5,2]],'由静止释放，轨道光滑，g = 10 m/s²。蓝线表示保持接触的轨迹，圆点标出顶点或首次脱轨处。',([h,r])=>{
- let y=227-h*55,ok=h>=2.5,t=Math.acos(Math.max(-1,-2*(h-1)/3)),x=359+55*Math.sin(t),z=172+55*Math.cos(t);
- let a=line(64,227,503,227,L)+path(`M119,${y} C159,${y+28} 192,227 302,227 L359,227`)+dot(359,172,55,'none',L,4)+path(`M359 227 A55 55 0 0 0 ${x} ${z}`,B,4)+ball(119,y,6)+line(93,y,93,227,A,1.5,'5 4')+tx(74,(y+227)/2+5,'h',A)+line(359,172,414,172,A,1.5,'3 4')+dot(359,172,3,A)+tx(385,163,'R',A)+dot(x,z,7,ok?G:R,'#fff',2)+(ok?tx(x,z-16,h===2.5?'N = 0':'N = '+num(2*h-5)+' mg',G):tx(x+15,z-8,'脱轨',R,17,'start'));
+ [[['释放高度','R',1.5,4,.05,2.5],['圆环半径','m',.5,5,.5,2]],'由静止释放，轨道光滑，g = 10 m/s²。蓝线表示保持接触的轨迹。右图比较标记点的重力和支持力。脱轨时支持力为零。',([h,r])=>{
+ const y=227-h*55,ok=h>=2.5,t=Math.acos(Math.max(-1,-2*(h-1)/3)),x=294+55*Math.sin(t),z=172+55*Math.cos(t);
+ const normal=Math.max(0,2*h-5),force=forceScale(43); // in units of mg
+ let a=line(22,227,365,227,L)+path(`M65,${y} C105,${y+28} 127,227 237,227 L294,227`)+dot(294,172,55,'none',L,4)+path(`M294 227 A55 55 0 0 0 ${x} ${z}`,B,4)+ball(65,y,6)+line(39,y,39,227,A,1.5,'5 4')+tx(22,(y+227)/2+5,'h',A)+line(294,172,349,172,A,1.5,'3 4')+dot(294,172,3,A)+tx(320,165,'R',A)+dot(x,z,7,ok?G:R,'#fff',2);
+ a+=tx(294,91,ok?(normal?'N = '+num(normal)+' mg':'N = 0'):'脱轨',ok?G:R)
+   +line(389,20,389,230,L,1.5)+tx(432,43,'mg',R)+tx(509,43,normal?'N':'N = 0',B)
+   +line(410,62,531,62,L,2)+force('mg',432,62,0,1,R)+force('N',509,62,0,normal,B);
  return [a,[['释放高度',num(h*r)+' m'],['顶端速率',ok?num(Math.sqrt(20*r*(h-2)))+' m/s':'未到达'],['接触情况',!ok?'会脱轨':h===2.5?'恰好通过':'保持接触']]]
  }],
  [[['A 初速度','m/s',0,6,.5,3],['B 初速度','m/s',-8,-.5,.5,-3]],'两车粘连，取向右为正，水平外冲量忽略不计。把总动量调到零，观察碰撞前后动能的变化。',([a,b])=>{
@@ -49,24 +71,33 @@ const labs=[
  return [k,[['总动量',num(p)+' kg·m/s'],['共同速度',num(v)+' m/s'],['动能损失',num(loss)+' J']]]
  }],
  [[['左侧质量','kg',1,8,.5,4],['右侧质量','kg',1,8,.5,3]],'左力臂 1.5 m，右力臂 2.0 m。支点固定，杆质量忽略，g = 10 m/s²。算两个重物绕 O 的重力矩，逆时针取正。观察松手后杆开始转向哪边。',([a,b])=>{
- let left=a*15,right=b*20,total=left-right;
+ const left=a*15,right=b*20,total=left-right,force=forceScale(.9);
  let k=path('M256 104 L296 167 L216 167 Z',I,1,I)+box(55,97,449,14,A)+dot(256,104,5,'#fff')+tx(256,190,'O',I,17)
    +line(112,73,448,73,A,1.5)+tx(184,61,'1.5 m')+tx(352,61,'2.0 m')+line(256,66,256,97,A,1.5,'3 4');
  for(let [x,m,c] of [[112,a,B],[448,b,O]]){
    k+=line(x,67,x,97,A,1.5,'3 4')+line(x,107,x,136,I,2.4)+box(x-37,134,74,36,c,5)+tx(x,158,num(m)+' kg','#fff');
-   k+=ar(x,170,x,170+m*9,c,3);
+   k+=force(x===112?'left':'right',x,170,0,m*10,c);
  }
  k+=tx(272,25,total===0?'平衡':total>0?'逆时针加速':'顺时针加速',total===0?G:total>0?B:O,20);
  return [k,[['左力矩',num(left)+' N·m'],['右力矩',num(-right)+' N·m'],['合力矩',num(total)+' N·m']]]
  }],
- [[['轨道半径','r₀',1,4,.1,4]],'参考圆轨道半径为 r₀，参考周期 4 秒仅用于演示。改变半径，比较速率、周期和总机械能的绝对值。两轨道的总能量均为负。箭头仅表示方向。',([r],p)=>{
- let a=p*2*Math.PI,x=255+r*27*Math.cos(a),y=125-r*27*Math.sin(a);
- let k=dot(255,125,27,'none',L,2)+dot(255,125,27*r,'none','#6d9eee',2)+line(255,125,x,y,'#6693ce',1.5,'3 4')+ball(255,125,9)+tx(85,130,'r = '+num(r)+' r₀',A)+tx(459,114,'引力',R)+tx(459,145,'速度',G)+ar(409,107,380,107,R,2.5)+ar(380,139,409,139,G,2.5)+ar(x,y,x-17*Math.cos(a),y+17*Math.sin(a),R)+ar(x,y,x-44*Math.sin(a),y-44*Math.cos(a),G)+dot(x,y,6.8,O,'white',1.3);
+ [[['轨道半径','r₀',1,4,.1,4]],'参考圆轨道半径为 r₀，参考周期 4 秒仅用于演示。右图以卫星为中心。红色引力始终指向圆心，绿色速度沿切线，两者各用固定比例尺。两轨道的总能量都为负。',([r],p)=>{
+ const a=p*2*Math.PI,c=Math.cos(a),s=Math.sin(a),x=148+r*27*c,y=125-r*27*s;
+ const gravity=1/(r*r),speed=1/Math.sqrt(r),force=forceScale(94); // in units of F₀
+ const k=dot(148,125,27,'none',L,2)+dot(148,125,27*r,'none','#6d9eee',2)
+   +line(148,125,x,y,'#6693ce',1.5,'3 4')+ball(148,125,9)+dot(x,y,6.8,O,'white',1.3)
+   +tx(70,25,'r = '+num(r)+' r₀',A)+line(285,18,285,232,L,1.5)
+   +tx(420,21,'引力  F = '+num(gravity,4)+' F₀',R)
+   +tx(420,243,'速度  v = '+num(speed,3)+' v₀',G)
+   +ar(420,125,420-77*speed*s,125-77*speed*c,G)
+   +dot(420,125,5,O,'white',1.3)+force('gravity',420-5*c,125+5*s,-gravity*c,gravity*s,R);
  return [k,[[orbitRatio('v'),num(1/Math.sqrt(r),3)],[orbitRatio('T'),num(r**1.5,3)],[orbitRatio('E',true),num(1/r,3)]],4*r**1.5]
  }],
- [[['质量','kg',.25,4,.25,1],['劲度系数','N/m',1,16,1,4]],'振幅固定为 0.20 m，从正端点静止释放。图线表示前 4 秒的位移，圆点对应上方振子的当前位置。',([m,k],p)=>{
+ [[['质量','kg',.25,4,.25,1],['劲度系数','N/m',1,16,1,4]],'振幅固定为 0.20 m，从正端点静止释放。图线表示前 4 秒的位移。弹力指向平衡点，经过平衡点时为零。',([m,k],p)=>{
  let w=Math.sqrt(k/m),period=2*Math.PI/w,t=p*4,cs=Math.cos(t*w),x=303+137*cs;
- let a=box(42,31,13,52,A)+line(51,83,502,83,A,2)+line(303,10,303,94,A,1.4,'4 4')+tx(303,109,'x = 0',A,15)+path('M 55,58 '+seq(18,i=>'L'+(55+(x-82)*(i+1)/19)+','+(i%2?72:44)+' ')+'L'+(x-27)+',58',A,2.6)+box(x-28,36,56,46,B,6)+tx(x,65,'m','#fff',19)+tx(510,27,num(t,1)+' s',B);
+ let a=box(42,31,13,52,A)+line(51,83,502,83,A,2)+line(303,30,303,94,A,1.4,'4 4')+tx(303,109,'x = 0',A,15)+path('M 55,58 '+seq(18,i=>'L'+(55+(x-82)*(i+1)/19)+','+(i%2?72:44)+' ')+'L'+(x-27)+',58',A,2.6)+box(x-28,36,56,46,B,6)+tx(x,65,'m','#fff',19)+tx(510,27,num(t,1)+' s',B);
+ const spring=-k*.2*cs;
+ a+=forceScale(39)('spring',x,20,spring,0,O)+tx(73,24,'Fₛ = '+num(spring)+' N',O,16);
  let pts=seq(241,i=>(i?'L':'M')+(68+i*1.9)+' '+(180-45*Math.cos(i*w/60))+' ');
  a+=line(68,180,536,180,A,1.5)+line(68,121,68,234,A,1.5)+tx(42,140,'+A',A,15)+tx(42,230,'−A',A,15)+tx(548,185,'t',A)+path(pts,B,2.4)+dot(68+456*p,180-45*cs,5,O)+seq(4,i=>tx(68+114*(i+1),244,i+1+' s',A,14));
  return [a,[['周期 T',num(period)+' s'],['频率 f',num(1/period)+' Hz'],['最大速率',num(.2*w)+' m/s']],4]
@@ -79,16 +110,20 @@ const labs=[
  k+=tx(102,42,'A₁ = 8 cm²')+tx(434,32,'A₂ = '+num(a)+' cm²')+tx(102,224,'v₁ = '+num(v)+' m/s',B)+tx(434,230,'v₂ = '+num(v2)+' m/s',B);
  return [k,[['体积流量',num(.8*v)+' L/s'],['出口流速',num(v2)+' m/s'],['压降',num(press)+' kPa']]]
  }],
- [[['重物到铰链的距离','m',0,4,.1,3]],'把重物向梁端移。绳的竖直分量承担的力矩变大，铰链承担的向上分力随之减小。',([d])=>{
+ [[['重物到铰链的距离','m',0,4,.1,3]],'把重物向梁端移，绳张力和铰链水平分力增大，竖直分力减小。梁重和载荷不变，五支力箭头共用比例尺。',([d])=>{
  const ty=(120*2+80*d)/4,t=ty*5/3,rx=t*4/5,ry=200-ty;
- const x=90+48*d, px=363+42*d, py=202-.7*t;
- const beam=box(68,7,17,177,'#dce6f5')+seq(12,i=>line(68,21+14*i,85,7+14*i,L,1.7))+
-   line(86,7,86,184,I,3)+line(90,12,282,156,'#779fec',2.5)+box(86,150,201,12,I,3)+
-   ar(282,156,282-.8*t*.65,156-.6*t*.65,B,4)+
-   dot(90,12,4,I)+dot(90,156,5,'#fff',I,2)+tx(54,161,'O',I,20)+tx(303,162,'B',I,20)+
-   tx(54,23,'A',I,19)+tx(213,85,'T',B,20)+tx(185,138,'120 N',I,18)+
-   line(x,159,x,185,I)+box(x-33,184,66,31,'#ffe4cf',4)+tx(x,205,'80 N','#963c0a',17)+
-   line(90,219,90,237,A,1.6)+line(x,219,x,237,A,1.6)+line(90,229,x,229,A,1.6)+tx(67,235,'d',O,18);
+ const x=82+44*d,px=363+42*d,py=202-.7*t,scale=.46,force=forceScale(scale);
+ // Beam and load together. Keep the two weights on separate vertical levels
+ // so both remain visible even with the load at the beam's midpoint.
+ const beam=box(60,11,17,156,'#dce6f5')+seq(11,i=>line(60,25+14*i,77,11+14*i,L,1.7))+
+   line(78,11,78,167,I,3)+line(82,11,258,143,'#96aed1',2.5)+box(78,138,184,10,'#b7cbe3',3)+
+   line(x,148,x,198,A,1.5,'3 4')+dot(x,200,5,O)+
+   force('T',258,143,-rx,-ty,B)+tx(273-scale*rx,134-scale*ty,'T',B,18)+
+   force('Rx',82,143,rx,0,G)+tx(82+scale*rx,129,'Rₓ',G,18)+
+   force('Ry',82,143,0,-ry,G)+tx(48,147-scale*ry,'Rᵧ',G,18)+
+   force('W',170,143,0,120,R)+tx(x<170?206:134,185,'120 N',R,17)+
+   force('P',x,200,0,80,O)+tx(x+33,232,'80 N',O,17)+
+   dot(82,11,4,I)+dot(82,143,4,I)+tx(52,163,'O',I,18)+tx(276,150,'B',I,18)+tx(46,25,'A',I,18);
  const graph=ar(363,202,546,202,A,2)+ar(363,202,363,27,A,2)+
    [100,200].map(value=>tx(352,207-.7*value,value,A,15,'end')+line(363,202-.7*value,531,202-.7*value,L,1.5,'5 5')).join('')+
    line(px,202,px,py,O,1.5,'5 4')+line(363,py,px,py,O,1.5,'5 4')+
@@ -116,7 +151,7 @@ function createLab(n,modelId){
  function caption(){if(play)play.innerHTML=active?ic('Pause',16)+'暂停':ic('Play',16)+(p>=1?'重播':'播放')}
  function tick(t){if(!active||!graphic.isConnected)return;if(last)p+=Math.min(70,t-last)/1000/sec;last=t;if(p>=1){if(n===6)p%=1;else{p=1;active=false;caption()}}paint(false);if(active)anim=requestAnimationFrame(tick)}
  if(play)play.onclick=()=>{stopLab();if(p>=1)p=0;active=!active;last=0;caption();if(active)anim=requestAnimationFrame(tick)};
- sliders.forEach(s=>s.oninput=()=>{if(!active&&n!==6)p=0;caption();paint()});
+ sliders.forEach(s=>s.oninput=()=>{if(!active&&n===1)p=0;caption();paint()});
  $('#reset').onclick=()=>{stopLab();p=n===6?.07:0;active=false;caption();sliders.forEach((s,i)=>s.value=params[i][5]);paint()};
  paint()
 }

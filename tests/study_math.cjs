@@ -9,10 +9,79 @@ const {relationships, scaleTrials, trialReadings} = vm.runInNewContext(
   source('dist/data.js') + '\n;({relationships,scaleTrials,trialReadings})',
   {URL, document:{addEventListener(){}}, location:{href:'http://127.0.0.1/'}}
 );
-const labs = vm.runInNewContext(source('dist/lab.js') + '\n;labs');
+const {labs,trialVisual} = vm.runInNewContext(
+  source('dist/lab.js') + '\n' + source('materials/v3/trials.js') + '\n;({labs,trialVisual})',
+  {document:{addEventListener(){}},relationships,trLevel:en=>en}
+);
 function near(actual, expected, error=1e-8, label='') {
   assert.ok(Number.isFinite(actual) && Math.abs(actual-expected)<=error+1e-10,
     `${label} actual ${actual}, expected ${expected} ± ${error}`);
+}
+
+// Read the rendered tip and rotation, so correct readouts alone cannot pass.
+// Infer a scale once per diagram and require it to hold across the full sweep.
+const scales=new Map();
+let vectors=0;
+function checkForces(key,shape,expected,label,width=560,height=250){
+ const matches=shape.matchAll(/<g data-force="([^"]+)" transform="translate\((\S+) ([^)]+)\) rotate\(([^)]+)\)"><path [^>]*?d="M0 [^>]*? L(\S+) 0 /g);
+ const seen=new Set();
+ for(const [,name,x,y,degrees,len] of matches){
+   assert.ok(expected[name]&&!seen.has(name),label+' unexpected force '+name);
+   seen.add(name);
+   const [fx,fy]=expected[name], magnitude=Math.hypot(fx,fy);
+   assert.ok(magnitude>1e-9 && +len>0,label+' zero vector '+name);
+   if(!scales.has(key))scales.set(key,len/magnitude);
+   const scale=scales.get(key), angle=degrees*Math.PI/180;
+   const dx=len*Math.cos(angle),dy=len*Math.sin(angle);
+   near(dx,fx*scale,1e-7,label+' '+name+' dx');
+   near(dy,fy*scale,1e-7,label+' '+name+' dy');
+   assert.ok(+x+dx>=0&&+x+dx<=width&&+y+dy>=0&&+y+dy<=height,label+' clipped '+name);
+   vectors++;
+ }
+ for(const [name,components] of Object.entries(expected)){
+   assert.equal(seen.has(name),Math.hypot(...components)>1e-9,label+' visibility '+name);
+ }
+}
+function trialForces(ref,x){
+ const vertical=(up,down)=>({up:[0,-up],down:[0,down]});
+ switch(ref){
+   case '2.2':return {mg:[0,10*x],N:[-2.5*Math.sqrt(3)*x,-7.5*x],T:[2.5*Math.sqrt(3)*x,-2.5*x]};
+   case '2.3':return {'B-A':[-x,0],'A-B':[x,0]};
+   case '2.5':return {pull:[x,0],TA:[.4*x,0],TB:[-.4*x,0]};
+   case '2.6':return {gravity:[-36/x**2,0]};
+   case '2.7':return {pull:[x,0],friction:[x<=20?-x:-12,0]};
+   case '2.8':return vertical(x/2,2);
+   case '2.9':return vertical(5000-50*x*x,5000);
+   case '3.2':return {net:[8-2*x,0]};
+   case '3.3':return {net:[-100*x,0]};
+   case '5.3':return {pull:[10*Math.sqrt(3),10]};
+   case '5.5':return {left:[0,300],right:[0,600/x],board:[0,100],support:[0,-400-600/x]};
+   case '5.6':return vertical(20*x/(x+.08),20);
+   case '6.6':return {gravity:[-16e6/x**2,0]};
+   case '7.1':return vertical(5+x,5);
+   case '7.3':return {net:[-Math.cos(x*Math.PI/2),0]};
+   case '7.4':return {net:[-50*x,0]};
+   case '8.2':return {net:[0,300*x]};
+   case '8.3':return vertical(10*x,15);
+   default:return {};
+ }
+}
+function labForces(i,a,b,p){
+ switch(i){
+   case 1:{
+     const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);
+     return {mg:[0,20],N:[-20*c*s,-20*c*c],fk:[20*b*c*c,-20*b*c*s]};
+   }
+   case 2:return {mg:[0,1],N:[0,Math.max(0,2*(a-2)-1)]};
+   case 4:return {left:[0,10*a],right:[0,10*b]};
+   case 5:return {gravity:[-Math.cos(2*Math.PI*p)/a**2,Math.sin(2*Math.PI*p)/a**2]};
+   case 6:return {spring:[-.2*b*Math.cos(4*p*Math.sqrt(b/a)),0]};
+   case 8:{
+     const up=60+20*a,right=up*4/3;
+     return {T:[-right,-up],Rx:[right,0],Ry:[0,up-200],W:[0,120],P:[0,80]};
+   }
+   default:return {};
+ }
 }
 
 // Reference answers follow the numbers, signs and units printed in the examples.
@@ -45,6 +114,9 @@ answers.forEach((unit, i) => unit.forEach((expected, j) => {
     near(read(input), x, .0005, ref);
     near(read(factor), lo+t*step, .005, ref);
     near(read(output), scaleTrials[ref](x), .0005, ref);
+    const [,,,u,v]=trialReadings(ref,t);
+    const shape=trialVisual(ref,u,v);
+    checkForces(ref,shape,trialForces(ref,x),ref+' tick '+t,360,Number(shape.match(/360 (\d+)"/)?.[1]));
     ticks++;
   }
 }));
@@ -77,6 +149,7 @@ for(const [i,[params,,draw]] of labs.entries()){
       const [shape,readings,seconds] = draw(values,p);
       const label = `lab ${i+1} ${values} phase ${p}`;
       assert.doesNotMatch(shape+JSON.stringify(readings), /NaN|Infinity|undefined/,label);
+      checkForces(i,shape,labForces(i,a,b,p),label);
       assert.equal(readings.length,3);
       const [x,y,z] = readings.map(([,s])=>read(s));
       const check=(actual,expected,error=.005)=>near(actual,expected,error,label);
@@ -160,3 +233,9 @@ for(const [i,[params,,draw]] of labs.entries()){
   }
 }
 console.log(`PASS 9 labs, ${experiments} states including contact, dissipation, orbit and beam equilibrium`);
+// For m=1 and k=4, the spring passes through equilibrium at t=π/4.
+for(const p of [Math.PI/16,Math.PI/8,3*Math.PI/16]){
+  checkForces(6,labs[6][2]([1,4],p)[0],labForces(6,1,4,p),'spring crossing');
+}
+assert.equal(scales.size,24);
+console.log(`PASS ${vectors} nonzero force vectors plus zero crossings across ${scales.size} diagrams`);

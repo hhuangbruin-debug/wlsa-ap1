@@ -407,12 +407,12 @@
     "zh": {
       "input": "弹簧形变量大小",
       "output": "弹性势能",
-      "given": "弹簧劲度系数 100 N/m。把形变量减半，看势能曲线的高度如何变。"
+      "given": "向右拉伸劲度系数为 100 N/m 的弹簧。伸长量减半时，比较弹力和势能的变化。"
     },
     "en": {
       "input": "Amount of stretch",
       "output": "Elastic potential energy",
-      "given": "Spring stiffness is 100 N/m. Halve the stretch and watch the height on the energy curve."
+      "given": "Stretch a 100 N/m spring to the right. Halve the extension and compare the changes in force and energy."
     }
   },
   "3.4": {
@@ -945,12 +945,12 @@
     "zh": {
       "input": "偏离平衡点的距离",
       "output": "动能",
-      "given": "振幅是 0.20 m，总能量为 1 J。观察从平衡位置到端点的动能。"
+      "given": "振幅是 0.20 m，总能量为 1 J。从平衡位置移向右端点，比较弹力和动能的变化。"
     },
     "en": {
       "input": "Distance from equilibrium",
       "output": "Kinetic energy",
-      "given": "The amplitude is 0.20 m and the total energy is 1 J. Move from the center to an endpoint."
+      "given": "The amplitude is 0.20 m and the total energy is 1 J. Move from the center to the right endpoint. Compare the spring force and kinetic energy."
     }
   },
   "8.1": {

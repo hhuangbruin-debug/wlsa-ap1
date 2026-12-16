@@ -338,7 +338,7 @@ const practiceUI=(()=>{
  function advance(){
   if(!run||run.finished||!run.current.graded)return;
   const {id,ok,answer}=run.current;
-  run.steps.push({id,ok,answer,ref:refOf(run.current)});
+  run.steps.push({id,ok,answer,ref:refOf(run.current),draft:byId.get(id).kind==='FRQ'?load(keyForDraft(byId.get(id)),''):undefined});
   pickNext()
  }
  function canMark(a){
@@ -385,7 +385,7 @@ const practiceUI=(()=>{
   const msg=$('.pt-verdict');
   if(msg){
    const rect=msg.getBoundingClientRect();
-   if(rect.bottom>innerHeight-12||rect.top<82)jumpTo('.pt-controls');
+   if(rect.bottom>innerHeight-68||rect.top<82)jumpTo('.pt-verdict');
    msg.focus({preventScroll:true})
   }
  }
@@ -401,9 +401,9 @@ const practiceUI=(()=>{
    else{flash(t('Deselect a choice first.','请先取消一个选项。'));return}
    step.answer=[...selected].sort().join('')
   }
+  step.removed=step.removed?.filter(ch=>ch!==letter);
   saveCurrent();
-  for(const b of $$('[data-option]'))b.setAttribute('aria-pressed',String(step.answer.includes(b.dataset.option)));
-  $('[data-act="submit"]').disabled=step.answer.length!==q.key.length
+  refreshChoices(step,'[data-option="'+letter+'"]')
  }
  function partControls(q,step,answer=false){
   if(!q.positions)return '';
@@ -472,32 +472,54 @@ const practiceUI=(()=>{
  function region(q,answer=false){
   const items=answer?q.a:q.q;
   const desc=answer?t('Scoring guide','评分说明'):t('Question','题目');
-  const setup='';
   // These page regions meet inside a figure shared with the next column.
   const joined=!answer&&['WT-7','WT-8','WD-32'].includes(q.id);
   return `<div class="pt-slices${joined?' pt-joined':''}" lang="en">${items.map(([key,w,h],i)=>
-   `<img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${i===0?setup:''}`).join('')}${answer?'':workbookNote(q)}</div>`
+   `<span class="pt-scan" data-slice="${i}"><img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${answer?'':paintMarks(q.id,i)}</span>`).join('')}${answer?'':workbookNote(q)}</div>`
  }
  const hasSolution=q=>!!(q.a.length||LOCAL_EXPLANATIONS[q.id]);
  function choices(q,step){
-  const multi=q.key.length===2;
-  const title=multi?t('Select two answers','选择两项'):t('Select one answer','选择一项');
+  const title=q.key.length===2?t('Select two answers','选择两项'):t('Select one answer','选择一项');
   return `<div class="pt-picks">
    <h2>${title}</h2>
    <div class="pt-options-row" role="group" aria-label="${title}">${[...q.choices].map(letter=>{
     const chosen=step.answer?.includes(letter),css=step.graded?(q.key.includes(letter)?'right':chosen?'wrong':''):'';
-    return `<button type="button" class="${css}" data-option="${letter}" aria-pressed="${!!chosen}" ${step.graded?'disabled':''}>${letter}</button>`
+    const removed=!step.graded&&step.removed?.includes(letter);
+    return `<div class="pt-choice${removed?' pt-removed':''}">
+     <button type="button" class="${css}" data-option="${letter}" aria-pressed="${!!chosen}" ${step.graded?'disabled':''}>
+      <span>${letter}</span>${ic(css==='wrong'?'CircleX':'CircleCheck',20)}
+     </button>
+     ${step.elimination&&!step.graded?`<button type="button" data-strike="${letter}" aria-pressed="${!!removed}" aria-label="${removed?t('Restore ','恢复 '):t('Eliminate ','排除 ')}${letter}">${removed?t('Undo','撤销'):`<span>${letter}</span>`}</button>`:''}
+    </div>`
    }).join('')}</div>
-   ${step.graded?'':`<button class="btn blue" data-act="submit" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Submit answer','提交答案')}</button>`}
-   </div>`
+  </div>`
+ }
+ function refreshChoices(step,focus){
+  const q=byId.get(step.id),picks=$('.pt-picks');
+  if(picks){
+   picks.outerHTML=choices(q,step);
+   if(focus)$(focus)?.focus({preventScroll:true})
+  }
+  $('[data-act="submit"]').disabled=step.answer?.length!==q.key.length
+ }
+ function strike(letter){
+  const step=current()?.current,q=byId.get(step?.id);
+  if(!step?.elimination||step.graded||!q.choices.includes(letter))return;
+  const removed=new Set(step.removed);
+  if(removed.has(letter))removed.delete(letter);
+  else{
+   removed.add(letter);
+   step.answer=(step.answer||'').replace(letter,'')
+  }
+  step.removed=[...removed];
+  saveCurrent();
+  refreshChoices(step,'[data-strike="'+letter+'"]')
  }
  function selfCheck(q,step){
   return `<div class="pt-writing"><h2>${t('Free response','自由回答题')}</h2>
    <p>${t('Work on paper or jot down your reasoning here.','在纸上作答，或在下方写下思路。')}</p>
    <textarea maxlength="6000" id="ptDraft" aria-label="${t('Your working','我的作答')}" placeholder="${t('Your notes','记录推导或结论')}">${esc(load(keyForDraft(q),''))}</textarea>
-   ${step.shown?`<p>${t('Compare your work to the rubric.','对照评分参考，自评作答。')}</p>
-   <div class="pt-evaluate">${cta('pass',t('Understood','已掌握'))}${cta('miss',t('Review','需复习'),'quiet')}</div>`:
-   cta('reveal',t('Show scoring guide','查看评分参考'))}</div>`
+   ${step.shown?`<p>${t('Compare your work to the rubric.','对照评分参考，自评作答。')}</p>`:''}</div>`
  }
  function nextActions(a,q){
   if(a===solo)return `${cta('retry',t('Try again','重新作答'),'quiet')}${btn('practice/topic/'+topics.get(refOf(a.current)).id,t('Practice this topic','练习同考点'))}`;
@@ -512,7 +534,6 @@ const practiceUI=(()=>{
    <b>${ic(s.ok?'CircleCheck':'CircleX',21)}${headline}</b>
    ${mc?`<p>${t('Your answer','你的答案')} <strong>${esc(s.answer)}</strong> · ${t('Key','正确答案')} <strong>${q.key}</strong></p>`:''}
    </div>
-   <div class="pt-next-actions">${nextActions(a,q)}</div>
    ${hasSolution(q)?cta('solution',t('Go to explanation','查看解析'),'quiet'):''}`
  }
  function solution(q,step){
@@ -529,52 +550,388 @@ const practiceUI=(()=>{
     </div>`:guide}
    </section>`
  }
+ // Session-only scratch work. Parse a fixed math grammar so typed input never runs as code.
+ const calcState={entry:'',degrees:true,answer:0,previous:''};
+ function calcValue(expression,degrees,answer){
+  const clean=expression.toLowerCase().replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replaceAll('√','sqrt');
+  const tokens=clean.match(/(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-z]+|\S/g)||[];
+  let i=0;
+  const take=ch=>tokens[i]===ch&&(i++,true);
+  function valid(n){if(!Number.isFinite(n))throw Error('Invalid calculation');return n}
+  function group(){
+   if(!take('('))throw Error('Expected (');
+   const n=sum();
+   if(!take(')'))throw Error('Expected )');
+   return n
+  }
+  function atom(){
+   if(tokens[i]==='(')return group();
+   const name=tokens[i++];
+   if(name==='π'||name==='pi')return Math.PI;
+   if(name==='e')return Math.E;
+   if(name==='ans')return answer;
+   if(/^(sin|cos|tan|sqrt|log|ln)$/.test(name)){
+    const x=group();
+    if(name==='sqrt')return valid(Math.sqrt(x));
+    if(name==='log')return valid(Math.log10(x));
+    if(name==='ln')return valid(Math.log(x));
+    const angle=degrees?(x%360)*Math.PI/180:x;
+    if(name==='tan'&&Math.abs(Math.cos(angle))<1e-15)throw Error('Undefined tangent');
+    if(name==='cos'&&Math.abs(angle%Math.PI)===Math.PI/2)return 0;
+    if(name!=='cos'&&angle%Math.PI===0)return 0;
+    return valid(Math[name](angle))
+   }
+   return valid(Number(name))
+  }
+  function power(){
+   if(take('-'))return -power();
+   if(take('+'))return power();
+   const n=atom();
+   return take('^')?valid(n**power()):n
+  }
+  function product(){
+   let n=power();
+   while(i<tokens.length){
+    if(take('/'))n=valid(n/power());
+    else if(take('*')||/^[a-zπ(]/.test(tokens[i]))n=valid(n*power());
+    else break
+   }
+   return n
+  }
+  function sum(){
+   let n=product();
+   while(i<tokens.length){
+    if(take('+'))n=valid(n+product());
+    else if(take('-'))n=valid(n-product());
+    else break
+   }
+   return n
+  }
+  const result=sum();
+  if(i!==tokens.length)throw Error('Unexpected symbol');
+  return result
+ }
+ function calculatorPanel(container){
+  const state=calcState;
+  const keys=['sin','cos','tan','√','^','(',')','π','ln','log','7','8','9','÷','⌫','4','5','6','×','AC','1','2','3','−','Ans','0','.','×10ˣ','+','='];
+  const labels={'√':t('Square root','平方根'),'^':t('Power','乘方'),'⌫':t('Backspace','退格'),AC:t('Clear','清除'),Ans:t('Previous answer','上次结果'),'×10ˣ':t('Multiply by ten to a power','乘以十的幂'),'log':t('Base ten logarithm','常用对数'),'ln':t('Natural logarithm','自然对数')};
+  container.innerHTML=`<div class="pt-calc">
+   <div class="pt-calc-top"><div role="group" aria-label="${t('Angle unit','角度单位')}">
+    <button type="button" data-calc-unit="deg" aria-label="${t('Degrees','角度')}">DEG</button>
+    <button type="button" data-calc-unit="rad" aria-label="${t('Radians','弧度')}">RAD</button>
+   </div><span role="status"></span></div>
+   <input type="text" inputmode="none" maxlength="128" spellcheck="false" autocomplete="off" aria-label="${t('Calculation','计算式')}">
+   <div class="pt-calc-keys">${keys.map(k=>`<button type="button" data-calc-key="${k}" ${/^[0-9.]$/.test(k)?'class="pt-digit"':''} ${labels[k]?`aria-label="${labels[k]}"`:''}>${k}</button>`).join('')}</div>
+  </div>`;
+  const panel=container.querySelector('.pt-calc'),input=panel.querySelector('input'),status=panel.querySelector('[role=status]');
+  function units(){
+   for(const b of panel.querySelectorAll('[data-calc-unit]'))b.setAttribute('aria-pressed',String(state.degrees===(b.dataset.calcUnit==='deg')))
+  }
+  function changed(){
+   state.entry=input.value;
+   state.previous=status.textContent='';
+   input.removeAttribute('aria-invalid')
+  }
+  function press(key){
+   if(key==='='){
+    if(!input.value.trim())return;
+    try{
+     state.answer=calcValue(input.value,state.degrees,state.answer);
+     status.textContent=state.previous=input.value+' =';
+     input.value=state.entry=String(Number(state.answer.toPrecision(12)));
+     input.removeAttribute('aria-invalid');
+     input.select()
+    }catch{
+     status.textContent=t('Check the expression','请检查计算式');
+     input.setAttribute('aria-invalid','true')
+    }
+    return
+   }
+   if(key==='AC')input.value='';
+   else{
+    let start=input.selectionStart,end=input.selectionEnd;
+    if(key==='⌫'&&start===end)start=Math.max(0,start-1);
+    if(state.previous&&/^[+−×÷^*/-]/.test(key))start=end=input.value.length;
+    const value=key==='⌫'?'':key==='×10ˣ'?'×10^':/^(sin|cos|tan|√|log|ln)$/.test(key)?key+'(':key;
+    if(input.value.length+value.length-(end-start)>input.maxLength)return;
+    input.setRangeText(value,start,end,'end')
+   }
+   changed()
+  }
+  units();
+  status.textContent=state.previous;
+  input.value=state.entry;
+  input.addEventListener('input',changed);
+  input.addEventListener('keydown',e=>{
+   if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+   if(e.key==='Enter'||e.key==='='){e.preventDefault();press('=')}
+   else if(state.previous&&/^[+\-*/^]$/.test(e.key))input.setSelectionRange(input.value.length,input.value.length)
+  });
+  panel.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   if(b.dataset.calcUnit){state.degrees=b.dataset.calcUnit==='deg';units()}
+   else press(b.dataset.calcKey);
+   input.focus({preventScroll:true})
+  })
+ }
+
+ // Untimed practice. A single stopwatch spans rerenders of the same round.
+ let clockHidden=false,clockId,startedAt,clockOwner;
+ function timerText(){
+  if(clockHidden)return '–:––';
+  const seconds=Math.floor((Date.now()-startedAt)/1000);
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+ }
+ function startClock(a){
+  if(clockOwner===a)return;
+  clearTimeout(clockId);
+  clockOwner=a;startedAt=Date.now();
+  function tick(){
+   const el=$('.pt-clock [role=timer]');
+   if(!el){clockOwner=null;return}
+   el.textContent=timerText();
+   clockId=setTimeout(tick,1000)
+  }
+  clockId=setTimeout(tick,1000)
+ }
+ function navPanel(a){
+  const single=a===solo,n=single?0:a.steps.length;
+  const list=single?[a.current]:[...a.steps,a.current];
+  const tiles=Array.from({length:single?1:a.limit},(_,i)=>{
+   const entry=list[i],marked=stars.has(entry?.id);
+   const status=!entry?t('Upcoming','尚未选题'):entry.skip?t('Skipped','已跳过'):
+    i===n&&!entry.graded?t('Current','当前题目'):t('Answered','已作答');
+   const label=(i+1)+' · '+status+(marked?' · '+t('Marked','已标记'):'');
+   return `<button type="button" ${!entry?'disabled':i===n?'data-do="close" aria-current="step"':'data-history="'+i+'"'}
+    aria-label="${label}" title="${label}" class="${entry&&(entry.graded||i<n&&!entry.skip)?'pt-answered':''}">${i+1}${marked?ic('Bookmark',13):''}</button>`
+  });
+  return `<p>${single?t('Individual practice','单题练习'):t('Review a previous response without changing your score. Upcoming questions are selected as you go.','可以回顾之前的作答，成绩不会改变。后续题目将根据作答情况选取。')}</p>
+   <div class="pt-tiles">${tiles.join('')}</div>
+   <div class="pt-legend"><span>${t('Answered','已作答')}</span><span>${t('Skipped','已跳过')}</span><span>${ic('Bookmark',14)}${t('Marked','已标记')}</span></div>
+   <div class="pt-dialog-actions"><a href="#practice" class="btn quiet">${t('All topics','专项练习')}</a>
+   <button class="btn blue" data-do="close">${t('Return to question','返回作答')}</button></div>`
+ }
+ function openTool(tool,index){
+  const a=current(),step=a?.current;
+  if(!step)return;
+  const q=byId.get(step.id),x=topics.get(refOf(step));
+  let body='',title=toolNames[tool];
+  switch(tool){
+   case 'directions':
+    body=`<p>${q.kind==='FRQ'?t('Work on paper or in the response box. Open the scoring guide when you are ready to check your work.','请在纸上或答题框中作答，完成后打开评分参考进行自评。'):
+     t('Select the letter or letters that match the printed choices. Press Submit answer to check your response.','根据题图中的选项选择相应字母，点击提交答案查看结果。')}</p>
+     <p>${t('This practice is untimed. The clock shows time since you opened this practice screen. Mark for Review saves the item to your bookmarks on this device.','本练习不限时。计时器显示进入本次练习后的时间。标记待复习会将题目加入本机收藏。')}</p>
+     <p>${t('Use Enlarge to inspect diagrams. Your notes and highlights stay in this browser.','点击放大原题查看细节。笔记和高亮仅保存在当前浏览器。')}</p>`;
+    break;
+   case 'calc':break;
+   case 'notes':
+    body=`<label for="ptNote">${q.id} · ${t('My notes','我的笔记')}</label>
+     <textarea id="ptNote" maxlength="4000" placeholder="${t('Write a note…','写下笔记…')}">${esc(load('note-'+q.id,''))}</textarea>
+     <p>${t('Drag across the question image to highlight a region.','在题图上拖动以高亮选区。')}</p>
+     <div class="pt-dialog-actions"><button class="btn quiet" data-act="undoHighlight" ${highlights(q.id).length?'':'disabled'}>${t('Undo highlight','撤销高亮')}</button>
+     ${cta('highlight',t('Highlight','高亮'))}</div>`;
+    break;
+   case 'more':
+    body=`<div class="pt-menu">
+     <a href="#${x.id}">${ic('BookOpen')}${t('Review concept','回顾考点')} ${x.ref}</a>
+     <button data-do="language">${ic('RotateCcw')}${t('切换至中文','Switch to English')}</button>
+     <button data-act="printQuestion">${ic('Printer')}${t('Print question','打印题目')}</button>
+     <a href="#practice">${ic('List')}${t('All topics','返回专项练习')}</a>
+     ${a===solo?'':`<button data-act="finish">${ic('CheckCheck')}${t('End round','结束本轮')}</button>`}</div>`;
+    break;
+   case 'navigator':body=navPanel(a);break;
+   case 'history':{
+    const entry=a.steps?.[index];
+    if(!entry)return;
+    const prev=byId.get(entry.id);
+    title=t('Question ','第 ')+(index+1)+t('',' 题')+' · '+prev.id;
+    const status=entry.skip?t('Skipped','已跳过'):prev.kind==='FRQ'?entry.ok?t('Understood','已掌握'):t('Review','需复习'):
+     t('Your answer','你的答案')+'　'+esc(entry.answer)+'　·　'+prev.key;
+    body=`<p>${status}</p>${region(prev)}${entry.draft?`<p class="pt-past-draft">${esc(entry.draft)}</p>`:''}
+     ${entry.skip?'':`<details><summary>${t('Scoring guide','评分参考')}</summary>${region(prev,true)}</details>`}
+     <div class="pt-dialog-actions"><button class="btn quiet" data-tool="navigator">${toolNames.navigator}</button>
+     <button class="btn blue" data-do="close">${t('Return to question','返回作答')}</button></div>`;
+    break
+   }
+   default:return
+  }
+  if(!dlg.open){
+   dlg.classList.add('pt-dialog');
+   dlg.addEventListener('close',()=>{
+    dlg.classList.remove('pt-dialog');delete dlg.dataset.panel;
+    dlg.setAttribute('aria-label',t('Site search','全站搜索'));
+    if(!dlg.open)dlg.innerHTML=''
+   },{once:true})
+  }
+  dlg.dataset.panel=tool;dlg.setAttribute('aria-label',title);
+  dlg.innerHTML=`<div class="pt-dialog-body"><div class="pt-dialog-title"><h2>${title}</h2>
+   <button data-do="close" aria-label="${t('Close','关闭')}">${ic('X',22)}</button></div>
+   <div class="pt-content">${body}</div></div>`;
+  if(tool==='calc')calculatorPanel(dlg.querySelector('.pt-content'));
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
+  (dlg.querySelector('input,textarea,[aria-current]')||dlg.querySelector('button[data-do=close]'))?.focus({preventScroll:true})
+ }
+
+ // Fractional coordinates keep highlights anchored to the original scan.
+ function highlights(id){
+  const list=load('highlights-'+id,[]);
+  return Array.isArray(list)?list.filter(h=>h&&[h.i,h.x,h.y,h.w,h.h].every(Number.isFinite)):[]
+ }
+ function paintMarks(id,i){
+  return highlights(id).filter(h=>h.i===i).map(h=>
+   `<span aria-hidden="true" class="pt-ink" style="left:${100*h.x}%;top:${100*h.y}%;width:${100*h.w}%;height:${100*h.h}%"></span>`).join('')
+ }
+ function finishHighlight(){
+  $('.pt-work')?.classList.remove('pt-marking');
+  $('.pt-mark-hint')?.remove()
+ }
+ function startHighlight(){
+  dlg.close();
+  const work=$('.pt-work');
+  finishHighlight();
+  work.classList.add('pt-marking');
+  work.querySelector('.pt-sheet').insertAdjacentHTML('afterbegin',`<button class="pt-mark-hint" data-act="cancelHighlight">${t('Drag to highlight · Cancel','拖动高亮 · 取消')}${ic('X',15)}</button>`);
+  jumpTo('.pt-sheet')
+ }
+ function markSlice(e,slice){
+  const id=current().current.id,box=slice.getBoundingClientRect();
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const x=clamp((e.clientX-box.left)/box.width),y=clamp((e.clientY-box.top)/box.height);
+  const ink=document.createElement('span');ink.className='pt-ink';
+  slice.append(ink);
+  function rect(ev){
+   const u=clamp((ev.clientX-box.left)/box.width),v=clamp((ev.clientY-box.top)/box.height);
+   const h={i:Number(slice.dataset.slice),x:Math.min(u,x),y:Math.min(v,y),w:Math.abs(x-u),h:Math.abs(y-v)};
+   Object.assign(ink.style,{left:h.x*100+'%',top:h.y*100+'%',width:h.w*100+'%',height:h.h*100+'%'});
+   return h
+  }
+  drag(e,slice,rect,ev=>{
+   const h=rect(ev);
+   if(ev.type!=='pointerup'||!slice.closest('.pt-marking')||h.w*box.width<3||h.h*box.height<3){ink.remove();return}
+   saveLocal('highlights-'+id,[...highlights(id),h]);
+   finishHighlight()
+  })
+ }
+ function drag(e,node,move,done){
+  e.preventDefault();
+  node.setPointerCapture(e.pointerId);
+  const onMove=ev=>{if(ev.pointerId===e.pointerId)move(ev)};
+  function end(ev){
+   if(ev.pointerId!==e.pointerId)return;
+   node.removeEventListener('pointermove',onMove);
+   node.removeEventListener('lostpointercapture',end);
+   node.removeEventListener('pointerup',end);
+   done?.(ev)
+  }
+  node.addEventListener('pointermove',onMove);
+  node.addEventListener('pointerup',end);
+  node.addEventListener('lostpointercapture',end)
+ }
+ function divide(handle,n){
+  const v=Math.min(70,Math.max(30,Math.round(n)));
+  handle.parentNode.style.setProperty('--pt-share',v+'%');
+  handle.setAttribute('aria-valuenow',v)
+ }
+ document.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  const slice=e.target.closest('.pt-marking .pt-sheet [data-slice]');
+  if(slice)return markSlice(e,slice);
+  const handle=e.target.closest('.pt-separator');
+  if(!handle)return;
+  const r=handle.parentNode.getBoundingClientRect();
+  drag(e,handle,ev=>divide(handle,100*(ev.clientX-r.left)/r.width))
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')finishHighlight();
+  if(!e.target.matches?.('.pt-separator')||!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;
+  e.preventDefault();
+  divide(e.target,e.key==='Home'?50:Number(e.target.getAttribute('aria-valuenow'))+(e.key==='ArrowLeft'?-1:1))
+ });
+
+ // Keep the adaptive round and grading model as the source of truth.
+ // The chrome is local to the two question routes, including feedback.
+ const toolNames={
+  directions:t('Directions','作答说明'),calc:t('Calculator','计算器'),
+  notes:t('Highlights & Notes','高亮与笔记'),more:t('More','更多'),
+  navigator:t('Question navigator','题目导航'),history:t('Review response','回顾作答')
+ };
+ const crossIcon='<svg aria-hidden="true" width="28" height="22" viewBox="0 0 28 22"><text x="1" y="15" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="currentColor">ABC</text><path d="M1 19 26 3" stroke="currentColor" stroke-width="1.8"/></svg>';
+ const ellipsis='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><circle cx="11" cy="4" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="11" cy="18" r="2"/></svg>';
+ const caret='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>';
+ const reviewMark=(q,ref)=>`<button class="pt-star" data-star="${q.id}" data-focus="${ref}" aria-pressed="${stars.has(q.id)}">${ic('Bookmark',19)}${t('Mark for Review','标记待复习')}</button>`;
+ const toolButton=(what,icon)=>`<button type="button" data-tool="${what}" aria-haspopup="dialog">${icon}<span>${toolNames[what]}</span></button>`;
  function question(a){
+  startClock(a);
   const step=a.current,q=byId.get(step.id),x=topics.get(refOf(step)),mc=q.kind==='MCQ',soloMode=a===solo;
-  const focus=partControls(q,step);
   const lastMark=a.dismissed?.at(-1);
   const undo=lastMark?.index===a.steps?.length&&!step.graded&&!step.answer?undoButton(lastMark):'';
   const show=step.graded||step.shown;
   const reason=a.mode==='repeat'?reasonText.repeat:reasonText[step.reason];
-  const bar=soloMode?'':`<div class="pt-roundinfo">
-   <div class="pt-dots" aria-hidden="true">${Array.from({length:a.limit},(_,i)=>
-    `<i class="${i<a.steps.length?(a.steps[i].skip?'skip':a.steps[i].ok?'pass':'miss'):i===a.steps.length?'now':''}"></i>`).join('')}</div>
-   <span>${a.steps.length+1} / ${a.limit}</span></div>`;
-  return `<div class="pt-work" data-question="${q.id}"><div class="pt-trail">${back()}${bar}</div>
-   <div class="pt-question-title"><h1>${x.ref}　${x.name}</h1>${star(q,x.ref)}</div>
-   <div class="pt-grid">
-    <div class="pt-doc">
-    <article class="pt-sheet">
-     <div class="pt-sheet-heading"><div>${label(q)}</div>${sourceTag(q)}</div>
-     ${focus}${region(q)}
-     <button class="pt-zoom" data-act="zoom">${ic('Search',17)}${t('Enlarge','放大原题')}</button>
-    </article>
-    ${show&&hasSolution(q)?solution(q,step):''}
+  const n=soloMode?1:a.steps.length+1,limit=soloMode?1:a.limit;
+  const title=mc?t('Multiple Choice','选择题'):t('Free Response','自由回答题');
+  const navTitle=soloMode?q.id:t('Question '+n+' of '+limit,'第 '+n+' 题，共 '+limit+' 题');
+  const previous=soloMode||n===1?`<a href="#practice" class="btn quiet">${t('Back','返回')}</a>`:
+   `<button class="btn quiet" data-history="${n-2}">${t('Back','上一题')}</button>`;
+  const action=step.graded?nextActions(a,q):mc?
+   `<button class="btn blue" data-act="submit" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Submit answer','提交答案')}</button>`:
+   step.shown?cta('miss',t('Review','需复习'),'quiet')+cta('pass',t('Understood','已掌握')):cta('reveal',t('Show scoring guide','查看评分参考'));
+  return `<div class="pt-work" data-question="${q.id}">
+   <div class="pt-top" role="region" aria-label="${t('Practice tools','练习工具')}">
+    <div class="pt-section-info"><h1>AP Physics 1 · ${title}</h1>
+     <button type="button" data-tool="directions" aria-haspopup="dialog">${toolNames.directions}${caret}</button>
     </div>
-    <div class="pt-controls">
-     ${undo}<div class="pt-pane">
-     ${reason?`<div class="pt-why">${reason}</div>`:''}
-     ${mc?choices(q,step):step.graded?'':selfCheck(q,step)}
-     ${step.graded?verdict(a,q):''}
-     ${!mc&&step.shown&&!step.graded?cta('solution',t('Go to guide','定位评分参考'),'quiet'):''}
-     ${!mc&&step.shown&&q.positions?cta('prompt',t('Back to part','返回对应小问'),'quiet'):''}
-     <a href="#${x.id}" class="pt-learn">${ic('BookOpen',19)}${t('Review concept','回顾考点')} ${x.ref}${ic('ChevronRight',17)}</a>
-     </div>
-     ${!soloMode?`<div class="pt-round-links">
-       ${step.graded?'':`<button data-act="skip">${t('Skip','跳过此题')}</button>`}
-       ${canMark(a)?`<button data-act="known">${t('I know this topic','已会此考点')}</button>`:''}
-       <button class="pt-end" data-act="finish">${t('End round','结束本轮')}</button></div>`:''}
+    <div class="pt-clock"><span role="timer" aria-label="${t('Elapsed practice time','本次练习用时')}">${timerText()}</span>
+     <button data-act="clock">${clockHidden?t('Show','显示'):t('Hide','隐藏')}</button></div>
+    <div class="pt-tools">
+     ${toolButton('calc',ic('Calculator',21))}
+     <a href="AP_Physics_1_Bilingual_Reference.pdf#page=2" target="_blank" rel="noopener">${ic('BookOpen',21)}<span>${t('Reference','公式表')}</span></a>
+     ${toolButton('notes',ic('NotebookPen',21))}${toolButton('more',ellipsis)}
     </div>
    </div>
-   ${show&&hasSolution(q)?`<div class="pt-tail">${step.graded?nextActions(a,q):`<span>${t('Your self-check','自评结果')}</span>${cta('miss',t('Review','需复习'),'quiet')}${cta('pass',t('Understood','已掌握'))}`}</div>`:''}
+   <div class="pt-grid">
+    <div class="pt-doc" tabindex="0" role="region" aria-label="${t('Question','题目')}">
+     <article class="pt-sheet">
+      <div class="pt-source-line"><h2>${x.ref}　${x.name}</h2>
+       <button class="pt-zoom" data-act="zoom">${ic('Search',17)}${t('Enlarge','放大原题')}</button>
+      </div>
+      ${partControls(q,step)}${region(q)}
+      <div class="pt-meta">${citation(q)}<span>${q.id} · ${labels[q.level]}</span></div>
+     </article>
+     ${show&&hasSolution(q)?solution(q,step):''}
+    </div>
+    <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="${t('Resize question panel','调整题目宽度')}"><span></span></div>
+    <div class="pt-controls" tabindex="0" role="region" aria-label="${t('Response','作答')}">
+     <div class="pt-pane">
+      <div class="pt-strip"><strong>${n}</strong>${reviewMark(q,x.ref)}
+       ${mc&&!step.graded?`<button class="pt-eliminate" data-act="elimination" aria-label="${t('Eliminate choices','排除选项')}" title="${t('Eliminate choices','排除选项')}" aria-pressed="${!!step.elimination}">${crossIcon}</button>`:''}
+      </div>
+      ${undo}
+      ${mc?choices(q,step):step.graded?'':selfCheck(q,step)}
+      ${step.graded?verdict(a,q):''}
+      ${!mc&&step.shown&&!step.graded?cta('solution',t('Go to guide','定位评分参考'),'quiet'):''}
+      ${!mc&&step.shown&&q.positions?cta('prompt',t('Back to part','返回对应小问'),'quiet'):''}
+      ${reason?`<p class="pt-why">${reason}</p>`:''}
+      ${!soloMode&&!step.graded?`<div class="pt-round-links">
+       <button data-act="skip">${t('Skip','跳过此题')}</button>
+       ${canMark(a)?`<button data-act="known">${t('I know this topic','已会此考点')}</button>`:''}</div>`:''}
+      ${show?`<a href="#${x.id}" class="pt-learn">${ic('BookOpen',18)}${t('Review concept','回顾考点')} ${x.ref}${ic('ChevronRight',16)}</a>`:''}
+     </div>
+    </div>
+   </div>
+   <div class="pt-bottom">
+    <a href="#practice" class="pt-exit">${t('All topics','专项练习')}</a>
+    <button class="pt-navigator" data-tool="navigator" aria-haspopup="dialog"><span>${navTitle}</span>${caret}</button>
+    <div class="pt-actions">${step.graded&&soloMode?'':previous}${action}</div>
+   </div>
   </div>`
  }
-
  function endRound(){
   if(!run||run.finished)return;
   if(run.current.graded){
    const {id,ok,answer}=run.current;
-   run.steps.push({id,ok,answer,ref:refOf(run.current)})
+   run.steps.push({id,ok,answer,ref:refOf(run.current),draft:byId.get(id).kind==='FRQ'?load(keyForDraft(byId.get(id)),''):undefined})
   }
   if(!run.steps.length&&!run.dismissed?.length){run=null;remember();goto('practice');return}
   run.current=null;run.finished=true;remember();render()
@@ -658,6 +1015,7 @@ const practiceUI=(()=>{
   dlg.showModal()
  }
  document.addEventListener('input',e=>{
+  if(e.target.id==='ptNote'&&current()?.current)saveLocal('note-'+current().current.id,e.target.value);
   if(e.target.id==='ptQuery'){browse.term=e.target.value;updateList()}
   if(e.target.id==='ptDraft'&&current()?.current)saveLocal(keyForDraft(byId.get(current().current.id)),e.target.value)
  });
@@ -673,13 +1031,19 @@ const practiceUI=(()=>{
    else{stars.add(d.star);starRefs[d.star]=practiceRef(byId.get(d.star),d.focus)}
    saveLocal('starRefs',starRefs);
    saveLocal('stars',[...stars]);flash(stars.has(d.star)?t('Bookmarked','已添加到我的收藏'):t('Bookmark removed','已取消收藏'));
-   if(page==='saved')render(true);else button.outerHTML=star(byId.get(d.star),d.focus);
+   if(page==='saved')render(true);
+   else if(button.closest('.pt-strip')){
+    button.setAttribute('aria-pressed',String(stars.has(d.star)))
+   }else button.outerHTML=star(byId.get(d.star),d.focus);
    return
   }
   if(Object.hasOwn(d,'bank'))return switchBank(d.bank);
   if(d.act==='allSources')return switchBank('');
   if(d.choose&&id(d.choose))return start(d.mode,{...(page==='practice'?inputs():{}),ref:id(d.choose).ref});
   if(page!=='practice')return;
+  if(d.tool)return openTool(d.tool);
+  if(d.history!==undefined)return openTool('history',Number(d.history));
+  if(d.strike)return strike(d.strike);
   if(d.restore)return undoDismiss(d.restore);
   if(d.part)return jumpPart(d.part,d.side==='a');
   if(d.option)return choose(d.option);
@@ -691,6 +1055,24 @@ const practiceUI=(()=>{
    updateList(true);return
   }
   switch(d.act){
+   case 'clock':
+    clockHidden=!clockHidden;
+    $('.pt-clock [role=timer]').textContent=timerText();
+    button.textContent=clockHidden?t('Show','显示'):t('Hide','隐藏');break;
+   case 'printQuestion':dlg.close();window.print();break;
+   case 'highlight':startHighlight();break;
+   case 'cancelHighlight':finishHighlight();break;
+   case 'undoHighlight':{
+    const id=current().current.id,marks=highlights(id);
+    marks.pop();saveLocal('highlights-'+id,marks);
+    dlg.close();repaint();break
+   }
+   case 'elimination':{
+    const step=current().current;
+    step.elimination=!step.elimination;saveCurrent();
+    button.setAttribute('aria-pressed',String(step.elimination));
+    refreshChoices(step);break
+   }
    case 'filters':browse.advanced=!browse.advanced;updateList(true);break;
    case 'clear':browse={...fresh(),src:browse.src,unit:browse.unit};updateList(true);break;
    case 'frqs':browse={...fresh(),src:browse.src,kind:'FRQ'};updateList(true);jumpTo('.pt-by-topic');break;
@@ -702,7 +1084,7 @@ const practiceUI=(()=>{
    case 'miss':submit(false,'');break;
    case 'next':advance();break;
    case 'retry':solo.current={id:solo.current.id,ref:refOf(solo.current)};saveCurrent();render();break;
-   case 'finish':endRound();break;
+   case 'finish':if(dlg.open)dlg.close();endRound();break;
    case 'zoom':zoom();break;
    case 'solution':jumpPart(null,true);break;
    case 'prompt':jumpPart();break;

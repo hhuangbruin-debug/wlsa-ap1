@@ -1,0 +1,91 @@
+name: Verify practice preview
+on:
+  push:
+    branches: [codex/apstudy-ui]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and run practice tests
+        run: |
+          curl -fsSL --retry 3 https://github.com/jgm/pandoc/releases/download/3.1.11.1/pandoc-3.1.11.1-linux-amd64.tar.gz | tar -xz -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/pandoc-3.1.11.1/bin:$PATH"
+          python3 build.py
+          for f in dist/*.js; do node --check "$f"; done
+          for f in tests/*.cjs; do node "$f"; done
+          python3 -m zipfile -t dist/AP_Physics_1_2027.zip
+      - name: Capture the desktop and mobile practice screens
+        run: |
+          mkdir preview
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq fonts-noto-cjk
+          fi
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          python3 -m http.server 8701 --bind 127.0.0.1 --directory dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node <<'NODE'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome'});
+           try{
+            for(const [lang,width,height,id,name] of [['en',1440,900,'WK-1','Desktop-MCQ'],['zh',390,844,'WK-1','Mobile-MCQ'],['en',1366,840,'WFK-1','Desktop-FRQ'],['en',390,844,'WD-11','Mobile-Select-Two']]){
+             const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
+             page.setDefaultTimeout(7000);
+             const errors=[];
+             page.on('pageerror',e=>errors.push(e.message));
+             await page.goto('http://127.0.0.1:8701/?lang='+lang+'#practice/item/'+id);
+             await page.locator('.pt-work').waitFor();
+             await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.querySelectorAll('.pt-sheet img'),e=>e.decode()))});
+             if(id==='WK-1' && lang==='en'){
+              await page.locator('[data-option=C]').click();
+              await page.locator('[data-act=elimination]').click();
+              await page.locator('[data-strike=A]').click();
+             }
+             await page.mouse.move(0,0);
+             await page.screenshot({path:'preview/'+name+'.png'});
+             assert.deepEqual(errors,[]);
+             assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.querySelectorAll('.pt-work button,.pt-work a')).every(b=>b.getBoundingClientRect().right<=innerWidth+1)));
+             if(id==='WFK-1'){
+              await page.locator('#ptDraft').fill('W = Fd');
+              await page.reload();
+              assert.equal(await page.locator('#ptDraft').inputValue(),'W = Fd');
+              await page.locator('[data-act=reveal]').click();
+              await page.locator('[data-act=pass]').click();
+             }else{
+              await page.locator('[data-option=B]').click();
+              if(id==='WD-11'){
+               assert(await page.locator('[data-act=submit]').isDisabled());
+               await page.locator('[data-option=D]').click();
+              }
+              await page.locator('[data-act=submit]').click();
+             }
+             await page.locator('.pt-verdict').waitFor();
+             await page.locator('[data-act=retry]').click();
+             await page.locator('[data-tool=calc]').click();
+             await page.locator('.pt-calc input').fill('sqrt(9)');
+             await page.keyboard.press('Enter');
+             assert.equal(await page.locator('.pt-calc input').inputValue(),'3');
+             await page.keyboard.press('Escape');
+             assert.deepEqual(errors,[]);
+             console.log('Passed',name);
+             await page.close();
+            }
+           }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-preview
+          path: preview/*.png
+          retention-days: 1

@@ -394,7 +394,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-strip .pt-star{display:flex;min-height:32px;font-size:15px;gap:5px;width:auto;height:auto;min-width:0;flex:none;background:none;border:0;border-radius:0;color:#202124}
 .pt-strip .pt-star:hover{text-decoration:underline}
 .pt-strip .pt-star[aria-pressed=true] svg,.pt-tiles svg,.pt-legend svg{fill:#bf2727;color:#bf2727}
-.pt-strip .pt-eliminate{margin-left:auto;min-height:28px;padding:0 5px;border:1px solid transparent;border-radius:6px}
+.pt-strip .pt-eliminate{margin-left:auto;min-height:32px;min-width:40px;padding:0 5px;border:1px solid transparent;border-radius:6px;transition:none}
 .pt-eliminate:hover{background:white}
 .pt-eliminate[aria-pressed=true]{background:#292c32;color:white}
 .pt-picks h2,.pt-writing h2{font:400 16px/24px "Practice Serif",Georgia,serif;color:#151515}

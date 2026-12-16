@@ -52,7 +52,32 @@ jobs:
               await page.locator('[data-strike=A]').click();
              }
              await page.mouse.move(0,0);
-             await page.screenshot({path:'preview/'+name+'.png'});
+             await page.screenshot({path:'preview/'+name+'.png',animations:'disabled'});
+             await page.locator('[data-act=zoom]').click();
+             await page.locator('dialog[open] .pt-slices img').first().evaluate(img=>img.decode());
+             await page.keyboard.press('Escape');
+             await page.locator('[data-tool=notes]').click();
+             await page.locator('#ptNote').fill('Test note');
+             await page.keyboard.press('Escape');
+             await page.locator('[data-tool=notes]').click();
+             assert.equal(await page.locator('#ptNote').inputValue(),'Test note');
+             await page.locator('[data-act=highlight]').click();
+             const box=await page.locator('.pt-sheet .pt-scan').first().boundingBox();
+             await page.mouse.move(box.x+30,box.y+6);
+             await page.mouse.down();
+             await page.mouse.move(box.x+90,box.y+18);
+             await page.mouse.up();
+             await page.locator('.pt-ink').first().waitFor();
+             await page.locator('[data-tool=notes]').click();
+             await page.locator('[data-act=undoHighlight]').click();
+             assert.equal(await page.locator('.pt-work .pt-ink').count(),0);
+             if(width>720){
+              const divider=page.locator('.pt-separator');
+              await divider.press('ArrowRight');
+              assert.equal(await divider.getAttribute('aria-valuenow'),'51');
+              await divider.press('Home');
+              assert.equal(await divider.getAttribute('aria-valuenow'),'50');
+             }
              assert.deepEqual(errors,[]);
              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.querySelectorAll('.pt-work button,.pt-work a')).every(b=>b.getBoundingClientRect().right<=innerWidth+1)));
              if(id==='WFK-1'){
@@ -83,7 +108,7 @@ jobs:
            }finally{await browser.close()}
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: practice-preview

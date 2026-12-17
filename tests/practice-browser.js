@@ -370,10 +370,51 @@ async function check(browser,width,height,lang,url){
   await shot('failure');throw error
  }finally{await page.close()}
 }
+async function compareRoots(browser){
+ const root=path.resolve('edition/node_modules/katex');
+ const katex=require(root);
+ const tex=String.raw;
+ const equations=[tex`\sqrt{2}v_e`,tex`\frac{v_e}{\sqrt{2}}`,tex`\sqrt{gL}`,tex`\pi\sqrt{\frac{d^3}{GM}}`];
+ const css=fs.readFileSync(path.join(root,'dist/katex-swap.min.css'),'utf8').replace(/url\(fonts\/([^)]*\.woff2)\)/g,(_,name)=>'url(data:font/woff2;base64,'+fs.readFileSync(path.join(root,'dist/fonts',name)).toString('base64')+')');
+ const page=await browser.newPage({viewport:{width:1470,height:880},deviceScaleFactor:2});
+ await page.goto(site+'?lang=en#practice/item/WG-23');
+ await page.locator('[data-option=B] math').waitFor({timeout:6000});
+ await page.addStyleTag({content:css});
+ await page.evaluate(({reference,example})=>{
+  const line=document.querySelector('[data-option=B] .pt-line');
+  const grid=document.createElement('div');
+  const a=document.querySelector('[data-option=B] math').outerHTML,b=document.querySelector('[data-option=D] math').outerHTML;
+  grid.id='roots';
+  grid.style='position:fixed;top:90px;left:25px;z-index:99999;width:420px;display:grid;grid-template-columns:110px 65px 65px 75px 105px;background:white;color:#151515;align-items:center;justify-items:center;grid-auto-rows:62px;';
+  for(const [i,rule] of ['', 'normal','pad','normal+pad','strut','spaced','KaTeX'].entries()){
+   let label=document.createElement('span');label.textContent=rule||'original';label.style='font:13px Arial';grid.append(label);
+   let values=i===6?reference:[a,b,...example.slice(2)];
+   for(let html of values){
+    let slot=document.createElement('span');grid.append(slot);slot.innerHTML=html;slot.style='display:block;text-align:left;font-size:15px;';
+    if(i===6){slot.querySelector('.katex').style.fontSize='1.09em';continue}
+    for(let m of slot.querySelectorAll('msqrt')){
+     if([1,3].includes(i))m.style.mathStyle='normal';
+     if([2,3].includes(i))m.firstElementChild.style.padding='0.09em 0.06em 0 0.02em';
+     if([4,5].includes(i)){
+      const end=document.createElementNS(m.namespaceURI,'mspace');end.setAttribute('height','0.77em');end.setAttribute('width','0.07em');m.append(end);
+      if(i===5){const start=document.createElementNS(m.namespaceURI,'mspace');start.setAttribute('width','0.045em');m.prepend(start);m.style.marginRight='0.08em'}
+     }
+    }
+   }
+  }
+  line.append(grid)
+ },{reference:equations.map(t=>katex.renderToString(t)),example:equations.map(t=>katex.renderToString(t,{output:'mathml'}).match(/<semantics>(.*?)<annotation/s)[1]).map(m=>'<math>'+m+'</math>')});
+ await page.evaluate(()=>document.fonts.ready);
+ const png=await page.locator('#roots').screenshot();
+ for(const s of png.toString('base64').match(/.{1,3600}/g))console.log('Plot@variants '+s);
+ await page.close()
+}
+
 (async()=>{
  if(captures)fs.mkdirSync(captures,{recursive:true});
  const browser=await chromium.launch({channel:'chrome'});
  try{
+  await compareRoots(browser);
   await check(browser,1470,790,'en',site);
   await check(browser,390,844,'zh',site);
   if(offline)await check(browser,1280,800,'zh',pathToFileURL(offline).href)

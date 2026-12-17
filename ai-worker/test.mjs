@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+const origin='https://hhuangbruin-debug.github.io', endpoint='https://example.test/';
+const req=(body,headers={})=>new Request(endpoint,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',...headers},body:JSON.stringify(body)});
+const env={OPENAI_API_KEY:'test',TURNSTILE_SECRET:'test',AI_RATE_LIMITER:{limit:async()=>({success:true})}};
+assert.equal((await worker.fetch(req({mode:'tutor',token:'a'}),{})).status,503);
+assert.equal((await worker.fetch(req({mode:'tutor',token:'a'},{Origin:'https://bad.example'}),env)).status,403);
+let upstream=[];globalThis.fetch=async (url,opts)=>{upstream.push({url,opts});if(url.includes('siteverify'))return Response.json({success:true,hostname:'hhuangbruin-debug.github.io'});return Response.json({output:[{content:[{type:'output_text',text:'feedback'}]}]})};
+assert.equal((await worker.fetch(req({mode:'grade',token:'t',prompt:'a',answer:'b'}),env)).status,400);
+assert.equal(upstream.filter(x=>x.url.includes('/v1/responses')).length,0);
+const res=await worker.fetch(req({mode:'grade',token:'t',prompt:'physics',answer:'v=at',confirmed:true}),env);assert.equal(res.status,200);assert.equal((await res.json()).text,'feedback');const payload=JSON.parse(upstream.at(-1).opts.body);assert.equal(payload.store,false);assert.match(payload.instructions,/scoring guide/i);
+const limited={...env,AI_RATE_LIMITER:{limit:async()=>({success:false})}};assert.equal((await worker.fetch(req({mode:'tutor',token:'t',prompt:'physics'}),limited)).status,429);
+console.log('AI worker: origin, configuration, rate limit, verification gate, and mocked grading passed');

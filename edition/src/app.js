@@ -28,7 +28,7 @@ function frame(){
  $('header').innerHTML=`<div class="shell bar"><a class="brand" href="#home"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="104" height="45"><span>AP Physics 1</span></a>
  <nav aria-label="主导航">${Object.entries(nav).map(([k,t])=>`<a class="${k===active?'active':''}" href="#${k}">${t}</a>`).join('')}</nav>
  <div class="tools"><button class="find" data-do="search" aria-label="打开搜索">${ic('Search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button><a href="#saved" class="favs" aria-label="我的收藏">${ic('Bookmark',20)}<span>我的收藏</span></a><button class="language" type="button" data-do="language" aria-label="${isEnglish?'Switch to Chinese':'切换至英文'}" title="${isEnglish?'Switch to Chinese':'切换至英文'}"><span aria-hidden="true">${isEnglish?'中文':'EN'}</span></button><button data-do="menu" class="burger" aria-label="展开导航" aria-expanded="false">${ic('Menu',23)}</button></div></div>`;
- $('footer').innerHTML=`<div><b>${wm} · V3.0</b>${students}<p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a>${download}</div>`
+ $('footer').innerHTML=`<div><b>${wm} · V3.0</b>${students}<p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a><a href="#ai">AI study</a>${download}</div>`
 }
 function home(){
  let t=T.find(t=>!done(t));if(id(state.last)&&!done(id(state.last)))t=id(state.last);
@@ -95,7 +95,7 @@ function render(stay=false){
  }
  if(page!=='practice')practiceUI.leave();
  let x=id(page),k=x?.id[0];
- let fn={mock:()=>'<section class="paper mockPlaceholder"><h1>incoming</h1></section>',dashboard:study.dashboard,home,guide,concepts:list,formulas:list,models:list,practice:practiceUI.view,saved}[page];
+ let fn={mock:()=>'<section class="paper mockPlaceholder"><h1>incoming</h1></section>',dashboard:study.dashboard,home,guide,concepts:list,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
  if(page==='practice'){
   $('header').innerHTML='<div class="shell bar"><a href="#home" class="brand">AP Physics 1</a><a href="#practice">Practice</a></div>';

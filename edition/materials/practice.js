@@ -1504,7 +1504,7 @@ const practiceUI=(()=>{
       </div>
       ${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
        `<article class="pt-sheet">${reading(q,'stem')}</article>${review?'':frqEditor.view(step.draft||'')}`}
-      ${review?`<div class="pt-response">${feedback}${regraded}${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
+      ${review?`<div class="pt-response">${feedback}${regraded}${!mc?`<button type="button" class="btn quiet" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button>`:''}${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
         ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}</div>`:''}
       ${single?guide:''}
      </div>

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-17 20:50 · AI study and grading preparation
+
+- Added an AI study interface for questions, optional screenshots, editable handwriting transcription, explicit confirmation and post-submission FRQ feedback. Available workbook guide images can accompany grading; a provided guide is not presumed to be an official rubric. AI is disabled pending a protected service endpoint and key. Optional personalization uses recent mistake identifiers from this browser.
+- Added a separate Worker with bounded input, origin checks, Turnstile verification and rate limiting. It is not deployed or connected; no key is included. Build, JavaScript syntax, offline ZIP, both language route and dashboard tests, physics checks and mocked Worker checks passed. Browser checks could not run because Chromium was unavailable; live AI and deployment tests remain pending.
+
 ## 2026-12-17 19:16 · Contact feedback prototype
 
 - Added a standalone Contact us prototype for review. It does not send or store feedback and is not linked from the live site.

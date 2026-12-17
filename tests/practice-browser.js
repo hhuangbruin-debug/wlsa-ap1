@@ -18,7 +18,75 @@ const referenceUI={
  "toggle": "<button type=\"button\" class=\"navigator-toggle bb-nav-toggle\" aria-expanded=\"true\" aria-haspopup=\"dialog\" aria-label=\"Question 4 of 5\"><svg class=\"bb-nav-toggle-arrow is-open\" viewBox=\"5 5 14 14\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M11.29 8.70998L6.7 13.3C6.31 13.69 6.31 14.32 6.7 14.71C7.09 15.1 7.72 15.1 8.11 14.71L12 10.83L15.88 14.71C16.27 15.1 16.9 15.1 17.29 14.71C17.68 14.32 17.68 13.69 17.29 13.3L12.7 8.70998C12.32 8.31998 11.68 8.31998 11.29 8.70998Z\"></path></svg><span class=\"bb-nav-toggle-label\"><span class=\"bb-nav-toggle-content\"><span>Question</span><span>4 of 5</span></span></span></button>",
  "review": "<main class=\"bb-section-review\" aria-labelledby=\"_R_0_\"><header class=\"bb-review-intro\"><h1 id=\"_R_0_\" tabindex=\"-1\">Check Your Work</h1><p>Select a question number to review your work.</p></header><section class=\"bb-review-card\" aria-labelledby=\"_R_0_-questions\"><div class=\"bb-review-card-header\"><h2 id=\"_R_0_-questions\">Section I Questions</h2><div class=\"bb-legend\"><span><i class=\"bb-legend-unanswered\" aria-hidden=\"true\"></i>Unanswered</span><span><i class=\"bb-legend-flag\" aria-hidden=\"true\"></i>For Review</span></div></div><div class=\"bb-review-grid\"><div class=\"bb-question-grid\"><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 1, unanswered\"><span class=\"bb-square-number\">1</span></button><button type=\"button\" class=\"bb-square is-marked is-unanswered\" aria-label=\"Question 2, unanswered, marked for review\"><span class=\"bb-square-number\">2</span><span class=\"bb-corner-flag\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 3, unanswered\"><span class=\"bb-square-number\">3</span></button><button type=\"button\" class=\"bb-square is-answered\" aria-label=\"Question 4, answered\"><span class=\"bb-square-number\">4</span></button><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 5, unanswered\"><span class=\"bb-square-number\">5</span></button></div></div></section></main>"
 };
+// Measure painted ink at 2x. MathML bounds alone do not report a collision
+// between the overbar and the top of the numeral.
+async function checkRadicals(browser,width,height,lang,url){
+ const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:2});
+ page.setDefaultTimeout(8000);
+ try{
+  await page.goto(url+'?lang='+lang+'#practice/item/WG-23');
+  await page.locator('[data-option=D] msqrt').waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+
+  const logShot=async (key,png)=>{
+   for(const s of png.toString('base64').match(/.{1,3600}/g))console.log('Plot@'+key+' '+s)
+  };
+  const formulas=async (id)=>{
+   const samples=await page.locator('.pt-grid [data-option] .pt-line math').all();
+   for(let i=0;i<samples.length;i++){
+    let row=samples[i].locator('..');
+    if(await row.locator('msqrt').count()===0)continue;
+    const box=await row.boundingBox();
+    if(!box)continue;
+    await logShot(width+id+i,await page.screenshot({clip:{x:box.x-4,y:box.y-6,width:Math.min(box.width+4,118),height:box.height+12}}))
+   }
+  };
+  await formulas('WG-23');
+  for(const option of ['B','D']){
+   const root=page.locator('[data-option='+option+'] msqrt');
+   assert.equal(await root.textContent(),'2');
+   const png=await root.screenshot();
+   const gap=await page.evaluate(async data=>{
+    const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
+    const canvas=document.createElement('canvas');
+    const w=canvas.width=img.width,h=canvas.height=img.height;
+    const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+    const pixels=ctx.getImageData(0,0,w,h).data;
+    // Scan just the right half to exclude the rising stroke of the radical.
+    let bar=-1;
+    for(let y=0;y<h;y++){
+     let ink=0;
+     for(let x=Math.ceil(w*.58);x<w;x++)if(pixels[(y*w+x)*4]<160)ink++;
+     if(ink>w*.28)bar=y;
+     else if(ink&&bar>=0)return y-bar-1
+    }
+    return -1
+   },png.toString('base64'));
+   console.log(width,'radical clearance',option,gap);
+   await logShot(width+'-root-'+option,png);
+   assert(gap>=2,'WG-23 '+option+' needs clear space above the 2, got '+gap+' pixels at 2x')
+  }
+
+  const roots={"WK-6": 1, "WK-17": 2, "WC-17": 3, "WT-15": 1, "WE-1": 3, "WE-9": 2, "WE-11": 2, "WE-31": 2, "WE-34": 2, "WE-38": 1, "WP-1": 1, "WP-2": 4, "WP-17": 1, "WP-33": 1, "WG-3": 2, "WG-12": 1, "WG-14": 2, "WG-16": 2, "WG-23": 2, "WG-24": 2, "WG-34": 4, "WG-37": 2, "WS-6": 6, "WS-19": 4};
+  let n=0;
+  for(const [id,count] of Object.entries(roots)){
+   await page.goto(url+'?lang='+lang+'#practice/item/'+id);
+   await page.waitForFunction(k=>document.querySelectorAll('.pt-grid .pt-reading msqrt').length===k,count,{timeout:3000});
+   const all=page.locator('.pt-grid .pt-reading msqrt');
+   const issues=await all.evaluateAll(items=>items.filter(m=>{
+    const rect=m.getBoundingClientRect(), outer=m.closest('.pt-line').getBoundingClientRect();
+    return rect.width<=0||rect.height<=0||!m.textContent.trim()||rect.right>outer.right+2||rect.left<outer.left-2
+   }).map(m=>m.outerHTML.slice(0,128)));
+   assert.deepEqual(issues,[],id);
+   n+=await all.count();
+   if(width===1470&&['WG-34','WG-24','WG-16','WE-9'].includes(id))await formulas(id)
+  }
+  console.log(width,'radical questions',Object.keys(roots).length,'expressions',n);
+ }finally{await page.close()}
+}
+
 async function check(browser,width,height,lang,url){
+ await checkRadicals(browser,width,height,lang,url);
  const page=await browser.newPage({viewport:{width,height}});
  page.setDefaultTimeout(8000);
  const errors=[];
@@ -370,51 +438,10 @@ async function check(browser,width,height,lang,url){
   await shot('failure');throw error
  }finally{await page.close()}
 }
-async function compareRoots(browser){
- const root=path.resolve('edition/node_modules/katex');
- const katex=require(root);
- const tex=String.raw;
- const equations=[tex`\sqrt{2}v_e`,tex`\frac{v_e}{\sqrt{2}}`,tex`\sqrt{gL}`,tex`\pi\sqrt{\frac{d^3}{GM}}`];
- const css=fs.readFileSync(path.join(root,'dist/katex-swap.min.css'),'utf8').replace(/url\(fonts\/([^)]*\.woff2)\)/g,(_,name)=>'url(data:font/woff2;base64,'+fs.readFileSync(path.join(root,'dist/fonts',name)).toString('base64')+')');
- const page=await browser.newPage({viewport:{width:1470,height:880},deviceScaleFactor:2});
- await page.goto(site+'?lang=en#practice/item/WG-23');
- await page.locator('[data-option=B] math').waitFor({timeout:6000});
- await page.addStyleTag({content:css});
- await page.evaluate(({reference,example})=>{
-  const line=document.querySelector('[data-option=B] .pt-line');
-  const grid=document.createElement('div');
-  const a=document.querySelector('[data-option=B] math').outerHTML,b=document.querySelector('[data-option=D] math').outerHTML;
-  grid.id='roots';
-  grid.style='position:fixed;top:90px;left:25px;z-index:99999;width:420px;display:grid;grid-template-columns:110px 65px 65px 75px 105px;background:white;color:#151515;align-items:center;justify-items:center;grid-auto-rows:62px;';
-  for(const [i,rule] of ['', 'normal','pad','normal+pad','strut','spaced','KaTeX'].entries()){
-   let label=document.createElement('span');label.textContent=rule||'original';label.style='font:13px Arial';grid.append(label);
-   let values=i===6?reference:[a,b,...example.slice(2)];
-   for(let html of values){
-    let slot=document.createElement('span');grid.append(slot);slot.innerHTML=html;slot.style='display:block;text-align:left;font-size:15px;';
-    if(i===6){slot.querySelector('.katex').style.fontSize='1.09em';continue}
-    for(let m of slot.querySelectorAll('msqrt')){
-     if([1,3].includes(i))m.style.mathStyle='normal';
-     if([2,3].includes(i))m.firstElementChild.style.padding='0.09em 0.06em 0 0.02em';
-     if([4,5].includes(i)){
-      const end=document.createElementNS(m.namespaceURI,'mspace');end.setAttribute('height','0.77em');end.setAttribute('width','0.07em');m.append(end);
-      if(i===5){const start=document.createElementNS(m.namespaceURI,'mspace');start.setAttribute('width','0.045em');m.prepend(start);m.style.marginRight='0.08em'}
-     }
-    }
-   }
-  }
-  line.append(grid)
- },{reference:equations.map(t=>katex.renderToString(t)),example:equations.map(t=>katex.renderToString(t,{output:'mathml'}).match(/<semantics>(.*?)<annotation/s)[1]).map(m=>'<math>'+m+'</math>')});
- await page.evaluate(()=>document.fonts.ready);
- const png=await page.locator('#roots').screenshot();
- for(const s of png.toString('base64').match(/.{1,3600}/g))console.log('Plot@variants '+s);
- await page.close()
-}
-
 (async()=>{
  if(captures)fs.mkdirSync(captures,{recursive:true});
  const browser=await chromium.launch({channel:'chrome'});
  try{
-  await compareRoots(browser);
   await check(browser,1470,790,'en',site);
   await check(browser,390,844,'zh',site);
   if(offline)await check(browser,1280,800,'zh',pathToFileURL(offline).href)

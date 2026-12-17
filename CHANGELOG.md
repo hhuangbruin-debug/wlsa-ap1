@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-17 14:48 · Square roots in practice
+
+- In WG-23, the bar of the square root touched the 2 in choices B and D. Short radicals now have extra clearance, including in denominators and the reference sheet. The expressions and answer keys are unchanged.
+- Compared the two choices with APStudy at double resolution in Chrome. Added a check for visible space above the numeral.
+
 ## 2026-12-17 14:28 · Two-car speed graph
 
 - The speed label v₀ now has a fixed left margin and an upright, lowered zero in WK-11 and WK-12. Both lines, the time scale and the intersection at 20 s are unchanged.

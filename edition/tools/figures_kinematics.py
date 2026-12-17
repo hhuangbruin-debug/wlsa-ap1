@@ -114,7 +114,12 @@ def cars():
     d.text(38, 19, "$v$", 21)
     d.text(356, 271, "$t$ (s)", 19, "start")
     d.text(34, 285, "$O$", 20, "end")
-    d.text(28, 164, "$v$₀", 21, "end")
+    # Keep the left inset independent of the font's subscript glyph and width.
+    d.parts.append(
+        '<text x="11" y="161" font-size="21" aria-label="v₀">'
+        '<tspan font-style="italic">v</tspan>'
+        '<tspan x="22" dy="5" font-size="15">0</tspan></text>'
+    )
     for t in (10, 20, 30, 40):
         x = 38 + 7 * t
         d.line(x, 261, x, 269)

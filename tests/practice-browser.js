@@ -66,6 +66,31 @@ async function check(browser,width,height,lang,url){
   // Only the curved corners of the trigger can differ at half-pixel positions.
   assert(diff.changed <= (component==='toggle'?24:0),component+' differs from the reference by '+diff.changed+' pixels')
  }
+ async function checkSpeedGraph(){
+  const graph=by('.pt-figure img[alt^="Speed versus time for cars X and Y"]');
+  await graph.evaluate(img=>img.decode());
+  const png=await graph.screenshot({animations:'disabled'});
+  // Inspect the actual rendered label, including the space before the axis at x=38.
+  const bounds=await page.evaluate(async data=>{
+   const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
+   const canvas=document.createElement('canvas');
+   canvas.width=394;canvas.height=300;
+   const ctx=canvas.getContext('2d');
+   ctx.drawImage(img,0,0,394,300);
+   const pixels=ctx.getImageData(0,145,35,28).data;
+   let left=35,right=-1,subscript=false;
+   for(let i=0;i<pixels.length;i+=4){
+    if(pixels[i]>=160)continue;
+    const x=i/4%35,y=145+Math.floor(i/4/35);
+    left=Math.min(left,x);right=Math.max(right,x);
+    if(x>=22&&y>=163)subscript=true
+   }
+   return {left,right,subscript}
+  },png.toString('base64'));
+  assert(bounds.left>=8&&bounds.left<=14&&bounds.right<=31&&bounds.subscript,
+   'Expected a visible v₀ with space on both sides, got '+JSON.stringify(bounds));
+  if(captures)fs.writeFileSync(path.join(captures,width+'-speed-graph.png'),png)
+ }
  async function selectText(){
   const line=by('.pt-grid .pt-reading .pt-line').filter({hasText:/[A-Za-z]{3}/}).first();
   await line.scrollIntoViewIfNeeded();
@@ -232,6 +257,7 @@ async function check(browser,width,height,lang,url){
   await page.goto(url+'?lang='+lang+'#practice/item/WK-12');
   await choice.waitFor();
   await page.evaluate(()=>document.fonts.ready);
+  await checkSpeedGraph();
   await notes();await utilities();
   await by('.pt-eliminate').click();
   await page.mouse.move(0,0);

@@ -18,7 +18,6 @@
  width:min(100%,calc(var(--base-size) * max(1,var(--scale,1))))
 }
 .pt-frq .pt-zoomed{width:calc((var(--base-size) - 2px) * var(--scale,1))}
-.pt-frq .pt-viewport{max-height:min(60dvh,540px)}
 .pt-frq .pt-enlarged .pt-viewport{max-height:min(60dvh,540px,max(218px,calc(var(--base-size) / var(--aspect))))}
 .pt-frq .pt-figure-tools{font-size:14px}
 .pt-viewer-page .pt-figure{margin:0 auto;font:400 14px/1 "Practice Roboto",Arial,sans-serif}

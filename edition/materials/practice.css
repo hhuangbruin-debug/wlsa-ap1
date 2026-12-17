@@ -395,7 +395,8 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-figure-tools button:disabled{opacity:.5}
 .pt-figure-tools span{min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
 .pt-figure-tools i{height:16px;margin-inline:4px;border-left:1px solid #aaa}
-.pt-viewport{overflow:auto;max-height:min(54dvh,32rem)}
+.pt-viewport{overflow:auto}
+.pt-enlarged .pt-viewport{max-height:min(54dvh,32rem)}
 .pt-zoomed{margin:auto;width:calc(100% * var(--scale,1))}
 .pt-ink{position:absolute;background:#ffe152a8;mix-blend-mode:multiply;pointer-events:none}
 .pt-marking .pt-grid .pt-scan{touch-action:none;cursor:crosshair;user-select:none}

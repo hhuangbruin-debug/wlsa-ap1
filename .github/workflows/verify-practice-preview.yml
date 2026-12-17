@@ -327,6 +327,7 @@ jobs:
              assert.deepEqual(errors,[]);
              console.log('Passed',name);
              if(name==='Desktop'||name==='Mobile'){
+              assert(await page.locator('.pt-grid .pt-viewport').first().evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
               const failures=await page.evaluate(async()=>{
                const mistakes=[];
                for(const q of PRACTICE.filter(q=>q.id!=='WK-12')){
@@ -337,6 +338,9 @@ jobs:
                 const widget=document.querySelector('.pt-work');
                 await Promise.all(Array.from(widget.querySelectorAll('.pt-grid img'),el=>el.decode().catch(()=>mistakes.push(q.id+' image decode'))));
                 if(widget?.dataset.question!==q.id||!widget.querySelector('.pt-grid [data-reading="stem"] .pt-line')||widget.querySelector('.pt-grid .pt-slices'))mistakes.push(q.id+' native content');
+                for(const el of widget.querySelectorAll('.pt-grid .pt-viewport')){
+                 if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)mistakes.push(q.id+' clipped figure at 100%');
+                }
                 for(const part in q.positions)if(!widget.querySelector('.pt-grid [data-question-part="'+part+'"]'))mistakes.push(q.id+' part '+part);
                 for(const el of widget.querySelectorAll('.pt-grid .pt-reading')){
                  if(el.scrollWidth>el.clientWidth+2)mistakes.push(q.id+' text overflow '+el.dataset.reading);

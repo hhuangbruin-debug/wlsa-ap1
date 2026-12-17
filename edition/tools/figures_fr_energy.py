@@ -647,36 +647,6 @@ def flight(free_body=False):
     return c.svg()
 
 
-def skaters():
-    c = Canvas(331, 350)
-    c.line(13, 326, 318, 326, width=1.5, color=GRID)
-    # Mirror the smaller skater at the palms; both pairs of blades rest on the ice.
-    for frame in ("translate(166 326)", "translate(166 326) scale(-.75 .75)"):
-        c.start(frame)
-        c.path("M-84 -156L-66 -84L-58 -21H-35L-43 -92L-40 -164", SHADE)
-        c.path("M-98 -165L-86 -90L-88 -21H-63L-60 -85L-46 -151", "white")
-        for x in (-56, -86):
-            c.start(f"translate({x} 0)")
-            c.path("M-1 -24H21Q27 -18 41 -15Q48 -12 44 -7H0Z", "white")
-            c.path("M4 -6V-1M34 -6V-1M-4 -1H40Q47 -1 48 -5")
-            c.end()
-        c.path("M-92 -268Q-93 -290 -70 -292Q-47 -295 -47 -274L-41 -265L-46 -263Q-47 -247 -62 -248L-61 -234H-83L-82 -253Z", "white")
-        c.dot(-53, -271, 1)
-        c.path("M-57 -257L-48 -256", width=1.3)
-        c.path("M-101 -278Q-99 -311 -74 -311Q-49 -311 -43 -283L-46 -273L-79 -278L-87 -256H-95Z", SHADE)
-        c.path("M-100 -283L-43 -278M-91 -261L-60 -247L-51 -256", width=1.3)
-        c.path("M-84 -245Q-105 -233 -100 -195L-106 -151H-38L-45 -202Q-44 -246 -67 -246Z", SHADE)
-        c.path("M-95 -244L-52 -240L-52 -229L-94 -233L-109 -198L-118 -202Z", "white")
-        c.path("M-106 -161L-39 -161M-96 -196L-83 -185", width=1.3)
-        c.end()
-    # Hands meet at a common height despite the difference in scale.
-    c.path("M91 102Q72 102 87 145L96 170Q103 179 151 161L146 142L113 149L104 119Q99 101 91 102", "white")
-    c.path("M146 142L153 139L155 123Q162 116 166 130V149L151 161Z", SHADE)
-    c.path("M219 161Q234 162 222 188Q212 203 202 194L173 158L187 145L207 170Q213 159 219 161", "white")
-    c.path("M187 145L180 139L177 124Q169 116 166 130V149L173 158Z", SHADE)
-    return c.svg()
-
-
 def build():
     """Return one complete SVG per diagram marker, in the original order."""
     groups = {
@@ -703,6 +673,5 @@ def build():
         "WFP-11": [air_track()],
         "WFP-12": [force_plot()],
         "WFP-14": [flight(), flight(True), flight(True), flight(True)],
-        "WFP-17": [skaters()],
     }
     return {f"{key}:stem:{n}": svg for key, svgs in groups.items() for n, svg in enumerate(svgs)}

@@ -1,0 +1,670 @@
+[
+  {
+    "id": "APB-01",
+    "src": "apb",
+    "ref": "2.1",
+    "level": 2,
+    "stem": "Two sensors of masses $m$ and $3m$ are attached to a light rod at $x=0$ and $x=8\\,\\mathrm{cm}$, respectively. The heavier sensor is moved $4\\,\\mathrm{cm}$ to the left while the lighter sensor stays in place. How far does the center of mass move?",
+    "choices": {
+      "A": "$1\\,\\mathrm{cm}$",
+      "B": "$2\\,\\mathrm{cm}$",
+      "C": "$3\\,\\mathrm{cm}$",
+      "D": "$4\\,\\mathrm{cm}$"
+    },
+    "key": "C",
+    "solution": "The moving sensor accounts for three fourths of the total mass. The center of mass therefore moves $\\frac{3m}{4m}(4\\,\\mathrm{cm})=3\\,\\mathrm{cm}$ to the left."
+  },
+  {
+    "id": "APB-02",
+    "src": "apb",
+    "ref": "1.5",
+    "level": 2,
+    "stem": "A ball rolls horizontally off a table and lands a distance $R$ from the edge, measured along the floor. A second ball leaves a table four times as high with half the horizontal speed. Air resistance is negligible. How far from the second table does the ball land?",
+    "choices": {
+      "A": "$R$",
+      "B": "$\\frac{R}{2}$",
+      "C": "$2R$",
+      "D": "$4R$"
+    },
+    "key": "A",
+    "solution": "The flight time is $t=\\sqrt{2h/g}$. Quadrupling the height doubles the time in the air. That exactly compensates for halving the horizontal speed."
+  },
+  {
+    "id": "APB-03",
+    "src": "apb",
+    "ref": "2.7",
+    "level": 1,
+    "stem": "A crate rests on the horizontal bed of a truck. The truck accelerates east at $2.0\\,\\mathrm{m/s^2}$, and the crate does not slip. The crate has mass $6.0\\,\\mathrm{kg}$. The maximum static friction force is $30\\,\\mathrm{N}$. What friction force acts on the crate?",
+    "choices": {
+      "A": "$30\\,\\mathrm{N}$ west",
+      "B": "$12\\,\\mathrm{N}$ west",
+      "C": "$30\\,\\mathrm{N}$ east",
+      "D": "$12\\,\\mathrm{N}$ east"
+    },
+    "key": "D",
+    "solution": "The crate shares the truck’s acceleration. Static friction is the only horizontal force, so $f_s=ma=12\\,\\mathrm{N}$ east. The stated maximum is the threshold for slipping."
+  },
+  {
+    "id": "APB-04",
+    "src": "apb",
+    "ref": "3.2",
+    "level": 2,
+    "stem": "What is the kinetic energy of the cart when it reaches $x=6\\,\\mathrm{m}$?",
+    "choices": {
+      "A": "$6\\,\\mathrm{J}$",
+      "B": "$14\\,\\mathrm{J}$",
+      "C": "$18\\,\\mathrm{J}$",
+      "D": "$22\\,\\mathrm{J}$"
+    },
+    "key": "B",
+    "solution": "The first triangle contributes $\\frac12(4\\,\\mathrm{m})(6\\,\\mathrm{N})=12\\,\\mathrm{J}$. The last triangle contributes $-4\\,\\mathrm{J}$. Adding the net work to the initial $6\\,\\mathrm{J}$ gives $14\\,\\mathrm{J}$.",
+    "context": "A cart moves in the positive $x$ direction. At $x=0$ its kinetic energy is $6\\,\\mathrm{J}$. The graph shows the net horizontal force on the cart as a function of position.",
+    "alt": "Net force in newtons versus position in meters. Straight segments connect (0, 0), (2, 6), (4, 0), and (6, −4)."
+  },
+  {
+    "id": "APB-05",
+    "src": "apb",
+    "ref": "4.4",
+    "level": 2,
+    "stem": "A cart of mass $m$ moving on a level track strikes a stationary cart of mass $2m$. The carts lock together. External horizontal forces are negligible. What fraction of the initial kinetic energy of the two-cart system is lost in the collision?",
+    "choices": {
+      "A": "$\\frac19$",
+      "B": "$\\frac13$",
+      "C": "$\\frac12$",
+      "D": "$\\frac23$"
+    },
+    "key": "D",
+    "solution": "Momentum conservation gives $mv=3mv_f$. At one third of the initial speed, the combined carts have $3(1/3)^2=1/3$ of the initial kinetic energy. The collision converts the other two thirds to other forms of energy."
+  },
+  {
+    "id": "APB-06",
+    "src": "apb",
+    "ref": "4.1",
+    "level": 2,
+    "stem": "What is the velocity of the center of mass of this system?",
+    "choices": {
+      "A": "$0.50\\,\\mathrm{m/s}$ west",
+      "B": "$1.0\\,\\mathrm{m/s}$ west",
+      "C": "$0.50\\,\\mathrm{m/s}$ east",
+      "D": "$1.0\\,\\mathrm{m/s}$ east"
+    },
+    "key": "C",
+    "solution": "Take east as positive. The total momentum is $2(3)+1(-4)+1(0)=2\\,\\mathrm{kg\\cdot m/s}$. All three carts contribute to the total mass, so $v_{\\text{cm}}=2/4=0.50\\,\\mathrm{m/s}$ east.",
+    "context": "Three carts are on a straight track. Their masses and instantaneous velocities are shown below.\n|Cart|Mass (kg)|Velocity (m/s)|\n|P|2.0|3.0 east|\n|Q|1.0|4.0 west|\n|R|1.0|0|"
+  },
+  {
+    "id": "APB-07",
+    "src": "apb",
+    "ref": "3.5",
+    "level": 1,
+    "stem": "An electric winch lifts a load of weight $600\\,\\mathrm{N}$ vertically at a constant speed of $0.50\\,\\mathrm{m/s}$. The winch draws $400\\,\\mathrm{W}$ of electrical power. At what rate does the winch dissipate energy?",
+    "choices": {
+      "A": "$50\\,\\mathrm{W}$",
+      "B": "$100\\,\\mathrm{W}$",
+      "C": "$300\\,\\mathrm{W}$",
+      "D": "$400\\,\\mathrm{W}$"
+    },
+    "key": "B",
+    "solution": "The useful mechanical power is $P=Fv=300\\,\\mathrm{W}$. The difference between electrical input and mechanical output is $100\\,\\mathrm{W}$."
+  },
+  {
+    "id": "APB-08",
+    "src": "apb",
+    "ref": "2.8",
+    "level": 2,
+    "stem": "A single vertical spring stretches by $d$ when it supports a stationary load. Two identical copies of this spring are then hung side by side from a ceiling. They share the same load equally. How far does each spring stretch from its natural length?",
+    "choices": {
+      "A": "$\\frac{d}{2}$",
+      "B": "$\\frac{d}{\\sqrt{2}}$",
+      "C": "$d$",
+      "D": "$2d$"
+    },
+    "key": "A",
+    "solution": "The original spring exerts $kd$. With two springs, each supports half the original weight, so $kx=kd/2$ and $x=d/2$."
+  },
+  {
+    "id": "APB-09",
+    "src": "apb",
+    "ref": "5.1",
+    "level": 2,
+    "stem": "A wheel turns in one direction with constant angular acceleration. Its angular speed increases from $2\\,\\mathrm{rad/s}$ to $10\\,\\mathrm{rad/s}$ in $3\\,\\mathrm{s}$. Through what angle does the wheel turn during this interval?",
+    "choices": {
+      "A": "$12\\,\\mathrm{rad}$",
+      "B": "$18\\,\\mathrm{rad}$",
+      "C": "$24\\,\\mathrm{rad}$",
+      "D": "$30\\,\\mathrm{rad}$"
+    },
+    "key": "B",
+    "solution": "For constant angular acceleration, the average angular speed is the mean of the endpoint values, $6\\,\\mathrm{rad/s}$. Multiplying by $3\\,\\mathrm{s}$ gives $18\\,\\mathrm{rad}$."
+  },
+  {
+    "id": "APB-10",
+    "src": "apb",
+    "ref": "5.4",
+    "level": 2,
+    "stem": "Which of the following gives the rotational inertia of the assembly about the indicated axis?",
+    "choices": {
+      "A": "$2mR^2$",
+      "B": "$3mR^2$",
+      "C": "$4mR^2$",
+      "D": "$5mR^2$"
+    },
+    "key": "D",
+    "solution": "Each point mass contributes the product of its mass and the square of its distance from the axis. Thus $I=mR^2+m(2R)^2=5mR^2$.",
+    "context": "Two small beads, each of mass $m$, are fixed to a rod of negligible mass. The axis of rotation passes through point $O$ perpendicular to the page.",
+    "alt": "A bead lies a distance R to the left of O. A second identical bead lies a distance 2R to the right of O."
+  },
+  {
+    "id": "APB-11",
+    "src": "apb",
+    "ref": "5.6",
+    "level": 2,
+    "stem": "A tangential force of magnitude $F$ acts at the rim of a stationary disk of radius $R$ and rotational inertia $I$. The same force is applied tangentially at the rim of another stationary disk of radius $2R$ and rotational inertia $8I$. Both axes are frictionless. How does the second disk’s angular acceleration compare with the first disk’s?",
+    "choices": {
+      "A": "It is one fourth as large.",
+      "B": "It is one half as large.",
+      "C": "It is twice as large.",
+      "D": "It is four times as large."
+    },
+    "key": "A",
+    "solution": "The larger lever arm doubles the torque. From $\\alpha=\\tau/I$, the ratio of angular accelerations is $2/8=1/4$."
+  },
+  {
+    "id": "APB-12",
+    "src": "apb",
+    "ref": "6.1",
+    "level": 2,
+    "stem": "A solid cylinder rolls without slipping on a horizontal floor. Its rotational inertia about its central axis is $I=\\frac12 MR^2$. What fraction of its total kinetic energy is rotational kinetic energy about its center of mass?",
+    "choices": {
+      "A": "$\\frac16$",
+      "B": "$\\frac14$",
+      "C": "$\\frac13$",
+      "D": "$\\frac12$"
+    },
+    "key": "C",
+    "solution": "Using $\\omega=v/R$ gives $K_{\\text{rot}}=\\frac14 Mv^2$. The translational kinetic energy is $\\frac12 Mv^2$. Rotation therefore accounts for one third of the total."
+  },
+  {
+    "id": "APB-13",
+    "src": "apb",
+    "ref": "6.2",
+    "level": 2,
+    "stem": "What is the change in the wheel’s rotational kinetic energy between $\\theta=0$ and $\\theta=4\\,\\mathrm{rad}$?",
+    "choices": {
+      "A": "$2\\,\\mathrm{J}$",
+      "B": "$4\\,\\mathrm{J}$",
+      "C": "$6\\,\\mathrm{J}$",
+      "D": "$8\\,\\mathrm{J}$"
+    },
+    "key": "D",
+    "solution": "The area under a graph of net torque versus angular position gives the net rotational work. The rectangle contributes $4\\,\\mathrm{J}$ and the triangle contributes another $4\\,\\mathrm{J}$.",
+    "context": "A wheel rotates in the positive direction about a fixed axis. The graph shows the net torque on the wheel as a function of its angular position.",
+    "alt": "Net torque stays at 4 newton meters from 0 to 1 radian, decreases linearly to zero at 3 radians, then stays at zero to 4 radians."
+  },
+  {
+    "id": "APB-14",
+    "src": "apb",
+    "ref": "6.3",
+    "level": 2,
+    "stem": "A flywheel initially has angular momentum $9\\,\\mathrm{kg\\cdot m^2/s}$ counterclockwise about its fixed axis. A brake applies a constant clockwise torque of $2\\,\\mathrm{N\\cdot m}$ for $3\\,\\mathrm{s}$. All other torques about the axis are negligible. What is the final angular momentum?",
+    "choices": {
+      "A": "$3\\,\\mathrm{kg\\cdot m^2/s}$ counterclockwise",
+      "B": "$3\\,\\mathrm{kg\\cdot m^2/s}$ clockwise",
+      "C": "$7\\,\\mathrm{kg\\cdot m^2/s}$ counterclockwise",
+      "D": "$15\\,\\mathrm{kg\\cdot m^2/s}$ clockwise"
+    },
+    "key": "A",
+    "solution": "Take counterclockwise as positive. Angular impulse gives $\\Delta L=\\tau\\Delta t=-6\\,\\mathrm{kg\\cdot m^2/s}$, leaving $3\\,\\mathrm{kg\\cdot m^2/s}$ counterclockwise."
+  },
+  {
+    "id": "APB-15",
+    "src": "apb",
+    "ref": "8.2",
+    "level": 1,
+    "stem": "Two open containers hold water. One widens toward the top and the other narrows toward the top. A pressure sensor in each container is $0.40\\,\\mathrm{m}$ below the water surface. The density of water is $1000\\,\\mathrm{kg/m^3}$. Use $g=10\\,\\mathrm{m/s^2}$. Which statement about the gauge pressures is correct?",
+    "choices": {
+      "A": "The pressure is greater in the widening container.",
+      "B": "The pressure is greater in the narrowing container.",
+      "C": "Both pressures are $4.0\\,\\mathrm{kPa}$.",
+      "D": "Both pressures are $40\\,\\mathrm{kPa}$."
+    },
+    "key": "C",
+    "solution": "At rest, the gauge pressure is $\\rho gh$. The sensors are at equal depths in the same liquid, so each reads $4000\\,\\mathrm{Pa}$ regardless of the container’s shape."
+  },
+  {
+    "id": "APB-16",
+    "src": "apb",
+    "ref": "8.3",
+    "level": 2,
+    "stem": "A block floats with three fourths of its volume submerged in water. A student pushes the block just below the surface and holds it stationary without touching the bottom. If the weight of the block is $W$, what downward force must the student exert?",
+    "choices": {
+      "A": "$\\frac{W}{4}$",
+      "B": "$\\frac{W}{3}$",
+      "C": "$\\frac{3W}{4}$",
+      "D": "$\\frac{4W}{3}$"
+    },
+    "key": "B",
+    "solution": "The initial buoyant force is $W$. Full submersion increases the displaced volume by a factor of $4/3$. The student must balance the excess buoyant force, $4W/3-W=W/3$."
+  },
+  {
+    "id": "PB-01",
+    "src": "bowl",
+    "ref": "2.3",
+    "level": 1,
+    "stem": "A heavy forklift accelerates a lighter cart across a level floor by pushing on it. Which comparison of the horizontal contact forces is correct while the two vehicles speed up?",
+    "choices": {
+      "A": "The forklift pushes harder because its mass is greater.",
+      "B": "The forklift pushes harder because both vehicles accelerate forward.",
+      "C": "The cart pushes harder because it resists the change in motion.",
+      "D": "The forces have equal magnitudes and opposite directions."
+    },
+    "key": "D",
+    "solution": "The two contact forces belong to a single interaction. Newton’s third law applies even when both vehicles accelerate. The ground also pushes on the forklift, so the net forces on the two vehicles can differ.",
+    "paper": "PB10",
+    "number": 6
+  },
+  {
+    "id": "PB-02",
+    "src": "bowl",
+    "ref": "1.2",
+    "level": 2,
+    "stem": "On a small moon, a probe fires a pellet straight up at $6.0\\,\\mathrm{m/s}$. It returns to the launch point $8.0\\,\\mathrm{s}$ later. The moon has no atmosphere. What is the magnitude of the local gravitational acceleration?",
+    "choices": {
+      "A": "$0.75\\,\\mathrm{m/s^2}$",
+      "B": "$1.5\\,\\mathrm{m/s^2}$",
+      "C": "$3.0\\,\\mathrm{m/s^2}$",
+      "D": "$6.0\\,\\mathrm{m/s^2}$"
+    },
+    "key": "B",
+    "solution": "The pellet returns with velocity $-6.0\\,\\mathrm{m/s}$ if upward is positive. The velocity changes by $-12\\,\\mathrm{m/s}$ in $8.0\\,\\mathrm{s}$, so the acceleration has magnitude $1.5\\,\\mathrm{m/s^2}$.",
+    "paper": "PB10",
+    "number": 7
+  },
+  {
+    "id": "PB-03",
+    "src": "bowl",
+    "ref": "7.3",
+    "level": 2,
+    "stem": "Which pair gives the amplitude and period of the motion?",
+    "choices": {
+      "A": "$6\\,\\mathrm{cm}$ and $0.80\\,\\mathrm{s}$",
+      "B": "$6\\,\\mathrm{cm}$ and $0.40\\,\\mathrm{s}$",
+      "C": "$12\\,\\mathrm{cm}$ and $0.80\\,\\mathrm{s}$",
+      "D": "$12\\,\\mathrm{cm}$ and $0.40\\,\\mathrm{s}$"
+    },
+    "key": "A",
+    "solution": "The midpoint of the two extreme positions is $8\\,\\mathrm{cm}$. The amplitude is half the range, $6\\,\\mathrm{cm}$. Traveling from one extreme to the opposite extreme takes half a period.",
+    "context": "A motion sensor records the position of a cart oscillating on a spring. The first three successive turning points are shown.\n|Time (s)|Position (cm)|\n|0.00|14|\n|0.40|2|\n|0.80|14|",
+    "paper": "PB10",
+    "number": 8
+  },
+  {
+    "id": "PB-04",
+    "src": "bowl",
+    "ref": "1.1",
+    "level": 2,
+    "stem": "An athlete runs three quarters of a lap on a circular track of radius $R$. What is the magnitude of the athlete’s displacement?",
+    "choices": {
+      "A": "$\\frac{\\pi R}{2}$",
+      "B": "$\\frac{3\\pi R}{2}$",
+      "C": "$\\sqrt{2}R$",
+      "D": "$2R$"
+    },
+    "key": "C",
+    "solution": "The start and finish radii are perpendicular. The displacement is the chord between the endpoints, with length $\\sqrt{R^2+R^2}=\\sqrt{2}R$.",
+    "paper": "PB10",
+    "number": 10
+  },
+  {
+    "id": "PB-05",
+    "src": "bowl",
+    "ref": "1.3",
+    "level": 2,
+    "stem": "At which labeled point is the cart moving in the negative direction and speeding up?",
+    "choices": {
+      "A": "$P$",
+      "B": "$Q$",
+      "C": "$R$",
+      "D": "$S$"
+    },
+    "key": "C",
+    "solution": "A negative velocity puts the point below the time axis. A negative slope there means the velocity is becoming more negative. Both conditions hold at $R$. At $S$ the cart is slowing down.",
+    "context": "The graph gives the velocity of a cart on a straight track. The positive direction is to the right.",
+    "alt": "Velocity versus time. P is above the axis on a rising segment. Q is above it and R below it on a falling segment. S is below the axis on a rising segment.",
+    "paper": "PB10",
+    "number": 11
+  },
+  {
+    "id": "PB-06",
+    "src": "bowl",
+    "ref": "4.2",
+    "level": 2,
+    "stem": "A $0.20\\,\\mathrm{kg}$ ball approaches a vertical wall at $8.0\\,\\mathrm{m/s}$ and rebounds horizontally at $5.0\\,\\mathrm{m/s}$. Contact lasts $0.020\\,\\mathrm{s}$. What is the magnitude of the average horizontal force the wall exerts on the ball?",
+    "choices": {
+      "A": "$30\\,\\mathrm{N}$",
+      "B": "$50\\,\\mathrm{N}$",
+      "C": "$80\\,\\mathrm{N}$",
+      "D": "$130\\,\\mathrm{N}$"
+    },
+    "key": "D",
+    "solution": "The horizontal velocity changes sign. The magnitude of the impulse is $0.20(8.0+5.0)=2.6\\,\\mathrm{N\\cdot s}$. Dividing by the contact time gives $130\\,\\mathrm{N}$.",
+    "paper": "PB10",
+    "number": 33
+  },
+  {
+    "id": "PB-07",
+    "src": "bowl",
+    "ref": "4.3",
+    "level": 2,
+    "stem": "Two pucks initially at rest on frictionless ice are separated by a compressed spring of negligible mass. When released, a puck of mass $m$ slides east with speed $v$. Which velocity does the puck of mass $3m$ acquire?",
+    "choices": {
+      "A": "$3v$ west",
+      "B": "$\\frac{v}{3}$ west",
+      "C": "$\\frac{v}{3}$ east",
+      "D": "$3v$ east"
+    },
+    "key": "B",
+    "solution": "The total momentum stays zero. The heavy puck must have westward momentum of magnitude $mv$, so its speed is $mv/(3m)=v/3$.",
+    "paper": "PB10",
+    "number": 34
+  },
+  {
+    "id": "PB-08",
+    "src": "bowl",
+    "ref": "5.2",
+    "level": 2,
+    "stem": "Two marks lie on the same rotating disk. Mark $P$ is twice as far from the axis as mark $Q$. The disk is speeding up. At an instant when its angular speed is nonzero, how do the tangential and centripetal accelerations of $P$ compare with those of $Q$?",
+    "choices": {
+      "A": "Both are twice as large.",
+      "B": "Both are four times as large.",
+      "C": "The tangential acceleration is twice as large and the centripetal acceleration is four times as large.",
+      "D": "The tangential accelerations are equal and the centripetal acceleration is twice as large."
+    },
+    "key": "A",
+    "solution": "Both marks have the same angular speed and angular acceleration. Since $a_t=\\alpha r$ and $a_c=\\omega^2 r$, both magnitudes double when the radius doubles.",
+    "paper": "PB10",
+    "number": 35
+  },
+  {
+    "id": "BP-01",
+    "src": "bpho",
+    "ref": "1.1",
+    "level": 1,
+    "stem": "A field team walks $900\\,\\mathrm{m}$ north, $400\\,\\mathrm{m}$ east, and $500\\,\\mathrm{m}$ south. In which direction should the team walk to return directly to its start?",
+    "choices": {
+      "A": "Northwest",
+      "B": "Southwest",
+      "C": "Southeast",
+      "D": "Northeast"
+    },
+    "key": "B",
+    "solution": "The team is $400\\,\\mathrm{m}$ north and $400\\,\\mathrm{m}$ east of the starting point. Returning directly requires equal westward and southward components.",
+    "paper": "IPC11",
+    "number": 2
+  },
+  {
+    "id": "BP-02",
+    "src": "bpho",
+    "ref": "3.4",
+    "level": 2,
+    "stem": "A $5.0\\,\\mathrm{kg}$ sled starts from rest and slides $10\\,\\mathrm{m}$ down a straight incline, descending $3.0\\,\\mathrm{m}$ vertically. A constant friction force of $11\\,\\mathrm{N}$ opposes the motion. Neglect air resistance and use $g=10\\,\\mathrm{m/s^2}$. What is the speed of the sled at the bottom?",
+    "choices": {
+      "A": "$2.0\\,\\mathrm{m/s}$",
+      "B": "$3.0\\,\\mathrm{m/s}$",
+      "C": "$4.0\\,\\mathrm{m/s}$",
+      "D": "$7.7\\,\\mathrm{m/s}$"
+    },
+    "key": "C",
+    "solution": "Gravity does $150\\,\\mathrm{J}$ of work over the vertical drop. Friction removes $110\\,\\mathrm{J}$ along the entire slope. The remaining $40\\,\\mathrm{J}$ gives $v=\\sqrt{2K/m}=4.0\\,\\mathrm{m/s}$.",
+    "paper": "IPC11",
+    "number": 3
+  },
+  {
+    "id": "BP-03",
+    "src": "bpho",
+    "ref": "3.5",
+    "level": 1,
+    "stem": "Which unit could a student use to report the average power delivered by a motor?",
+    "choices": {
+      "A": "$\\mathrm{N\\cdot m}$",
+      "B": "$\\mathrm{kg\\cdot m^2/s^2}$",
+      "C": "$\\mathrm{W\\cdot s}$",
+      "D": "$\\mathrm{J/s}$"
+    },
+    "key": "D",
+    "solution": "Power measures the rate of energy transfer. One joule per second is one watt. Each of the other three choices reduces to a joule.",
+    "paper": "IPC13",
+    "number": 1
+  },
+  {
+    "id": "BP-04",
+    "src": "bpho",
+    "ref": "8.1",
+    "level": 2,
+    "stem": "Which two samples have the same density?",
+    "choices": {
+      "A": "P and R",
+      "B": "P and S",
+      "C": "Q and R",
+      "D": "Q and S"
+    },
+    "key": "A",
+    "solution": "Divide each mass by its volume. The densities of P, Q, R, and S are $3.0$, $4.0$, $3.0$, and $2.0\\,\\mathrm{g/cm^3}$, respectively.",
+    "context": "A student measures the mass and volume of four solid metal samples.\n|Sample|Mass (g)|Volume (cm³)|\n|P|24|8|\n|Q|48|12|\n|R|48|16|\n|S|40|20|",
+    "paper": "IPC13",
+    "number": 2
+  },
+  {
+    "id": "BP-05",
+    "src": "bpho",
+    "ref": "1.3",
+    "level": 2,
+    "stem": "What is the runner’s displacement from $t=0$ to $t=6\\,\\mathrm{s}$?",
+    "choices": {
+      "A": "$+6\\,\\mathrm{m}$",
+      "B": "$+8\\,\\mathrm{m}$",
+      "C": "$+10\\,\\mathrm{m}$",
+      "D": "$+14\\,\\mathrm{m}$"
+    },
+    "key": "A",
+    "solution": "The area above the axis is a rectangle and a triangle totaling $10\\,\\mathrm{m}$. The triangle below the axis contributes $-4\\,\\mathrm{m}$. Adding the signed areas gives $+6\\,\\mathrm{m}$.",
+    "context": "A runner moves along a straight lane. The graph shows the runner’s velocity as a function of time.",
+    "alt": "Velocity is 4 meters per second for the first 2 seconds, then falls linearly to −4 meters per second at 4 seconds. It rises linearly to zero at 5 seconds and stays there until 6 seconds.",
+    "paper": "IPC14",
+    "number": 1
+  },
+  {
+    "id": "BP-06",
+    "src": "bpho",
+    "ref": "8.4",
+    "level": 2,
+    "stem": "What is the average speed of the liquid in the narrower section?",
+    "choices": {
+      "A": "$0.75\\,\\mathrm{m/s}$",
+      "B": "$1.5\\,\\mathrm{m/s}$",
+      "C": "$3.0\\,\\mathrm{m/s}$",
+      "D": "$6.0\\,\\mathrm{m/s}$"
+    },
+    "key": "D",
+    "solution": "The diameter is halved, so the cross-sectional area is reduced to one fourth. For steady incompressible flow, $A_1v_1=A_2v_2$. The speed increases by a factor of four.",
+    "context": "An incompressible liquid flows steadily through a pipe with a circular cross section. Its average speed in the wider section is $1.5\\,\\mathrm{m/s}$. The diameters are shown in the figure.",
+    "alt": "A pipe carrying liquid to the right narrows from diameter 2d to diameter d.",
+    "paper": "AS16",
+    "number": 3
+  },
+  {
+    "id": "BP-07",
+    "src": "bpho",
+    "ref": "2.4",
+    "level": 2,
+    "stem": "The mass is doubled. The horizontal force is adjusted so that the string keeps the same angle and the new mass stays at rest. What happens to the horizontal force and to the tension?",
+    "choices": {
+      "A": "Only the tension doubles.",
+      "B": "Both forces double.",
+      "C": "Only the horizontal force doubles.",
+      "D": "Both forces increase by a factor of four."
+    },
+    "key": "B",
+    "solution": "The vertical component of tension must double to balance the new weight. At a fixed angle the tension and its horizontal component double together, so the applied force must double as well.",
+    "context": "A light string supports a small object of mass $m$. A horizontal force of magnitude $F$ keeps the object at rest with the string at $45^\\circ$ to the vertical.",
+    "alt": "A string slopes down to the right at 45 degrees to the vertical from a support to mass m. A horizontal force F points right at the mass.",
+    "paper": "AS16",
+    "number": 4
+  },
+  {
+    "id": "BP-08",
+    "src": "bpho",
+    "ref": "8.2",
+    "level": 2,
+    "stem": "A uniform solid cube resting on a horizontal table exerts an average pressure $P$ on the table. The cube is cut into eight identical smaller cubes. One small cube is placed alone on one face on the table. What average pressure does it exert?",
+    "choices": {
+      "A": "$\\frac{P}{8}$",
+      "B": "$\\frac{P}{4}$",
+      "C": "$\\frac{P}{2}$",
+      "D": "$P$"
+    },
+    "key": "C",
+    "solution": "The small cube has one eighth of the original weight. Its side length is halved, so its contact area is one fourth as large. The pressure ratio is $(1/8)/(1/4)=1/2$.",
+    "paper": "IPC19",
+    "number": 2
+  },
+  {
+    "id": "GR-01",
+    "src": "graphs",
+    "ref": "1.3",
+    "level": 2,
+    "context": "A cart moves along a straight track. The graph of its position $x$ as a function of time $t$ is a parabola.",
+    "alt": "The position starts at zero, reaches a maximum at 2 seconds, and returns to zero at 4 seconds. The graph is concave down throughout.",
+    "stem": "Which graph represents the velocity $v$ of the cart as a function of time?",
+    "choices": {
+      "A": "Velocity is initially positive, decreases linearly to zero at 2 seconds, then increases linearly to its initial value.",
+      "B": "Velocity increases linearly from a negative value through zero at 2 seconds to a positive value.",
+      "C": "Velocity decreases linearly from a positive value through zero at 2 seconds to a negative value.",
+      "D": "Velocity follows a downward-opening parabola from zero to a positive maximum at 2 seconds and back to zero."
+    },
+    "key": "C",
+    "solution": "Velocity is the slope of the position graph. The slope decreases at a constant rate, passes through zero at $t=2\\,\\mathrm{s}$, and becomes negative as the cart returns. The V-shaped graph would show speed.",
+    "graphChoices": true
+  },
+  {
+    "id": "GR-02",
+    "src": "graphs",
+    "ref": "2.5",
+    "level": 2,
+    "context": "A student pulls a block horizontally across a rough table. For several trials, the student measures the pulling force $F$ and the acceleration $a$ while the block slides to the right. The kinetic friction force is the same in each trial.",
+    "alt": "A straight line on a graph of pulling force versus acceleration passes through (0, 2), (2, 6), and (4, 10), in meters per second squared and newtons, respectively.",
+    "stem": "What is the mass of the block?",
+    "choices": {
+      "A": "$0.50\\,\\mathrm{kg}$",
+      "B": "$2.0\\,\\mathrm{kg}$",
+      "C": "$2.5\\,\\mathrm{kg}$",
+      "D": "$4.0\\,\\mathrm{kg}$"
+    },
+    "key": "B",
+    "solution": "Newton’s second law gives $F=ma+f_k$. The vertical intercept is the friction force. The slope gives the mass, $m=\\frac{10-2}{4-0}\\,\\mathrm{kg}=2.0\\,\\mathrm{kg}$."
+  },
+  {
+    "id": "GR-03",
+    "src": "graphs",
+    "ref": "3.3",
+    "level": 2,
+    "context": "A small bead moves along a wire. The graph shows the potential energy $U$ of the bead–Earth system as a function of the bead’s position $x$. At $x=0$ the bead has kinetic energy $6\\,\\mathrm{J}$ and moves in the positive direction. Friction is negligible.",
+    "alt": "Straight segments on the potential energy graph join the points (0, 2), (2, 6), (4, 2), and (6, 10), with position in meters and energy in joules.",
+    "stem": "At what position does the bead first reverse direction?",
+    "choices": {
+      "A": "$2.0\\,\\mathrm{m}$",
+      "B": "$4.0\\,\\mathrm{m}$",
+      "C": "$5.0\\,\\mathrm{m}$",
+      "D": "$5.5\\,\\mathrm{m}$"
+    },
+    "key": "D",
+    "solution": "The total energy is $2\\,\\mathrm{J}+6\\,\\mathrm{J}=8\\,\\mathrm{J}$. The bead clears the first peak with kinetic energy left over. On the final segment, $U$ rises by $4\\,\\mathrm{J}$ per meter. It reaches $8\\,\\mathrm{J}$ after another $1.5\\,\\mathrm{m}$, at $x=5.5\\,\\mathrm{m}$."
+  },
+  {
+    "id": "GR-04",
+    "src": "graphs",
+    "ref": "4.2",
+    "level": 2,
+    "context": "At $t=0$ a $2.0\\,\\mathrm{kg}$ cart moves west at $2.0\\,\\mathrm{m/s}$. The graph shows the net horizontal force on the cart. East is positive.",
+    "alt": "The force rises linearly from zero to 6 newtons at 1 second, then falls linearly to zero at 2 seconds.",
+    "stem": "What is the velocity of the cart at $t=2.0\\,\\mathrm{s}$?",
+    "choices": {
+      "A": "$1.0\\,\\mathrm{m/s}$ east",
+      "B": "$3.0\\,\\mathrm{m/s}$ east",
+      "C": "$1.0\\,\\mathrm{m/s}$ west",
+      "D": "$5.0\\,\\mathrm{m/s}$ west"
+    },
+    "key": "A",
+    "solution": "The area of the triangle gives an eastward impulse of $\\frac12(2.0\\,\\mathrm{s})(6.0\\,\\mathrm{N})=6.0\\,\\mathrm{N\\cdot s}$. The initial momentum is $-4.0\\,\\mathrm{kg\\cdot m/s}$. Adding the impulse gives $+2.0\\,\\mathrm{kg\\cdot m/s}$, so the cart moves east at $1.0\\,\\mathrm{m/s}$."
+  },
+  {
+    "id": "GR-05",
+    "src": "graphs",
+    "ref": "5.6",
+    "level": 2,
+    "context": "Two disks, $P$ and $Q$, rotate about fixed axes. The same constant net torque acts on each. The graph shows the angular velocity of each disk as a function of time.",
+    "alt": "From 0 to 6 seconds, the angular velocity of P increases linearly from 0 to 12 radians per second. That of Q increases linearly from 4 to 10 radians per second. The lines cross at 4 seconds.",
+    "stem": "What is the ratio $\\frac{I_P}{I_Q}$ of the rotational inertias of the disks?",
+    "choices": {
+      "A": "$\\frac12$",
+      "B": "$\\frac56$",
+      "C": "$\\frac65$",
+      "D": "$2$"
+    },
+    "key": "A",
+    "solution": "The slopes give angular accelerations of $2\\,\\mathrm{rad/s^2}$ for $P$ and $1\\,\\mathrm{rad/s^2}$ for $Q$. Since $\\tau=I\\alpha$ and the torques are equal, the disk with twice the angular acceleration has half the rotational inertia."
+  },
+  {
+    "id": "GR-06",
+    "src": "graphs",
+    "ref": "6.3",
+    "level": 2,
+    "context": "The angular momentum $L$ of a turntable about its fixed axis varies as shown. Counterclockwise is positive.",
+    "alt": "Angular momentum rises linearly from 2 to 6 kilogram meters squared per second over the first 2 seconds, then decreases linearly to 2 over the next 4 seconds.",
+    "stem": "Which graph represents the net torque $\\tau$ on the turntable about the same axis?",
+    "choices": {
+      "A": "Torque is positive 2 newton meters for the first 2 seconds and positive 1 newton meter for the next 4 seconds.",
+      "B": "Torque is positive 1 newton meter for the first 2 seconds and negative 2 newton meters for the next 4 seconds.",
+      "C": "Torque is negative 2 newton meters for the first 2 seconds and positive 1 newton meter for the next 4 seconds.",
+      "D": "Torque is positive 2 newton meters for the first 2 seconds and negative 1 newton meter for the next 4 seconds."
+    },
+    "key": "D",
+    "solution": "The slope of the angular momentum graph gives the net torque. It is $(6-2)/2=+2$ in the first interval and $(2-6)/4=-1$ in the second, in newton meters. The two angular impulses cancel, consistent with the equal initial and final angular momenta.",
+    "graphChoices": true
+  },
+  {
+    "id": "GR-07",
+    "src": "graphs",
+    "ref": "7.4",
+    "level": 2,
+    "context": "A block attached to a horizontal spring oscillates without friction. The graph shows the displacement $x$ of the block from equilibrium during one period $T$.",
+    "alt": "A cosine curve starts at positive A, passes through zero at one fourth of the period, reaches negative A halfway through, and returns to positive A at the end of the period.",
+    "stem": "Which graph represents the kinetic energy $K$ of the block during the same interval?",
+    "choices": {
+      "A": "Kinetic energy starts at a maximum, falls to zero, returns to a maximum halfway through, then repeats.",
+      "B": "Kinetic energy starts at zero, peaks at one fourth of the period, falls to zero halfway through, and repeats.",
+      "C": "Kinetic energy starts at zero, peaks halfway through the period, and returns to zero at the end.",
+      "D": "Kinetic energy starts at a maximum, falls to zero halfway through the period, and returns to a maximum at the end."
+    },
+    "key": "B",
+    "solution": "The block stops at both turning points, so $K=0$ at $t=0$, $T/2$, and $T$. It passes equilibrium at $T/4$ and $3T/4$, where its speed and kinetic energy are greatest. The kinetic energy completes two cycles in one period of the motion.",
+    "graphChoices": true
+  },
+  {
+    "id": "GR-08",
+    "src": "graphs",
+    "ref": "8.2",
+    "level": 2,
+    "context": "Two liquids form separate layers in a tank. A student lowers a pressure sensor from the free surface through both layers. The graph shows the gauge pressure $P$ as a function of depth $h$. The interface is at $h=2\\,\\mathrm{m}$.",
+    "alt": "Gauge pressure rises linearly from 0 to 16 kilopascals in the first 2 meters of depth, then linearly to 36 kilopascals at 4 meters.",
+    "stem": "What is the ratio of the density of the upper liquid to the density of the lower liquid?",
+    "choices": {
+      "A": "$\\frac25$",
+      "B": "$\\frac49$",
+      "C": "$\\frac45$",
+      "D": "$\\frac54$"
+    },
+    "key": "C",
+    "solution": "Within each liquid the slope is $\\Delta P/\\Delta h=\\rho g$. The upper layer adds $16\\,\\mathrm{kPa}$ over $2\\,\\mathrm{m}$, and the lower layer adds $36-16=20$ kilopascals over the same depth. The ratio is $16/20=4/5$."
+  }
+]

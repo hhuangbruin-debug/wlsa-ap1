@@ -37,7 +37,7 @@ const practiceUI=(()=>{
  const refs=load('stars',[]);
  let starRefs=load('starRefs',{});
  let stars=new Set(Array.isArray(refs)?refs.filter(k=>byId.has(k)):[]);
- const banks={'':'Practice Book',wb:'Practice Book'};
+ const banks={'':'All practice',wb:'Practice Book',apb:'AP Physics B style',bowl:'PhysicsBowl style',bpho:'BPhO adaptations',graphs:'Graph practice'};
  const sources=Object.keys(banks);
  const sourceName=q=>banks[practiceSource(q)];
  const fresh=()=>({unit:1,term:'',kind:'',level:'',src:load('source',''),focus:'',advanced:false});
@@ -64,7 +64,9 @@ const practiceUI=(()=>{
  function bind(a){
   // A choice made on the retired two-answer prompt cannot answer a new question.
   if(!a.finished)for(const e of a.items){
-   const version=byId.get(e.id).promptVersion;
+   const q=byId.get(e.id);
+   if(q.kind==='MCQ')e.elimination??=true;
+   const version=q.promptVersion;
    if(!version||e.promptVersion===version)continue;
    if(e.answer||e.removed?.length||e.marks?.length){
     e.previousDraft={answer:e.answer,removed:e.removed,marks:e.marks};
@@ -165,7 +167,7 @@ const practiceUI=(()=>{
  function start(mode,filters={},redirect=false){
   filters={...filters,src:browse.src};
   const p=plan(),options={mode,filters,seed:mode==='smart'?upcoming:newSeed()};
-  const limit=filters.kind==='FRQ'?2:5;
+  const limit=mode==='repeat'&&filters.src==='graphs'&&!filters.ref?bank.filter(q=>inBank(q,'graphs')).length:filters.kind==='FRQ'?2:5;
   let items=fill(options,[],limit,p);
   if(!items.length&&mode==='topic'){options.mode='repeat';items=fill(options,[],limit,p)}
   if(!items.length){
@@ -231,7 +233,7 @@ const practiceUI=(()=>{
   run.saved=true;saveLocal(draftKey(run),run);goto('practice/round')
  }
  function leave(){
-  annotations.reset();destroyCalc();readerTop=null;
+  clearPreloads();annotations.reset();destroyCalc();readerTop=null;
   saveClock(true);solo=null;recordView=null
  }
  run=restoreRound();
@@ -255,12 +257,14 @@ const practiceUI=(()=>{
  const star=(q,ref)=>`<button class="mark pt-star ${stars.has(q.id)?'filled':''}" aria-pressed="${stars.has(q.id)}"
   data-star="${q.id}" data-focus="${practiceRef(q,ref)}" aria-label="${stars.has(q.id)?t('Remove bookmark','取消收藏'):t('Bookmark','收藏题目')}">${ic('Bookmark',22)}</button>`;
  function sourceNote(){
-  return t('Selected AP Physics 1 Practice Workbook questions, including earlier exam items and adaptations. Difficulty is estimated. Original practice and its history remain available separately.','专项练习选自 AP Physics 1 Practice Workbook，含往年题与改编题。难度由本站估计。原创分层练习与原有记录单独保留。')
+  return t('Practice Book includes earlier exam questions. Graph practice, AP Physics B style and PhysicsBowl style contain original questions. BPhO items are adapted from British Physics Olympiad papers under CC BY 4.0. Source links appear with the explanations after submission.','专项练习选自 AP Physics 1 Practice Workbook，含往年题与改编题。难度由本站估计。原创分层练习与原有记录单独保留。')
  }
  const inBank=(q,src=browse.src)=>!src||practiceSource(q)===src;
  const activeDue=p=>[...p.due].filter(key=>inBank(byId.get(key))).length;
  function bankPicker(items=bank){
-  return '<span class="pt-source pt-source-wb">Practice Book · '+num(items.length)+'</span>'
+  return '<label class="pt-bank-filter">Source <select data-filter="src">'+
+   sources.map(key=>'<option value="'+key+'" '+(key===browse.src?'selected':'')+'>'+
+    banks[key]+' · '+num(items.filter(q=>inBank(q,key)).length)+'</option>').join('')+'</select></label>'
  }
  function setSource(src){
   const changed=browse.src!==src;
@@ -270,13 +274,15 @@ const practiceUI=(()=>{
  }
  function switchBank(src){
   if(!sources.includes(src)||browse.src===src)return;
+  if(src&&src!=='wb'&&browse.kind==='FRQ'){browse.kind='';browse.focus=''}
   setSource(src);
   render(true);
-  $('[data-bank="'+src+'"]')?.focus({preventScroll:true})
+  $('[data-filter="src"]')?.focus({preventScroll:true})
  }
  function locator(q){return q.label||'Workbook 1'}
  const badge=q=>`<span class="pt-source pt-source-${practiceSource(q)}">${sourceName(q)}</span>`;
  function citation(q){
+  if(q.src!=='wb')return '<span class="pt-origin">'+badge(q)+'<span>'+esc(q.id)+'</span></span>';
   const number=q.label?'':' · Q'+q.n;
   return `<span class="pt-origin" title="${esc(q.questionPdf)}">${badge(q)}<span>${esc(locator(q))} · p. ${q.page}${number}</span></span>`
  }
@@ -314,10 +320,14 @@ const practiceUI=(()=>{
    title=t('Continue','继续练习')+' · '+topicName(topics.get(q.ref));
    sub=t('Saved at question ','上次练到第 ')+(run.index+1)+t(' of ',' 题，共 ')+run.items.length+t('',' 题');
    action=btn('practice/round',t('Resume','继续练习'),'Play');
+  }else if(browse.src==='graphs'){
+   title='Graph practice';
+   sub='One question from each unit. Submit the full set to see the solutions.';
+   action=cta('graphs','Practice all '+bank.filter(q=>inBank(q,'graphs')).length+ic('ChevronRight',19));
   }else if(!q){
    title=t('All caught up','暂时没有待练考点');
    sub=t('Choose a topic below to practice it again or try a free response.','可以从下方自选考点进阶，或试试自由回答题。');
-   action=cta('frqs',t('Find FRQs','查看 FRQ'));
+   action=browse.src&&browse.src!=='wb'?cta('allSources','Show all practice'):cta('frqs',t('Find FRQs','查看 FRQ'));
   }else if(first){
    title=t('Start with a 5-question check','先用 5 题，找到薄弱点');
    sub=t('Answer the full set, then submit to see feedback.','跨单元抽题，答错后换一道同考点的题巩固。');
@@ -338,7 +348,7 @@ const practiceUI=(()=>{
   s.seen.size?['on',t('In progress','练习中')]:['',t('New','未练习')];
  function topicRow(x,p,filters={}){
   const matches=byTopic.get(x.ref).filter(q=>p.matches(q,filters)),mc=matches.filter(q=>q.kind==='MCQ').length,fr=matches.length-mc;
-  if(!matches.length)return !byTopic.get(x.ref).length&&!filters.kind&&!filters.level?original(x):'';
+  if(!matches.length)return !filters.src&&!byTopic.get(x.ref).length&&!filters.kind&&!filters.level?original(x):'';
   const s=p.status(x.ref),[status,txt]=stateText(s,x);
   const counts=[mc?'MCQ '+mc:'',fr?'FRQ '+fr:''].filter(Boolean).join('　');
   const available=matches.some(q=>p.available(q,'topic',x.ref));
@@ -396,7 +406,7 @@ const practiceUI=(()=>{
   const count=Number(!!browse.level)+Number(!!inputs().focus);
   return `<div class="pt-toolbar"><label class="pt-search">${ic('Search',22)}
    <input id="ptQuery" type="search" autocomplete="off" placeholder="${t('Find a topic, e.g. friction or 2.7','搜索考点，如「摩擦力」「牛二」或 2.7')}" aria-label="${t('Search all topics','搜索全部考点')}" value="${esc(browse.term)}"></label>
-   <div class="pt-kinds" role="group" aria-label="${t('Format','题型')}">${['','MCQ','FRQ'].map(v=>`<button type="button" aria-pressed="${v===browse.kind}" data-kind="${v}">${v||t('All','全部')}</button>`).join('')}</div>
+   <div class="pt-kinds" role="group" aria-label="${t('Format','题型')}">${(browse.src&&browse.src!=='wb'?['','MCQ']:['','MCQ','FRQ']).map(v=>`<button type="button" aria-pressed="${v===browse.kind}" data-kind="${v}">${v||t('All','全部')}</button>`).join('')}</div>
    <button class="pt-toggle" aria-expanded="${!!browse.advanced}" aria-controls="ptOptions" data-act="filters">${ic('SlidersHorizontal',19)}${t('Filters','筛选')}${count?' · '+count:''}</button></div>
    <div class="pt-options" id="ptOptions" ${browse.advanced?'':'hidden'}>
    ${select('level',t('Difficulty','难度'),[['',t('All','全部')],...labels.slice(1).map((l,i)=>[String(i+1),l])])}
@@ -564,10 +574,55 @@ const practiceUI=(()=>{
  }
  const hasSolution=q=>!!(q.a.length||LOCAL_EXPLANATIONS[q.id]);
  // The offline build supplies self-contained artwork shared by practice, review and print.
+ const pictureUrl=file=>'local-practice/figures/'+file;
+ // Load the current diagrams first, then decode two images at a time.
+ // Never request a scoring guide until the round has been submitted.
+ let owner=null, preloadQueue=[];
+ const warmed=new Map();
+ let pending=0;
+ function clearPreloads(){
+  owner=null;preloadQueue=[];warmed.clear()
+ }
+ function warmNext(){
+  while(pending<2&&preloadQueue.length){
+   const url=preloadQueue.shift();
+   if(warmed.has(url))continue;
+   const img=new Image();
+   pending++;
+   warmed.set(url,img);
+   img.fetchPriority='low';img.decoding='async';
+   const finish=ok=>{
+    pending--;
+    if(!ok&&warmed.get(url)===img)warmed.delete(url);
+    warmNext()
+   };
+   img.onerror=()=>finish(false);
+   img.onload=()=>{
+    if(img.decode)img.decode().then(()=>finish(true),()=>finish(false));
+    else finish(true)
+   };
+   img.src=url
+  }
+ }
+ function preloadRound(a){
+  if(typeof Image==='undefined'||globalThis.navigator?.connection?.saveData)return;
+  if(owner!==a){clearPreloads();owner=a}
+  const upcoming=new Set(),visible=new Set();
+  for(let j=0;j<a.items.length;j++){
+   const id=a.items[(a.index+j)%a.items.length].id,row=PRACTICE_TEXT[id];
+   const urls=j===0?visible:upcoming;
+   for(const block of [...row.context,...row.stem,...Object.values(row.choices).flat()]){
+    if(block.file)urls.add(pictureUrl(block.file))
+   }
+   if(a.finished)for(const [key] of byId.get(id).a)urls.add('local-practice/slices/'+key+'.webp')
+  }
+  preloadQueue=[...upcoming].filter(url=>!visible.has(url)&&!warmed.has(url));
+  warmNext()
+ }
  function drawing(q,{slice:i,file,width,height,alt}){
   return `<span class="pt-crop" style="--original-width:${width}px;aspect-ratio:${width}/${height}">
    <span class="pt-scan" data-slice="${i}">
-    <img draggable="false" width="${width}" height="${height}" src="local-practice/figures/${file}" alt="${esc(alt)}">
+    <img draggable="false" loading="eager" fetchpriority="high" width="${width}" height="${height}" src="${pictureUrl(file)}" alt="${esc(alt)}">
     ${paintMarks(q.id,i)}</span></span>`
  }
  function reading(q,field,interactive=true){
@@ -637,7 +692,6 @@ const practiceUI=(()=>{
      <button type="button" class="${css}" data-option="${letter}" role="${q.key.length===1?'radio':'checkbox'}" aria-checked="${!!chosen}" ${step.graded?'disabled':''}>
       <span class="pt-letter">${letter}</span>${reading(q,letter)}${css?ic(css==='wrong'?'CircleX':'CircleCheck',20):''}
      </button>
-     ${PRACTICE_TEXT[q.id].choices[letter].some(b=>b.file)?`<button type="button" class="pt-figure-zoom" data-enlarge="${letter}" aria-label="Enlarge choice ${letter}">${magnify(1)}</button>`:''}
      ${step.elimination&&!step.graded?`<button type="button" data-strike="${letter}" aria-pressed="${!!removed}" aria-label="${removed?t('Restore option ','恢复 '):t('Eliminate option ','排除 ')}${letter}">${removed?t('Undo','撤销'):`<span>${letter}</span>`}</button>`:''}
     </div>`
    }).join('')}</div>
@@ -665,9 +719,17 @@ const practiceUI=(()=>{
   saveCurrent();
   refreshChoices(step,'[data-strike="'+letter+'"]')
  }
+ function credit(q){
+  if(q.src==='graphs')return 'Original AP Physics 1 graph practice.';
+  if(q.src==='apb')return 'Original AP Physics B–style practice.';
+  const link='<a target="_blank" rel="noopener noreferrer" href="'+esc(q.sourceUrl)+'">'+esc(q.label)+'</a>';
+  if(q.src==='bowl')return 'Original practice. Related problem in AAPT’s '+link+'.';
+  return 'Adapted from © British Physics Olympiad, '+link+' (<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Wording and options revised. Data and figures may differ.'
+ }
  function explanation(q,step,print=false){
   const note=LOCAL_EXPLANATIONS[q.id]?.en;
   if(!note)return region(q,true);
+  if(q.src!=='wb')return '<div class="pt-derivation"><div class="pt-reading" lang="en">'+note+'</div><p class="pt-credit">'+credit(q)+'</p></div>';
   const label=q.id==='WP-15'?'Original workbook pages (retired question)':'Original scoring guide (incorrect answer label)';
   const warning=step.unscored?'<p>The original question asked for two true statements. If “smaller” means less massive, A, C and D are all true. This item does not count toward your score. The revised question asks which statement is false.</p>':'';
   return `<div class="pt-derivation">${warning}<b>${q.id==='WP-15'?'Revised question':'Corrected answer'} · ${q.key}</b>
@@ -678,7 +740,7 @@ const practiceUI=(()=>{
  function solution(q,step){
   return `<section class="pt-solution" id="ptSolution">
    <div class="pt-sheet-heading"><h2>${q.kind==='MCQ'?t('Explanation','答案解析'):t('Scoring guide','评分参考')}</h2>
-    <span class="pt-origin" title="${esc(q.guidePdf)}">${badge(q)}<span>${!q.a.length?t('Answer key','答案出处'):t('Scoring guide','评分参考')} · p. ${q.answerPage}</span></span></div>
+    ${q.src!=='wb'?citation(q):`<span class="pt-origin" title="${esc(q.guidePdf)}">${badge(q)}<span>${!q.a.length?t('Answer key','答案出处'):t('Scoring guide','评分参考')} · p. ${q.answerPage}</span></span>`}</div>
     ${partControls(q,step,true)}
     ${explanation(q,step)}
    </section>`
@@ -1476,13 +1538,7 @@ const practiceUI=(()=>{
     if(review)frqEditor.restoreImages($('.pt-grid'));
     else frqEditor.mount($('.pt-frq'))
    }
-   const next=a.items[a.index+1];
-   if(next&&typeof Image!=='undefined'&&!navigator.connection?.saveData){
-    const entry=PRACTICE_TEXT[next.id];
-    for(const block of [...entry.context,...entry.stem,...Object.values(entry.choices).flat()]){
-     if(block?.file){const image=new Image();image.fetchPriority='low';image.src='local-practice/figures/'+block.file}
-    }
-   }
+   preloadRound(a)
   });
   const guide=review&&hasSolution(q)?solution(q,step):'';
   const regraded=step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
@@ -1518,6 +1574,7 @@ const practiceUI=(()=>{
   annotations.reset();
   const [,tab,k]=route;
   if(!['round','item'].includes(tab)||calculator&&calculator.uid!==current()?.uid){destroyCalc();readerTop=null}
+  if(!['round','item','record'].includes(tab))clearPreloads();
   if(tab!=='record')recordView=null;
   if(run&&study.attempt(run.uid))run=null;
   if(tab!=='item'&&tab!=='round')saveClock(true);
@@ -1532,7 +1589,7 @@ const practiceUI=(()=>{
   }
   if(tab==='round'&&active())return question(run);
   if(tab==='wrong')return wrong();
-  if(tab==='bank'&&['all','wb'].includes(k)){
+  if(tab==='bank'&&(k==='all'||sources.includes(k))){
    browse={...fresh(),src:browse.src};
    setSource(k==='all'?'':k);
    history.replaceState(null,'','#practice');route=['practice'];
@@ -1591,6 +1648,7 @@ const practiceUI=(()=>{
  });
  document.addEventListener('change',e=>{
   const f=e.target.dataset.filter;
+  if(f==='src')return switchBank(e.target.value);
   if(f==='level'||f==='focus'){browse[f]=e.target.value;updateList(true);$('[data-filter="'+f+'"]')?.focus({preventScroll:true})}
  });
  document.addEventListener('click',e=>{
@@ -1618,12 +1676,6 @@ const practiceUI=(()=>{
   if(d.scale!==undefined)return changeScale(button);
   if(d.utility)return utility(d.utility);
   if(d.tool)return openTool(d.tool);
-  if(d.enlarge){
-   const temp=document.createElement('div');
-   temp.innerHTML=figure(button.closest('.pt-choice').querySelector('.pt-crop').outerHTML);
-   return zoom(temp.firstElementChild)
-  }
-
   if(d.strike)return strike(d.strike);
   if(d.goto!==undefined)return navigate(Number(d.goto));
   if(d.part){if(dlg.open)dlg.close();return jumpPart(d.part,d.side==='a')}
@@ -1667,6 +1719,7 @@ const practiceUI=(()=>{
    case 'filters':browse.advanced=!browse.advanced;updateList(true);break;
    case 'clear':browse={...fresh(),src:browse.src,unit:browse.unit};updateList(true);break;
    case 'frqs':browse={...fresh(),src:browse.src,kind:'FRQ'};updateList(true);jumpTo('.pt-by-topic');break;
+   case 'graphs':start('repeat',{kind:'MCQ'});break;
    case 'auto':start('smart');break;
    case 'review':start('review');break;
    case 'forward':{

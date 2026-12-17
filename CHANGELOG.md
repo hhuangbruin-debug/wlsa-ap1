@@ -2,6 +2,20 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 07:40 · Equation compatibility
+
+- Pandoc rejected the legacy font command in the rotational kinetic energy solution. Switched the two descriptive subscripts in APB-06 and APB-12 to upright text. The physics and answer keys are unchanged.
+
+## 2026-12-18 07:39 · Diagram font dependencies
+
+- The first branch build exposed a missing SVG label helper. Included it and the three font subsets used by the new diagrams. Verified that the local build embeds the labels and that all referenced figures are in the offline archive.
+
+## 2026-12-18 07:37 · Graph practice and answer choices
+
+- Added 40 practice MCQs with worked solutions. Choose Graph practice to try eight original questions, one per unit. Three ask you to pick the correct graph. The other sets include 16 original AP Physics B–style questions, eight PhysicsBowl-style originals, and eight credited adaptations of earlier British Physics Olympiad problems. The 326 workbook questions and mock exam are unchanged.
+- Click a diagram in an answer choice to select it. Zoom is still available on the main figure. Answer elimination starts on for each MCQ. The reader loads upcoming diagrams two at a time unless Data Saver is active. Scoring guides wait until submission.
+- Checked the complete graph set and all 20 new graph images in Chrome. Local checks covered both site languages, delayed scoring, saved rounds, all 40 explanations, the preload queue and the offline ZIP. The local build used KaTeX in place of Pandoc. The branch workflow runs the production build and desktop, mobile and offline browser checks.
+
 ## 2026-12-17 20:50 · AI study and grading preparation
 
 - Added an AI study interface for questions, optional screenshots, editable handwriting transcription, explicit confirmation and post-submission FRQ feedback. Available workbook guide images can accompany grading; a provided guide is not presumed to be an official rubric. AI is disabled pending a protected service endpoint and key. Optional personalization uses recent mistake identifiers from this browser.

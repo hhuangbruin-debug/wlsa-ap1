@@ -294,6 +294,13 @@ async function check(browser,width,height,lang,url){
   await page.evaluate(()=>document.fonts.ready);
   await checkSpeedGraph();
   await notes();await utilities();
+  assert.equal(await by('.pt-eliminate').getAttribute('aria-pressed'),'true');
+  assert.equal(await by('[data-strike]').count(),await by('[data-option]').count());
+  await by('[data-strike=A]').click();
+  assert.equal(await by('[data-strike=A]').getAttribute('aria-pressed'),'true');
+  await by('[data-strike=A]').click();
+  await by('.pt-eliminate').click();
+  assert.equal(await by('[data-strike]').count(),0);
   await by('.pt-eliminate').click();
   await page.mouse.move(0,0);
   const normal=await styles(choice);
@@ -397,6 +404,28 @@ async function check(browser,width,height,lang,url){
   await incompleteSubmission();
   assert.doesNotMatch(await by('.pt-work').innerText(),/\p{Script=Han}/u);
   await threeQuestions();
+  // Each graph choice is a single answer target. Zoom stays on the stimulus.
+  for(const id of ['GR-01','GR-06','GR-07']){
+   await page.goto(url+'?lang='+lang+'#practice/item/'+id);
+   const graph=by('[data-option=C] img');
+   await graph.waitFor();
+   assert.equal(await by('[data-option] img').count(),4);
+   assert.equal(await by('.pt-choice [data-enlarge],.pt-choice .pt-figure-tools').count(),0);
+   assert.equal(await by('.pt-choice button').count(),8);
+   assert.equal(await by('.pt-work [data-act=zoom]').count(),1);
+   const fits=await by('.pt-work [data-option] img').evaluateAll(async imgs=>{
+    await Promise.all(imgs.map(i=>i.decode()));
+    return imgs.every(i=>i.naturalWidth>0&&i.width>100&&i.closest('button').scrollWidth<=i.closest('button').clientWidth+1)
+   });
+   assert(fits,id+' graph choices should fit');
+   await graph.click();
+   assert.equal(await by('[data-option=C]').getAttribute('aria-checked'),'true');
+   assert.equal(await by('dialog[open],#ptSolution').count(),0);
+   await by('[data-strike=C]').click();
+   assert.equal(await by('[data-option=C]').getAttribute('aria-checked'),'false');
+   await by('[data-strike=C]').click();
+   await shot(id+'-choices')
+  }
   assert.deepEqual(errors,[]);
   console.log(width,lang,'reference layout, hover, grading and response checks passed');
  }catch(error){

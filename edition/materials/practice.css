@@ -713,7 +713,6 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-graph input{font:inherit;padding:6px;width:80%;border:1px solid #888;border-radius:4px}
 .pt-graph button{min-width:40px;min-height:32px;border:1px solid #ccc;margin-right:6px;padding:5px;border-radius:4px}
 .pt-dialog[data-panel=calc]{resize:both;overflow:auto}
-.pt-choice .pt-figure-zoom{color:#334bc8;min-width:26px;align-self:center}
 @media(min-width:901px){
  .pt-top{grid-template-columns:minmax(0,1fr) auto}
 }
@@ -768,3 +767,10 @@ math mo.pt-vector{font-size:.72em}
  .pt-top .pt-tools{right:8px;left:8px;gap:6px;justify-content:space-evenly}
  .pt-top .pt-tools>button,.pt-top .pt-tools .bb-more-trigger{min-width:44px;min-height:44px;font-size:11px;padding-inline:3px}
 }
+
+.pt-bank-filter{display:inline-flex;align-items:center;gap:9px;margin-right:auto;font-size:15px;color:#334666;max-width:100%}
+.pt-bank-filter select{max-width:100%;min-width:0;padding:10px 12px;color:#253e64;font:inherit;border:var(--pt-border);border-radius:10px;background:white}
+.pt-heading:has(.pt-bank-filter){flex-wrap:wrap}
+.pt-derivation .pt-credit{margin-top:18px;padding-top:14px;border-top:1px solid #dadde1;color:#53575c;font:400 13px/1.55 "Practice Roboto",Arial,sans-serif}
+.pt-credit a{color:#243fa8;text-decoration:underline}
+@media(max-width:740px){.pt-heading .pt-bank-filter{order:3;width:100%}.pt-bank-filter select{flex:1}}

@@ -648,56 +648,76 @@ def flight(free_body=False):
 
 
 def skaters():
-    """The skaters meet at x=160 and both pairs of blades rest on y=300."""
-    c = Canvas(320, 318)
-    c.line(19, 300, 301, 300, width=1.3)
+    """A profile view at the instant of contact, before either skater moves."""
+    c = Canvas(304, 328)
+    c.line(14, 305, 290, 305, width=1.45)
 
-    def boot(x, direction):
-        c.start(f"translate({x} 300) scale({direction} 1)")
-        c.path("M-9 -22H9Q11 -15 24 -13Q29 -12 29 -6H-9Z", "white")
-        c.path("M-5 -6V0M21 -6V0M-11 -1H24Q31 -1 32 -5", width=1.55)
+    def contour(path, fill="white", width=1.55):
+        c.path(path, fill=fill, width=width)
+
+    def detail(path, width=1.05):
+        c.path(path, width=width)
+
+    def skate(x, direction, scale=1):
+        c.start(f"translate({x} 305) scale({direction*scale} {scale})")
+        contour("M-8 -24L8 -24L10 -17Q13 -12 23 -11Q28 -10 28 -6H-9Z", width=1.45)
+        detail("M-6 -6V-1M20 -6V-1M-11 -1H24Q30 -1 31 -4", 1.4)
+        detail("M6 -17L11 -18M9 -14L14 -15", 1)
         c.end()
 
-    # The legs farther from the viewer have a light gray fill.
-    c.path("M78 159H111L119 215L118 279H100L96 223L75 180Z", SHADE)
-    boot(109, 1)
-    c.path("M63 157H98L90 221L81 279H62L65 218Q55 176 63 157Z", "white")
-    boot(71, 1)
-    c.path("M210 183H238L220 234L216 279H199L201 228Z", SHADE)
-    boot(208, -1)
-    c.path("M225 184H256Q259 204 250 233L253 279H236L228 233Z", "white")
-    boot(245, -1)
+    # Legs in side view. Each blade rests on the same horizontal ice surface.
+    rear = "#e9e9e9"
+    contour("M75 162L101 164Q103 184 110 205Q115 216 111 232L105 282H88"
+            "L89 224L66 185Z", rear)
+    skate(97, 1)
+    contour("M57 159L88 160Q86 190 79 217L78 230L66 283H48"
+            "Q47 275 51 254L57 221L53 194Q50 176 57 159Z")
+    skate(57, 1)
+    contour("M206 193H232L214 236L211 286H196L195 237Q195 232 199 220Z", rear)
+    skate(203, -1, .84)
+    contour("M218 194H249Q252 207 247 232L251 268L254 286H238"
+            "Q228 253 227 239L225 229Z")
+    skate(246, -1, .84)
+    detail("M56 218L65 220M242 231L248 230")
 
-    # Left skater in profile.
-    c.path("M79 76L79 54Q65 22 91 22Q108 21 110 40L116 49L111 51"
-           "L110 59Q108 64 99 63L100 75Z", "white")
-    c.path("M73 37Q54 29 54 49Q54 65 45 75Q68 68 67 48L77 43Z", SHADE)
-    c.path("M81 60Q66 52 71 33Q75 15 95 18Q110 19 111 35Q98 34 93 30"
-           "L86 44Q80 39 80 46Q80 51 85 52Z", SHADE)
-    c.dot(106, 43, 1)
-    c.path("M75 68L100 71L104 83Q118 107 112 129L118 166H56L62 123"
-           "Q55 89 74 79Z", "white")
-    c.path("M74 79L102 83M58 159H116", width=1.35)
+    # The taller skater leans forward slightly to meet the child's hands.
+    c.start("rotate(15 88 58)")
+    contour("M76 75L80 54Q69 36 80 26Q93 15 107 27L111 39L110 43L115 50"
+            "L111 51L110 56Q109 63 105 62L98 61L95 76Z")
+    contour("M72 38Q56 29 54 49Q52 66 43 70Q61 71 65 53Q66 46 75 45Z", rear)
+    contour("M79 60Q65 54 69 35Q71 19 88 18Q108 16 111 35"
+            "Q102 34 98 28Q95 37 88 42Q83 39 83 45Q83 51 88 51L85 57Z", rear)
+    detail("M105 41l3 .5M106 55h4M97 61l-5-3")
+    c.dot(107, 44, .9)
+    c.end()
+    contour("M73 67L99 74L97 82Q108 91 111 111L104 133L106 169"
+            "L52 166L59 128Q57 95 71 78Z")
+    detail("M71 78L97 82M54 160L105 163M65 128L60 143")
+    # The shorter skater faces left with bent arms.
+    c.start("rotate(14 219 125)")
+    contour("M215 144L215 128L207 129Q202 129 201 116L197 115"
+            "L201 108Q199 88 218 87Q239 88 235 110L231 123L233 141Z")
+    contour("M200 105L197 101Q200 89 210 86Q225 80 234 90Q242 97 239 111"
+            "L233 125L225 122L224 115Q230 111 226 106Q223 105 221 110"
+            "L217 108L214 98L208 104L207 100Z", rear)
+    detail("M202 107L206 106M202 121h4M215 128l5-3")
+    c.dot(204, 110, .85)
+    c.end()
+    contour("M211 137L234 132L237 139Q249 151 248 169L253 199L203 202"
+            "L204 175Q202 155 213 144Z")
+    detail("M212 144L237 139M204 196L252 193M243 174L248 183")
 
-    # Right skater in profile.
-    c.path("M218 133L219 122Q209 122 208 116L207 110L202 108L208 99"
-           "Q209 78 230 82Q252 89 238 111L236 132Z", "white")
-    c.path("M205 98Q204 80 226 79Q249 79 248 98Q248 111 236 118L230 115"
-           "L230 109Q237 104 233 100Q230 98 228 103L222 95Q217 99 205 98Z", SHADE)
-    c.dot(212, 102, 1)
-    c.path("M214 129L239 125L241 133Q256 141 254 165L259 191H203L206 161"
-           "Q206 142 214 135Z", "white")
-    c.path("M214 135L241 133M204 184H257", width=1.35)
-
-    # Elbows bent, with the two palms sharing an edge.
-    c.path("M73 99Q73 119 93 144Q99 151 111 147L148 133L142 117"
-           "L111 125L95 94", "white")
-    c.path("M142 117L149 114L151 100Q152 95 156 96Q160 96 160 102"
-           "V120L148 133Z", "white")
-    c.path("M233 150L222 174Q215 185 205 175L173 135L186 123"
-           "L210 149L216 143", "white")
-    c.path("M186 123L173 115L169 100Q168 95 164 96Q160 96 160 102"
-           "V120L173 135Z", "white")
+    # The gloved palms meet on a short vertical segment at x=152.
+    contour("M68 95Q65 112 80 148Q84 158 97 157L136 154L133 139"
+            "L101 137L87 93")
+    detail("M127 139L130 154")
+    contour("M133 139L140 135L144 120Q145 117 148 118Q152 119 152 124"
+            "V141L144 150L136 154Z", rear)
+    contour("M230 155L215 179Q209 187 198 181L168 154L176 142L201 160L216 146")
+    detail("M173 158L182 146")
+    contour("M176 142L165 136L160 120Q159 117 156 118Q152 119 152 124"
+            "V141L160 150L168 154Z", rear)
+    detail("M141 143L146 136Q149 132 151 135M163 143L158 136Q155 132 153 135")
     return c.svg()
 
 

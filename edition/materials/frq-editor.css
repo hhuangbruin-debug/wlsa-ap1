@@ -7,9 +7,11 @@
 .pt-reading .pt-subparts li+li,.pt-subparts .pt-line+.pt-line{margin-top:10px}
 .pt-reading .pt-line strong,.pt-reading .pt-caption{font-weight:700}
 .pt-reading .pt-captioned{margin:20px auto;break-inside:avoid}
+.pt-frq .pt-subparts .pt-captioned:not(:first-child){margin-block:48px 34px}
 .pt-reading .pt-captioned:first-child{margin-top:0}
-.pt-reading .pt-caption{text-align:center;margin:0 0 10px}
+.pt-reading .pt-caption{text-align:center;margin:0 0 8px}
 .pt-reading .pt-captioned .pt-static-figure{margin-block:0}
+@media(min-width:721px){.pt-frq .pt-reading{line-height:23px}}
 .pt-frq .pt-writing{margin:24px 0 0}
 /* At larger scales let a small figure use the available column before panning. */
 .pt-frq .pt-captioned{container-type:inline-size}
@@ -54,6 +56,7 @@
 @media(max-width:720px){
  .pt-frq .pt-handwrite{font-size:17px;margin-bottom:16px}
  .pt-reading .pt-subparts{padding-left:32px}
+ .pt-frq .pt-subparts .pt-captioned:not(:first-child){margin-block:30px 24px}
  .pt-reading .pt-part{margin-top:20px}
  .pt-writing #ptDraft{font-size:16px;line-height:23px;max-height:min(350px,48dvh)}
  .pt-format{row-gap:1px}

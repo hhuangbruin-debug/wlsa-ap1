@@ -389,8 +389,9 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-crop{display:block;overflow:hidden;position:relative;width:100%}
 .pt-sheet .pt-figure.pt-diagram{width:min(100%,max(205px,min(var(--size),max(490px,calc(var(--aspect) * 320px)))))}
 .pt-sheet .pt-figure{margin:0 auto;overflow:hidden;border:1px solid #aaa;border-radius:7px 7px 0 0;background:white}
-.pt-figure-tools{height:33px;display:flex;align-items:center;justify-content:flex-end;gap:3px;padding-inline:5px;color:#1d1d1d;background:#efefef;border-bottom:1px solid #aaa;font-size:14px;line-height:1}
+.pt-figure-tools{height:33px;display:flex;align-items:center;justify-content:flex-end;gap:clamp(2px,10% - 17px,6px);padding-inline:8px;color:#1d1d1d;background:#efefef;border-bottom:1px solid #aaa;font-size:14px;line-height:1}
 .pt-figure-tools button{min-width:26px;height:26px;padding:2px 4px;border-radius:2px;color:#161616}
+.pt-figure-tools button[data-scale="25"] svg{transform:scaleX(-1)}
 .pt-figure-tools button:hover:enabled{background:#ddd}
 .pt-figure-tools button:disabled{opacity:.5}
 .pt-figure-tools span{min-width:38px;text-align:center;font-variant-numeric:tabular-nums}

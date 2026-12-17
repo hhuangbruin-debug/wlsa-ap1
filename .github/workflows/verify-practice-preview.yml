@@ -1,0 +1,404 @@
+name: Verify multipart questions and offline figures
+on:
+  push:
+    branches: [codex/apstudy-native-text]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and run practice tests
+        run: |
+          curl -fsSL --retry 3 https://github.com/jgm/pandoc/releases/download/3.1.11.1/pandoc-3.1.11.1-linux-amd64.tar.gz | tar -xz -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/pandoc-3.1.11.1/bin:$PATH"
+          python3 build.py
+          for f in dist/*.js; do node --check "$f"; done
+          for f in tests/*.cjs; do node "$f"; done
+          python3 -m zipfile -t dist/AP_Physics_1_2027.zip
+      - name: Capture the desktop and mobile practice screens
+        run: |
+          mkdir preview
+          python3 -m zipfile -e dist/AP_Physics_1_2027.zip "$RUNNER_TEMP/offline"
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq fonts-noto-cjk
+          fi
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          python3 -m http.server 8701 --bind 127.0.0.1 --directory dist >"$RUNNER_TEMP/http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node <<'NODE'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          async function testEditor(page,name,width){
+           const field=page.locator('#ptDraft'),bar=page.locator('.pt-format');
+           const tool=key=>bar.locator('[data-edit="'+key+'"]');
+           const shoot=async label=>{
+            await page.mouse.move(0,0);
+            await page.evaluate(()=>document.fonts.ready);
+            await page.screenshot({path:'preview/'+label+'.png',animations:'disabled',caret:'hide'});
+           };
+           const bottom=async()=>{
+            await field.evaluate(e=>e.scrollIntoView({block:'end',behavior:'instant'}));
+            await field.click();
+           };
+           const insertSymbol=async (symbol,shot)=>{
+            await tool('symbols').click();
+            const dialog=page.locator('dialog.pt-symbols[open]');
+            await dialog.waitFor();
+            assert(await dialog.evaluate(e=>{
+             const r=e.getBoundingClientRect();
+             return r.x>=0&&r.y>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;
+            }),'Symbols dialog must be visible in the viewport');
+            if(shot)await shoot(shot);
+            await dialog.locator('.pt-symbols-list').getByRole('button',{name:symbol,exact:true}).click();
+            await dialog.waitFor({state:'detached'});
+            await page.waitForFunction(ch=>document.getElementById('ptDraft').innerText.includes(ch),symbol);
+           };
+           const script=async (format,digit)=>{
+            await tool(format).click();
+            await page.keyboard.type(digit);
+            await tool(format).click();
+           };
+           const hasRich=async()=>{
+            const sample=await field.evaluate(e=>({
+             text:e.innerText.replace(/\s/g,''),
+             subs:[...e.querySelectorAll('sub,[style*="vertical-align: sub"]')].map(n=>n.textContent.trim()),
+             supers:[...e.querySelectorAll('sup,[style*="vertical-align: super"]')].map(n=>n.textContent.trim())
+            }));
+            console.log('Sample',name,JSON.stringify(sample));
+            assert(sample.text.includes('v=v0+at')&&sample.text.includes('Δx=v0t+(1/2)at2'),'Missing typed response');
+            assert(sample.subs.includes('0')&&sample.supers.includes('2'),'Missing subscript or superscript');
+           };
+           await bottom();
+           const label={FreeResponse:'FRQEditor',MobileResponse:'FRQMobile',ChineseResponse:'FRQChinese',SmallResponse:'FRQSmall'}[name];
+           await shoot(label);
+            if(width===1470&&name==='FreeResponse'){
+             const chrome=await page.locator('.pt-writing').screenshot({caret:'hide',path:'preview/EditorDetail.png'});
+
+            }
+           assert.equal(await page.locator('.pt-separator').count(),1,'FRQ stimulus and tasks');
+           const geometry=await field.evaluate(e=>{
+            const r=e.getBoundingClientRect(),toolbar=document.querySelector('.pt-format'),b=toolbar.getBoundingClientRect();
+            return {width:r.width,height:r.height,padding:getComputedStyle(e).padding,barHeight:b.height,
+             aligned:Math.abs(r.left-b.left)<1&&Math.abs(r.right-b.right)<1&&Math.abs(r.top-b.bottom)<2,
+             visible:r.bottom<=document.querySelector('.pt-bottom').getBoundingClientRect().top+1&&b.top>=document.querySelector('.pt-top').getBoundingClientRect().bottom-1,
+             overflow:toolbar.scrollWidth>toolbar.clientWidth+1||r.left<0||r.right>innerWidth+1};
+           });
+           console.log('Editor',name,JSON.stringify(geometry));
+           assert(geometry.aligned&&geometry.visible&&!geometry.overflow,'Editor placement '+JSON.stringify(geometry));
+           if(width===1470)assert.deepEqual([geometry.width,geometry.height,geometry.padding,geometry.barHeight],[653,80,'14px',38]);
+           const keys=await bar.locator('[data-edit]').evaluateAll(btn=>btn.map(b=>b.dataset.edit));
+           assert.deepEqual(keys,['bold','italic','underline','symbols','cut','copy','paste','undo','redo','superscript','subscript','indent','image']);
+           if(name==='SmallResponse'||name==='ChineseResponse')return;
+           await page.keyboard.type('v = v');
+           await script('subscript','0');
+           await page.keyboard.type(' + at');
+           await page.keyboard.press('Enter');
+           await insertSymbol('Δ',width===1470?'FRQSymbols':'MobileSymbols');
+           await page.keyboard.type('x = v');
+           await script('subscript','0');
+           await page.keyboard.type('t + (1/2)at');
+           await script('superscript','2');
+           await shoot(width===1470?'FRQTyped':'MobileTyped');
+            if(width===390){
+             const sample=await page.locator('.pt-writing').screenshot({caret:'hide',path:'preview/PhoneDetail.png'});
+
+            }
+           await hasRich();
+           await page.reload();
+           await field.waitFor();
+           await hasRich();
+           await bottom();
+           await page.keyboard.press('Control+End');
+           // Chrome ends inside the final <sup> when reopening a saved equation.
+           if(await field.evaluate(()=>document.queryCommandState('superscript')))await tool('superscript').click();
+           await page.keyboard.type('   R = 1 ');
+           await insertSymbol('Ω');
+           assert((await field.innerText()).includes('Ω'));
+            assert(!await field.locator('sup').filter({hasText:'Ω'}).count(),'Baseline symbol should be outside superscript');
+           const bold=()=>field.evaluate(e=>Array.from(e.querySelectorAll('b,strong,[style*="font-weight"]')).some(n=>n.textContent.includes('Ω')&&['bold','700'].includes(getComputedStyle(n).fontWeight)));
+           await page.keyboard.press('Control+a');
+           await tool('bold').click();
+           console.log('Bold applied',await field.evaluate(e=>e.innerHTML.slice(0,240)));
+            assert(await bold(),'Bold was not applied to the selection');
+           await tool('undo').click();
+           assert(!await bold(),'Undo did not remove bold');
+           await tool('redo').click();
+           assert(await bold(),'Redo did not restore bold');
+           await page.reload();
+           await field.waitFor();
+           assert(await bold(),'Bold missing after reload');
+           await hasRich();
+           console.log('FRQ format, symbols, undo, redo and persistence passed',name);
+           if(width===1470){
+            // Use only the synthetic test text as the source of the upload fixture.
+            const image=await field.screenshot({caret:'hide'});
+            await bottom();
+            await page.keyboard.press('Control+End');
+            const [picker]=await Promise.all([page.waitForEvent('filechooser'),tool('image').click()]);
+            await picker.setFiles({name:'sample.png',mimeType:'image/png',buffer:image});
+            const attachment=field.locator('img').first();
+            await attachment.waitFor({state:'attached'});
+            await attachment.evaluate(img=>img.decode());
+            await page.reload();
+            await attachment.waitFor({state:'attached'});
+            await page.waitForFunction(()=>document.querySelector('#ptDraft img')?.naturalWidth>0);
+            await hasRich();
+            console.log('Inline local attachment reload passed');
+             await field.fill('Response line\n'.repeat(25));
+             assert.equal(await field.evaluate(e=>e.offsetHeight),350);
+             assert(await field.evaluate(e=>e.scrollHeight>e.clientHeight));
+             await field.fill('One line');
+             assert.equal(await field.evaluate(e=>e.offsetHeight),80);
+             console.log('Editor expansion and scrolling passed');
+           }
+          }
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome'});
+           try{
+            const checks=[];
+            for(const [lang,width,height,id,name] of [['en',390,844,'WD-30','TruckMobile'],['en',390,844,'WFP-17','SkatersMobile'],['en',1470,900,'WFP-14','Rocket'],['en',1470,900,'WFP-17','Skaters'],['en',1470,900,'WFS-4','Nested'],['en',1470,840,'WD-30','Truck'],['en',390,844,'WFP-14','RocketMobile'],['en',1470,686,'WK-12','Desktop'],['en',390,844,'WK-12','Mobile'],['en',1470,686,'WFK-1','FreeResponse'],['en',390,844,'WFK-1','MobileResponse'],['zh',1470,686,'WFK-1','ChineseResponse'],['en',320,720,'WFK-1','SmallResponse'],['en',390,844,'WD-11','SelectTwo'],['zh',1470,686,'WK-2','Chinese'],['en',1470,686,'WC-12','Table'],['en',390,844,'WK-5','Letters'],['en',1470,686,'WK-1','Kinematics'],['en',1470,840,'WG-34','Equations'],['en',390,844,'WK-13','Diagrams'],['en',390,844,'WFP-5','FRQTable']]){
+             const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
+             page.setDefaultTimeout(7000);
+             const errors=[];
+             try{
+             page.on('pageerror',e=>errors.push(e.message));
+             await page.goto('http://127.0.0.1:8701/?lang='+lang+'#practice/item/'+id);
+             await page.locator('.pt-work').waitFor();
+             await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.querySelectorAll('.pt-grid img'),e=>e.decode()))});
+             if(id==='WK-12')await page.locator('[data-act=elimination]').click();
+             await page.mouse.move(0,0);
+             const metrics=await page.evaluate(()=>{
+              const selectors=['.pt-top','.pt-section-info h1','.pt-section-info button','.pt-clock','.pt-clock button','.pt-tools','.pt-tools>*','.pt-separator','.pt-separator span','.pt-strip','.pt-star','.pt-eliminate','.pt-prompt','.pt-figure-tools','.pt-choice button[data-option]','.pt-letter','[data-strike]','.pt-format','.pt-format [data-edit]','#ptDraft','.pt-bottom','.pt-navigator','.pt-actions .btn'];
+              return Object.fromEntries(selectors.map(s=>[s,Array.from(document.querySelectorAll(s),el=>{
+               const {x,y,width,height}=el.getBoundingClientRect();
+               return [x,y,width,height].map(n=>Math.round(n*100)/100)
+              })]))
+             });
+             if(['Desktop','FreeResponse','MobileResponse'].includes(name))console.log('Layout',name,JSON.stringify(metrics));
+             await page.screenshot({path:'preview/'+name+'.png',animations:'disabled'});
+             if(id==='WFP-14'){
+              assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Practice Serif') && f.weight==='700' && f.status==='loaded')),'Missing bold serif face');
+              console.log('Bold serif loaded',name);
+              const roman=page.locator('.pt-grid ol.pt-subparts');
+              assert.equal(await roman.locator('li').count(),3);
+              assert.equal(await roman.evaluate(el=>getComputedStyle(el).listStyleType),'lower-roman');
+              assert.equal(await roman.locator('li').first().locator('.pt-caption').textContent(),'Figure 2');
+              if(width===1470){
+               const small=roman.locator('li').first().locator('figure');
+               const dimensions=()=>small.evaluate(f=>[f.clientWidth,f.clientHeight,f.querySelector('img').clientWidth]);
+               const old=await dimensions();
+               for(let n=0;n<8;n++)await small.locator('[data-scale="25"]').click();
+               const grown=await dimensions();
+               console.log('Figure dimensions',old,grown);
+               assert(grown[0]>old[0]*2.5&&grown[2]===old[2]*3);
+               await page.mouse.move(0,0);
+               await page.screenshot({path:'preview/Zoomed.png',animations:'disabled'});
+               await small.locator('[data-scale="0"]').click();
+               assert.deepEqual(await dimensions(),old);
+              }
+              if(width===390) {
+               await page.locator('.pt-grid .pt-part').first().evaluate(n=>n.scrollIntoView({block:'start'}));
+               await page.screenshot({path:'preview/RocketMobileParts.png',animations:'disabled'});
+              }
+             }
+             if(id==='WK-12'){
+              const passage=page.locator('.pt-grid [data-reading=context]');
+              assert.doesNotMatch(await passage.innerText(),/Questions?\s+11/iu);
+              assert(await passage.locator('math').evaluateAll(eq=>eq.some(el=>/t=0s/.test(el.textContent.replace(/\s/g,'')))),'Missing typeset time and units');
+              assert.equal(metrics['.pt-top'][0][3],width===390?132:80);
+              assert.equal(metrics['.pt-bottom'][0][3],64);
+              assert.equal(metrics['.pt-clock'][0][0]+54,width/2);
+              if(width===1470){
+               assert.deepEqual(metrics['.pt-strip'][0],[777,113,653,37]);
+               assert.deepEqual(metrics['.pt-separator'][0],[733,80,4,542]);
+               assert.deepEqual(metrics['.pt-eliminate'][0],[1392,117,28,26]);
+               assert.deepEqual(metrics['.pt-actions .btn'],[[1266,634,78,40],[1352,634,78,40]]);
+               assert.deepEqual(metrics['.pt-choice button[data-option]'].map(r=>[r[0],r[2],r[3]]),Array(4).fill([777,604,48]));
+              }else{
+               assert.equal(metrics['.pt-strip'][0][0],18);
+               assert.deepEqual(metrics['.pt-strip'][0].slice(2),[354,33]);
+              }
+              await page.locator('[data-scale="25"]').click();
+              assert.equal(await page.locator('.pt-figure-tools span').textContent(),'125%');
+              await page.locator('[data-scale="0"]').click();
+              await page.locator('[data-option=C]').click();
+              await page.locator('[data-strike=A]').click();
+              await page.mouse.move(0,0);
+              await page.screenshot({path:'preview/'+name+'Marked.png',animations:'disabled'});
+             }
+             if(await page.locator('[data-act=zoom]').count()){
+              await page.locator('[data-act=zoom]').first().click();
+              const fig=page.locator('dialog[open] .pt-figure');
+              await fig.locator('img').evaluate(img=>img.decode());
+              assert((await fig.locator('img').getAttribute('src')).includes('/figures/'));
+              for(let n=0;n<8;n++)await fig.locator('[data-scale="25"]').click();
+              assert.equal(await fig.locator('.pt-figure-tools span').textContent(),'300%');
+              assert(await fig.locator('[data-scale="25"]').isDisabled());
+              await fig.locator('[data-scale="0"]').click();
+              await page.keyboard.press('Escape');
+             }
+             {
+              await page.locator('[data-tool=more]').click();
+              await page.locator('[data-act=original]').click();
+             }
+             await page.locator('dialog[open] .pt-slices img').first().evaluate(img=>img.decode());
+             await page.keyboard.press('Escape');
+             await page.locator('[data-tool=notes]').click();
+             await page.locator('#ptNote').fill('Test note');
+             await page.keyboard.press('Escape');
+             await page.locator('[data-tool=notes]').click();
+             assert.equal(await page.locator('#ptNote').inputValue(),'Test note');
+             await page.locator('[data-act=highlight]').click();
+             const line=page.locator('.pt-grid [data-reading=stem] .pt-line').first();
+             await line.evaluate(el=>{
+               const sel=getSelection(),range=document.createRange();
+               range.selectNodeContents(el);sel.removeAllRanges();sel.addRange(range);
+               el.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,button:0}));
+             });
+             await page.locator('.pt-work .pt-line mark').first().waitFor();
+             if(name==='Desktop'){
+              await page.reload();
+              await page.locator('.pt-work .pt-line mark').first().waitFor();
+              await page.screenshot({path:'preview/Highlighted.png',animations:'disabled'});
+             }
+             await page.locator('[data-tool=notes]').click();
+             await page.locator('[data-act=undoHighlight]').click();
+             assert.equal(await page.locator('.pt-work .pt-line mark').count(),0);
+             if(name==='Desktop'){
+              await page.locator('[data-tool=notes]').click();
+              await page.locator('[data-act=highlight]').click();
+              const target=page.locator('.pt-sheet .pt-crop').first();
+              await target.scrollIntoViewIfNeeded();
+              const box=await target.boundingBox();
+              await page.mouse.move(box.x+40,box.y+40);
+              await page.mouse.down();
+              await page.mouse.move(box.x+100,box.y+60);
+              await page.mouse.up();
+              await page.locator('.pt-grid .pt-ink').first().waitFor();
+              await page.locator('[data-tool=notes]').click();
+              await page.locator('[data-act=undoHighlight]').click();
+              assert.equal(await page.locator('.pt-work .pt-ink').count(),0);
+             }
+             if(width>720&&await page.locator('.pt-separator').count()){
+              const divider=page.locator('.pt-separator');
+              await divider.press('ArrowRight');
+              assert.equal(await divider.getAttribute('aria-valuenow'),'51');
+              await divider.press('Home');
+              assert.equal(await divider.getAttribute('aria-valuenow'),'50');
+             }
+             assert.deepEqual(errors,[]);
+             assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.querySelectorAll('.pt-work button,.pt-work a')).every(b=>b.getBoundingClientRect().right<=innerWidth+1)));
+             if(id.startsWith('WF')){
+              if(id==='WFK-1'){
+               await page.locator('[data-tool=more]').click();
+               const jump=page.locator('dialog[open] [data-side=q][data-part]').first();
+               if(await jump.count()){
+                await jump.click();
+                assert.equal(await page.locator('.pt-grid .pt-part.pt-current-part').count(),1);
+               }else await page.keyboard.press('Escape');
+               await testEditor(page,name,width);
+              }
+              await page.locator('#ptDraft').fill('W = Fd');
+              await page.reload();
+              assert.equal((await page.locator('#ptDraft').innerText()).trim(),'W = Fd');
+              await page.locator('[data-act=reveal]').click();
+              await page.locator('[data-act=pass]').click();
+             }else{
+              await page.locator('[data-option=B]').click();
+              if(id==='WD-11'){
+               assert(await page.locator('[data-act=submit]').isDisabled());
+               await page.locator('[data-option=D]').click();
+              }
+              await page.locator('[data-act=submit]').click();
+             }
+             await page.locator('.pt-verdict').waitFor();
+             await page.locator('[data-act=retry]').click();
+             await page.locator('[data-tool=calc]').click();
+             await page.locator('.pt-calc input').fill('sqrt(9)');
+             await page.keyboard.press('Enter');
+             assert.equal(await page.locator('.pt-calc input').inputValue(),'3');
+             await page.keyboard.press('Escape');
+             assert.deepEqual(errors,[]);
+             console.log('Passed',name);
+             if(name==='Desktop'||name==='Mobile'){
+              assert(await page.locator('.pt-grid .pt-viewport').first().evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
+              const failures=await page.evaluate(async()=>{
+               const mistakes=[];
+               for(const q of PRACTICE.filter(q=>q.id!=='WK-12')){
+                await new Promise(resolve=>{
+                 window.addEventListener('hashchange',resolve,{once:true});
+                 location.hash='#practice/item/'+q.id;
+                });
+                const widget=document.querySelector('.pt-work');
+                await Promise.all(Array.from(widget.querySelectorAll('.pt-grid img'),el=>el.decode().catch(()=>mistakes.push(q.id+' image decode'))));
+                if(widget?.dataset.question!==q.id||!widget.querySelector('.pt-grid [data-reading="stem"] .pt-line')||widget.querySelector('.pt-grid .pt-slices'))mistakes.push(q.id+' native content');
+                for(const el of widget.querySelectorAll('.pt-grid .pt-figure-tools')){
+                 if(el.scrollWidth>el.clientWidth+1)mistakes.push(q.id+' toolbar overflow');
+                }
+                for(const el of widget.querySelectorAll('.pt-grid .pt-viewport')){
+                 if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)mistakes.push(q.id+' clipped figure at 100%');
+                }
+                for(const part in q.positions)if(!widget.querySelector('.pt-grid [data-question-part="'+part+'"]'))mistakes.push(q.id+' part '+part);
+                for(const el of widget.querySelectorAll('.pt-grid .pt-reading')){
+                 if(el.scrollWidth>el.clientWidth+2)mistakes.push(q.id+' text overflow '+el.dataset.reading);
+                }
+                if(/\bQuestions?\s+\d+\s*[-–—]\s*\d+/iu.test(widget.querySelector('.pt-grid').innerText))mistakes.push(q.id+' fixed range');
+                if(q.kind==='FRQ'){
+                 const draft=widget.querySelector('#ptDraft'),bar=widget.querySelector('.pt-format');
+                 if(!draft?.isContentEditable||draft.getAttribute('role')!=='textbox'||!bar||bar.querySelectorAll('[data-edit]').length!==13)mistakes.push(q.id+' missing editor');
+                 if(!widget.querySelector('.pt-separator')||bar?.scrollWidth>bar?.clientWidth+1)mistakes.push(q.id+' layout');
+                 if(draft&&draft.getBoundingClientRect().top<widget.querySelector('.pt-grid [data-reading=stem]').getBoundingClientRect().bottom-1)mistakes.push(q.id+' response above prompt');
+                }
+                if(widget.querySelector('merror')||widget.innerText.includes('[[choice'))mistakes.push(q.id+' unfinished text');
+                const buttons=Array.from(document.querySelectorAll('.pt-grid [data-option]'));
+                if(buttons.map(b=>b.dataset.option).join('')!==q.choices||buttons.some(b=>!b.querySelector('.pt-crop')&&b.innerText.trim().length<=1))mistakes.push(q.id+' choices');
+                if(document.documentElement.scrollWidth>innerWidth||document.querySelector('.pt-controls').scrollWidth>document.querySelector('.pt-controls').clientWidth+1)mistakes.push(q.id+' width');
+               }
+               return mistakes
+              });
+              console.log('Scan',name,JSON.stringify(failures));
+              checks.push(...failures);
+             }
+             if(name==='Desktop'){
+              const path=require('node:url').pathToFileURL(process.env.RUNNER_TEMP+'/offline/AP_Physics_1_Henry_Huang.html').href;
+              await page.goto(path+'?lang=en#practice/item/WK-12');
+              await page.locator('.pt-grid math msub').first().waitFor();
+              assert((await page.locator('.pt-grid').textContent()).includes('Car Y is behind car X.'));
+              await page.locator('.pt-grid img').first().evaluate(img=>img.decode());
+              console.log('Offline text, equations, and diagram passed');
+              await page.goto(path+'?lang=en#practice/item/WFK-1');
+              const field=page.locator('#ptDraft');
+              await field.fill('Offline text');
+              await page.keyboard.press('Control+a');
+              await page.locator('[data-edit=italic]').click();
+              assert(await field.locator('em,i,[style*="italic"]').count(),'Offline editor italic');
+              await page.reload();
+              assert.equal((await field.innerText()).trim(),'Offline text');
+              assert(await field.locator('em,i,[style*="italic"]').count(),'Offline italic reload');
+              console.log('Offline typed response and formatting persisted');
+             }
+             }catch(error){
+              console.error(name,id,error);
+              checks.push(name+' '+id+' '+error.message);
+              await page.screenshot({path:'preview/Failure-'+name+'.png'}).catch(()=>{});
+             }finally{await page.close()}
+            }
+            assert.deepEqual(checks,[]);
+           }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: frq-preview
+          path: preview/*.png
+          retention-days: 7
+

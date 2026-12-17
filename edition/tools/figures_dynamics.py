@@ -432,18 +432,30 @@ def suspended_weight(choice):
 
 
 def tractor_trailer():
-    d = Drawing(470, 150)
-    d.box(104, 93, 100, 13, fill=PALE)
-    d.path("M16 106V69Q16 64 23 63L57 59L78 29Q81 25 86 25H121V106Z", fill="white")
-    d.path("M69 59L87 33H111V59Z", 1.5, fill=PALE)
-    d.path("M13 98H29V106H13ZM16 75H26V81H16", 1.45)
-    d.box(151, 86, 32, 7, fill=INK)
-    d.path("M138 16H454V103H217V86H138Z", fill="white")
-    d.text(75, 85, "Tractor", 19)
-    d.text(298, 58, "Trailer", 20)
-    for x in (48, 146, 183, 390, 428):
-        d.dot(x, 114, 16, "white", 2.25)
-        d.dot(x, 114, 6, PALE, 1.5)
+    """Show two connected bodies with a common road and separate labels."""
+    d = Drawing(436, 160)
+    d.line(12, 136, 424, 136, width=1.55)
+    for x in range(18, 424, 8):
+        d.line(x, 137, x-5, 143, color="#555", width=.8)
+
+    # The hitch belongs between the rear of the tractor and the trailer.
+    d.path("M101 108H179V117H101Z", 1.25, fill="#ededed")
+    d.path("M132 108V104H160V108Z", 1.15, fill=INK)
+    d.path("M24 117V92Q24 88 28 87L53 84L68 60Q70 57 74 57H104V117Z", 1.55, fill="white")
+    d.path("M61 84L73 63H94V84Z", 1.25, fill="#e8e8e8")
+    d.path("M24 94h9v5h-9M94 91H87M55 85v15", 1.05)
+    d.path("M21 112H34V117H21Z", 1.2, fill="white")
+    d.path("M117 47H404V109H188V104H117Z", 1.55, fill="white")
+    d.line(188, 104, 404, 104, width=1)
+    for x in (48, 127, 160, 352, 385):
+        d.dot(x, 122, 14, "#e5e5e5", 1.5)
+        d.dot(x, 122, 6, "white", 1.2)
+
+    # The thin leaders identify the bodies without implying a direction of force.
+    d.text(64, 26, "Tractor", 17)
+    d.line(65, 31, 83, 57, width=1.05)
+    d.text(265, 26, "Trailer", 17)
+    d.line(264, 31, 252, 47, width=1.05)
     return d.svg()
 
 

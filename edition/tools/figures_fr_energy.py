@@ -647,6 +647,60 @@ def flight(free_body=False):
     return c.svg()
 
 
+def skaters():
+    """The skaters meet at x=160 and both pairs of blades rest on y=300."""
+    c = Canvas(320, 318)
+    c.line(19, 300, 301, 300, width=1.3)
+
+    def boot(x, direction):
+        c.start(f"translate({x} 300) scale({direction} 1)")
+        c.path("M-9 -22H9Q11 -15 24 -13Q29 -12 29 -6H-9Z", "white")
+        c.path("M-5 -6V0M21 -6V0M-11 -1H24Q31 -1 32 -5", width=1.55)
+        c.end()
+
+    # The legs farther from the viewer have a light gray fill.
+    c.path("M78 159H111L119 215L118 279H100L96 223L75 180Z", SHADE)
+    boot(109, 1)
+    c.path("M63 157H98L90 221L81 279H62L65 218Q55 176 63 157Z", "white")
+    boot(71, 1)
+    c.path("M210 183H238L220 234L216 279H199L201 228Z", SHADE)
+    boot(208, -1)
+    c.path("M225 184H256Q259 204 250 233L253 279H236L228 233Z", "white")
+    boot(245, -1)
+
+    # Left skater in profile.
+    c.path("M79 76L79 54Q65 22 91 22Q108 21 110 40L116 49L111 51"
+           "L110 59Q108 64 99 63L100 75Z", "white")
+    c.path("M73 37Q54 29 54 49Q54 65 45 75Q68 68 67 48L77 43Z", SHADE)
+    c.path("M81 60Q66 52 71 33Q75 15 95 18Q110 19 111 35Q98 34 93 30"
+           "L86 44Q80 39 80 46Q80 51 85 52Z", SHADE)
+    c.dot(106, 43, 1)
+    c.path("M75 68L100 71L104 83Q118 107 112 129L118 166H56L62 123"
+           "Q55 89 74 79Z", "white")
+    c.path("M74 79L102 83M58 159H116", width=1.35)
+
+    # Right skater in profile.
+    c.path("M218 133L219 122Q209 122 208 116L207 110L202 108L208 99"
+           "Q209 78 230 82Q252 89 238 111L236 132Z", "white")
+    c.path("M205 98Q204 80 226 79Q249 79 248 98Q248 111 236 118L230 115"
+           "L230 109Q237 104 233 100Q230 98 228 103L222 95Q217 99 205 98Z", SHADE)
+    c.dot(212, 102, 1)
+    c.path("M214 129L239 125L241 133Q256 141 254 165L259 191H203L206 161"
+           "Q206 142 214 135Z", "white")
+    c.path("M214 135L241 133M204 184H257", width=1.35)
+
+    # Elbows bent, with the two palms sharing an edge.
+    c.path("M73 99Q73 119 93 144Q99 151 111 147L148 133L142 117"
+           "L111 125L95 94", "white")
+    c.path("M142 117L149 114L151 100Q152 95 156 96Q160 96 160 102"
+           "V120L148 133Z", "white")
+    c.path("M233 150L222 174Q215 185 205 175L173 135L186 123"
+           "L210 149L216 143", "white")
+    c.path("M186 123L173 115L169 100Q168 95 164 96Q160 96 160 102"
+           "V120L173 135Z", "white")
+    return c.svg()
+
+
 def build():
     """Return one complete SVG per diagram marker, in the original order."""
     groups = {
@@ -673,5 +727,6 @@ def build():
         "WFP-11": [air_track()],
         "WFP-12": [force_plot()],
         "WFP-14": [flight(), flight(True), flight(True), flight(True)],
+        "WFP-17": [skaters()],
     }
     return {f"{key}:stem:{n}": svg for key, svgs in groups.items() for n, svg in enumerate(svgs)}

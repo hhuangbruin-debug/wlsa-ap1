@@ -431,6 +431,22 @@ def suspended_weight(choice):
     return d.svg()
 
 
+def tractor_trailer():
+    d = Drawing(470, 150)
+    d.box(104, 93, 100, 13, fill=PALE)
+    d.path("M16 106V69Q16 64 23 63L57 59L78 29Q81 25 86 25H121V106Z", fill="white")
+    d.path("M69 59L87 33H111V59Z", 1.5, fill=PALE)
+    d.path("M13 98H29V106H13ZM16 75H26V81H16", 1.45)
+    d.box(151, 86, 32, 7, fill=INK)
+    d.path("M138 16H454V103H217V86H138Z", fill="white")
+    d.text(75, 85, "Tractor", 19)
+    d.text(298, 58, "Trailer", 20)
+    for x in (48, 146, 183, 390, 428):
+        d.dot(x, 114, 16, "white", 2.25)
+        d.dot(x, 114, 6, PALE, 1.5)
+    return d.svg()
+
+
 def stopper_plot():
     """Reunite the two original slices, retaining all seven observations."""
     d = Drawing(405, 314)
@@ -665,7 +681,7 @@ def build():
         10: dimensioned_incline(), 16: pulled_cart(), 18: time_plot(),
         19: struck_ball(), 20: springs(), 21: projectile(), 22: oblique_pull(True),
         23: three_strings(), 24: applied_force_plot(), 25: wooden_box(),
-        26: sliding_box(), 28: connected_blocks(True),
+        26: sliding_box(), 28: connected_blocks(True), 30: tractor_trailer(),
         32: stopper_plot(), 33: table_pulley(True), 35: stacked_blocks(),
         36: block_on_wall(), 37: lawn_mower(), 42: tied_stack(), 43: normal_push(),
         45: double_pulley(), 47: carts, 48: carts, 51: atwood_tensions(),

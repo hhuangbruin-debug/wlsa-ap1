@@ -24,7 +24,6 @@
 .pt-viewer-page .pt-figure .pt-viewport{max-height:calc(92dvh - 108px)}
 .pt-viewer-page .pt-zoomed{width:calc(var(--scale,1) * min(100%,max(320px,calc(var(--aspect) * 64dvh)),calc(2 * var(--size))))}
 .pt-viewer-page .pt-figure-tools{position:sticky;top:0;z-index:1}
-.pt-figure .pt-crop:has(img[src$=".jpg"]){box-sizing:content-box;width:94%;padding:3%}
 .pt-format{
  display:flex;align-items:center;flex-wrap:wrap;background:white;padding-left:3px;
  border:1px solid #b2b2b2;border-bottom-color:transparent;border-radius:3.75px 3.75px 0 0

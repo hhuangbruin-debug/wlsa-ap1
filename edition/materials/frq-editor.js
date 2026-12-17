@@ -213,15 +213,14 @@ const frqEditor=(()=>{
   }
   function apply(command,value){
    if(!box.isConnected)return;
-   // Replacing a live range can clear the next character's typing style.
-   if(document.activeElement!==box){
-    const range=saved;
-    box.focus({preventScroll:true});
-    if(range&&box.contains(range.commonAncestorContainer)){
-     const sel=window.getSelection();
-     sel.removeAllRanges();
-     sel.addRange(range)
-    }
+   // A dialog may return focus without restoring the browser selection.
+   if(document.activeElement===box)update();
+   const range=saved;
+   box.focus({preventScroll:true});
+   if(range&&box.contains(range.commonAncestorContainer)){
+    const sel=window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
    }
    const ok=document.execCommand(command,false,value);
    update();

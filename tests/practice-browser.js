@@ -229,6 +229,15 @@ async function check(browser,width,height,lang,url){
   assert.equal(await popover.count(),0)
  }
  try{
+  if(url.startsWith('https://hhuangbruin-debug.github.io/')){
+   page.setDefaultTimeout(22000);
+   await threeQuestions();
+   assert.equal(await by('.bb-review-grid .is-unanswered').count(),3);
+   assert.match(await by('.pt-check-footer').innerText(),/Submit assessment/);
+   assert.deepEqual(errors,[]);
+   console.log(width,lang,'live Pages review verified',page.url());
+   return
+  }
   await page.goto(url+'?lang='+lang+'#practice/item/WK-12');
   await choice.waitFor();
   await page.evaluate(()=>document.fonts.ready);
@@ -348,6 +357,10 @@ async function check(browser,width,height,lang,url){
  if(captures)fs.mkdirSync(captures,{recursive:true});
  const browser=await chromium.launch({channel:'chrome'});
  try{
+  // Run on GitHub's temporary browser profile. Leave all three questions blank.
+  const live='https://hhuangbruin-debug.github.io/wlsa-ap1/';
+  await check(browser,1470,790,'en',live);
+  await check(browser,390,844,'zh',live);
   await check(browser,1470,790,'en',site);
   await check(browser,390,844,'zh',site);
   if(offline)await check(browser,1280,800,'zh',pathToFileURL(offline).href)

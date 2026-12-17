@@ -3,7 +3,7 @@ from hashlib import sha256
 from xml.etree import ElementTree as ET
 
 from . import (figures_kinematics, figures_dynamics, figures_energy, figures_orbits,
-               figures_rotation, figures_fr_energy, figures_fr_mechanics)
+               figures_rotation, figures_fr_energy, figures_fr_mechanics, figures_extra, figures_graphs)
 
 
 def build_figures(destination):
@@ -11,7 +11,7 @@ def build_figures(destination):
     catalog = {}
 
     for module in (figures_kinematics, figures_dynamics, figures_energy, figures_orbits,
-                   figures_rotation, figures_fr_energy, figures_fr_mechanics):
+                   figures_rotation, figures_fr_energy, figures_fr_mechanics, figures_extra, figures_graphs):
         drawings = module.build()
         assert catalog.keys().isdisjoint(drawings), module.__name__
         for key, drawing in drawings.items():

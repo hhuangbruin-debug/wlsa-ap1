@@ -8,6 +8,7 @@ from pathlib import Path
 
 import shutil
 from tools.practice_figures import build_figures
+from tools.practice_extra import add_questions, compile_extras
 from tools.practice_text import read_transcripts, compile_transcripts
 from tools.study.book import (
     compile_lessons,
@@ -75,7 +76,6 @@ notes = {
 for item in practice:
     if item["id"] in notes:
         notes[item["id"]]["ref"] = item["ref"]
-mcq = sum(q["kind"] == "MCQ" for q in practice)
 slices = sorted(
     {"local-practice/slices/" + z[0] + ".webp" for q in practice for z in q["q"] + q["a"]}
 )
@@ -120,6 +120,8 @@ for group, rows in data.items():
 
 eq = {}
 transcripts = read_transcripts(practice, eq)
+extra = add_questions(practice, refs, transcripts, eq)
+mcq = sum(q["kind"] == "MCQ" for q in practice)
 # The equation compiler returns MathML fragments, just like the Pandoc pass.
 # Keep these overrides local to the workbook, even for shared lesson formulas.
 unit_keys = [key for key in eq if re.search(r"\\(?:mathrm|ce|pu)\{", key)]
@@ -193,6 +195,10 @@ reference = subprocess.run(
 
 reference = center_vector_accents(reference)
 workbook_math = eq | {key: center_vector_accents(value) for key, value in unit_math.items()}
+extra_ids = {row['id'] for row in extra}
+extra_art = {key: artwork.pop(key) for key in list(artwork) if key.split(':')[0] in extra_ids}
+compiled = compile_transcripts(transcripts, workbook_math, artwork)
+compile_extras(extra, compiled, workbook_math, extra_art, notes)
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
     + "\nconst BANK=isEnglish?"
@@ -211,7 +217,7 @@ workbook_math = eq | {key: center_vector_accents(value) for key, value in unit_m
     + "const PRACTICE="
     + packed(practice)
     + ", PRACTICE_TEXT="
-    + packed(compile_transcripts(transcripts, workbook_math, artwork))
+    + packed(compiled)
     + ", PRACTICE_REFERENCE="
     + packed(reference)
     + ", TOPIC_NAMES="
@@ -274,7 +280,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "practice-annotations", "practice", "v3/trials", "v3/lessons")
+            for s in ("dashboard", "selection", "frq-editor", "practice-annotations", "practice", "v3/trials", "v3/lessons", "ai-study")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)

@@ -2,6 +2,22 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 07:37 · Graph practice and answer choices
+
+- Added 40 practice MCQs with worked solutions. Choose Graph practice to try eight original questions, one per unit. Three ask you to pick the correct graph. The other sets include 16 original AP Physics B–style questions, eight PhysicsBowl-style originals, and eight credited adaptations of earlier British Physics Olympiad problems. The 326 workbook questions and mock exam are unchanged.
+- Click a diagram in an answer choice to select it. Zoom is still available on the main figure. Answer elimination starts on for each MCQ. The reader loads upcoming diagrams two at a time unless Data Saver is active. Scoring guides wait until submission.
+- Checked the complete graph set and all 20 new graph images in Chrome. Local checks covered both site languages, delayed scoring, saved rounds, all 40 explanations, the preload queue and the offline ZIP. The local build used KaTeX in place of Pandoc. The branch workflow runs the production build and desktop, mobile and offline browser checks.
+
+## 2026-12-17 20:50 · AI study and grading preparation
+
+- Added an AI study interface for questions, optional screenshots, editable handwriting transcription, explicit confirmation and post-submission FRQ feedback. Available workbook guide images can accompany grading; a provided guide is not presumed to be an official rubric. AI is disabled pending a protected service endpoint and key. Optional personalization uses recent mistake identifiers from this browser.
+- Added a separate Worker with bounded input, origin checks, Turnstile verification and rate limiting. It is not deployed or connected; no key is included. Build, JavaScript syntax, offline ZIP, both language route and dashboard tests, physics checks and mocked Worker checks passed. Browser checks could not run because Chromium was unavailable; live AI and deployment tests remain pending.
+
+## 2026-12-17 19:16 · Contact feedback prototype
+
+- Added a standalone Contact us prototype for review. It does not send or store feedback and is not linked from the live site.
+- Checked the prototype JavaScript syntax. The full site build could not finish because the KaTeX dependency was unavailable locally; bilingual, offline and browser checks were not run for this prototype.
+
 ## 2026-12-17 14:53 · Square roots in practice
 
 - In WG-23, the bar of the square root touched the 2 in choices B and D. Short radicals now have extra clearance, including in denominators and the reference sheet. The expressions and answer keys are unchanged.

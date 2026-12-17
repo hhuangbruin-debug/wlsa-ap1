@@ -5,18 +5,22 @@ const noop=()=>{};
 for(const lang of ['zh','en']){
  const root={focus:noop},el={setAttribute:noop}, storage={getItem:()=>null,setItem:noop};
  const location={href:'https://example.org/?lang='+lang,hash:'#home',replace(s){this.target=s}};
- let render;
+ let render,questions;
  vm.runInNewContext(src.replace(/^render\(\);$/gm, 'expose(render,PRACTICE);render();'),{
    document:{documentElement:{},querySelector:s=>s==='main'?root:s==='#lab'?null:el,querySelectorAll:()=>[],addEventListener:noop},
    window:{addEventListener:noop,scrollTo:noop,localStorage:storage,sessionStorage:storage},history:{replaceState:noop},
    URL,location,console,localStorage:storage,sessionStorage:storage,cancelAnimationFrame:noop,requestAnimationFrame:noop,clearTimeout:noop,setTimeout:noop,
-   expose(fn,bank){render=fn;assert.equal(bank.length,326);assert(bank.every(q=>q.src==='wb'));},
+   expose(fn,bank){render=fn;questions=bank;
+     assert.equal(bank.filter(q=>q.src==='wb').length,326);
+     assert.equal(bank.filter(q=>q.src!=='wb').length,40);
+     assert.equal(new Set(bank.map(q=>q.id)).size,bank.length);
+     assert.equal(new Set(bank.filter(q=>q.kind==='MCQ').map(q=>q.ref)).size,43);},
  });
  assert(root.innerHTML.includes('V3.0'));
  function visit(hash){location.hash='#'+hash;render();assert(root.innerHTML.length>50,hash);return root.innerHTML}
  for(const hash of ['practice','dashboard','concepts','models','saved','guide','formulas','practice/wrong','mock']) visit(hash);
  for(const [key,n] of [['u',8],['t',43],['m',28]])for(let i=1;i<=n;i++)visit(key+i);
- for(const q of JSON.parse(fs.readFileSync('edition/workbook.json'))){
+ for(const q of questions){
   const html=visit('practice/item/'+q.id);
   assert.doesNotMatch(html,/\p{Script=Han}/u,q.id+' localized reader text under '+lang);
   assert(html.includes('class="pt-work" lang="en"')&&html.includes('Mark for Review'));
@@ -44,6 +48,13 @@ for(const lang of ['zh','en']){
   assert(!visible.includes('id="ptSolution"'),q.id+' showed the guide early');
   if(q.kind==='MCQ'){
    const choices=[...visible.matchAll(/data-option="([A-Z])"[^>]*>([\s\S]*?)<\/button>/g)];
+   assert(visible.includes('aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="true"'));
+   assert.equal([...visible.matchAll(/data-strike="([A-E])"/g)].map(m=>m[1]).join(''),q.choices,q.id+' elimination by default');
+   assert.doesNotMatch(visible,/data-enlarge|pt-figure-zoom|Enlarge choice/,q.id+' choice zoom');
+   if(q.src==='graphs'){
+    assert.match(visible,/data-act="zoom"/,q.id+' missing main graph zoom');
+    if(['GR-01','GR-06','GR-07'].includes(q.id))assert(choices.every(c=>c[2].includes('<img ')),q.id);
+   }
    assert.equal(choices.map(m=>m[1]).join(''),q.choices,q.id+' option order');
    for(const [,letter,content] of choices){
     assert(content.includes('data-reading="'+letter+'"'),q.id+' missing choice '+letter);
@@ -68,7 +79,7 @@ for(const lang of ['zh','en']){
  }
  assert.doesNotMatch(visit('practice'),/\p{Script=Han}/u,'English practice overview');
  assert.doesNotMatch(visit('practice/wrong'),/\p{Script=Han}/u,'English review queue');
- assert(visit('practice/topic/t43').includes('levels/t43/1'));
+ assert(visit('practice/topic/t43').includes('data-question="BP-06"'));
  visit('levels/t1/2');assert(location.target.endsWith('#levels/t1/2'));
  console.log(lang,'V3 public routes passed')
 }

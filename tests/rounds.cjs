@@ -36,7 +36,7 @@ for(const lang of ['zh','en']){
  env.choose(first.key[0]);env.click('forward');draft();
  assert.equal(env.current().index,1);env.click('back');
  assert.equal(env.current().current.id,first.id);assert.equal(env.current().current.answer,first.key[0]);
- env.current().current.elimination=true;env.strike(first.key[0]);assert.equal(env.current().current.answer,'');
+ assert(a.items.every(item=>item.elimination));env.strike(first.key[0]);assert.equal(env.current().current.answer,'');
  env.current().current.note='Test note';env.current().current.flag=true;env.saveCurrent();
  env.click('check');draft();assert.match(env.html(),/Check Your Work/);
  env.submitRound();draft();assert(!a.finished);
@@ -106,6 +106,25 @@ for(const lang of ['zh','en']){
   assert(!review.includes('contenteditable="true"'),q.id+' unlocked review')
  }
  console.log(lang,'delayed release, navigation, resume, select-two, FRQ, grading and revocation passed');
+ // A full graph set can be resumed without disturbing the other practice sources.
+ saved.clear();location.hash='#practice';env=launch();
+ assert.match(env.visit('practice/bank/graphs'),/Practice all 8/);
+ env.click('graphs');env.visit('practice/round');
+ assert.equal(env.current().items.length,8);
+ const expected={'GR-01':'C','GR-02':'B','GR-03':'D','GR-04':'A',
+                 'GR-05':'A','GR-06':'D','GR-07':'B','GR-08':'C'};
+ assert.deepEqual(Array.from(env.current().items,e=>e.id).sort(),Object.keys(expected));
+ env.choose(expected[env.current().current.id]);env.click('forward');draft();
+ env.visit('practice/bank/wb');env.visit('practice/bank/graphs');env.visit('practice/round');
+ assert.equal(env.current().index,1);
+ for(let i=1;i<8;i++){
+  assert.equal(env.current().current.elimination,true);
+  env.choose(expected[env.current().current.id]);env.click('forward');draft()
+ }
+ assert.equal(env.current().stage,'check');
+ env.click('submit');assert.equal(env.study.events().length,8);
+ assert(env.study.events().every(e=>e.ok));
+ console.log(lang,'graph practice, source switching and full submission passed');
  // Exercise the actual selector, delayed scoring and both render paths, independently of the bank keys.
  saved.clear();location.hash='#practice';env=launch();
  for(const [id,key] of [['WP-15','B'],['WE-35','C'],['WS-19','A']]){

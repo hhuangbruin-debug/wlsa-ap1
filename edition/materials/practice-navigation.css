@@ -285,7 +285,20 @@
 .pt-work .pt-bottom .pt-actions .btn:hover{background:#21389d}
 .pt-work .pt-bottom .pt-actions .btn:disabled{background:#d5d9e1;color:#474d57;border-color:transparent}
 .pt-work .bb-review-intro h1:focus{outline:none}
-.pt-work .bb-review-message{text-align:center}
+.bb-section-review .bb-review-message:empty{display:none}
+.bb-section-review .bb-review-message p{margin:0;color:#a32a3a;font:700 14px/1.5 "Practice Roboto",Arial,sans-serif}
+.pt-work .pt-bottom.pt-check-footer{
+ flex:0 0 64px;height:64px;min-height:64px;
+ grid-template-columns:minmax(0,1fr) auto;gap:12px
+}
+.pt-check-footer .pt-exit{max-width:100%;font:500 clamp(.75rem,1.5vw,1.1875rem)/1.2 "Practice Roboto",Arial,sans-serif}
+.pt-work .pt-check-footer .pt-actions{grid-column:2;justify-self:end;padding:0}
+.pt-work .pt-check-footer .pt-actions .btn{height:40px;font:700 14px/1.2 "Practice Roboto",Arial,sans-serif}
+.pt-work .pt-check-footer .pt-actions .quiet{color:var(--course-exam-action-hover);background:#fff}
+.pt-work .pt-check-footer .pt-actions .quiet:hover{color:#fff}
+@media(max-width:650px){
+ .pt-work .pt-bottom.pt-check-footer .pt-actions .btn{height:40px;min-width:44px;font-size:12px}
+}
 .pt-review-card .bb-review-grid .bb-question-grid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));margin-bottom:22px}
 .pt-review-card .bb-review-grid .bb-square.is-unscored{background:#eef1f4;color:#374151;border:1px solid #77808e}
 .pt-review-card .bb-review-grid .bb-square.is-pending{background:#edf0f5;color:#354359;border:1px dashed #68768b}
@@ -296,12 +309,10 @@
  .pt-work .pt-nav-anchor .pt-navigator.bb-nav-toggle{min-width:0;height:34px}
  .pt-work .pt-bottom .pt-actions{gap:4px;justify-self:end}
  .pt-work .pt-bottom .pt-actions .btn{min-width:42px;height:35px;font-size:12px;padding-inline:9px}
- .pt-work .pt-bottom:has([data-act=requestSubmit]){grid-template-columns:1fr auto auto}
 }
 @media(max-width:379px){
  .pt-work .pt-bottom{grid-template-columns:auto 1fr}
  .pt-work .pt-bottom .pt-exit{display:none}
- .pt-work .pt-bottom:has([data-act=requestSubmit]){grid-template-columns:1fr auto}
  .bb-nav-popover .bb-legend{flex-wrap:wrap;gap:6px 10px}
 }
 @media(max-height:350px){

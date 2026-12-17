@@ -1,0 +1,234 @@
+.bb-more{position:relative;align-self:stretch;display:flex;align-items:center}
+.bb-more .bb-more-trigger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:70px;min-width:52px;padding:3px 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#151515;font:700 13px 'Practice Roboto',Arial,sans-serif}
+.bb-more-trigger[aria-expanded=true]{border-bottom-color:#151515}
+.bb-more-menu{position:absolute;z-index:45;right:0;top:calc(100% - 4px);min-width:190px;padding:8px 0;background:#fff;border:1px solid #aaa;box-shadow:0 3px 14px #0003}
+.bb-more .bb-more-menu button{display:block;width:100%;height:auto;min-width:0;padding:13px 20px;border:0;background:#fff;color:#151515;text-align:left;font:14px 'Practice Roboto',Arial,sans-serif}
+.bb-more .bb-more-menu button:hover{background:#eee;text-decoration:underline}
+.bb-more button:focus-visible{outline:3px solid #7898f2;outline-offset:2px}
+@media(max-width:650px){.bb-more .bb-more-trigger{height:59px;min-width:38px;padding:3px 5px;font-size:9px}
+.bb-more .bb-more-trigger svg{width:18px;height:18px}}
+
+.bb-more .bb-more-trigger{gap:0;font-size:12px;font-weight:500}
+.bb-more .bb-more-trigger .bb-more-icon{display:block;flex:none;width:4px;height:14px;fill:currentColor}
+.bb-more .bb-more-trigger>span{padding:0!important;margin:0!important}
+@media(max-width:650px){.bb-more .bb-more-trigger{font-size:9px}
+.bb-more .bb-more-trigger .bb-more-icon{width:4px;height:14px}}
+
+/* The CSA exam uses the observed Bluebook utility menu. Other subjects retain their existing menu. */
+.bb-more.bb-more-csa .bb-more-menu { width: 232px; min-width: 0; padding: 8px 0; border: 0; border-radius: 6px; box-shadow: 0 6px 18px #0002; }
+.bb-more.bb-more-csa .bb-more-menu button { display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 15px; min-height: 56px; padding: 12px 23px; font: 400 16px/22px 'Practice Roboto', Arial, sans-serif; white-space: nowrap; }
+.bb-more.bb-more-csa .bb-more-menu button svg { flex: 0 0 20px; width: 20px; height: 20px; stroke-width: 1.6; }
+.bb-more.bb-more-csa .bb-more-menu button:hover { background: #f0f0f0; text-decoration: none; }
+.bb-more.bb-more-csa .bb-more-menu button[aria-checked=true] { background: #e5edf8; }
+.bb-csa-utility-dialog { box-sizing: border-box; width: min(620px, calc(100vw - 48px)); max-width: none; max-height: calc(100dvh - 64px); padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 8px; background: #fff; color: #202124; box-shadow: 0 8px 30px #0003; font: 400 15px/24px 'Practice Serif', serif; }
+.bb-csa-utility-dialog::backdrop { background: #0005; }
+.bb-csa-utility-content { padding: 28px 32px 24px; }
+.bb-csa-utility-content h2 { margin: 0 0 22px; color: inherit; font: 700 22px/28px 'Practice Roboto', Arial, sans-serif; }
+.bb-csa-utility-content p { margin: 0 0 18px; }
+.bb-csa-utility-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+.bb-csa-utility-actions button { padding: 10px 20px; border: 1px solid #202124; border-radius: 24px; color: #202124; font: 700 14px/20px 'Practice Roboto', Arial, sans-serif; cursor: pointer; }
+.bb-csa-utility-actions .utility-primary { background: var(--exam-blue); border-color: var(--exam-blue); color: #fff; }
+.bb-csa-utility-actions .utility-primary:hover { background: #21389d; }
+.bb-csa-utility-actions .utility-outline { background: #fff; }
+.bb-csa-utility-dialog button:focus-visible { outline: 3px solid #3152c6; outline-offset: 3px; }
+.bb-csa-shortcuts { margin: 0; }
+.bb-csa-shortcuts > div { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); gap: 18px; padding: 14px 0; border-top: 1px solid #ddd; }
+.bb-csa-shortcuts dt { font-weight: 700; }
+.bb-csa-shortcuts dd { margin: 0; }
+.bb-csa-utility-dialog.is-break { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; background: #1f1f1f; color: #fff; }
+.bb-csa-utility-dialog.is-break .bb-csa-utility-content { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; width: min(700px, 100%); min-height: 100%; margin: 0 auto; padding: 60px 32px 100px; font: 400 18px/28px 'Practice Roboto', Arial, sans-serif; }
+.bb-csa-utility-dialog.is-break h2 { margin-bottom: 32px; font: 700 32px/40px 'Practice Roboto', Arial, sans-serif; }
+.bb-csa-utility-dialog.is-break .bb-csa-utility-actions { justify-content: flex-start; }
+.bb-csa-utility-dialog.is-break .bb-csa-utility-actions button { padding: 13px 24px; font-size: 16px; }
+.bb-csa-break-name { position: fixed; bottom: 24px; left: 40px; font: 500 18px/24px 'Practice Roboto', Arial, sans-serif; }
+.bb-csa-line-reader { position: fixed; z-index: 70; left: 0; width: 100%; height: 36px; border-top: 1px solid #333; border-bottom: 1px solid #333; background: #ffffb533; box-shadow: 0 1px 4px #0003; cursor: ns-resize; touch-action: none; }
+.bb-csa-line-reader:focus-visible { outline: 2px solid #3152c6; outline-offset: 2px; }
+.bb-csa-line-controls { position: absolute; right: 12px; top: -21px; display: flex; align-items: center; gap: 7px; height: 20px; padding: 0 5px; border: 1px solid #555; border-radius: 4px 4px 0 0; background: #fff; color: #202124; }
+.bb-csa-line-controls > svg { width: 20px; height: 16px; }
+.bb-csa-line-controls button { display: grid; place-items: center; width: 20px; height: 18px; margin: 0; padding: 0; border: 0; background: #fff; color: #202124; cursor: pointer; }
+@media (max-width: 650px) {
+  .bb-more.bb-more-csa .bb-more-menu { width: 225px; }
+  .bb-csa-utility-dialog { width: calc(100vw - 28px); max-height: calc(100dvh - 32px); }
+  .bb-csa-utility-content { padding: 24px 20px; }
+  .bb-csa-shortcuts > div { grid-template-columns: 1fr; gap: 6px; }
+  .bb-csa-break-name { left: 20px; bottom: 20px; font-size: 16px; }
+}
+
+
+.csa-directions-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #202124;
+  font: 700 14px/20px 'Practice Roboto', Arial, sans-serif;
+  cursor: pointer;
+}
+.csa-directions-trigger svg { flex: none; stroke-width: 1.8; }
+.csa-directions-trigger svg.is-open { transform: rotate(180deg); }
+.csa-directions-trigger:focus-visible { outline: 2px solid #3152c6; outline-offset: 4px; }
+.csa-directions-dialog {
+  position: fixed;
+  inset: var(--csa-directions-top, 83px) auto auto 40px;
+  z-index: 100;
+  width: min(880px, calc(100vw - 80px));
+  max-width: none;
+  max-height: calc(100dvh - var(--csa-directions-top, 83px) - 50px);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #202124;
+  box-shadow: 0 5px 20px #0002;
+  font: 400 15px/24px 'Practice Serif', serif;
+}
+.csa-directions-dialog::before {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+.csa-directions-dialog::backdrop { background: #0005; }
+.csa-directions-frame { position: relative; display: flex; flex-direction: column; max-height: inherit; }
+.csa-directions-copy { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 30px 32px 0; }
+.csa-directions-copy h2 { margin: 0 0 12px; text-align: center; font: inherit; }
+.csa-directions-copy p { margin: 0 0 30px; }
+.csa-directions-copy code { padding: 1px 2px; border: 1px solid #d5d5d5; border-radius: 3px; background: #e5e5e5; font: 400 14px/1.3 'Courier Prime', monospace; }
+.csa-directions-actions { display: flex; flex: none; justify-content: flex-end; padding: 12px 30px 16px; }
+.csa-directions-actions button { min-width: 83px; padding: 10px 22px; border: 1px solid var(--exam-blue); border-radius: 24px; background: var(--exam-blue); color: #fff; font: 700 14px/18px 'Practice Roboto', Arial, sans-serif; cursor: pointer; }
+.csa-directions-actions button:hover { background: #21389d; }
+.csa-directions-actions button:focus-visible { outline: 3px solid #3152c6; outline-offset: 3px; }
+@media (max-width: 650px) {
+  .csa-directions-trigger { font-size: 12px; }
+  .csa-directions-dialog { left: 14px; width: calc(100vw - 28px); max-height: calc(100dvh - var(--csa-directions-top, 83px) - 24px); }
+  .csa-directions-copy { padding: 24px 20px 0; }
+  .csa-directions-actions { padding: 10px 20px 16px; }
+}
+
+.csa-dialog-backdrop {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: auto;
+  background: #0006;
+  color: #202124;
+  font: 400 15px/24px 'Practice Roboto', Arial, sans-serif;
+}
+.csa-dialog-backdrop * { box-sizing: border-box; }
+.csa-dialog {
+  position: relative;
+  width: min(100%, 500px);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 32px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 20px #0004;
+  text-align: left;
+}
+.csa-dialog h2 {
+  margin: 0 28px 20px 0;
+  color: #202124;
+  font: 700 24px/30px 'Practice Roboto', Arial, sans-serif;
+  letter-spacing: 0;
+}
+.csa-dialog-description { color: inherit; font: inherit; }
+.csa-dialog-description p { margin: 0 0 16px; }
+.csa-dialog-description p:last-child { margin-bottom: 0; }
+.csa-dialog .csa-dialog-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #202124;
+  cursor: pointer;
+}
+.csa-dialog-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+.csa-dialog-actions button {
+  min-height: 40px;
+  padding: 9px 22px;
+  border: 1px solid #3152c6;
+  border-radius: 24px;
+  font: 700 14px/20px 'Practice Roboto', Arial, sans-serif;
+  cursor: pointer;
+}
+.csa-dialog .csa-dialog-cancel { background: #fff; color: #3152c6; }
+.csa-dialog .csa-dialog-confirm { background: #3152c6; color: #fff; }
+.csa-dialog button:disabled { opacity: .5; cursor: default; }
+.csa-dialog button:focus-visible { outline: 3px solid #3152c6; outline-offset: 4px; }
+@media (max-width: 450px) {
+  .csa-dialog-backdrop { padding: 18px; }
+  .csa-dialog { padding: 28px 24px; max-height: calc(100dvh - 36px); }
+  .csa-dialog-actions { gap: 12px; }
+}
+
+.shared-calculator .work-panel{position:fixed;right:18px;top:79px;z-index:40;width:min(410px,calc(100vw - 36px));height:min(624px,calc(100dvh - 95px));display:flex;flex-direction:column;background:#fff;border:1px solid #555;box-shadow:0 4px 18px #0003;color:#1d1d1d}
+.shared-calculator .calculator-panel.is-positioned{right:auto}
+.shared-calculator .calculator-panel[hidden],.shared-calculator .calculator-frame[hidden]{display:none}
+.shared-calculator .work-panel-header{min-height:42px;flex-shrink:0;display:flex;align-items:center;gap:4px;padding:4px 12px;background:#1d1d1d;color:white}
+.shared-calculator .work-panel-header button{display:grid;place-items:center;background:transparent;color:#fff;border:0;padding:5px}
+.shared-calculator .work-panel-header>button:last-child{margin-left:auto}
+.shared-calculator .calculator-modes{display:flex;border:1px solid #f5f5f5;border-radius:10px}
+.shared-calculator .work-panel-header .calculator-modes button{display:flex;align-items:center;gap:5px;min-height:30px;padding:4px 6px;font-size:14px;border-radius:0;white-space:nowrap}
+.shared-calculator .calculator-modes button:first-child{border-radius:9px 0 0 9px}
+.shared-calculator .calculator-modes button:last-child{border-radius:0 9px 9px 0}
+.shared-calculator .calculator-modes button[aria-selected=true]{background:#f5f5f5;color:#171717;text-decoration:underline}
+.shared-calculator .work-panel-header .calculator-move{flex:1;align-self:stretch;justify-items:start;min-width:32px;cursor:grab;touch-action:none}
+.shared-calculator .calculator-panel.is-adjusting .calculator-move{cursor:grabbing}
+.shared-calculator .calculator-frame{--desmos-masthead-height:50px;position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.shared-calculator .calculator-frame iframe{position:absolute;top:calc(-1 * var(--desmos-masthead-height));width:100%;height:calc(100% + var(--desmos-masthead-height));border:0}
+.shared-calculator .calculator-frame-scientific{--desmos-masthead-height:0px}
+.shared-calculator .calculator-panel.is-adjusting iframe{pointer-events:none}
+.shared-calculator .calculator-resize{position:absolute;z-index:1;bottom:-6px;display:grid;place-items:center;width:28px;height:28px;padding:0;color:#1c1c1c;background:#fff;border:1px solid #b9bdc4;border-radius:50%;box-shadow:0 1px 3px #0002;touch-action:none}
+.shared-calculator .resize-left{left:-6px;cursor:nesw-resize}
+.shared-calculator .resize-right{right:-6px;cursor:nwse-resize}
+@media(max-width:740px){.shared-calculator .work-panel{right:8px;top:69px;width:min(410px,calc(100vw - 16px));height:min(624px,calc(100dvh - 85px))}}
+/* Calculator panels also render in a portal; reset inherited site typography. */
+.calculator-panel,.calculator-panel button{font-family:'Practice Roboto',Arial,sans-serif}
+.shared-calculator .calculator-panel .work-panel-header .calculator-modes button,.assessment-app .calculator-panel .work-panel-header .calculator-modes button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:4px 6px;font:700 14px/1.1 'Practice Roboto',Arial,sans-serif;letter-spacing:normal;white-space:nowrap}
+.calculator-panel .calculator-modes button span{display:inline!important;margin:0!important;padding:0!important;font:inherit!important;letter-spacing:normal!important}
+.calculator-panel .calculator-modes button svg{flex:none;width:17px;height:17px}
+
+.csa-dialog,.csa-directions-dialog,.bb-csa-utility-dialog,.shared-calculator{--exam-blue:#334bc8;color:#202124;font-family:"Practice Roboto",Arial,sans-serif}
+dialog.csa-dialog{width:min(500px,100vw - 48px);font:400 15px/24px "Practice Roboto",Arial,sans-serif}
+dialog.csa-dialog::backdrop{background:#0006}
+dialog.csa-directions-dialog{font-family:"Practice Serif",Georgia,serif}
+.pt-top .bb-more{position:relative;align-self:center;justify-content:center;overflow:visible;border:0}
+.pt-top .bb-more .bb-more-trigger{height:47px;min-width:0;gap:4px;padding:4px 0;border-bottom-width:2px;font:500 12px/14px "Practice Roboto",Arial,sans-serif}
+.pt-top .bb-more-menu{max-height:calc(100dvh - 150px);overflow-y:auto;white-space:normal}
+.pt-top .bb-more-trigger[aria-expanded=true],.pt-top [data-tool=calc][aria-expanded=true]{border-bottom-color:#1d1d1d}
+.pt-tools>.bb-more:hover{color:inherit;text-decoration:none}
+.pt-top .bb-more-menu button{color:#1d1d1d}
+.pt-work .pt-tools .ap-annotation-hint{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-width:0;overflow:hidden;white-space:nowrap}
+.pt-local-calc{overflow:auto;padding:16px;width:100%}
+.pt-local-calc [hidden]{display:none!important}
+.bb-csa-utility-content #ptName{font:inherit;border:1px solid #777;min-width:0;width:55%;padding:5px}
+.pt-top [data-tool=directions][aria-expanded=true] svg{transform:rotate(180deg)}
+@media(max-width:650px){
+ .pt-top .bb-more .bb-more-trigger{font-size:11px;min-width:44px;padding-inline:3px}
+}
+@media(max-width:350px){
+ .shared-calculator .calculator-panel .work-panel-header .calculator-modes button{font-size:11px;padding:3px}
+ .shared-calculator .work-panel-header{padding-inline:4px}
+}
+@media print{.bb-csa-line-reader,.shared-calculator{display:none!important}}

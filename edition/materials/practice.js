@@ -187,7 +187,8 @@ const practiceUI=(()=>{
  function submitRound(){
   const a=current();
   if(!a||a.finished||a.stage!=='check'||frqEditor.busy()||!a.items.every(answered))return;
-  saveClock(true);
+  if(dlg.open)dlg.close();
+  destroyCalc();readerTop=null;saveClock(true);
   if(!study.attempt(a.uid)){
    for(const e of a.items){
     const q=byId.get(e.id);
@@ -220,6 +221,7 @@ const practiceUI=(()=>{
   run.saved=true;saveLocal(draftKey(run),run);goto('practice/round')
  }
  function leave(){
+  annotations.reset();destroyCalc();readerTop=null;
   saveClock(true);solo=null;recordView=null
  }
  run=restoreRound();
@@ -625,7 +627,7 @@ const practiceUI=(()=>{
       <span class="pt-letter">${letter}</span>${reading(q,letter)}${css?ic(css==='wrong'?'CircleX':'CircleCheck',20):''}
      </button>
      ${PRACTICE_TEXT[q.id].choices[letter].some(b=>b.file)?`<button type="button" class="pt-figure-zoom" data-enlarge="${letter}" aria-label="Enlarge choice ${letter}">${magnify(1)}</button>`:''}
-     ${step.elimination&&!step.graded?`<button type="button" data-strike="${letter}" aria-pressed="${!!removed}" aria-label="${removed?t('Restore ','恢复 '):t('Eliminate ','排除 ')}${letter}">${removed?t('Undo','撤销'):`<span>${letter}</span>`}</button>`:''}
+     ${step.elimination&&!step.graded?`<button type="button" data-strike="${letter}" aria-pressed="${!!removed}" aria-label="${removed?t('Restore option ','恢复 '):t('Eliminate option ','排除 ')}${letter}">${removed?t('Undo','撤销'):`<span>${letter}</span>`}</button>`:''}
     </div>`
    }).join('')}</div>
   </div>`
@@ -896,7 +898,238 @@ const practiceUI=(()=>{
    if(d.mode)mode(d.mode);
    if(d.factor){graph.range=Number(d.factor)?Math.min(1e5,Math.max(.01,graph.range*Number(d.factor))):10;draw()}
   });
+  container.switchMode=mode;
   calculatorPanel(container.querySelector('.pt-scientific'));mode(calcState.mode||'graph')
+ }
+
+ const utilityIcons={
+  "help": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-question-mark\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"></path><path d=\"M12 17h.01\"></path></svg>",
+  "shortcuts": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-keyboard\" aria-hidden=\"true\"><path d=\"M10 8h.01\"></path><path d=\"M12 12h.01\"></path><path d=\"M14 8h.01\"></path><path d=\"M16 12h.01\"></path><path d=\"M18 8h.01\"></path><path d=\"M6 8h.01\"></path><path d=\"M7 16h10\"></path><path d=\"M8 12h.01\"></path><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"></rect></svg>",
+  "accessibility": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-accessibility\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"4\" r=\"1\"></circle><path d=\"m18 19 1-7-6 1\"></path><path d=\"m5 8 3-3 5.5 3-2.36 3.5\"></path><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"></path><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"></path></svg>",
+  "reader": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-text-align-center\" aria-hidden=\"true\"><path d=\"M21 5H3\"></path><path d=\"M17 12H7\"></path><path d=\"M19 19H5\"></path></svg>",
+  "pause": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-door-open\" aria-hidden=\"true\"><path d=\"M11 20H2\"></path><path d=\"M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z\"></path><path d=\"M11 4H8a2 2 0 0 0-2 2v14\"></path><path d=\"M14 12h.01\"></path><path d=\"M22 20h-3\"></path></svg>",
+  "exit": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-alert\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>",
+  "grip": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-grip-horizontal\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"1\"></circle><circle cx=\"19\" cy=\"9\" r=\"1\"></circle><circle cx=\"5\" cy=\"9\" r=\"1\"></circle><circle cx=\"12\" cy=\"15\" r=\"1\"></circle><circle cx=\"19\" cy=\"15\" r=\"1\"></circle><circle cx=\"5\" cy=\"15\" r=\"1\"></circle></svg>",
+  "graph": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chart-spline\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"></path><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"></path></svg>",
+  "scientific": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-calculator\" aria-hidden=\"true\"><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"></line><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"></line><path d=\"M16 10h.01\"></path><path d=\"M12 10h.01\"></path><path d=\"M8 10h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M8 14h.01\"></path><path d=\"M12 18h.01\"></path><path d=\"M8 18h.01\"></path></svg>",
+  "left": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-move-diagonal2 lucide-move-diagonal-2\" aria-hidden=\"true\"><path d=\"M19 13v6h-6\"></path><path d=\"M5 11V5h6\"></path><path d=\"m5 5 14 14\"></path></svg>",
+  "right": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-move-diagonal\" aria-hidden=\"true\"><path d=\"M11 19H5v-6\"></path><path d=\"M13 5h6v6\"></path><path d=\"M19 5 5 19\"></path></svg>"
+};
+ const utilityNames={help:'Help',shortcuts:'Shortcuts',accessibility:'Assistive Technology',reader:'Line Reader',pause:'Unscheduled Break',exit:'Exit the Exam'};
+ let readerTop=null,calculator=null;
+ function closeMore(focus=false){
+  const menu=$('.pt-tools .bb-more-menu');if(!menu)return;
+  const trigger=menu.previousElementSibling;
+  trigger.setAttribute('aria-expanded','false');menu.remove();
+  if(focus)trigger.focus({preventScroll:true})
+ }
+ function moreOptions(){
+  if($('.pt-tools .bb-more-menu'))return closeMore(true);
+  closePanels();
+  const button=$('.pt-tools [data-tool=more]');
+  button.setAttribute('aria-expanded','true');
+  button.insertAdjacentHTML('afterend',`<div class="bb-more-menu" role="menu" aria-label="More options">
+   ${Object.entries(utilityNames).map(([key,name])=>`<button type="button" data-utility="${key}" ${key==='reader'?`role="menuitemcheckbox" aria-checked="${readerTop!==null}"`:'role="menuitem"'}>${utilityIcons[key]}${name}</button>`).join('')}</div>`);
+  button.nextElementSibling.querySelector('button').focus({preventScroll:true})
+ }
+ function lineReader(){
+  const old=$('.bb-csa-line-reader');
+  if(readerTop===null){old?.remove();$('.pt-tools [data-tool=more]')?.focus({preventScroll:true});return}
+  if(old)return;
+  const guide=document.createElement('div');guide.className='bb-csa-line-reader';
+  guide.setAttribute('role','region');guide.setAttribute('aria-label','Line Reader. Use up and down arrows to move the guide.');guide.tabIndex=0;
+  guide.innerHTML=`<div class="bb-csa-line-controls">${utilityIcons.grip}<button aria-label="Close Line Reader" type="button">${ic('X',16)}</button></div>`;
+  const move=y=>{readerTop=Math.max(21,Math.min(innerHeight-52,y));guide.style.top=readerTop+'px'};
+  const close=()=>{readerTop=null;lineReader()};
+  guide.querySelector('button').addEventListener('click',close);
+  guide.addEventListener('keydown',e=>{
+   if(e.key==='Escape')close();
+   else if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();move(readerTop+(e.key==='ArrowUp'?-12:12))}
+   e.stopPropagation()
+  });
+  guide.addEventListener('pointerdown',e=>{
+   if(e.target.closest('button'))return;
+   guide.focus({preventScroll:true});const dy=e.clientY-readerTop;
+   drag(e,guide,ev=>move(ev.clientY-dy))
+  });
+  $('.pt-work').append(guide);move(readerTop);guide.focus({preventScroll:true})
+ }
+ function utility(key){
+  closeMore(true);
+  if(key==='reader'){readerTop=readerTop===null?Math.round(innerHeight/2):null;return lineReader()}
+  const a=current(),q=byId.get(a.current.id);
+  const name=esc(load('studentName','')||'Student');
+  const title=key==='pause'?'Take a Break':utilityNames[key];
+  const body={
+   help:`<p>Use the question menu to revisit answers and flags. Select text to add highlights, underlines, or notes. Complete every question before submitting.</p>
+    <div class="pt-menu">${a.stage==='answer'?`${q.kind==='FRQ'?partControls(q,a.current):''}
+     <button data-act="highlight">Highlight a diagram</button><button data-act="undoHighlight" ${highlights(q.id).some(h=>!h.ranges)?'':'disabled'}>Undo diagram highlight</button><button data-act="printQuestion">Print question</button>`:''}
+     <label>Display name <input id="ptName" maxlength="40" placeholder="Student" value="${name}"></label></div>`,
+   shortcuts:`<dl class="bb-csa-shortcuts">${[['Tab / Shift+Tab','Move to the next or previous control.'],['A–E','Choose an answer.'],['Enter','Activate a control or move to the next question.'],['Ctrl+H','Open Highlights &amp; Notes.'],['Left / Right','Adjust the divider or move between toolbar choices.'],['Escape','Close the current tool.']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+   accessibility:'<p>Use Tab to move through controls and Enter or Space to activate them. Browser zoom enlarges text and equations. Choose Line Reader from More for a movable reading guide.</p>',
+   pause:'<p>You may return to this assessment when you are ready.</p><p>The stopwatch continues during this break.</p><p>Do not close this tab or your device.</p>',
+   exit:'<p>Exit this assessment and return to your course?</p><p>The stopwatch pauses and resumes with your draft in this browser.</p>'
+  };
+  const dialog=practiceDialog('bb-csa-utility-dialog'+(key==='pause'?' is-break':''),title,
+   `<div class="bb-csa-utility-content"><h2>${title}</h2>${body[key]}<div class="bb-csa-utility-actions">
+    ${key==='exit'?'<button class="utility-outline" data-do="close">Keep Testing</button><button data-act="exit" class="utility-primary">Save and Exit</button>':`<button class="utility-primary" data-do="close">${key==='pause'?'Resume Testing':'Close'}</button>`}</div>
+    ${key==='pause'?`<span class="bb-csa-break-name">${name}</span>`:''}</div>`);
+  dialog.querySelector('[data-do=close]').focus()
+ }
+ function practiceDialog(cls,title,html){
+  const opener=document.activeElement;
+  const classes=cls.split(' ');
+  dlg.classList.add(...classes);dlg.setAttribute('aria-label',title);
+  dlg.innerHTML=html;
+  dlg.addEventListener('close',()=>{
+   dlg.classList.remove(...classes);dlg.removeAttribute('style');
+   if(!dlg.open){dlg.innerHTML='';dlg.setAttribute('aria-label','Practice tools')}
+   if(opener?.isConnected)opener.focus({preventScroll:true})
+  },{once:true});
+  dlg.showModal();return dlg
+ }
+ function directions(body){
+  const button=$('.pt-section-info [data-tool=directions]'),header=button.closest('.pt-top');
+  button.setAttribute('aria-expanded','true');
+  const dialog=practiceDialog('csa-directions-dialog','Directions',`<div class="csa-directions-frame"><div class="csa-directions-copy"><h2>AP Physics 1</h2>${body}</div><div class="csa-directions-actions"><button data-do="close">Close</button></div></div>`);
+  const observer=new ResizeObserver(()=>dialog.style.setProperty('--csa-directions-top',Math.round(header.getBoundingClientRect().bottom+3)+'px'));
+  observer.observe(header);dialog.addEventListener('close',()=>{observer.disconnect();button.setAttribute('aria-expanded','false')},{once:true})
+ }
+ function confirmPractice(){
+  if(!current()?.items.every(answered)||current().stage!=='check')return;
+  const dialog=practiceDialog('csa-dialog','Submit your practice?',`<button class="csa-dialog-close" data-do="close" aria-label="Close confirmation">${ic('X',24)}</button>
+   <h2>Submit your practice?</h2><div class="csa-dialog-description"><p>You won’t be able to change your answers after you submit.</p></div>
+   <div class="csa-dialog-actions"><button data-do="close" class="csa-dialog-cancel">Cancel</button><button class="csa-dialog-confirm" data-act="submit">Submit</button></div>`);
+  dialog.querySelector('.csa-dialog-cancel').focus()
+ }
+ document.addEventListener('pointerdown',e=>{
+  if($('.pt-tools .bb-more-menu')&&!e.target.closest('.bb-more'))closeMore()
+ });
+ document.addEventListener('keydown',e=>{
+  if(dlg.open||!inReader())return;
+  const menu=$('.pt-tools .bb-more-menu');
+  if(!menu&&e.key==='ArrowDown'&&e.target.closest?.('[data-tool=more]')){
+   e.preventDefault();moreOptions();return
+  }
+  if(menu){
+   if(e.key==='Escape'){e.preventDefault();closeMore(true)}
+   if(e.key==='Tab')closeMore();
+   if(['Home','End','ArrowUp','ArrowDown'].includes(e.key)){
+    const items=[...menu.querySelectorAll('button')],delta=e.key==='ArrowDown'?1:-1;
+    e.preventDefault();items[e.key==='Home'?0:e.key==='End'?items.length-1:(items.indexOf(e.target)+delta+items.length)%items.length].focus()
+   }
+  }else if(calculator?.open&&e.key==='Escape'){e.preventDefault();closeCalc(true)}
+ });
+ function closeCalc(focus=false){
+  if(!calculator?.open)return;
+  calculator.open=false;calculator.panel.hidden=true;
+  const button=$('.pt-tools [data-tool=calc]');
+  button?.setAttribute('aria-expanded','false');
+  if(focus)button?.focus({preventScroll:true})
+ }
+ function closePanels(){
+  annotations.hideTools();annotations.hideNotes();closeCalc();
+  if(sheet?.open)toggleReference()
+ }
+ function destroyCalc(){
+  if(!calculator)return;
+  calculator.controller.abort();calculator.host.remove();calculator=null
+ }
+ function toggleCalc(){
+  if(calculator?.open)return closeCalc(true);
+  closePanels();
+  if(!calculator)calculator=createCalculator();
+  calculator.open=true;calculator.panel.hidden=false;calculator.fit();
+  $('.pt-tools [data-tool=calc]').setAttribute('aria-expanded','true');
+  calculator.panel.querySelector('[aria-selected=true]').focus({preventScroll:true})
+ }
+ function createCalculator(){
+  const host=document.createElement('div'),controller=new AbortController();
+  host.className='shared-calculator';
+  const online=location.protocol!=='file:'&&navigator.onLine;
+  const labels={graph:'Graphing',scientific:'Scientific'};
+  host.innerHTML=`<section class="work-panel calculator-panel" role="dialog" aria-label="Calculator">
+   <div class="work-panel-header"><div class="calculator-modes" role="tablist" aria-label="Calculator mode">
+   ${Object.entries(labels).map(([id,label])=>`<button type="button" role="tab" id="ptMode-${id}" aria-controls="ptFrame-${id}" data-tab="${id}">${utilityIcons[id]}<span>${label}</span></button>`).join('')}</div>
+   <button class="calculator-move" data-move="move" title="Drag to move" aria-label="Move calculator with the arrow keys">${utilityIcons.grip}</button>
+   <button data-close-calc aria-label="Close calculator">${ic('X',23)}</button></div>
+   <div class="pt-local-calc" hidden></div>
+   ${['left','right'].map(side=>`<button class="calculator-resize resize-${side}" data-move="${side}" aria-label="Resize calculator from ${side} corner with the arrow keys" title="Drag to resize">${utilityIcons[side]}</button>`).join('')}</section>`;
+  const panel=host.firstElementChild,local=panel.querySelector('.pt-local-calc');
+  const tabs=[...panel.querySelectorAll('[data-tab]')];
+  let mode=calcState.mode||'graph',offline=!online;
+  function useLocal(){
+   offline=true;
+   if(!local.childElementCount){
+    calculatorTools(local);
+    local.querySelector('.pt-modes').remove();
+    for(const [key,selector] of [['graph','.pt-graph'],['scientific','.pt-scientific']]){
+     const node=local.querySelector(selector);node.id='ptFrame-'+key;node.setAttribute('aria-labelledby','ptMode-'+key)
+    }
+   }
+   panel.querySelectorAll('.calculator-frame').forEach(f=>f.remove());
+   local.hidden=false;select(mode)
+  }
+  function select(key){
+   mode=calcState.mode=key;
+   for(const tab of tabs){
+    const id=tab.dataset.tab,active=id===key;
+    tab.tabIndex=active?0:-1;tab.setAttribute('aria-selected',String(active));
+    if(offline)continue;
+    let frame=panel.querySelector('#ptFrame-'+id);
+    if(!frame){
+     frame=document.createElement('div');frame.className='calculator-frame calculator-frame-'+id;
+     frame.id='ptFrame-'+id;frame.setAttribute('role','tabpanel');frame.setAttribute('aria-labelledby','ptMode-'+id);
+     local.before(frame)
+    }
+    frame.hidden=!active;
+    if(active&&!frame.childElementCount){
+     const embed=document.createElement('iframe');
+     embed.referrerPolicy='no-referrer';embed.title='Desmos '+labels[id]+' Calculator';
+     embed.src=id==='graph'?'https://www.desmos.com/testing/collegeboard/graphing?lang=en':'https://www.desmos.com/scientific?embed&lang=en';
+     embed.addEventListener('error',useLocal,{once:true});
+     frame.append(embed)
+    }
+   }
+   if(offline)local.switchMode(key)
+  }
+  if(offline)useLocal();else select(mode);
+  window.addEventListener('offline',useLocal,{signal:controller.signal});
+  for(const tab of tabs){
+   tab.onclick=()=>select(tab.dataset.tab);
+   tab.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();const next=e.key==='Home'?tabs[0]:e.key==='End'?tabs[1]:tabs.find(t=>t!==tab);
+    next.focus();select(next.dataset.tab)
+   }
+  }
+  panel.querySelector('[data-close-calc]').onclick=()=>closeCalc(true);
+  function adjust(kind,b,dx,dy){
+   const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+   const w=innerWidth-16,h=innerHeight-16;
+   const width=clamp(b.width+(kind==='move'?0:kind==='left'?-dx:dx),280,kind==='left'?b.right-8:kind==='right'?innerWidth-b.left-8:w);
+   const height=clamp(b.height+(kind==='move'?0:dy),250,kind==='move'?h:innerHeight-b.top-8);
+   const left=clamp(kind==='move'?b.left+dx:kind==='left'?b.right-width:b.left,8,innerWidth-width-8);
+   const top=clamp(b.top+(kind==='move'?dy:0),8,innerHeight-height-8);
+   panel.classList.add('is-positioned');
+   for(const [key,value] of Object.entries({width,height,left,top}))panel.style[key]=value+'px'
+  }
+  function fit(){if(panel.classList.contains('is-positioned')&&!panel.hidden)adjust('move',panel.getBoundingClientRect(),0,0)}
+  for(const control of panel.querySelectorAll('[data-move]')){
+   control.onpointerdown=e=>{
+    if(e.button!==0)return;
+    const b=panel.getBoundingClientRect();panel.classList.add('is-adjusting');
+    drag(e,control,ev=>adjust(control.dataset.move,b,ev.clientX-e.clientX,ev.clientY-e.clientY),()=>panel.classList.remove('is-adjusting'))
+   };
+   control.onkeydown=e=>{
+    if(!e.key.startsWith('Arrow'))return;
+    e.preventDefault();const delta=e.shiftKey?40:10;
+    adjust(control.dataset.move,panel.getBoundingClientRect(),e.key==='ArrowRight'?delta:e.key==='ArrowLeft'?-delta:0,e.key==='ArrowDown'?delta:e.key==='ArrowUp'?-delta:0)
+   }
+  }
+  window.addEventListener('resize',fit,{signal:controller.signal});
+  document.body.append(host);
+  return {uid:current().uid,host,panel,controller,fit,open:false}
  }
  function openTool(tool){
   const a=current(),step=a?.current;
@@ -907,24 +1140,12 @@ const practiceUI=(()=>{
    case 'directions':
     body=`<p>This untimed set has ${amount(a.items.length)}. The clock counts elapsed time.</p>
      <p>Choose the requested number of answers for each multiple-choice question. Type your free responses or attach a photo of your work.</p>
-     <p>Use the question menu to revisit any answer. Complete the entire set, then submit from Check Your Work to unlock feedback.</p>`;break;
-   case 'calc':break;
-   case 'reference':return toggleReference();
-   case 'notes':
-    body=`<label for="ptNote">Notes for question ${a.index+1}</label>
-     <textarea id="ptNote" maxlength="4000" placeholder="Write a note…">${esc(step.note||'')}</textarea>
-     <p>Select text for highlight and underline options. Choose Highlight to mark a diagram.</p>
-     ${highlights(q.id).map((h,i)=>h.ranges?`<button class="pt-quote" data-annot="${i}">${esc(h.ranges.map(r=>r.text).join(' '))}${h.note?'<br>'+esc(h.note):''}</button>`:'').join('')}
-     <div class="pt-dialog-actions"><button class="btn quiet" data-act="undoHighlight" ${highlights(q.id).length?'':'disabled'}>Undo highlight</button>
-     ${a.stage==='answer'?cta('highlight','Highlight'):''}</div>`;break;
-   case 'more':
-    body=`<div class="pt-menu">
-     ${q.kind==='FRQ'&&a.stage==='answer'?partControls(q,step):''}
-     <label>Display name <input id="ptName" maxlength="40" placeholder="Student" value="${esc(load('studentName',''))}"></label>
-     ${a.stage==='answer'?'<button data-act="check">Go to Review Page</button><button data-act="printQuestion">Print question</button>':''}
-     <button data-act="exit">Save &amp; exit</button></div>
-     <p>Responses and images are saved in this browser.</p>`;break;
-   case 'navigator':body=navPanel(a);break;
+     <p>Use the question menu to revisit any answer. Complete the entire set, then submit from Check Your Work to unlock feedback.</p>`;return directions(body);
+   case 'calc':return toggleCalc();
+   case 'reference':closeCalc();annotations.hideNotes();return toggleReference();
+   case 'notes':closeCalc();return annotations.toggle();
+   case 'more':return moreOptions();
+   case 'navigator':return toggleNav(a);
    case 'revoke':
     if(!a.finished||a.revoked)return;
     body=`<p>${when(a)} · ${summary(a)}</p><p>This submission will stop counting toward your accuracy, topic progress, and scheduled reviews. Your responses will remain in history.</p>
@@ -945,7 +1166,6 @@ const practiceUI=(()=>{
   dlg.innerHTML=`<div class="pt-dialog-body"><div class="pt-dialog-title"><h2>${title}</h2>
    <button data-do="close" aria-label="Close">${ic('X',22)}</button></div>
    <div class="pt-content">${body}</div></div>`;
-  if(tool==='calc')calculatorTools(dlg.querySelector('.pt-content'));
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
   (dlg.querySelector('input,textarea,[aria-current]')||dlg.querySelector('button[data-do=close]'))?.focus({preventScroll:true})
@@ -960,132 +1180,10 @@ const practiceUI=(()=>{
   if(current()?.finished)return;
   current().current.marks=list;saveCurrent()
  }
- function decorate(node,index){
-  const h=current().current.marks[index];
-  node.dataset.ink=index;
-  const palette={yellow:'#ffe77d',blue:'#a9dcfa',pink:'#ffd5f4',none:'transparent'};
-  node.style.backgroundColor=palette[h.color]||palette.yellow;
-  if(h.line&&['solid','dotted','dashed'].includes(h.line))node.style.textDecoration='underline '+h.line;
-  if(h.note){node.title=h.note;node.style.borderBottom='1px dashed #363636'}
- }
- function swatches(range,entry,index=-1){
-  const a=current(),step=a.current;
-  if(a.finished||!entry)return;
-  const bar=document.createElement('div');
-  $('.pt-inks')?.remove();
-  bar.className='pt-inks';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Annotate selection');
-  bar.innerHTML=`<button data-color="yellow" aria-label="Yellow highlight"></button>
-   <button data-color="blue" aria-label="Blue highlight"></button>
-   <button data-color="pink" aria-label="Pink highlight"></button>
-   <select aria-label="Underline"><option value="">U</option><option>solid</option><option>dashed</option><option>dotted</option><option>none</option></select>
-   <button data-note aria-label="Add note">${ic('NotebookPen',18)}</button>
-   <button data-remove aria-label="Remove annotation">${ic('X',18)}</button>`;
-  $('.pt-work').append(bar);
-  const reposition=()=>{
-   const rect=range.getBoundingClientRect();
-   bar.style.left=Math.max(8,Math.min(innerWidth-bar.offsetWidth-8,rect.left+(rect.width-bar.offsetWidth)/2))+'px';
-   bar.style.top=Math.max(8,rect.top>bar.offsetHeight+12?rect.top-bar.offsetHeight-4:Math.min(innerHeight-bar.offsetHeight-8,rect.bottom+4))+'px'
-  };
-  reposition();
-  const ctl=new AbortController();
-  function close(){ctl.abort();bar.remove()}
-  window.addEventListener('resize',reposition,{signal:ctl.signal});
-  document.addEventListener('scroll',reposition,{capture:true,signal:ctl.signal});
-  document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))close()},{signal:ctl.signal});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()},{signal:ctl.signal});
-  window.addEventListener('hashchange',close,{once:true,signal:ctl.signal});
-  function apply(update){
-   close();window.getSelection().removeAllRanges();
-   if(current()?.current!==step)return;
-   const marks=highlights(step.id).slice();
-   if(index>=0)marks.splice(index,1);
-   if(update)marks.push({...entry,...update});
-   setMarks(marks);
-   for(const n of $$('.pt-reading [data-ink]')){
-    if(n.matches('mark'))n.replaceWith(...n.childNodes);
-    else{n.classList.remove('pt-highlight');n.removeAttribute('style');n.removeAttribute('title');delete n.dataset.ink}
-   }
-   restoreTextMarks(step.id);finishHighlight()
-  }
-  bar.querySelector('select').onchange=e=>apply({line:e.target.value,color:entry.color||'none'});
-  bar.onclick=e=>{
-   const b=e.target.closest('button');if(!b)return;
-   if(b.dataset.color)apply({color:b.dataset.color});
-   else if(b.hasAttribute('data-note')){
-    const note=window.prompt('Note for this selection',entry.note||'');
-    if(note!==null)apply({note:note.trim().slice(0,4000)})
-   }else apply(null)
-  }
- }
- document.addEventListener('click',e=>{
-  const target=e.target.closest?.('[data-ink]');
-  if(!target||!inReader())return;
-  const i=Number(target.dataset.ink);
-  swatches(target,highlights(current().current.id)[i],i)
+ const annotations=createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,finishHighlight,
+  closeReference:()=>{closeCalc();if(sheet?.open)toggleReference()}
  });
- document.addEventListener('keyup',e=>{
-  if(e.shiftKey&&e.key.startsWith('Arrow')&&inReader())highlightSelection()
- });
- document.addEventListener('touchend',()=>{if(inReader())setTimeout(highlightSelection,60)});
- function markableLines(){
-  return $$('.pt-grid .pt-reading :is(.pt-line,th,td)')
- }
- function restoreTextMarks(id){
-  const marks=highlights(id).flatMap((h,i)=>(h.ranges||[]).map(r=>({...r,index:i})));
-  if(!marks.length)return;
-  const lines=markableLines();
-  for(const m of marks){
-   const line=lines[m?.line];
-   if(!line||!m.text||line.textContent.slice(m.start,m.end)!==m.text)continue;
-   const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT),nodes=[];
-   while(walker.nextNode())nodes.push(walker.currentNode);
-   let pos=0;
-   for(const node of nodes){
-    const start=Math.max(0,m.start-pos),end=Math.min(node.length,m.end-pos);
-    pos+=node.length;
-    if(start>=end)continue;
-    const math=node.parentElement.closest('math');
-    if(math){math.classList.add('pt-highlight');decorate(math,m.index);continue}
-    if(node.parentElement.closest('mark'))continue;
-    const range=document.createRange();
-    range.setStart(node,start);range.setEnd(node,end);
-    const mark=document.createElement('mark');decorate(mark,m.index);range.surroundContents(mark)
-   }
-  }
- }
- function highlightSelection(){
-  if(!inReader()||!$('.pt-grid')||current()?.finished||dlg.open)return;
-  const sel=window.getSelection();
-  if(!sel.rangeCount||sel.isCollapsed)return;
-  const range=sel.getRangeAt(0),ranges=[];
-  if(!sel.anchorNode?.parentElement?.closest('.pt-reading')||!sel.focusNode?.parentElement?.closest('.pt-reading'))return;
-
-  markableLines().forEach((line,index)=>{
-   if(!range.intersectsNode(line))return;
-   function at(node,offset,fallback){
-    if(!line.contains(node))return fallback;
-    const prefix=document.createRange();
-    prefix.selectNodeContents(line);
-    prefix.setEnd(node,offset);
-    return prefix.toString().length
-   }
-   const start=at(range.startContainer,range.startOffset,0);
-   const end=at(range.endContainer,range.endOffset,line.textContent.length);
-   const text=line.textContent.slice(start,end);
-   if(text.trim())ranges.push({line:index,start,end,text})
-  });
-  if(!ranges.length)return;
-  const id=current().current.id;
-  if(!$('.pt-marking'))return swatches(range,{ranges});
-  setMarks([...highlights(id),{ranges}]);
-  sel.removeAllRanges();
-  restoreTextMarks(id);
-  finishHighlight()
- }
- document.addEventListener('mouseup',e=>{
-  if(e.button===0)highlightSelection()
- });
-
+ const restoreTextMarks=annotations.restore;
  function paintMarks(id,i){
   return highlights(id).filter(h=>h.i===i).map(h=>
    `<span aria-hidden="true" class="pt-ink" style="left:${100*h.x}%;top:${100*h.y}%;width:${100*h.w}%;height:${100*h.h}%"></span>`).join('')
@@ -1152,7 +1250,9 @@ const practiceUI=(()=>{
   const handle=e.target.closest('.pt-separator');
   if(!handle)return;
   const r=handle.parentNode.getBoundingClientRect();
-  drag(e,handle,ev=>divide(handle,100*(ev.clientX-r.left)/r.width))
+  const notes=handle.parentNode.querySelector(".ap-annotation-drawer.is-split");
+  const shift=notes?notes.offsetWidth+20:0;
+  drag(e,handle,ev=>divide(handle,100*(ev.clientX-r.left-shift)/r.width))
  });
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape')finishHighlight();
@@ -1176,7 +1276,7 @@ const practiceUI=(()=>{
  };
  const caret='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/></svg>';
  const reviewMark=(q,ref)=>`<button class="pt-star" data-star="${q.id}" data-focus="${ref}" aria-pressed="${!!current().current.flag}"><svg aria-hidden="true" width="14" height="19" viewBox="0 0 17 22"><path d="M1 1h15v19l-7.5-5.43L1 20V1z" fill="white" stroke="currentColor" stroke-width="2"/></svg><span>${t('Mark for Review','标记待复习')}</span></button>`;
- const toolButton=(what,icon)=>`<button type="button" data-tool="${what}" ${what==='reference'?'aria-expanded="false"':'aria-haspopup="dialog"'}>${icon}<span>${toolNames[what]}</span></button>`;
+ const toolButton=(what,icon)=>`<button type="button" data-tool="${what}" ${what==='notes'?'aria-keyshortcuts="Control+H" aria-expanded="false"':what==='calc'?`aria-expanded="${!!calculator?.open}"`:what==='reference'?'aria-expanded="false"':'aria-haspopup="dialog"'}>${icon}<span>${toolNames[what]}</span></button>`;
  let battery;
  function showBattery(){
   if(typeof navigator==='undefined'||!navigator.getBattery)return;
@@ -1199,57 +1299,117 @@ const practiceUI=(()=>{
   if(byId.get(e.id).kind==='FRQ')return e.ok===undefined?'Self-check pending':e.ok?'Understood':'Needs review';
   return e.ok?'Correct':'Incorrect'
  }
+
+ // The footer owns the non-modal navigator. Both grids derive from the same
+ // ordered responses, including incomplete select-two and pending self-checks.
+ const pin=size=>`<svg class="${size===18?'bb-current-pin ':''}lucide lucide-map-pin" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>`;
+ function navTitle(a){
+  return new Set(a.items.map(e=>byId.get(e.id).kind)).size>1?'All questions':section(byId.get(a.items[0].id))+' Questions'
+ }
+ function legend(a,popup){
+  const states=a.finished?['correct','incorrect',...(a.items.some(e=>e.ok===undefined)?['pending']:[])].map(s=>
+   `<span><i class="bb-legend-result is-${s}" aria-hidden="true"></i>${s==='pending'?'Self-check pending':s==='correct'?'Correct':'Incorrect'}</span>`).join(''):
+   '<span><i class="bb-legend-unanswered" aria-hidden="true"></i>Unanswered</span><span><i class="bb-legend-flag" aria-hidden="true"></i>For Review</span>';
+  return `<div class="bb-legend${a.finished?' bb-feedback-legend':''}">${popup?`<span>${pin(19)}Current</span>`:''}${states}</div>`
+ }
  function tiles(a,popup=false){
-  const group=kind=>a.items.map((e,i)=>{
-   if(byId.get(e.id).kind!==kind)return '';
-   const label=status(e),marked=e.flag;
-   const cls=e.graded?(e.ok===undefined?'pending':e.ok?'correct':'missed'):answered(e)?'pt-answered':'';
-   return `<button type="button" data-goto="${i}" class="${cls}" ${i===a.index&&popup?'aria-current="step"':''}
-    aria-label="Question ${i+1}, ${label}${marked?', marked for review':''}">${i+1}${marked?ic('Bookmark',13):''}</button>`
+  const byKind=new Map();
+  a.items.forEach((e,i)=>{
+   const kind=byId.get(e.id).kind,here=popup&&i===a.index;
+   const result=a.finished?' is-'+(e.ok===undefined?'pending':e.ok?'correct':'incorrect'):'';
+   const cls=(here?' is-current':'')+(e.flag?' is-marked':'')+(answered(e)?' is-answered':' is-unanswered')+result;
+   const tile=`<button type="button" data-goto="${i}" class="bb-square${cls}" ${here?'aria-current="step"':''}
+    aria-label="Question ${i+1}, ${status(e).toLowerCase()}${e.flag?', marked for review':''}">${here?pin(18):''}<span class="bb-square-number${i>=99?' is-compact-label':''}">${i+1}</span>${e.flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
+   byKind.set(kind,(byKind.get(kind)||'')+tile)
+  });
+  const lists=[...byKind].map(([kind,squares])=>{
+   const title=kind==='MCQ'?'Section I: Multiple Choice':'Section II: Free Response';
+   const grid=`<div class="bb-question-grid">${squares}</div>`;
+   const list=popup?grid:`<div class="bb-review-grid">${grid}</div>`;
+   if(byKind.size===1)return list;
+   return popup?`<section class="bb-nav-section" aria-label="${title}"><h2 class="bb-nav-section-title">${title}</h2>${list}</section>`:
+    `<section class="bb-review-group" aria-label="${title}"><h3>${title}</h3>${list}</section>`
   }).join('');
-  const label=a.finished?'<span>Correct</span><span>Incorrect</span><span>Pending</span>':
-   `<span>Answered</span><span>Unanswered</span><span>${ic('Bookmark',15)} For review</span>`;
-  return `<div class="pt-legend ${a.finished?'pt-scored':''}">${label}</div>`+
-   ['MCQ','FRQ'].map(kind=>{
-    const list=group(kind);
-    return list?`<h3>${kind==='MCQ'?'Section I · Multiple Choice':'Section II · Free Response'}</h3><div class="pt-tiles">${list}</div>`:''
-   }).join('')
+  return popup&&byKind.size>1?`<div class="bb-nav-sections">${lists}</div>`:lists
  }
  function navPanel(a){
-  return tiles(a,true)+`<div class="pt-dialog-actions">${cta(a.finished?'record':'check',a.finished?'View results':'Go to Review Page')}</div>`
+  return `<section class="bb-nav-popover" role="dialog" aria-label="Question navigation">
+   <div class="bb-nav-heading"><strong>${navTitle(a)}</strong><button type="button" data-act="closeNav" aria-label="Close question navigation">${ic('X',21)}</button></div>
+   ${legend(a,true)}${tiles(a,true)}
+   <button type="button" class="bb-go-review" data-act="${a.finished?'record':'check'}">${a.finished?'View results':'Go to Review Page'}</button></section>`
  }
+ function navButton(a){
+  const position=`${a.index+1} of ${a.items.length}`;
+  return `<div class="pt-nav-anchor"><button type="button" class="pt-navigator bb-nav-toggle${byId.get(a.current.id).kind==='FRQ'?' is-free-response':''}" data-tool="navigator"
+   aria-expanded="false" aria-haspopup="dialog" aria-label="Question ${position}">
+   <svg class="bb-nav-toggle-arrow" viewBox="5 5 14 14" width="16" height="16" aria-hidden="true"><path d="M11.29 8.70998L6.7 13.3C6.31 13.69 6.31 14.32 6.7 14.71C7.09 15.1 7.72 15.1 8.11 14.71L12 10.83L15.88 14.71C16.27 15.1 16.9 15.1 17.29 14.71C17.68 14.32 17.68 13.69 17.29 13.3L12.7 8.70998C12.32 8.31998 11.68 8.31998 11.29 8.70998Z"/></svg>
+   <span class="bb-nav-toggle-label"><span class="bb-nav-toggle-content"><span>Question</span><span>${position}</span></span></span></button></div>`
+ }
+ function closeNav(focus=false){
+  const panel=$('.pt-nav-anchor .bb-nav-popover');
+  if(!panel)return;
+  const button=panel.previousElementSibling;
+  panel.remove();button.setAttribute('aria-expanded','false');
+  button.querySelector('svg').classList.remove('is-open');
+  if(focus)button.focus({preventScroll:true})
+ }
+ function toggleNav(a){
+  const button=$('.pt-navigator');
+  if(!button)return;
+  if(button.getAttribute('aria-expanded')==='true')return closeNav(true);
+  annotations.hideTools();window.getSelection()?.removeAllRanges();
+  button.setAttribute('aria-expanded','true');
+  button.querySelector('svg').classList.add('is-open');
+  button.insertAdjacentHTML('afterend',navPanel(a));
+  const active=button.nextElementSibling.querySelector('[aria-current=step]');
+  active?.focus({preventScroll:true});active?.scrollIntoView({block:'nearest'})
+ }
+ document.addEventListener('pointerdown',e=>{
+  if($('.pt-nav-anchor .bb-nav-popover')&&!e.target.closest('.pt-nav-anchor'))closeNav()
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('.pt-nav-anchor .bb-nav-popover')){
+   e.preventDefault();e.stopImmediatePropagation();closeNav(true)
+  }
+ },true);
  function chrome(a,title){
+  if(calculator&&(calculator.uid!==a.uid||a.finished))destroyCalc();
+  if(readerTop!==null&&!a.finished)requestAnimationFrame(()=>{if($('.pt-work'))lineReader()});
   if(sheet?.uid!==a.uid||a.finished)sheet=null;
   if(sheet?.open)requestAnimationFrame(()=>mountReference(a));
   if(a.finished)return `<div class="pt-top pt-review-bar"><div class="pt-section-info"><h1>AP Physics 1</h1>Answer review</div>
    <button class="btn quiet" data-act="record">Exit review</button></div>`;
   return `<div class="pt-top" role="region" aria-label="Practice tools">
-   <div class="pt-section-info"><h1>${title}</h1><button type="button" data-tool="directions" aria-haspopup="dialog">Directions${caret}</button></div>
+   <div class="pt-section-info"><h1>${title}</h1><button type="button" class="csa-directions-trigger" data-tool="directions" aria-expanded="false" aria-haspopup="dialog">Directions${caret}</button></div>
    <div class="pt-clock"><span role="timer" aria-label="Elapsed practice time">${timerText()}</span>
     <button data-act="clock">${clockHidden?'Show':'Hide'}</button></div>
    <div class="pt-battery" aria-hidden="true"></div>
-   <div class="pt-tools">${toolButton('notes',icons.notes)}${toolButton('calc',icons.calculator)}${toolButton('reference',icons.reference)}${toolButton('more',icons.more)}</div>
+   <div class="pt-tools">${toolButton('notes',icons.notes)}${toolButton('calc',icons.calculator)}${toolButton('reference',icons.reference)}<div class="bb-more bb-more-csa"><button type="button" class="bb-more-trigger" data-tool="more" aria-label="More" aria-expanded="false" aria-haspopup="menu">${icons.more}<span>More</span></button></div></div>
   </div>`
  }
  function bottom(a,check=false){
   const name=esc(load('studentName','')||'Student');
   const backButton=cta(a.index===0&&!check?(a.finished?'record':'exit'):'back','Back','quiet');
-  const actions=check?`<button class="btn blue" data-act="submit" ${a.items.every(answered)?'':'disabled'}>Submit</button>`:
+  const actions=check?`<button class="btn blue" data-act="requestSubmit" ${a.items.every(answered)?'':'disabled'}>Submit</button>`:
     cta('forward',a.finished&&a.index===a.items.length-1?'Done':'Next');
   return `<div class="pt-bottom">
    <span class="pt-exit" title="${name}">${name}</span>
-   ${check?'<span></span>':`<button class="pt-navigator" aria-haspopup="dialog" data-tool="navigator"><span>Question ${a.index+1} of ${a.items.length}</span>
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="2"/></svg></button>`}
-   <div class="pt-actions">${backButton}${actions}</div></div>`
+   ${check?'<span></span>':navButton(a)}
+   <div class="pt-actions">${check||a.index>0||a.finished?backButton:''}${actions}</div></div>`
  }
  function checkWork(a){
   const missing=a.items.filter(e=>!answered(e)).length;
-  return `<div class="pt-work" lang="en">${chrome(a,'Practice')}
-   <div class="pt-overview"><h1>Check Your Work</h1>
-    <p>Select a question to return to it. You can still change your answers.</p>
-    <div class="pt-review-card"><h2>AP Physics 1</h2>${tiles(a)}</div>
-    <p role="status">${missing?`Complete ${missing} more question${missing===1?'':'s'} to submit.`:'All questions are answered. Submit to see your results. You cannot change answers after submission.'}</p>
-   </div>${bottom(a,true)}</div>`
+  requestAnimationFrame(()=>$('.bb-review-intro h1')?.focus({preventScroll:true}));
+  return `<div class="pt-work" lang="en">${chrome(a,section(byId.get(a.current.id)))}
+   <section class="bb-section-review" aria-labelledby="ptReviewHeading">
+    <div class="bb-review-intro"><h1 id="ptReviewHeading" tabindex="-1">Check Your Work</h1>
+     <p>Select a question number to review your work.</p></div>
+    <section class="bb-review-card" aria-labelledby="ptReviewQuestions">
+     <div class="bb-review-card-header"><h2 id="ptReviewQuestions">${navTitle(a)}</h2>${legend(a,false)}</div>
+     ${tiles(a)}
+    </section>
+    <div class="bb-review-message" role="status">${missing?`Complete ${missing} more question${missing===1?'':'s'} to submit.`:'All questions are answered. Submit to see your results. You cannot change answers after submission.'}</div>
+   </section>${bottom(a,true)}</div>`
  }
  function summary(a){
   const mc=a.items.filter(e=>byId.get(e.id).kind==='MCQ');
@@ -1272,7 +1432,7 @@ const practiceUI=(()=>{
    <div class="pt-review-card">
     <h2>${a.revoked?'Excluded from your progress':summary(a)}</h2>
     ${!a.revoked&&pending!==-1?'<p>Review your free responses against the scoring guides. Only multiple-choice answers count toward accuracy.</p>':''}
-    ${tiles(a)}
+    ${legend(a,false)}${tiles(a)}
     <div class="pt-dialog-actions">${cta('retry','Start new attempt','quiet')}${cta('responses','Review responses')}</div>
    </div>
    ${!a.revoked?'<button class="pt-link" data-tool="revoke">Revoke attempt</button>':''}
@@ -1316,7 +1476,7 @@ const practiceUI=(()=>{
     <div class="pt-controls" tabindex="0" role="region" aria-label="Response">
      <div class="pt-pane">
       <div class="pt-strip"><strong>${a.index+1}</strong>${mark}
-       ${mc&&!review?`<button class="pt-eliminate" data-act="elimination" aria-label="Eliminate choices" title="Eliminate choices" aria-pressed="${!!step.elimination}">ABC</button>`:''}
+       ${mc&&!review?`<button class="pt-eliminate" data-act="elimination" aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="${!!step.elimination}"><span>ABC</span></button>`:''}
       </div>
       ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
        `<article class="pt-sheet">${reading(q,'stem')}</article>${review?'':frqEditor.view(step.draft||'')}`}
@@ -1331,7 +1491,9 @@ const practiceUI=(()=>{
   </div>`
  }
  function view(){
+  annotations.reset();
   const [,tab,k]=route;
+  if(!['round','item'].includes(tab)){destroyCalc();readerTop=null}
   if(tab!=='record')recordView=null;
   if(run&&study.attempt(run.uid))run=null;
   if(tab!=='item'&&tab!=='round')saveClock(true);
@@ -1430,6 +1592,7 @@ const practiceUI=(()=>{
   if(d.choose&&id(d.choose))return start(d.mode,{...(page==='practice'?inputs():{}),ref:id(d.choose).ref});
   if(page!=='practice')return;
   if(d.scale!==undefined)return changeScale(button);
+  if(d.utility)return utility(d.utility);
   if(d.tool)return openTool(d.tool);
   if(d.enlarge){
    const temp=document.createElement('div');
@@ -1439,11 +1602,6 @@ const practiceUI=(()=>{
 
   if(d.strike)return strike(d.strike);
   if(d.goto!==undefined)return navigate(Number(d.goto));
-  if(d.annot!==undefined){
-   const index=Number(d.annot),target=$('[data-ink="'+index+'"]');
-   if(target){dlg.close();target.scrollIntoView({block:'center'});swatches(target,highlights(current().current.id)[index],index)}
-   return
-  }
   if(d.part){if(dlg.open)dlg.close();return jumpPart(d.part,d.side==='a')}
   if(d.option){
    if(e.target.closest?.("[data-ink]"))return;
@@ -1465,11 +1623,13 @@ const practiceUI=(()=>{
     button.textContent=clockHidden?t('Show','显示'):t('Hide','隐藏');break;
    case 'printQuestion':dlg.close();window.print();break;
    case 'highlight':startHighlight();break
-   case 'applyHighlight':highlightSelection();break;
+   case 'closeNav':closeNav(true);break;
+   case 'applyHighlight':annotations.highlightSelection();break;
    case 'cancelHighlight':finishHighlight();break;
    case 'undoHighlight':{
     const id=current().current.id,marks=highlights(id);
-    setMarks(marks.slice(0,-1));
+    const index=marks.findLastIndex(h=>!h.ranges);
+    if(index>=0)setMarks(marks.filter((h,i)=>i!==index));
     dlg.close();repaint();break
    }
    case 'elimination':{
@@ -1491,6 +1651,7 @@ const practiceUI=(()=>{
    }
    case 'back':{const a=current();navigate(a.stage==='check'?a.index:a.index-1);break}
    case 'check':navigate(current().index,'check');break;
+   case 'requestSubmit':confirmPractice();break;
    case 'submit':submitRound();break;
    case 'responses':navigate(0,'feedback');break;
    case 'record':navigate(current().index,'score');break;
@@ -1521,6 +1682,7 @@ const practiceUI=(()=>{
   }
  });
  document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.target.closest?.('.bb-selection-tools,.ap-annotation-drawer,.bb-nav-popover,.bb-more-menu,.shared-calculator')||$('.pt-nav-anchor .bb-nav-popover'))return;
   if(dlg.open||page!=='practice'||e.metaKey||e.altKey||e.ctrlKey||e.isComposing||e.repeat)return;
   if($('.pt-reference')){
    if(e.key==='Escape'){e.preventDefault();toggleReference();return}

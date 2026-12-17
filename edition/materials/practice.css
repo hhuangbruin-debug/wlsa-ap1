@@ -336,7 +336,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-work h1,.pt-work h2,.pt-dialog h2{font-weight:500;letter-spacing:normal}
 .pt-work button,.pt-work a,.pt-dialog button,.pt-dialog a{outline-offset:2px}
 .pt-work :is(button,a):focus-visible,.pt-dialog :is(button,a):focus-visible{outline:2px solid var(--exam-blue)}
-.pt-work :is(.btn,.pt-navigator),.pt-dialog .btn{
+.pt-work .btn,.pt-dialog .btn{
  display:inline-flex;align-items:center;justify-content:center;min-width:78px;
  height:40px;padding:0 19px;border-radius:24px;box-shadow:none;font:700 14px/1.2 "Practice Roboto",Arial,sans-serif
 }
@@ -347,7 +347,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 :is(.pt-work,.pt-dialog) .btn:disabled{background:#d0d8e7;color:#515c70;border-color:transparent}
 .pt-top,.pt-bottom{display:grid;align-items:center;background:var(--exam-pale);padding-inline:40px;position:relative;flex:none}
 .pt-top{height:80px;grid-template-columns:1fr auto}
-.pt-bottom{min-height:64px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.pt-bottom{min-height:60px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .pt-top:after,.pt-bottom:before,.pt-strip:after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--exam-rule)}
 .pt-top:after,.pt-strip:after{bottom:0}
 .pt-bottom:before{top:0}
@@ -366,7 +366,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-tools>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:47px;white-space:nowrap;font-size:12px;line-height:14px;font-weight:500;border-bottom:2px solid transparent}
 .pt-tools>*:hover,.pt-exit:hover,.pt-section-info button:hover{color:var(--exam-blue);text-decoration:underline}
 .pt-grid{display:grid;grid-template-columns:calc(var(--pt-share,50%) - 2px) 4px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;min-height:0;flex:1;background:#fff}
-.pt-grid>.pt-doc,.pt-grid>.pt-controls{display:block;min-width:0;position:static;overflow:auto;overscroll-behavior:contain;padding:33px 40px 40px;scroll-margin-top:0}
+.pt-grid>.pt-doc,.pt-grid>.pt-controls{display:block;min-width:0;position:static;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;padding:33px 40px 40px;scroll-margin-top:0}
 .pt-grid>:focus-visible{outline-offset:-3px}
 .pt-work .pt-separator{background:#888;position:relative;cursor:col-resize;touch-action:none;z-index:2}
 .pt-separator:before{content:"";position:absolute;inset:0 -6px}
@@ -411,10 +411,10 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-work .pt-solution .pt-sheet-heading{padding:10px 0;background:white;border:0;margin-bottom:10px}
 .pt-work .pt-strip{display:flex;align-items:center;position:relative;background:#f0f0f0;padding:0 0 3px;margin-bottom:13px}
 .pt-strip>strong{padding:0 8px;min-width:26px;text-align:center;align-self:stretch;display:grid;place-items:center;background:#202124;color:#fff;font:500 18px/30px "Practice Roboto",Arial,sans-serif}
-.pt-strip .pt-star{display:flex;padding:2px 20px;font-size:14px;line-height:30px;gap:6px;width:auto;height:auto;min-width:0;flex:none;background:none;border:0;border-radius:0;color:#1e1e1e}
+.pt-strip .pt-star{display:flex;padding:0 18px;font-size:14px;line-height:30px;gap:6px;width:auto;height:auto;min-width:0;flex:none;background:none;border:0;border-radius:0;color:#1e1e1e}
 .pt-strip .pt-star:hover,.pt-strip .pt-star[aria-pressed=true] span{text-decoration:underline;text-underline-offset:2px}
 .pt-strip .pt-star[aria-pressed=true] span{font-weight:700}
-.pt-strip .pt-star[aria-pressed=true] path,.pt-tiles svg,.pt-legend svg{fill:#bf2727;color:#bf2727}
+.pt-strip .pt-star[aria-pressed=true] path{fill:#c32e4a;color:#1e1e1e}
 .pt-strip .pt-eliminate{display:grid;place-items:center;position:relative;flex:none;width:28px;height:26px;margin:0 10px 0 auto;padding:0;border:1px solid #262626;border-radius:5px;transition:none;color:#222;background:white;font:700 9px Arial,sans-serif}
 .pt-strip .pt-eliminate:after{content:"";position:absolute;width:20px;height:1px;background:currentColor;transform:rotate(-38deg)}
 .pt-eliminate[aria-pressed=true]{background:#3154c7;color:white}
@@ -425,7 +425,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-choice button[data-option]{border:1px solid #505050;border-radius:9px;flex:1;gap:20px;min-height:48px;height:auto;justify-content:flex-start;text-align:left;padding:9px 10px;font:400 14px/24px "Practice Serif",Georgia,serif;color:#202124;background:white}
 .pt-choice .pt-letter{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;border:2px solid #555;font:700 14px/14px "Practice Roboto",Arial,sans-serif}
 .pt-choice button[data-option] svg{margin-left:auto}
-.pt-choice button[data-option][aria-checked=true]{background:white;border-color:#333;color:#202124;box-shadow:inset 0 0 0 1px var(--exam-blue)}
+.pt-choice button[data-option][aria-checked=true]{background:white;border-color:#333;color:#202124;box-shadow:0 0 0 1px #333,inset 0 0 0 1px var(--exam-blue)}
 .pt-choice [data-option][aria-checked=true] .pt-letter{color:white;background:var(--exam-blue);border-color:var(--exam-blue)}
 .pt-choice button[data-option].right{color:#106948;background:#ecf8ef;border-color:#168459;box-shadow:inset 0 0 0 1px currentColor}
 .pt-choice button[data-option].wrong{color:#a02018;background:#fff0ed;border-color:#b3261e;box-shadow:inset 0 0 0 1px currentColor}
@@ -446,14 +446,11 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-work .pt-verdict{margin:0 0 15px;border-radius:8px;scroll-margin-top:20px}
 .pt-dialog textarea{margin:10px 0 15px;min-height:clamp(140px,32dvh,380px);width:100%;padding:14px;border:1px solid #797d84;border-radius:8px;background:white;color:#151515;font:400 15px/24px "Practice Serif",Georgia,serif;resize:vertical}
 .pt-work .pt-actions,.pt-dialog-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
-.pt-work .pt-actions{gap:8px;padding-block:8px;flex-wrap:nowrap}
+.pt-work .pt-actions{gap:12px;padding-block:8px;flex-wrap:nowrap}
 .pt-bottom .pt-exit{padding:0 7px;font-size:19px;line-height:1.2;font-weight:500;justify-self:start;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.pt-bottom .pt-navigator{align-self:end;margin-bottom:11px;font-size:15px;font-weight:600;line-height:normal;letter-spacing:-.05px;padding:1px 6px 1px 16px;min-width:0;height:38px;background:#1e1e1e;color:white;border:1px solid white;border-radius:7px;gap:14px;white-space:nowrap}
-.pt-bottom .pt-navigator:hover{background:#393c40}
 .pt-work .pt-actions .btn:disabled{background:var(--exam-blue);color:white;opacity:1}
 .pt-dialog{margin:auto;padding:0;width:min(495px,100vw - 24px);max-height:90dvh;border-radius:12px;border:none;box-shadow:0 5px 26px #0b142b40}
 .pt-dialog::backdrop{background:#121a3133;backdrop-filter:none}
-.pt-dialog[data-panel=navigator]{margin:auto auto 75px;max-height:calc(100dvh - 96px)}
 .pt-dialog[data-panel=calc]{width:min(398px,100vw - 24px);margin:90px 20px auto auto;max-height:calc(100dvh - 112px)}
 .pt-dialog[data-panel=history]{width:min(760px,100vw - 24px)}
 .pt-dialog-body{padding:20px 24px}
@@ -465,16 +462,6 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-content .pt-past-draft{white-space:pre-wrap;padding:12px;background:#f2f5fa}
 .pt-content .pt-slices{padding:12px 0}
 .pt-dialog textarea{min-height:132px;margin-bottom:0}
-.pt-tiles,.pt-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
-.pt-tiles{padding-block:20px;border-block:1px solid #ccd0d6;gap:12px}
-.pt-tiles button,.pt-legend span:not(:last-child):before{height:36px;width:36px;font-size:18px;border:1px dashed #404349;color:var(--exam-blue);position:relative;background:white}
-.pt-tiles .pt-answered,.pt-legend span:first-child:before{background:var(--exam-blue);color:white;border:0}
-.pt-tiles button[aria-current]{text-decoration:underline;text-underline-offset:4px;font-weight:700}
-.pt-tiles button[aria-current]:before{content:"";position:absolute;top:-13px;border:5px solid transparent;border-top-color:currentColor}
-.pt-tiles button:disabled{background:#edf0f4;border:1px solid #dde0e5;color:#737880}
-.pt-tiles svg{position:absolute;top:-4px;right:-4px;background:white}
-.pt-legend span{font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.pt-legend span:not(:last-child):before{content:"";height:14px;width:14px}
 .pt-dialog-actions{margin-top:22px}
 .pt-menu{display:grid;gap:4px}
 .pt-menu>*{display:flex;align-items:center;justify-content:start;gap:12px;text-align:left;padding:11px;border-radius:6px}
@@ -505,14 +492,13 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-grid>.pt-doc:has(.pt-solution){display:contents}
  .pt-grid .pt-doc:has(.pt-solution)>*{padding:20px 18px 22px;flex:none;width:100%;margin:0}
  .pt-grid .pt-doc .pt-solution{order:3}
- .pt-grid:not(.pt-single)>.pt-controls{padding-top:14px;border-top:2px solid #ddd}
+ .pt-grid:not(.pt-single)>.pt-controls{padding-top:14px;border-top:1px solid #bbb}
  .pt-strip .pt-star{padding:0 18px}
  .pt-picks .pt-options-row{gap:15px}
  .pt-choice button[data-option]{min-height:47px;padding:10px 12px;gap:19px}
  .pt-choice .pt-letter{width:24px;height:24px}
  .pt-bottom{padding:0 8px env(safe-area-inset-bottom)}
  .pt-bottom .pt-exit{font-size:12px;padding:0 4px}
- .pt-bottom .pt-navigator{align-self:center;margin:0;gap:10px;font-size:12px;padding-left:11px;height:34px}
  .pt-work .pt-actions{gap:3px}
  .pt-work .pt-actions .btn{padding-inline:9px;font-size:12px;min-width:44px}
  .pt-work .pt-actions svg{display:none}
@@ -521,14 +507,11 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-dialog[data-panel=calc]{margin:auto;max-height:94dvh}
  .pt-dialog-body{padding:16px}
  .pt-dialog-actions{gap:6px}
- .pt-dialog .pt-legend{gap:10px}
- .pt-dialog .pt-legend span{font-size:12px}
  .pt-dialog-actions .btn{padding-inline:11px;font-size:13px;min-width:0}
 }
 @media(max-width:375px){
  .pt-bottom{grid-template-columns:auto minmax(0,1fr)}
  .pt-bottom .pt-exit{display:none}
- .pt-bottom .pt-navigator{font-size:11px;gap:5px;padding-inline:6px}
  .pt-work .pt-actions .btn{padding-inline:6px}
  .pt-strip .pt-star{padding-inline:8px}
  .pt-tools{gap:2px}
@@ -549,7 +532,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 /* The workbook text uses the same embedded serif and math faces online
    and offline. Only illustrations retain coordinates in the original scan. */
 .pt-reading,.pt-paper{
- min-width:0;max-width:100%;color:#171717;font:400 15px/24px "Practice Serif","Times New Roman",serif;
+ min-width:0;max-width:100%;color:#1f1f1f;font:400 15px/24px "Practice Serif","Times New Roman",serif;
  text-align:left;letter-spacing:normal;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text
 }
 .pt-reading .pt-line{display:block}
@@ -561,10 +544,9 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 }
 .pt-reading math:has(mfrac){math-style:normal;margin-block:3px}
 .pt-reading .pt-line:has(math:only-child){overflow-wrap:break-word}
-.pt-reading mark,.pt-reading math.pt-highlight{color:inherit;background:#ffe785}
 .pt-grid .pt-reading ::selection{background:#bcd7ff;color:#121212}
 .pt-marking .pt-grid .pt-reading ::selection{background:#ffe785}
-.pt-choice .pt-reading,.pt-static-choice .pt-reading{display:block;flex:1;min-width:0;font-size:14px;color:inherit}
+.pt-choice .pt-reading,.pt-static-choice .pt-reading{display:block;flex:1;min-width:0;font-size:15px;color:inherit}
 .pt-choice .pt-crop,.pt-static-choice .pt-crop{width:min(100%,calc(.78 * var(--original-width)));mix-blend-mode:multiply}
 .pt-reading .pt-figure{font:400 14px/1 "Practice Roboto",Arial,sans-serif;user-select:none}
 .pt-reading>*+.pt-figure{margin-top:12px}
@@ -624,33 +606,16 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-review-card{max-width:766px;padding:30px 32px 32px;background:white;box-shadow:0 2px 12px #1a34551c;border-radius:10px;margin:32px auto 24px;text-align:left}
 .pt-review-card h2,.pt-review-bar h1{font-size:21px}
 .pt-review-card h3,.pt-dialog .pt-content h3{font-size:15px;font-weight:500;letter-spacing:0;margin:14px 0}
-.pt-review-card .pt-tiles,.pt-dialog .pt-tiles{display:grid;grid-template-columns:repeat(auto-fill,40px);gap:24px 10px;border:none;margin:0;padding:12px 0 16px}
-.pt-review-card .pt-tiles button{width:40px;height:40px;font-size:24px;font-weight:700}
-.pt-dialog .pt-tiles{grid-template-columns:repeat(auto-fill,29px);column-gap:8px}
-.pt-dialog .pt-tiles button{width:29px;height:29px;font-size:19px}
-.pt-tiles button:hover{box-shadow:0 0 0 3px #dce3ec}
-.pt-tiles button[aria-current]:before{border-top-color:#222}
-.pt-dialog .pt-legend,.pt-review-card .pt-legend{border-bottom:1px solid #b9bfc8;padding-bottom:18px;gap:18px}
-.pt-tiles button.correct,.pt-scored span:first-child:before{background:#156c47;color:white;border:none}
-.pt-tiles button.missed,.pt-scored span:nth-child(2):before{background:#b3261e;color:white;border:none}
-.pt-tiles button.pending,.pt-scored span:last-child:before{content:"";display:inline-block;background:#fff4da;color:#744505;border:1px solid #b27914}
 .pt-scored span:last-child:before{width:14px;height:14px}
 .pt-review-bar{height:80px;display:flex;justify-content:space-between;padding-block:10px}
 .pt-review-bar .pt-section-info{gap:2px}
-.pt-work .pt-actions button[data-act=submit]:disabled{background:#d5d9e1;color:#474d57;cursor:not-allowed}
+.pt-work .pt-actions button[data-act=requestSubmit]:disabled{background:#d5d9e1;color:#474d57;cursor:not-allowed}
 .pt-link{font-size:15px;color:#223fa1;text-decoration:underline;text-underline-offset:4px}
 .pt-recent{padding:16px 20px;background:white;border:1px solid #dce4f0;border-radius:10px;margin-top:14px}
 .pt-recent summary{font-weight:600}
 .pt-recent>a{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #dce4f0;padding:16px 0;font-size:14px;margin-top:8px;flex-wrap:wrap}
 .pt-recent>a:hover{color:#334bc8}
 .pt-dialog input#ptName{min-width:0;width:52%;padding:6px;border:1px solid #888;border-radius:4px}
-.pt-inks{display:flex;gap:6px;border-radius:25px;padding:5px 8px;align-items:center;background:white;border:1px solid #ddd;box-shadow:0 2px 12px #0002;position:fixed;z-index:20}
-.pt-inks button{width:34px;height:34px;border:1px solid #babdc3;border-radius:50%}
-.pt-inks select{width:55px;border:none}
-.pt-inks [data-color=yellow]{background:#fffadc}
-.pt-inks [data-color=blue]{background:#ebf5fe}
-.pt-inks [data-color=pink]{background:#fbe6f7}
-.pt-quote{display:block;width:100%;text-align:left;padding:10px;border-left:3px solid #f4cb30;margin:8px 0;background:#fffadc;overflow-wrap:anywhere}
 .pt-grid [data-ink]{color:inherit;cursor:pointer}
 /* Reference shares the workspace with the question. The title bar stays
    fixed while the section controls scroll with the equations. */
@@ -743,8 +708,6 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-dialog[data-panel=calc]{resize:both;overflow:auto}
 .pt-choice .pt-figure-zoom{color:#334bc8;min-width:26px;align-self:center}
 @media(min-width:901px){
- .pt-review-card .pt-tiles{grid-template-columns:repeat(10,40px)}
- .pt-bottom .pt-navigator{min-width:154px}
  .pt-top{grid-template-columns:minmax(0,1fr) auto}
 }
 @media(max-width:900px) and (min-width:721px){
@@ -753,14 +716,11 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 }
 @media(max-width:720px){
  .pt-review-card{padding:20px 16px;margin-top:22px}
- .pt-review-card .pt-legend{gap:10px}
- .pt-review-card .pt-legend span{font-size:12px}
  .pt-review-card .pt-dialog-actions .btn{padding-inline:12px}
  .pt-work .pt-review-bar{min-height:64px;height:auto;padding:12px 16px;align-items:center}
  .pt-review-bar h1{font-size:17px}
  .pt-overview{padding:22px 12px}
  .pt-overview h1{font-size:26px}
- .pt-bottom .pt-navigator{gap:5px}
 }
 @media(max-width:450px){
  .pt-work .pt-bottom{grid-template-columns:auto 1fr}
@@ -768,3 +728,11 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-bottom .pt-actions{justify-self:end}
  .pt-work .pt-choice button[data-option]{gap:12px}
 }
+
+/* Keep the vector accent relative to the local math style, including scripts. */
+math mo.pt-vector{font-size:.72em}
+.pt-work .pt-grid.pt-single:not(.pt-frq)>.pt-controls{width:min(100%,752px);margin-inline:auto}
+.pt-work .pt-choice [data-option]{color:#1f1f1f}
+.pt-work .pt-choice .pt-reading{font-size:15px;line-height:24px}
+.pt-work .pt-separator span{gap:1px;background:#202020}
+@media(max-width:740px){.pt-grid>.pt-doc,.pt-grid>.pt-controls{padding-top:20px}}

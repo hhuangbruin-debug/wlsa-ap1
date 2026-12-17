@@ -143,6 +143,20 @@ reference = subprocess.run(
     ["node", "tools/practice_reference.cjs"],
     check=True, text=True, stdout=subprocess.PIPE,
 ).stdout
+
+# A combining right arrow has zero advance when typeset as an isolated mo.
+# Give the accent a spacing glyph. The base stays inside mover and any
+# subscript stays outside, so the accent follows the letter at script sizes.
+def practice_vectors(markup):
+    return re.sub(
+        r'<mo(?:\s[^>]*)?>(?:\u20d7|&#8407;|&#x20[dD]7;)</mo>',
+        '<mo class="pt-vector" stretchy="false" lspace="0em" rspace="0em">→</mo>',
+        markup,
+    )
+
+
+reference = practice_vectors(reference)
+workbook_math = {key: practice_vectors(value) for key, value in {**eq, **unit_math}.items()}
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
     + "\nconst BANK=isEnglish?"
@@ -161,7 +175,7 @@ reference = subprocess.run(
     + "const PRACTICE="
     + packed(practice)
     + ", PRACTICE_TEXT="
-    + packed(compile_transcripts(transcripts, {**eq, **unit_math}, artwork))
+    + packed(compile_transcripts(transcripts, workbook_math, artwork))
     + ", PRACTICE_REFERENCE="
     + packed(reference)
     + ", TOPIC_NAMES="
@@ -204,6 +218,9 @@ html = html.replace(
     "<style>"
     + Path("materials/practice.css").read_text()
     + "\n"
+    + Path("materials/practice-annotations.css").read_text()
+    + Path("materials/practice-tools.css").read_text()
+    + Path("materials/practice-navigation.css").read_text()
     + Path("materials/frq-editor.css").read_text()
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
@@ -221,7 +238,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "practice", "v3/trials", "v3/lessons")
+            for s in ("dashboard", "selection", "frq-editor", "practice-annotations", "practice", "v3/trials", "v3/lessons")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)

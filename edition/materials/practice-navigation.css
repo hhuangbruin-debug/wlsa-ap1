@@ -281,7 +281,7 @@
 .pt-nav-anchor .bb-nav-popover{max-height:none;overflow:visible;line-height:normal}
 .pt-nav-anchor .bb-nav-popover>.bb-question-grid{max-height:max(64px,calc(100dvh - 292px));overflow-y:auto}
 .pt-work .pt-bottom{z-index:20}
-.pt-work .pt-bottom .pt-actions .btn{padding-inline:20px;background:var(--exam-blue);color:white;border:1px solid var(--exam-blue)}
+.pt-work .pt-bottom .pt-actions .btn{line-height:normal;padding-inline:20px;background:var(--exam-blue);color:white;border:1px solid var(--exam-blue)}
 .pt-work .pt-bottom .pt-actions .btn:hover{background:#21389d}
 .pt-work .pt-bottom .pt-actions .btn:disabled{background:#d5d9e1;color:#474d57;border-color:transparent}
 .pt-work .bb-review-intro h1:focus{outline:none}

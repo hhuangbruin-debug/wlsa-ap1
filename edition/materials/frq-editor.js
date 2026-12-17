@@ -187,7 +187,7 @@ const frqEditor=(()=>{
     ${groups.map(g=>'<div>'+g.map(control).join('')+'</div>').join('')}
    </div>
    <input type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif">
-   <div id="ptDraft" role="textbox" contenteditable="true" aria-multiline="true" aria-label="${label}" aria-describedby="ptDraftHelp">${format(draft)}</div>
+   <div id="ptDraft" role="textbox" contenteditable="true" spellcheck="false" aria-multiline="true" aria-label="${label}" aria-describedby="ptDraftHelp">${format(draft)}</div>
    <span hidden id="ptDraftHelp">${t('Responses and attached images are saved only in this browser.','作答内容和图片只保存在当前浏览器。')}</span>
   </div>`
  }
@@ -213,13 +213,15 @@ const frqEditor=(()=>{
   }
   function apply(command,value){
    if(!box.isConnected)return;
-   if(document.activeElement===box)update();
-   const range=saved;
-   box.focus({preventScroll:true});
-   if(range&&box.contains(range.commonAncestorContainer)){
-    const sel=window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
+   // Replacing a live range can clear the next character's typing style.
+   if(document.activeElement!==box){
+    const range=saved;
+    box.focus({preventScroll:true});
+    if(range&&box.contains(range.commonAncestorContainer)){
+     const sel=window.getSelection();
+     sel.removeAllRanges();
+     sel.addRange(range)
+    }
    }
    const ok=document.execCommand(command,false,value);
    update();

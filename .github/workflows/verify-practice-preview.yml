@@ -117,8 +117,12 @@ jobs:
            await hasRich();
            await bottom();
            await page.keyboard.press('Control+End');
+           // Chrome ends inside the final <sup> when reopening a saved equation.
+           if(await field.evaluate(()=>document.queryCommandState('superscript')))await tool('superscript').click();
+           await page.keyboard.type('   R = 1 ');
            await insertSymbol('Ω');
            assert((await field.innerText()).includes('Ω'));
+            assert(!await field.locator('sup').filter({hasText:'Ω'}).count(),'Baseline symbol should be outside superscript');
            const bold=()=>field.evaluate(e=>Array.from(e.querySelectorAll('b,strong,[style*="font-weight"]')).some(n=>n.textContent.includes('Ω')&&['bold','700'].includes(getComputedStyle(n).fontWeight)));
            await page.keyboard.press('Control+a');
            await tool('bold').click();

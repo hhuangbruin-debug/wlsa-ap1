@@ -213,6 +213,7 @@ const frqEditor=(()=>{
   }
   function apply(command,value){
    if(!box.isConnected)return;
+   if(document.activeElement===box)update();
    const range=saved;
    box.focus({preventScroll:true});
    if(range&&box.contains(range.commonAncestorContainer)){

@@ -29,7 +29,7 @@
  border:1px solid #b2b2b2;border-bottom-color:transparent;border-radius:3.75px 3.75px 0 0
 }
 .pt-format>div{display:flex;align-items:center;gap:5px}
-.pt-format>div+div:before{content:"";margin-left:5px;height:26px;border-left:1px solid #d4d4d8}
+.pt-format>div+div:before{content:"";margin-left:4px;height:26px;border-left:1px solid #d4d4d8}
 .pt-format button{
  display:flex;align-items:center;justify-content:center;color:#000;
  margin:3px 0;width:32px;min-width:0;height:30px;min-height:0;padding:0;
@@ -47,9 +47,13 @@
 .pt-writing #ptDraft:focus{outline:none;border-color:#324dc7;box-shadow:none}
 .pt-frq .pt-past-draft{margin:18px 0}
 :is(#ptDraft,.pt-past-draft) :is(div,p){font:inherit;margin:0;padding:0}
+:is(#ptDraft,.pt-past-draft) :is(b,strong){font-weight:700}
 :is(#ptDraft,.pt-past-draft) blockquote{margin:0 0 0 32px}
 :is(#ptDraft,.pt-past-draft) img{max-width:100%;max-height:300px;height:auto;vertical-align:middle}
 :is(#ptDraft,.pt-past-draft) :is(sup,sub){line-height:0}
+@media(min-width:901px){
+ .pt-work[data-kind=FRQ] .pt-tools{gap:28px;margin-right:7px}
+}
 @media(max-width:800px){
  .pt-frq .pt-controls{padding-inline:18px}
 }

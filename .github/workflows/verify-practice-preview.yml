@@ -107,6 +107,10 @@ jobs:
            await page.keyboard.type('t + (1/2)at');
            await script('superscript','2');
            await shoot(width===1470?'FRQTyped':'MobileTyped');
+            if(width===390){
+             const sample=await page.locator('.pt-writing').screenshot({caret:'hide',path:'preview/PhoneDetail.png'});
+             console.log('PHONE-PNG '+sample.toString('base64')+' END-PHONE');
+            }
            await hasRich();
            await page.reload();
            await field.waitFor();
@@ -118,7 +122,8 @@ jobs:
            const bold=()=>field.evaluate(e=>Array.from(e.querySelectorAll('b,strong,[style*="font-weight"]')).some(n=>n.textContent.includes('Ω')&&['bold','700'].includes(getComputedStyle(n).fontWeight)));
            await page.keyboard.press('Control+a');
            await tool('bold').click();
-           assert(await bold(),'Bold was not applied to the selection');
+           console.log('Bold applied',await field.evaluate(e=>e.innerHTML.slice(0,240)));
+            assert(await bold(),'Bold was not applied to the selection');
            await tool('undo').click();
            assert(!await bold(),'Undo did not remove bold');
            await tool('redo').click();
@@ -143,6 +148,12 @@ jobs:
             await page.waitForFunction(()=>document.querySelector('#ptDraft img')?.naturalWidth>0);
             await hasRich();
             console.log('Inline local attachment reload passed');
+             await field.fill('Response line\n'.repeat(25));
+             assert.equal(await field.evaluate(e=>e.offsetHeight),350);
+             assert(await field.evaluate(e=>e.scrollHeight>e.clientHeight));
+             await field.fill('One line');
+             assert.equal(await field.evaluate(e=>e.offsetHeight),80);
+             console.log('Editor expansion and scrolling passed');
            }
           }
           (async()=>{

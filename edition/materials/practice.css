@@ -167,8 +167,7 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-verdict p{margin-top:4px;font-size:1rem}
 .pt-next-actions{display:grid;gap:8px}
 .pt-next-actions+.btn,.pt-evaluate+.btn{margin-top:10px}
-.pt-keyonly,.pt-writing p{color:var(--pt-muted);font-size:1rem;margin:7px 0 13px}
-.pt-writing textarea{display:block;width:100%;font:inherit;font-size:1.025rem;border:1px solid #cfdaeb;background:#fbfcff;border-radius:10px;resize:vertical;color:var(--ink);min-height:135px;padding:11px 12px;line-height:1.5;margin-bottom:14px}
+.pt-keyonly{color:var(--pt-muted);font-size:1rem;margin:7px 0 13px}
 .pt-evaluate{display:flex;gap:10px}
 .pt-writing+.btn{margin-top:12px}
 .pt-solution{margin-top:20px}
@@ -419,7 +418,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-strip .pt-eliminate{display:grid;place-items:center;position:relative;flex:none;width:28px;height:26px;margin:0 10px 0 auto;padding:0;border:1px solid #262626;border-radius:5px;transition:none;color:#222;background:white;font:700 9px Arial,sans-serif}
 .pt-strip .pt-eliminate:after{content:"";position:absolute;width:20px;height:1px;background:currentColor;transform:rotate(-38deg)}
 .pt-eliminate[aria-pressed=true]{background:#3154c7;color:white}
-.pt-picks h2,.pt-writing h2,.pt-prompt{font:400 15px/24px "Practice Serif",Georgia,serif;color:#1f1f1f}
+.pt-picks h2,.pt-prompt{font:400 15px/24px "Practice Serif",Georgia,serif;color:#1f1f1f}
 .pt-picks h2{margin-top:10px;font-weight:500}
 .pt-picks .pt-options-row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:16px 0 23px}
 .pt-choice{display:flex;gap:5px;align-items:center;min-width:0}
@@ -440,19 +439,13 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-choice.pt-removed [data-option]:after{left:-4px;right:-4px;height:2px}
 .pt-choice.pt-removed [data-option]>span{opacity:.5}
 .pt-choice.pt-removed button[data-strike]{text-decoration:underline;text-underline-offset:2px;font-size:13px;font-weight:700}
-.pt-frq .pt-strip{min-height:38px;margin-bottom:20px;padding-bottom:4px}
-.pt-frq .pt-strip>strong{align-self:center;font-size:16px;background:#1f1f1f}
-.pt-frq .pt-strip .pt-star{gap:7px;padding:1px 12px}
-.pt-frq .pt-writing p{font:400 16px/1.55 "Practice Serif",Georgia,serif;color:#1f1f1f}
-.pt-frq .pt-writing h2{font:700 16px/1.5 "Practice Roboto",Arial,sans-serif}
 .pt-pane .pt-why,.pt-round-links,.pt-work .pt-learn{font-size:14px;font-weight:400;color:#515863}
 .pt-pane .pt-why{margin:16px 0}
 .pt-work .pt-round-links{justify-content:flex-start;margin:0;color:var(--exam-blue)}
 .pt-work .pt-round-links button{font-size:14px}
 .pt-work .pt-learn{margin-top:22px}
 .pt-work .pt-verdict{margin:0 0 15px;border-radius:8px;scroll-margin-top:20px}
-.pt-work .pt-writing p{margin:9px 0 16px;color:#42464b;font-size:15px}
-.pt-writing #ptDraft,.pt-dialog textarea{margin:10px 0 15px;min-height:clamp(140px,32dvh,380px);width:100%;padding:14px;border:1px solid #797d84;border-radius:8px;background:white;color:#151515;font:400 15px/24px "Practice Serif",Georgia,serif;resize:vertical}
+.pt-dialog textarea{margin:10px 0 15px;min-height:clamp(140px,32dvh,380px);width:100%;padding:14px;border:1px solid #797d84;border-radius:8px;background:white;color:#151515;font:400 15px/24px "Practice Serif",Georgia,serif;resize:vertical}
 .pt-work .pt-actions,.pt-dialog-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
 .pt-work .pt-actions{gap:8px;padding-block:8px;flex-wrap:nowrap}
 .pt-bottom .pt-exit{padding:0 7px;font-size:19px;line-height:1.2;font-weight:500;justify-self:start;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
@@ -502,7 +495,6 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-top{height:132px;grid-template-columns:1fr;padding:12px 8px 2px;grid-template-rows:1fr 59px;align-items:start}
  .pt-section-info{margin-left:6px}
  .pt-section-info h1{font-size:16px;letter-spacing:normal}
- .pt-frq .pt-strip .pt-star{min-height:36px;font-size:13px}
  .pt-section-info button{font-size:12px}
  .pt-clock{top:8px}
  .pt-battery{top:1px;right:6px}

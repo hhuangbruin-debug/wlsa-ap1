@@ -63,6 +63,17 @@ const practiceUI=(()=>{
  const current=()=>route[1]==='item'?solo:run;
  const active=()=>run&&!run.finished;
  const keyForDraft=q=>'draft-'+q.id;
+ const unsaved=new Map();
+ const draftFor=q=>unsaved.get(q.id)??load(keyForDraft(q),'');
+ function saveDraft(q,value){
+  try{
+   window.localStorage.setItem(prefix+keyForDraft(q),JSON.stringify(value));
+   unsaved.delete(q.id)
+  }catch{
+   if(!unsaved.has(q.id))flash(t('Storage full or unavailable. Copy your response before closing.','本机存储空间不足或不可用，关闭前请复制作答内容。'));
+   unsaved.set(q.id,value)
+  }
+ }
  const mastery=ref=>plan().status(ref)?.ready;
  const eligible=x=>{
   const mc=byTopic.get(x.ref).filter(q=>q.kind==='MCQ');
@@ -338,7 +349,7 @@ const practiceUI=(()=>{
  function advance(){
   if(!run||run.finished||!run.current.graded)return;
   const {id,ok,answer}=run.current;
-  run.steps.push({id,ok,answer,ref:refOf(run.current),draft:byId.get(id).kind==='FRQ'?load(keyForDraft(byId.get(id)),''):undefined});
+  run.steps.push({id,ok,answer,ref:refOf(run.current),draft:byId.get(id).kind==='FRQ'?draftFor(byId.get(id)):undefined});
   pickNext()
  }
  function canMark(a){
@@ -588,12 +599,6 @@ const practiceUI=(()=>{
   saveCurrent();
   refreshChoices(step,'[data-strike="'+letter+'"]')
  }
- function selfCheck(q,step){
-  return `<div class="pt-writing"><h2>${t('Free response','自由回答题')}</h2>
-   <p>${t('Work on paper or jot down your reasoning here.','在纸上作答，或在下方写下思路。')}</p>
-   <textarea maxlength="6000" id="ptDraft" aria-label="${t('Your working','我的作答')}" placeholder="${t('Your notes','记录推导或结论')}">${esc(load(keyForDraft(q),''))}</textarea>
-   ${step.shown?`<p>${t('Compare your work to the rubric.','对照评分参考，自评作答。')}</p>`:''}</div>`
- }
  function nextActions(a,q){
   if(a===solo)return `${cta('retry',t('Retry','重试'),'quiet')}${btn('practice/topic/'+topics.get(refOf(a.current)).id,t('Practice','练习'))}`;
   const p=plan(),end=a.steps.length+1>=a.limit||!p.next({...a,steps:[...a.steps,a.current]});
@@ -762,9 +767,9 @@ const practiceUI=(()=>{
   clearTimeout(clockId);
   clockOwner=a;startedAt=Date.now();
   function tick(){
+   if(!$('.pt-work')){clockOwner=null;return}
    const el=$('.pt-clock [role=timer]');
-   if(!el){clockOwner=null;return}
-   el.textContent=timerText();
+   if(el)el.textContent=timerText();
    clockId=setTimeout(tick,1000)
   }
   clockId=setTimeout(tick,1000)
@@ -796,7 +801,7 @@ const practiceUI=(()=>{
     body=`<p>${q.kind==='FRQ'?t('Work on paper or in the response box. Open the scoring guide when you are ready to check your work.','请在纸上或答题框中作答，完成后打开评分参考进行自评。'):
      t('Select your answer, then press Next to check it.','选择答案后，点击下一步查看结果。')}</p>
      <p>${t('This practice is untimed. The clock shows time since you opened this practice screen. Mark for Review saves the item to your bookmarks on this device.','本练习不限时。计时器显示进入本次练习后的时间。标记待复习会将题目加入本机收藏。')}</p>
-     <p>${t('Open More to enlarge the original question. Your notes and highlights stay in this browser.','点击更多中的放大原题查看细节。笔记和高亮仅保存在当前浏览器。')}</p>`;
+     <p>${t('Open More to enlarge the original question. Notes, responses and attached images stay in this browser.','点击更多中的放大原题查看细节。笔记、作答内容和图片只保存在当前浏览器。')}</p>`;
     break;
    case 'calc':break;
    case 'notes':
@@ -812,6 +817,9 @@ const practiceUI=(()=>{
      <div class="pt-meta">${citation(q)}<span>${q.id} · ${labels[q.level]}</span></div>
      ${reason?`<p>${reason}</p>`:''}
      <div class="pt-menu">
+     ${q.kind==='FRQ'?`<button data-tool="directions">${ic('BookOpen',17)}${toolNames.directions}</button>
+     <div class="pt-clock"><span role="timer" aria-label="${t('Elapsed practice time','本次练习用时')}">${timerText()}</span>
+      <button data-act="clock">${clockHidden?t('Show','显示'):t('Hide','隐藏')}</button></div>`:''}
      <button data-act="original">${ic('Search',17)}${t('Enlarge original question','放大原题')}</button>
      ${a!==solo&&!step.graded?`<button data-act="skip">${t('Skip','跳过此题')}</button>
      ${canMark(a)?`<button data-act="known">${t('I know this topic','已会此考点')}</button>`:''}`:''}
@@ -830,7 +838,7 @@ const practiceUI=(()=>{
     title=t('Question ','第 ')+(index+1)+t('',' 题')+' · '+prev.id;
     const status=entry.skip?t('Skipped','已跳过'):prev.kind==='FRQ'?entry.ok?t('Understood','已掌握'):t('Review','需复习'):
      t('Your answer','你的答案')+'　'+esc(entry.answer)+'　·　'+prev.key;
-    body=`<p>${status}</p>${paper(prev)}${entry.draft?`<p class="pt-past-draft">${esc(entry.draft)}</p>`:''}
+    body=`<p>${status}</p>${paper(prev)}${entry.draft?`<div class="pt-past-draft">${frqEditor.format(entry.draft)}</div>`:''}
      ${entry.skip?'':`<details><summary>${t('Scoring guide','评分参考')}</summary>${region(prev,true)}</details>`}
      <div class="pt-dialog-actions"><button class="btn quiet" data-tool="navigator">${toolNames.navigator}</button>
      <button class="btn blue" data-do="close">${t('Return to question','返回作答')}</button></div>`;
@@ -850,6 +858,7 @@ const practiceUI=(()=>{
   dlg.innerHTML=`<div class="pt-dialog-body"><div class="pt-dialog-title"><h2>${title}</h2>
    <button data-do="close" aria-label="${t('Close','关闭')}">${ic('X',22)}</button></div>
    <div class="pt-content">${body}</div></div>`;
+  if(tool==='history')frqEditor.restoreImages(dlg);
   if(tool==='calc')calculatorPanel(dlg.querySelector('.pt-content'));
   if(!dlg.open)dlg.showModal();
   dlg.scrollTop=0;
@@ -1039,18 +1048,23 @@ const practiceUI=(()=>{
   const action=step.graded?nextActions(a,q):mc?
    `<button class="btn blue" data-act="submit" title="${t('Check answer','提交答案')}" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Next','下一步')}</button>`:
    step.shown?cta('miss',t('Review','需复习'),'quiet')+cta('pass',t('Understood','已掌握')):cta('reveal',t('Next','下一步'));
-  const single=mc&&!PRACTICE_TEXT[q.id].context.length;
-  requestAnimationFrame(()=>restoreTextMarks(q.id));
+  const single=!mc||!PRACTICE_TEXT[q.id].context.length;
+  requestAnimationFrame(()=>{
+   if($('.pt-work')?.dataset.question!==q.id)return;
+   restoreTextMarks(q.id);
+   if(!mc)frqEditor.mount($('.pt-frq'))
+  });
   const guide=show&&hasSolution(q)?solution(q,step):'';
   showBattery();
-  return `<div class="pt-work" data-question="${q.id}">
+  return `<div class="pt-work" data-question="${q.id}" data-kind="${q.kind}">
    <div class="pt-top" role="region" aria-label="${t('Practice tools','练习工具')}">
-    <div class="pt-section-info"><h1>${mc?t('Section I','第一部分'):t('Section II','第二部分')}</h1>
+    ${mc?`<div class="pt-section-info"><h1>${t('Section I','第一部分')}</h1>
      <button type="button" data-tool="directions" aria-haspopup="dialog">${toolNames.directions}${caret}</button>
     </div>
     <div class="pt-clock"><span role="timer" aria-label="${t('Elapsed practice time','本次练习用时')}">${timerText()}</span>
      <button data-act="clock">${clockHidden?t('Show','显示'):t('Hide','隐藏')}</button></div>
-    <div class="pt-battery" aria-hidden="true"></div>
+    <div class="pt-battery" aria-hidden="true"></div>`:
+     `<div class="pt-section-info"><h1>${t('Free-response practice','自由回答题练习')}</h1></div>`}
     <div class="pt-tools">
      ${toolButton('notes',icons.notes)}${toolButton('calc',icons.calculator)}
      <a href="AP_Physics_1_Bilingual_Reference.pdf#page=2" target="_blank" rel="noopener">${icons.reference}<span>${t('Reference','公式表')}</span></a>
@@ -1059,7 +1073,7 @@ const practiceUI=(()=>{
    </div>
    <div class="pt-grid${mc?'':' pt-frq'}${single?' pt-single':''}">
     ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="${t('Question','题目')}">
-     <article class="pt-sheet">${partControls(q,step)}${reading(q,mc?'context':'stem')}</article>
+     <article class="pt-sheet">${reading(q,'context')}</article>
      ${guide}
     </div>
     <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="${t('Resize question panel','调整题目宽度')}"><span></span></div>`}
@@ -1069,7 +1083,9 @@ const practiceUI=(()=>{
        ${mc&&!step.graded?`<button class="pt-eliminate" data-act="elimination" aria-label="${t('Eliminate choices','排除选项')}" title="${t('Eliminate choices','排除选项')}" aria-pressed="${!!step.elimination}">ABC</button>`:''}
       </div>
       ${undo}
-      ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:step.graded?'':selfCheck(q,step)}
+      ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
+       `<article class="pt-sheet">${partControls(q,step)}${reading(q,'stem')}</article>
+        ${step.graded?(draftFor(q)?`<div class="pt-past-draft">${frqEditor.format(draftFor(q))}</div>`:''):frqEditor.view(draftFor(q))}`}
       ${step.graded?verdict(a,q):''}
       ${!mc&&step.shown&&!step.graded?cta('solution',t('Go to guide','定位评分参考'),'quiet'):''}
       ${!mc&&step.shown&&q.positions?cta('prompt',t('Back to part','返回对应小问'),'quiet'):''}
@@ -1083,7 +1099,7 @@ const practiceUI=(()=>{
     <button class="pt-navigator" data-tool="navigator" aria-haspopup="dialog"><span>${navTitle}</span>
      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.3 8 5.3l5 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="pt-actions">${step.graded&&soloMode||!mc&&step.shown&&!step.graded?'':previous}${action}</div>
+    <div class="pt-actions">${step.graded&&soloMode||!mc&&!step.graded&&(step.shown||n===1)?'':previous}${action}</div>
    </div>
    <div class="pt-print">${paper(q)}${guide?region(q,true):''}</div>
   </div>`
@@ -1092,7 +1108,7 @@ const practiceUI=(()=>{
   if(!run||run.finished)return;
   if(run.current.graded){
    const {id,ok,answer}=run.current;
-   run.steps.push({id,ok,answer,ref:refOf(run.current),draft:byId.get(id).kind==='FRQ'?load(keyForDraft(byId.get(id)),''):undefined})
+   run.steps.push({id,ok,answer,ref:refOf(run.current),draft:byId.get(id).kind==='FRQ'?draftFor(byId.get(id)):undefined})
   }
   if(!run.steps.length&&!run.dismissed?.length){run=null;remember();goto('practice');return}
   run.current=null;run.finished=true;remember();render()
@@ -1178,7 +1194,9 @@ const practiceUI=(()=>{
  document.addEventListener('input',e=>{
   if(e.target.id==='ptNote'&&current()?.current)saveLocal('note-'+current().current.id,e.target.value);
   if(e.target.id==='ptQuery'){browse.term=e.target.value;updateList()}
-  if(e.target.id==='ptDraft'&&current()?.current)saveLocal(keyForDraft(byId.get(current().current.id)),e.target.value)
+  if(e.target.id==='ptDraft'&&current()?.current){
+   saveDraft(byId.get(current().current.id),frqEditor.read(e.target))
+  }
  });
  document.addEventListener('change',e=>{
   const f=e.target.dataset.filter;

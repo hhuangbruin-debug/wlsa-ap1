@@ -4,12 +4,12 @@
       "c8cf5cfa619015d316",
       "435ebac5bd04c6c92b"
     ],
-    "context": "**Questions 1–3** relate to two objects that start at $x=0$ at $t=0$ and move in one dimension independently of one another. Graphs of the velocity of each object versus time are shown below.\n[[0,306,138,591,228|Object A moves at +1 m/s for one second, then at −1 m/s for one second. Object B’s velocity increases along a concave-up curve from zero to +1 m/s over two seconds.]]",
-    "stem": "Which object is farthest from the origin at $t=2$ seconds?",
+    "context": "Two objects start at $x=0$ at $t = 0\\,\\mathrm{s}$ and move in one dimension independently of one another. Graphs of the velocity of each object versus time are shown below.\n[[0,306,138,591,228|Object A moves at +1 m/s for one second, then at −1 m/s for one second. Object B’s velocity increases along a concave-up curve from zero to +1 m/s over two seconds.]]",
+    "stem": "Which object is farthest from the origin at $t = 2\\,\\mathrm{s}$?",
     "choices": {
       "A": "A",
       "B": "B",
-      "C": "They are in the same location at $t=2$ seconds.",
+      "C": "They are in the same location at $t = 2\\,\\mathrm{s}$.",
       "D": "They are the same distance from the origin, but in opposite directions."
     }
   },
@@ -18,7 +18,7 @@
       "c8cf5cfa619015d316",
       "6f2288b0e61f108adf"
     ],
-    "context": "**Questions 1–3** relate to two objects that start at $x=0$ at $t=0$ and move in one dimension independently of one another. Graphs of the velocity of each object versus time are shown below.\n[[0,306,138,591,228|Object A moves at +1 m/s for one second, then at −1 m/s for one second. Object B’s velocity increases along a concave-up curve from zero to +1 m/s over two seconds.]]",
+    "context": "Two objects start at $x=0$ at $t = 0\\,\\mathrm{s}$ and move in one dimension independently of one another. Graphs of the velocity of each object versus time are shown below.\n[[0,306,138,591,228|Object A moves at +1 m/s for one second, then at −1 m/s for one second. Object B’s velocity increases along a concave-up curve from zero to +1 m/s over two seconds.]]",
     "stem": "Which object moves with constant non-zero acceleration?",
     "choices": {
       "A": "A",
@@ -32,8 +32,8 @@
       "c8cf5cfa619015d316",
       "95deb9b1f25be5b500"
     ],
-    "context": "**Questions 1–3** relate to two objects that start at $x=0$ at $t=0$ and move in one dimension independently of one another. Graphs of the velocity of each object versus time are shown below.\n[[0,306,138,591,228|Object A moves at +1 m/s for one second, then at −1 m/s for one second. Object B’s velocity increases along a concave-up curve from zero to +1 m/s over two seconds.]]",
-    "stem": "Which object is in its initial position at $t=2$ seconds?",
+    "context": "Two objects start at $x=0$ at $t = 0\\,\\mathrm{s}$ and move in one dimension independently of one another. Graphs of the velocity of each object versus time are shown below.\n[[0,306,138,591,228|Object A moves at +1 m/s for one second, then at −1 m/s for one second. Object B’s velocity increases along a concave-up curve from zero to +1 m/s over two seconds.]]",
+    "stem": "Which object is in its initial position at $t = 2\\,\\mathrm{s}$?",
     "choices": {
       "A": "A",
       "B": "B",
@@ -46,7 +46,7 @@
       "4f6c6a2352e071ea94"
     ],
     "context": "[[0,365,0,474,191|Velocity versus time. Straight segments connect (0, 0), (0.5, −1), (2, 2), (3, 2), and (4, 0), with time in seconds and velocity in m/s.]]",
-    "stem": "The graph above shows the velocity versus time for an object moving in a straight line. At what time after $t=0$ does the object again pass through its initial position?",
+    "stem": "The graph above shows the velocity versus time for an object moving in a straight line. At what time after $t = 0\\,\\mathrm{s}$ does the object again pass through its initial position?",
     "choices": {
       "A": "$1\\,\\mathrm{s}$",
       "B": "Between $1$ and $2\\,\\mathrm{s}$",
@@ -58,7 +58,7 @@
     "source": [
       "6647dcbd1bf4970fbd"
     ],
-    "stem": "A body moving in the positive $x$ direction passes the origin at time $t=0$. Between $t=0$ and $t=1$ second, the body has a constant speed of $24$ meters per second. At $t=1$ second, the body is given a constant acceleration of $6$ meters per second squared in the negative $x$ direction. The position $x$ of the body at $t=11$ seconds is",
+    "stem": "A body moving in the positive $x$ direction passes the origin at time $t = 0\\,\\mathrm{s}$. Between $t = 0\\,\\mathrm{s}$ and $t = 1\\,\\mathrm{s}$, the body has a constant speed of $24$ meters per second. At $t = 1\\,\\mathrm{s}$, the body is given a constant acceleration of $6$ meters per second squared in the negative $x$ direction. The position $x$ of the body at $t = 11\\,\\mathrm{s}$ is",
     "choices": {
       "A": "$+99\\,\\mathrm{m}$",
       "B": "$+36\\,\\mathrm{m}$",
@@ -95,7 +95,7 @@
       "19493750153c91fec4",
       "b4fe2e9453a2c60946"
     ],
-    "context": "**Questions 8–9**\n[[0,344,31,511,179|A ball moves from left to right, passing P on the way up, Q at the top, and R on the way down.]]\nA ball is thrown and follows the parabolic path shown above. Air friction is negligible. Point Q is the highest point on the path. Points P and R are the same height above the ground.",
+    "context": "[[0,344,31,511,179|A ball moves from left to right, passing P on the way up, Q at the top, and R on the way down.]]\nA ball is thrown and follows the parabolic path shown above. Air friction is negligible. Point Q is the highest point on the path. Points P and R are the same height above the ground.",
     "stem": "How do the speeds of the ball at the three points compare?",
     "choices": {
       "A": "$v_P < v_Q < v_R$",
@@ -109,7 +109,7 @@
       "19493750153c91fec4",
       "3cc3417a8e40c8e7af"
     ],
-    "context": "**Questions 8–9**\n[[0,344,31,511,179|A ball moves from left to right, passing P on the way up, Q at the top, and R on the way down.]]\nA ball is thrown and follows the parabolic path shown above. Air friction is negligible. Point Q is the highest point on the path. Points P and R are the same height above the ground.",
+    "context": "[[0,344,31,511,179|A ball moves from left to right, passing P on the way up, Q at the top, and R on the way down.]]\nA ball is thrown and follows the parabolic path shown above. Air friction is negligible. Point Q is the highest point on the path. Points P and R are the same height above the ground.",
     "stem": "Which of the following diagrams best shows the direction of the acceleration of the ball at point P?",
     "choices": {
       "A": "$\\nearrow$",
@@ -123,8 +123,8 @@
       "d63a23e138f5899d0a",
       "dec996019e2f64cdd8"
     ],
-    "context": "**Questions 11–12**\n[[0,435,39,398,305|Speed versus time for cars X and Y. X has constant speed v₀. Y starts from rest and follows a straight line through X’s speed at 20 s, ending at 40 s.]]\nAt time $t=0$, car X traveling with speed $v_0$ passes car Y which is just starting to move. Both cars then travel on two parallel lanes of the same straight road. The graphs of speed $v$ versus time $t$ for both cars are shown above.",
-    "stem": "Which of the following is true at time $t=20$ seconds?",
+    "context": "[[0,435,39,398,305|Speed versus time for cars X and Y. X has constant speed v₀. Y starts from rest and follows a straight line through X’s speed at 20 s, ending at 40 s.]]\nAt time $t = 0\\,\\mathrm{s}$, car X traveling with speed $v_0$ passes car Y which is just starting to move. Both cars then travel on two parallel lanes of the same straight road. The graphs of speed $v$ versus time $t$ for both cars are shown above.",
+    "stem": "Which of the following is true at time $t = 20\\,\\mathrm{s}$?",
     "choices": {
       "A": "Car Y is behind car X.",
       "B": "Car Y is passing car X.",
@@ -137,8 +137,8 @@
       "d63a23e138f5899d0a",
       "3a04ff9c9076149616"
     ],
-    "context": "**Questions 11–12**\n[[0,435,39,398,305|Speed versus time for cars X and Y. X has constant speed v₀. Y starts from rest and follows a straight line through X’s speed at 20 s, ending at 40 s.]]\nAt time $t=0$, car X traveling with speed $v_0$ passes car Y which is just starting to move. Both cars then travel on two parallel lanes of the same straight road. The graphs of speed $v$ versus time $t$ for both cars are shown above.",
-    "stem": "From time $t=0$ to time $t=40$ seconds, the areas under both curves are equal. Therefore, which of the following is true at time $t=40$ seconds?",
+    "context": "[[0,435,39,398,305|Speed versus time for cars X and Y. X has constant speed v₀. Y starts from rest and follows a straight line through X’s speed at 20 s, ending at 40 s.]]\nAt time $t = 0\\,\\mathrm{s}$, car X traveling with speed $v_0$ passes car Y which is just starting to move. Both cars then travel on two parallel lanes of the same straight road. The graphs of speed $v$ versus time $t$ for both cars are shown above.",
+    "stem": "From time $t = 0\\,\\mathrm{s}$ to time $t = 40\\,\\mathrm{s}$, the areas under both curves are equal. Therefore, which of the following is true at time $t = 40\\,\\mathrm{s}$?",
     "choices": {
       "A": "Car Y is behind car X.",
       "B": "Car Y is passing car X.",
@@ -278,7 +278,7 @@
       "dd2f50e92aa98e69df"
     ],
     "context": "[[0,432,3,338,297|Acceleration decreases linearly from 5 m/s² at 0 s to zero at 5 s, then stays at zero.]]",
-    "stem": "Starting from rest at time $t=0$, a car moves in a straight line with an acceleration given by the accompanying graph. What is the speed of the car at $t=3\\,\\mathrm{s}$?",
+    "stem": "Starting from rest at time $t = 0\\,\\mathrm{s}$, a car moves in a straight line with an acceleration given by the accompanying graph. What is the speed of the car at $t = 3\\,\\mathrm{s}$?",
     "choices": {
       "A": "$1.0\\,\\mathrm{m/s}$",
       "B": "$2.0\\,\\mathrm{m/s}$",
@@ -340,7 +340,7 @@
       "f608c0b299b2e6e083",
       "74b2fa1e54623a85d0"
     ],
-    "context": "**Questions 26–27**\nA car starts from rest and accelerates as shown in the graph below.\n[[0,306,58,589,255|The acceleration graph joins 0 m/s² at 0 s, 4 m/s² at 2 s, −4 m/s² at 6 s, and 0 m/s² at 8 s with straight lines.]]",
+    "context": "A car starts from rest and accelerates as shown in the graph below.\n[[0,306,58,589,255|The acceleration graph joins 0 m/s² at 0 s, 4 m/s² at 2 s, −4 m/s² at 6 s, and 0 m/s² at 8 s with straight lines.]]",
     "stem": "At what time would the car be moving with the greatest velocity?",
     "choices": {
       "B": "2 seconds",
@@ -354,7 +354,7 @@
       "f608c0b299b2e6e083",
       "0b154d370340709fdc"
     ],
-    "context": "**Questions 26–27**\nA car starts from rest and accelerates as shown in the graph below.\n[[0,306,58,589,255|The acceleration graph joins 0 m/s² at 0 s, 4 m/s² at 2 s, −4 m/s² at 6 s, and 0 m/s² at 8 s with straight lines.]]",
+    "context": "A car starts from rest and accelerates as shown in the graph below.\n[[0,306,58,589,255|The acceleration graph joins 0 m/s² at 0 s, 4 m/s² at 2 s, −4 m/s² at 6 s, and 0 m/s² at 8 s with straight lines.]]",
     "stem": "At what time would the car be farthest from its original starting position?",
     "choices": {
       "A": "2 seconds",
@@ -391,7 +391,7 @@
     "source": [
       "bdddcbfcb9750c08e9"
     ],
-    "stem": "The position vs. time graph for an object moving in a straight line is shown below. What is the instantaneous velocity at $t=2\\,\\mathrm{s}$?",
+    "stem": "The position vs. time graph for an object moving in a straight line is shown below. What is the instantaneous velocity at $t = 2\\,\\mathrm{s}$?",
     "choices": {
       "A": "$-2\\,\\mathrm{m/s}$",
       "B": "$\\frac{1}{2}\\,\\mathrm{m/s}$",
@@ -543,7 +543,7 @@
       "7d8f4e8aedfc2a3d09",
       "d1655262f2daa5219e"
     ],
-    "context": "**Questions 42–43**\nThe following TWO questions refer to the following information. An ideal elastic rubber ball is dropped from a height of about 2 meters, hits the floor and rebounds to its original height.",
+    "context": "An ideal elastic rubber ball is dropped from a height of about 2 meters, hits the floor and rebounds to its original height.",
     "stem": "Which of the following graphs would best represent the distance above the floor versus time for the above bouncing ball?",
     "choices": {
       "A": "[[1,74,66,154,109|Distance forms two consecutive downward-opening arches beginning and ending at zero.]]",
@@ -557,7 +557,7 @@
       "7d8f4e8aedfc2a3d09",
       "728f04abfda4399eaa"
     ],
-    "context": "**Questions 42–43**\nThe following TWO questions refer to the following information. An ideal elastic rubber ball is dropped from a height of about 2 meters, hits the floor and rebounds to its original height.",
+    "context": "An ideal elastic rubber ball is dropped from a height of about 2 meters, hits the floor and rebounds to its original height.",
     "stem": "Which of the following graphs would best represent acceleration versus time for the bouncing ball?",
     "choices": {
       "A": "[[1,63,34,154,108|Two equal triangular peaks above the time axis.]]",
@@ -571,7 +571,7 @@
       "f0b3a8e4ea9f064057",
       "db57e186627d7a7aaf"
     ],
-    "context": "**Questions 44–46**\nThe following TWO questions refer to the following information. At $t_0$, two cars moving along a highway are side-by-side as they pass a third car stopped on the side of the road. At this moment the driver of the first car steps on the brakes while the driver of the stopped car begins to accelerate. The diagrams below show the positions of each car for the next 5 seconds.\n[[0,32,168,969,321|Approximate positions in meters at times t₀ through t₅. Car 1 is at 0, 14, 26, 34, 38, 40. Car 2 is at 0, 10, 20, 30, 40, 50. Car 3 is at 0, 2, 8, 18, 32, 50.]]",
+    "context": "At $t_0$, two cars moving along a highway are side-by-side as they pass a third car stopped on the side of the road. At this moment the driver of the first car steps on the brakes while the driver of the stopped car begins to accelerate. The diagrams below show the positions of each car for the next 5 seconds.\n[[0,32,168,969,321|Approximate positions in meters at times t₀ through t₅. Car 1 is at 0, 14, 26, 34, 38, 40. Car 2 is at 0, 10, 20, 30, 40, 50. Car 3 is at 0, 2, 8, 18, 32, 50.]]",
     "stem": "During which time interval would cars #2 and #3 be moving at the same average speed?",
     "choices": {
       "A": "$t_0$ to $t_1$",
@@ -585,7 +585,7 @@
       "f0b3a8e4ea9f064057",
       "06537c85ec8f6d7772"
     ],
-    "context": "**Questions 44–46**\nThe following TWO questions refer to the following information. At $t_0$, two cars moving along a highway are side-by-side as they pass a third car stopped on the side of the road. At this moment the driver of the first car steps on the brakes while the driver of the stopped car begins to accelerate. The diagrams below show the positions of each car for the next 5 seconds.\n[[0,32,168,969,321|Approximate positions in meters at times t₀ through t₅. Car 1 is at 0, 14, 26, 34, 38, 40. Car 2 is at 0, 10, 20, 30, 40, 50. Car 3 is at 0, 2, 8, 18, 32, 50.]]",
+    "context": "At $t_0$, two cars moving along a highway are side-by-side as they pass a third car stopped on the side of the road. At this moment the driver of the first car steps on the brakes while the driver of the stopped car begins to accelerate. The diagrams below show the positions of each car for the next 5 seconds.\n[[0,32,168,969,321|Approximate positions in meters at times t₀ through t₅. Car 1 is at 0, 14, 26, 34, 38, 40. Car 2 is at 0, 10, 20, 30, 40, 50. Car 3 is at 0, 2, 8, 18, 32, 50.]]",
     "stem": "Which of the three cars had the greatest average speed during these 5 seconds?",
     "choices": {
       "A": "car #2 and car #3 had the same average speed",
@@ -599,7 +599,7 @@
       "f0b3a8e4ea9f064057",
       "132bf1899768feeccd"
     ],
-    "context": "**Questions 44–46**\nThe following TWO questions refer to the following information. At $t_0$, two cars moving along a highway are side-by-side as they pass a third car stopped on the side of the road. At this moment the driver of the first car steps on the brakes while the driver of the stopped car begins to accelerate. The diagrams below show the positions of each car for the next 5 seconds.\n[[0,32,168,969,321|Approximate positions in meters at times t₀ through t₅. Car 1 is at 0, 14, 26, 34, 38, 40. Car 2 is at 0, 10, 20, 30, 40, 50. Car 3 is at 0, 2, 8, 18, 32, 50.]]",
+    "context": "At $t_0$, two cars moving along a highway are side-by-side as they pass a third car stopped on the side of the road. At this moment the driver of the first car steps on the brakes while the driver of the stopped car begins to accelerate. The diagrams below show the positions of each car for the next 5 seconds.\n[[0,32,168,969,321|Approximate positions in meters at times t₀ through t₅. Car 1 is at 0, 14, 26, 34, 38, 40. Car 2 is at 0, 10, 20, 30, 40, 50. Car 3 is at 0, 2, 8, 18, 32, 50.]]",
     "stem": "If car #3 continues to constantly accelerate at the same rate what will be its position at the end of 6 seconds?",
     "choices": {
       "A": "$24\\,\\mathrm{m}$",
@@ -613,8 +613,8 @@
       "51279fa8ff4b8fdd92",
       "506466ad7c2cf03443"
     ],
-    "context": "**Questions 47–48**\n[[0,349,29,503,389|The distance versus time graph rises in a straight line from zero to 4 m at 5 s and then curves toward about 5.4 m at 8 s.]]",
-    "stem": "The graph represents the relationship between distance and time for an object that is moving along a straight line. What is the instantaneous speed of the object at $t=5.0$ seconds?",
+    "context": "[[0,349,29,503,389|The distance versus time graph rises in a straight line from zero to 4 m at 5 s and then curves toward about 5.4 m at 8 s.]]",
+    "stem": "The graph represents the relationship between distance and time for an object that is moving along a straight line. What is the instantaneous speed of the object at $t = 5.0\\,\\mathrm{s}$?",
     "choices": {
       "A": "$0.0\\,\\mathrm{m/s}$",
       "B": "$0.8\\,\\mathrm{m/s}$",
@@ -627,7 +627,7 @@
       "51279fa8ff4b8fdd92",
       "ab19339f81d32f2d63"
     ],
-    "context": "**Questions 47–48**\n[[0,349,29,503,389|The distance versus time graph rises in a straight line from zero to 4 m at 5 s and then curves toward about 5.4 m at 8 s.]]",
+    "context": "[[0,349,29,503,389|The distance versus time graph rises in a straight line from zero to 4 m at 5 s and then curves toward about 5.4 m at 8 s.]]",
     "stem": "Between what times did the object have a non-zero acceleration?",
     "choices": {
       "A": "$0\\,\\mathrm{s}$ on",
@@ -653,7 +653,7 @@
       "a74d1788d4b9a68ab5",
       "59d8ad590d56ca7bb3"
     ],
-    "context": "**Questions 50–51**\nThe diagram below represents a toy car starting from rest and uniformly accelerating across the floor. The time and distance traveled from the start are shown in the diagram.\n[[0,15,93,989,118|The car starts at 0 s and reaches 6 cm at 0.1 s, 24 cm at 0.2 s, 54 cm at 0.3 s, and 96 cm at 0.4 s.]]",
+    "context": "The diagram below represents a toy car starting from rest and uniformly accelerating across the floor. The time and distance traveled from the start are shown in the diagram.\n[[0,15,93,989,118|The car starts at 0 s and reaches 6 cm at 0.1 s, 24 cm at 0.2 s, 54 cm at 0.3 s, and 96 cm at 0.4 s.]]",
     "stem": "What was the acceleration of the cart during the first 0.4 seconds?",
     "choices": {
       "A": "$25\\,\\mathrm{m/s^2}$",
@@ -667,7 +667,7 @@
       "a74d1788d4b9a68ab5",
       "ccfcea5d406f1197ee"
     ],
-    "context": "**Questions 50–51**\nThe diagram below represents a toy car starting from rest and uniformly accelerating across the floor. The time and distance traveled from the start are shown in the diagram.\n[[0,15,93,989,118|The car starts at 0 s and reaches 6 cm at 0.1 s, 24 cm at 0.2 s, 54 cm at 0.3 s, and 96 cm at 0.4 s.]]",
+    "context": "The diagram below represents a toy car starting from rest and uniformly accelerating across the floor. The time and distance traveled from the start are shown in the diagram.\n[[0,15,93,989,118|The car starts at 0 s and reaches 6 cm at 0.1 s, 24 cm at 0.2 s, 54 cm at 0.3 s, and 96 cm at 0.4 s.]]",
     "stem": "What was the instantaneous velocity of the cart at 96 centimeters from the start?",
     "choices": {
       "A": "$0.6\\,\\mathrm{m/s}$",
@@ -682,7 +682,7 @@
       "52398e6c29c7324f0a",
       "1cd38e975e0a901be8"
     ],
-    "context": "**Questions 52–53**\nThe motion of a circus clown on a unicycle moving in a straight line is shown in the graph below\n[[0,431,61,324,306|Velocity rises from zero to 6 m/s at 2 s, stays constant until 4 s, rises to 10 m/s at 6 s, stays constant until 8 s, then falls to zero at 12 s.]]",
+    "context": "The motion of a circus clown on a unicycle moving in a straight line is shown in the graph below\n[[0,431,61,324,306|Velocity rises from zero to 6 m/s at 2 s, stays constant until 4 s, rises to 10 m/s at 6 s, stays constant until 8 s, then falls to zero at 12 s.]]",
     "stem": "What would be the acceleration of the clown at $5\\,\\mathrm{s}$?",
     "choices": {
       "A": "$1.6\\,\\mathrm{m/s^2}$",
@@ -696,7 +696,7 @@
       "52398e6c29c7324f0a",
       "8c622810fceb32f2de"
     ],
-    "context": "**Questions 52–53**\nThe motion of a circus clown on a unicycle moving in a straight line is shown in the graph below\n[[0,431,61,324,306|Velocity rises from zero to 6 m/s at 2 s, stays constant until 4 s, rises to 10 m/s at 6 s, stays constant until 8 s, then falls to zero at 12 s.]]",
+    "context": "The motion of a circus clown on a unicycle moving in a straight line is shown in the graph below\n[[0,431,61,324,306|Velocity rises from zero to 6 m/s at 2 s, stays constant until 4 s, rises to 10 m/s at 6 s, stays constant until 8 s, then falls to zero at 12 s.]]",
     "stem": "After 12 seconds, how far is the clown from her original starting point?",
     "choices": {
       "A": "$0\\,\\mathrm{m}$",
@@ -734,13 +734,13 @@
       "a13487c75f03ae291e",
       "b033c6abf2e59c8c9c"
     ],
-    "context": "**Questions 56–57**\nThe accompanying graph describes the motion of a marble on a table top for 10 seconds.\n[[0,181,60,833,375|Position rises from 1 m to a plateau near 2.5 m from 3.6 to 4.8 s, falls to another plateau near 1.4 m from 6.2 to 6.9 s, then drops through zero at 8 s and reaches −1 m at 10 s.]]",
+    "context": "The accompanying graph describes the motion of a marble on a table top for 10 seconds.\n[[0,181,60,833,375|Position rises from 1 m to a plateau near 2.5 m from 3.6 to 4.8 s, falls to another plateau near 1.4 m from 6.2 to 6.9 s, then drops through zero at 8 s and reaches −1 m at 10 s.]]",
     "stem": "For which time interval(s) did the marble have a negative velocity?",
     "choices": {
-      "A": "from $t=8.0\\,\\mathrm{s}$ to $t=10.0\\,\\mathrm{s}$ only",
-      "B": "from $t=6.9\\,\\mathrm{s}$ to $t=10.0\\,\\mathrm{s}$ only",
-      "C": "from $t=4.8\\,\\mathrm{s}$ to $t=10.0\\,\\mathrm{s}$ only",
-      "D": "from $t=4.8\\,\\mathrm{s}$ to $t=6.2\\,\\mathrm{s}$ and from $t=6.9\\,\\mathrm{s}$ to $t=10.0\\,\\mathrm{s}$ only"
+      "A": "from $t = 8.0\\,\\mathrm{s}$ to $t = 10.0\\,\\mathrm{s}$ only",
+      "B": "from $t = 6.9\\,\\mathrm{s}$ to $t = 10.0\\,\\mathrm{s}$ only",
+      "C": "from $t = 4.8\\,\\mathrm{s}$ to $t = 10.0\\,\\mathrm{s}$ only",
+      "D": "from $t = 4.8\\,\\mathrm{s}$ to $t = 6.2\\,\\mathrm{s}$ and from $t = 6.9\\,\\mathrm{s}$ to $t = 10.0\\,\\mathrm{s}$ only"
     }
   },
   "WK-57": {
@@ -748,13 +748,13 @@
       "a13487c75f03ae291e",
       "40f586681413fe7322"
     ],
-    "context": "**Questions 56–57**\nThe accompanying graph describes the motion of a marble on a table top for 10 seconds.\n[[0,181,60,833,375|Position rises from 1 m to a plateau near 2.5 m from 3.6 to 4.8 s, falls to another plateau near 1.4 m from 6.2 to 6.9 s, then drops through zero at 8 s and reaches −1 m at 10 s.]]",
+    "context": "The accompanying graph describes the motion of a marble on a table top for 10 seconds.\n[[0,181,60,833,375|Position rises from 1 m to a plateau near 2.5 m from 3.6 to 4.8 s, falls to another plateau near 1.4 m from 6.2 to 6.9 s, then drops through zero at 8 s and reaches −1 m at 10 s.]]",
     "stem": "For which time interval(s) did the marble have a positive acceleration?",
     "choices": {
-      "A": "from $t=0.0\\,\\mathrm{s}$ to $t=8.0\\,\\mathrm{s}$ only",
-      "B": "from $t=0.0\\,\\mathrm{s}$ to $t=3.6$ only",
-      "C": "from $t=3.8\\,\\mathrm{s}$ to $t=4.8\\,\\mathrm{s}$ and $t=6.2\\,\\mathrm{s}$ to $t=6.8\\,\\mathrm{s}$ only",
-      "D": "from $t=2.0\\,\\mathrm{s}$ to $t=2.5\\,\\mathrm{s}$, from $t=5.8\\,\\mathrm{s}$ to $t=6.2\\,\\mathrm{s}$, and from $t=8.4\\,\\mathrm{s}$ to $t=8.8\\,\\mathrm{s}$ only"
+      "A": "from $t = 0.0\\,\\mathrm{s}$ to $t = 8.0\\,\\mathrm{s}$ only",
+      "B": "from $t = 0.0\\,\\mathrm{s}$ to $t = 3.6\\,\\mathrm{s}$ only",
+      "C": "from $t = 3.8\\,\\mathrm{s}$ to $t = 4.8\\,\\mathrm{s}$ and $t = 6.2\\,\\mathrm{s}$ to $t = 6.8\\,\\mathrm{s}$ only",
+      "D": "from $t = 2.0\\,\\mathrm{s}$ to $t = 2.5\\,\\mathrm{s}$, from $t = 5.8\\,\\mathrm{s}$ to $t = 6.2\\,\\mathrm{s}$, and from $t = 8.4\\,\\mathrm{s}$ to $t = 8.8\\,\\mathrm{s}$ only"
     }
   },
   "WK-58": {
@@ -762,8 +762,8 @@
       "a13487c75f03ae291e",
       "7150cd88eb6f4adf3a"
     ],
-    "context": "**Questions 56–57**\nThe accompanying graph describes the motion of a marble on a table top for 10 seconds.\n[[0,181,60,833,375|Position rises from 1 m to a plateau near 2.5 m from 3.6 to 4.8 s, falls to another plateau near 1.4 m from 6.2 to 6.9 s, then drops through zero at 8 s and reaches −1 m at 10 s.]]",
-    "stem": "What is the marbles average acceleration between $t=3.1\\,\\mathrm{s}$ and $t=3.8\\,\\mathrm{s}$",
+    "context": "The accompanying graph describes the motion of a marble on a table top for 10 seconds.\n[[0,181,60,833,375|Position rises from 1 m to a plateau near 2.5 m from 3.6 to 4.8 s, falls to another plateau near 1.4 m from 6.2 to 6.9 s, then drops through zero at 8 s and reaches −1 m at 10 s.]]",
+    "stem": "What is the marbles average acceleration between $t = 3.1\\,\\mathrm{s}$ and $t = 3.8\\,\\mathrm{s}$",
     "choices": {
       "A": "$-2.0\\,\\mathrm{m/s^2}$",
       "B": "$0.8\\,\\mathrm{m/s^2}$",
@@ -776,8 +776,8 @@
       "408e66d5b7e3ff2aae",
       "5d135e3c87ce71c0c1"
     ],
-    "context": "**Questions 59–60**\nThe accompanying graph describes the motion of a toy car across the floor for 10 seconds.\n[[0,183,62,826,304|Velocity drops from zero to −1 m/s at 2 s, stays constant to 3 s, rises to 2 m/s at 6 s, stays constant to 9 s, then drops to zero at 10 s.]]",
-    "stem": "What is the acceleration of the toy car at $t=4\\,\\mathrm{s}$?",
+    "context": "The accompanying graph describes the motion of a toy car across the floor for 10 seconds.\n[[0,183,62,826,304|Velocity drops from zero to −1 m/s at 2 s, stays constant to 3 s, rises to 2 m/s at 6 s, stays constant to 9 s, then drops to zero at 10 s.]]",
+    "stem": "What is the acceleration of the toy car at $t = 4\\,\\mathrm{s}$?",
     "choices": {
       "A": "$-1\\,\\mathrm{m/s^2}$",
       "B": "$0\\,\\mathrm{m/s^2}$",
@@ -790,7 +790,7 @@
       "408e66d5b7e3ff2aae",
       "5933fed87db760a487"
     ],
-    "context": "**Questions 59–60**\nThe accompanying graph describes the motion of a toy car across the floor for 10 seconds.\n[[0,183,62,826,304|Velocity drops from zero to −1 m/s at 2 s, stays constant to 3 s, rises to 2 m/s at 6 s, stays constant to 9 s, then drops to zero at 10 s.]]",
+    "context": "The accompanying graph describes the motion of a toy car across the floor for 10 seconds.\n[[0,183,62,826,304|Velocity drops from zero to −1 m/s at 2 s, stays constant to 3 s, rises to 2 m/s at 6 s, stays constant to 9 s, then drops to zero at 10 s.]]",
     "stem": "What was the total displacement of the toy car for the entire 10 second interval shown?",
     "choices": {
       "A": "0 meters",
@@ -829,7 +829,7 @@
       "b4ce424e66a251e70f",
       "2ae68f083fb37b49c3"
     ],
-    "context": "**Questions 63–64**\nThe diagram shows a uniformly accelerating ball. The position of the ball each second is indicated.\n[[0,16,60,1016,98|At 0, 1, 2, 3, 4, and 5 seconds, the ball positions are 0, 1, 4, 9, 16, and 25 cm, respectively.]]",
+    "context": "The diagram shows a uniformly accelerating ball. The position of the ball each second is indicated.\n[[0,16,60,1016,98|At 0, 1, 2, 3, 4, and 5 seconds, the ball positions are 0, 1, 4, 9, 16, and 25 cm, respectively.]]",
     "stem": "What is the average speed of the ball between 3 and 4 seconds?",
     "choices": {
       "A": "$3.0\\,\\mathrm{cm/s}$",
@@ -843,7 +843,7 @@
       "b4ce424e66a251e70f",
       "86e22f0b6da6bfbff4"
     ],
-    "context": "**Questions 63–64**\nThe diagram shows a uniformly accelerating ball. The position of the ball each second is indicated.\n[[0,16,60,1016,98|At 0, 1, 2, 3, 4, and 5 seconds, the ball positions are 0, 1, 4, 9, 16, and 25 cm, respectively.]]",
+    "context": "The diagram shows a uniformly accelerating ball. The position of the ball each second is indicated.\n[[0,16,60,1016,98|At 0, 1, 2, 3, 4, and 5 seconds, the ball positions are 0, 1, 4, 9, 16, and 25 cm, respectively.]]",
     "stem": "Which of the following is closest to the acceleration of the ball?",
     "choices": {
       "A": "$1\\,\\mathrm{cm/s^2}$",
@@ -943,7 +943,7 @@
       "402caaa217f46c943c",
       "6a8d592251834387f1"
     ],
-    "context": "**Questions 72–73**\nA particle continuously moves in a circular path at constant speed in a counterclockwise direction. Consider a time interval during which the particle moves along this circular path from point P to point Q. Point Q is exactly half-way around the circle from Point P.\n[[0,434,142,334,284|P is the rightmost point of the circle and Q is the leftmost. Arrows point counterclockwise.]]",
+    "context": "A particle continuously moves in a circular path at constant speed in a counterclockwise direction. Consider a time interval during which the particle moves along this circular path from point P to point Q. Point Q is exactly half-way around the circle from Point P.\n[[0,434,142,334,284|P is the rightmost point of the circle and Q is the leftmost. Arrows point counterclockwise.]]",
     "stem": "What is the direction of the average velocity during this time interval?",
     "choices": {
       "A": "$\\rightarrow$",
@@ -957,7 +957,7 @@
       "402caaa217f46c943c",
       "99cf91ebded09519cf"
     ],
-    "context": "**Questions 72–73**\nA particle continuously moves in a circular path at constant speed in a counterclockwise direction. Consider a time interval during which the particle moves along this circular path from point P to point Q. Point Q is exactly half-way around the circle from Point P.\n[[0,434,142,334,284|P is the rightmost point of the circle and Q is the leftmost. Arrows point counterclockwise.]]",
+    "context": "A particle continuously moves in a circular path at constant speed in a counterclockwise direction. Consider a time interval during which the particle moves along this circular path from point P to point Q. Point Q is exactly half-way around the circle from Point P.\n[[0,434,142,334,284|P is the rightmost point of the circle and Q is the leftmost. Arrows point counterclockwise.]]",
     "stem": "What is the direction of the average acceleration during this time interval?",
     "choices": {
       "A": "$\\rightarrow$",
@@ -971,13 +971,13 @@
       "512a3995938bac4446",
       "8c02f5c0bd45ef4d94"
     ],
-    "context": "**Questions 74–75**\nThe velocity vs. time graph for the motion of a car on a straight track is shown in the diagram. The thick line represents the velocity. Assume that the car starts at the origin $x=0$.\n[[0,329,93,529,282|Velocity is 8 m/s until 3 s, decreases linearly to −4 m/s at 6 s, then remains constant through 10 s.]]",
+    "context": "The velocity vs. time graph for the motion of a car on a straight track is shown in the diagram. The thick line represents the velocity. Assume that the car starts at the origin $x=0$.\n[[0,329,93,529,282|Velocity is 8 m/s until 3 s, decreases linearly to −4 m/s at 6 s, then remains constant through 10 s.]]",
     "stem": "At which time is the car the greatest distance from the origin?",
     "choices": {
-      "A": "$t=10\\,\\mathrm{s}$",
-      "B": "$t=5\\,\\mathrm{s}$",
-      "C": "$t=3\\,\\mathrm{s}$",
-      "D": "$t=0\\,\\mathrm{s}$"
+      "A": "$t = 10\\,\\mathrm{s}$",
+      "B": "$t = 5\\,\\mathrm{s}$",
+      "C": "$t = 3\\,\\mathrm{s}$",
+      "D": "$t = 0\\,\\mathrm{s}$"
     }
   },
   "WK-75": {
@@ -985,7 +985,7 @@
       "512a3995938bac4446",
       "fd673a05e78f41937e"
     ],
-    "context": "**Questions 74–75**\nThe velocity vs. time graph for the motion of a car on a straight track is shown in the diagram. The thick line represents the velocity. Assume that the car starts at the origin $x=0$.\n[[0,329,93,529,282|Velocity is 8 m/s until 3 s, decreases linearly to −4 m/s at 6 s, then remains constant through 10 s.]]",
+    "context": "The velocity vs. time graph for the motion of a car on a straight track is shown in the diagram. The thick line represents the velocity. Assume that the car starts at the origin $x=0$.\n[[0,329,93,529,282|Velocity is 8 m/s until 3 s, decreases linearly to −4 m/s at 6 s, then remains constant through 10 s.]]",
     "stem": "What is the average speed of the car for the 10 second interval?",
     "choices": {
       "A": "$1.20\\,\\mathrm{m/s}$",
@@ -1000,10 +1000,10 @@
     ],
     "stem": "Consider the motion of an object given by the position vs. time graph shown. For what time(s) is the speed of the object greatest?",
     "choices": {
-      "A": "At all times from $t=0.0\\,\\mathrm{s}\\rightarrow t=2.0\\,\\mathrm{s}$",
-      "B": "At time $t=3.0\\,\\mathrm{s}$",
-      "C": "At time $t=4.0\\,\\mathrm{s}$",
-      "D": "At time $t=8.5\\,\\mathrm{s}$"
+      "A": "At all times from $t = 0.0\\,\\mathrm{s}\\rightarrow t = 2.0\\,\\mathrm{s}$",
+      "B": "At time $t = 3.0\\,\\mathrm{s}$",
+      "C": "At time $t = 4.0\\,\\mathrm{s}$",
+      "D": "At time $t = 8.5\\,\\mathrm{s}$"
     },
     "context": "[[0,281,67,655,346|Position stays at 4 m until 2 s, drops through zero at 3 s and curves down around 4 s, levels at −8 m from 5 to 7 s, then rises linearly to −4 m at 10 s.]]"
   },
@@ -1061,7 +1061,7 @@
       "ed751d4f8ceec55bf2",
       "a953d26f7d473861fc"
     ],
-    "context": "**Questions 81–82**\nDuring a recent winter storm, bales of hay had to be dropped from an airplane to a herd of cattle below. Assume the airplane flew horizontally at an altitude of $180\\,\\mathrm{m}$ with a constant velocity of $50\\,\\mathrm{m/s}$ and dropped one bale of hay every two seconds. It is reasonable to assume that air resistance will be negligible for this situation.",
+    "context": "During a recent winter storm, bales of hay had to be dropped from an airplane to a herd of cattle below. Assume the airplane flew horizontally at an altitude of $180\\,\\mathrm{m}$ with a constant velocity of $50\\,\\mathrm{m/s}$ and dropped one bale of hay every two seconds. It is reasonable to assume that air resistance will be negligible for this situation.",
     "stem": "As the bales are falling through the air, what will happen to their distance of separation?",
     "choices": {
       "A": "the distance of separation will increase",
@@ -1075,7 +1075,7 @@
       "ed751d4f8ceec55bf2",
       "d0c5710bcb8fadb6e5"
     ],
-    "context": "**Questions 81–82**\nDuring a recent winter storm, bales of hay had to be dropped from an airplane to a herd of cattle below. Assume the airplane flew horizontally at an altitude of $180\\,\\mathrm{m}$ with a constant velocity of $50\\,\\mathrm{m/s}$ and dropped one bale of hay every two seconds. It is reasonable to assume that air resistance will be negligible for this situation.",
+    "context": "During a recent winter storm, bales of hay had to be dropped from an airplane to a herd of cattle below. Assume the airplane flew horizontally at an altitude of $180\\,\\mathrm{m}$ with a constant velocity of $50\\,\\mathrm{m/s}$ and dropped one bale of hay every two seconds. It is reasonable to assume that air resistance will be negligible for this situation.",
     "stem": "About how far apart from each other will the bales land on the ground?",
     "choices": {
       "A": "$300\\,\\mathrm{m}$",
@@ -1102,7 +1102,7 @@
       "7f6e37020100fcb06c",
       "dea5bb5db438cf6697"
     ],
-    "context": "**Questions 2–3**\n[[0,486,32,241,130|A 2 kg block on a 30° incline with an arrow pointing down the slope to the left.]]\nA 2-kg block slides down a $30^\\circ$ incline as shown above with an acceleration of $2\\,\\mathrm{m/s^2}$.",
+    "context": "[[0,486,32,241,130|A 2 kg block on a 30° incline with an arrow pointing down the slope to the left.]]\nA 2-kg block slides down a $30^\\circ$ incline as shown above with an acceleration of $2\\,\\mathrm{m/s^2}$.",
     "stem": "Which of the following diagrams best represents the gravitational force $W$, the frictional force $f$, and the normal force $N$ that act on the block?",
     "choices": {
       "A": "[[1,110,73,71,118|N points up, f down and left, and W down and right.]]",
@@ -1116,7 +1116,7 @@
       "7f6e37020100fcb06c",
       "0d988e9b692be379c0"
     ],
-    "context": "**Questions 2–3**\n[[0,486,32,241,130|A 2 kg block on a 30° incline with an arrow pointing down the slope to the left.]]\nA 2-kg block slides down a $30^\\circ$ incline as shown above with an acceleration of $2\\,\\mathrm{m/s^2}$.",
+    "context": "[[0,486,32,241,130|A 2 kg block on a 30° incline with an arrow pointing down the slope to the left.]]\nA 2-kg block slides down a $30^\\circ$ incline as shown above with an acceleration of $2\\,\\mathrm{m/s^2}$.",
     "stem": "Which of the following correctly indicates the magnitudes of the forces acting up and down the incline?",
     "choices": {
       "A": "$20\\,\\mathrm{N}$ down the plane, $16\\,\\mathrm{N}$ up the plane",
@@ -1244,7 +1244,7 @@
       "fd165ace22998a58fe",
       "35a875d67f78498695"
     ],
-    "context": "**Questions 14–15**\nA horizontal, uniform board of weight $125\\,\\mathrm{N}$ and length $4\\,\\mathrm{m}$ is supported by vertical chains at each end. A person weighing $500\\,\\mathrm{N}$ is hanging from the board. The tension in the right chain is $250\\,\\mathrm{N}$.",
+    "context": "A horizontal, uniform board of weight $125\\,\\mathrm{N}$ and length $4\\,\\mathrm{m}$ is supported by vertical chains at each end. A person weighing $500\\,\\mathrm{N}$ is hanging from the board. The tension in the right chain is $250\\,\\mathrm{N}$.",
     "stem": "Which of the following describes where the person is hanging?",
     "choices": {
       "A": "between the chains, but closer to the left-hand chain",
@@ -1361,7 +1361,7 @@
       "23c94fb076b674b696"
     ],
     "context": "[[0,417,3,375,276|A straight line on a force versus time graph runs from the origin through 2 N at 1 s, 4 N at 2 s, and 6 N at 3 s.]]",
-    "stem": "A block of mass $3\\,\\mathrm{kg}$, initially at rest, is pulled along a frictionless, horizontal surface with a force shown as a function of time $t$ by the graph above. The acceleration of the block at $t=2\\,\\mathrm{s}$ is",
+    "stem": "A block of mass $3\\,\\mathrm{kg}$, initially at rest, is pulled along a frictionless, horizontal surface with a force shown as a function of time $t$ by the graph above. The acceleration of the block at $t = 2\\,\\mathrm{s}$ is",
     "choices": {
       "A": "$\\frac{4}{3}\\,\\mathrm{m/s^2}$",
       "B": "$2\\,\\mathrm{m/s^2}$",
@@ -1640,7 +1640,7 @@
       "5022375f832e922027",
       "d97771936001b685f7"
     ],
-    "context": "**Questions 47–48**\nThree identical laboratory carts A, B, and C are each subject to a constant force $F_A$, $F_B$, and $F_C$, respectively. One or more of these forces may be zero. The diagram below shows the position of each cart at each second of an $8.0$ second interval.\n[[0,30,132,1137,165|Carts A, B, and C share starting and ending positions at 0 and 8 seconds. The one-second spacings shrink for A, stay uniform for B, and grow for C.]]",
+    "context": "Three identical laboratory carts A, B, and C are each subject to a constant force $F_A$, $F_B$, and $F_C$, respectively. One or more of these forces may be zero. The diagram below shows the position of each cart at each second of an $8.0$ second interval.\n[[0,30,132,1137,165|Carts A, B, and C share starting and ending positions at 0 and 8 seconds. The one-second spacings shrink for A, stay uniform for B, and grow for C.]]",
     "stem": "Which car has the greatest average velocity during the interval?",
     "choices": {
       "A": "A",
@@ -1654,7 +1654,7 @@
       "5022375f832e922027",
       "3a4470742caf8f3d0f"
     ],
-    "context": "**Questions 47–48**\nThree identical laboratory carts A, B, and C are each subject to a constant force $F_A$, $F_B$, and $F_C$, respectively. One or more of these forces may be zero. The diagram below shows the position of each cart at each second of an $8.0$ second interval.\n[[0,30,132,1137,165|Carts A, B, and C share starting and ending positions at 0 and 8 seconds. The one-second spacings shrink for A, stay uniform for B, and grow for C.]]",
+    "context": "Three identical laboratory carts A, B, and C are each subject to a constant force $F_A$, $F_B$, and $F_C$, respectively. One or more of these forces may be zero. The diagram below shows the position of each cart at each second of an $8.0$ second interval.\n[[0,30,132,1137,165|Carts A, B, and C share starting and ending positions at 0 and 8 seconds. The one-second spacings shrink for A, stay uniform for B, and grow for C.]]",
     "stem": "How does the magnitude of the force acting on each car compare?",
     "choices": {
       "A": "$F_A>F_B>F_C$",
@@ -1982,7 +1982,7 @@
       "394950c9b87272c150",
       "e5d32dea2219b81c93"
     ],
-    "context": "**Questions 22–23**\nThe diagram below is a snapshot of three cars all moving counterclockwise during a one lap race on an elliptical track.\n[[0,385,110,424,187|An elliptical track has its start/finish line at the far left. Car A is at upper left, B at upper right, and C at lower right.]]",
+    "context": "The diagram below is a snapshot of three cars all moving counterclockwise during a one lap race on an elliptical track.\n[[0,385,110,424,187|An elliptical track has its start/finish line at the far left. Car A is at upper left, B at upper right, and C at lower right.]]",
     "stem": "Which car has had the lowest average speed during the race so far?",
     "choices": {
       "A": "car A",
@@ -1996,7 +1996,7 @@
       "394950c9b87272c150",
       "97aa5c340920439bfb"
     ],
-    "context": "**Questions 22–23**\nThe diagram below is a snapshot of three cars all moving counterclockwise during a one lap race on an elliptical track.\n[[0,385,110,424,187|An elliptical track has its start/finish line at the far left. Car A is at upper left, B at upper right, and C at lower right.]]",
+    "context": "The diagram below is a snapshot of three cars all moving counterclockwise during a one lap race on an elliptical track.\n[[0,385,110,424,187|An elliptical track has its start/finish line at the far left. Car A is at upper left, B at upper right, and C at lower right.]]",
     "stem": "Which car at the moment of the snapshot MUST have a net force acting on it?",
     "choices": {
       "A": "car A",
@@ -2363,7 +2363,7 @@
       "92a68b1e8746cde46d",
       "5bcfc4b68f81b46268"
     ],
-    "context": "**Questions 7–8**\nA car of mass $m$ slides across a patch of ice at a speed $v$ with its brakes locked. It then hits dry pavement and skids to a stop in a distance $d$. The coefficient of kinetic friction between the tires and the dry road is $\\mu$.",
+    "context": "A car of mass $m$ slides across a patch of ice at a speed $v$ with its brakes locked. It then hits dry pavement and skids to a stop in a distance $d$. The coefficient of kinetic friction between the tires and the dry road is $\\mu$.",
     "stem": "If the car has a mass of $2m$, it would have skidded a distance of",
     "choices": {
       "A": "$0.5d$",
@@ -2377,7 +2377,7 @@
       "92a68b1e8746cde46d",
       "e3bc889e1b39d28aa4"
     ],
-    "context": "**Questions 7–8**\nA car of mass $m$ slides across a patch of ice at a speed $v$ with its brakes locked. It then hits dry pavement and skids to a stop in a distance $d$. The coefficient of kinetic friction between the tires and the dry road is $\\mu$.",
+    "context": "A car of mass $m$ slides across a patch of ice at a speed $v$ with its brakes locked. It then hits dry pavement and skids to a stop in a distance $d$. The coefficient of kinetic friction between the tires and the dry road is $\\mu$.",
     "stem": "If the car has a speed of $2v$, it would have skidded a distance of",
     "choices": {
       "A": "$d$",
@@ -2463,7 +2463,7 @@
       "1256afc90031fdf523",
       "0d283ae9ca3654e42e"
     ],
-    "context": "**Questions 16–17**\nA block oscillates without friction on the end of a spring as shown. The minimum and maximum lengths of the spring as it oscillates are, respectively, $x_{\\min}$ and $x_{\\max}$. The graphs below can represent quantities associated with the oscillation as functions of the length $x$ of the spring.\n[[0,870,2,298,126|A horizontal spring fixed to a wall supports a block between the minimum and maximum spring lengths.]]\n[[0,54,139,922,160|Four graphs versus spring length from its minimum to its maximum. A is an upward-opening parabola touching zero at the midpoint. B is an inverted V. C is a downward-opening parabola. B and C are zero at both ends. D is a positive horizontal line.]]",
+    "context": "A block oscillates without friction on the end of a spring as shown. The minimum and maximum lengths of the spring as it oscillates are, respectively, $x_{\\min}$ and $x_{\\max}$. The graphs below can represent quantities associated with the oscillation as functions of the length $x$ of the spring.\n[[0,870,2,298,126|A horizontal spring fixed to a wall supports a block between the minimum and maximum spring lengths.]]\n[[0,54,139,922,160|Four graphs versus spring length from its minimum to its maximum. A is an upward-opening parabola touching zero at the midpoint. B is an inverted V. C is a downward-opening parabola. B and C are zero at both ends. D is a positive horizontal line.]]",
     "stem": "Which graph can represent the total mechanical energy of the block-spring system as a function of $x$?",
     "choices": {
       "A": "A",
@@ -2477,7 +2477,7 @@
       "1256afc90031fdf523",
       "687b4aea561efe0fdb"
     ],
-    "context": "**Questions 16–17**\nA block oscillates without friction on the end of a spring as shown. The minimum and maximum lengths of the spring as it oscillates are, respectively, $x_{\\min}$ and $x_{\\max}$. The graphs below can represent quantities associated with the oscillation as functions of the length $x$ of the spring.\n[[0,870,2,298,126|A horizontal spring fixed to a wall supports a block between the minimum and maximum spring lengths.]]\n[[0,54,139,922,160|Four graphs versus spring length from its minimum to its maximum. A is an upward-opening parabola touching zero at the midpoint. B is an inverted V. C is a downward-opening parabola. B and C are zero at both ends. D is a positive horizontal line.]]",
+    "context": "A block oscillates without friction on the end of a spring as shown. The minimum and maximum lengths of the spring as it oscillates are, respectively, $x_{\\min}$ and $x_{\\max}$. The graphs below can represent quantities associated with the oscillation as functions of the length $x$ of the spring.\n[[0,870,2,298,126|A horizontal spring fixed to a wall supports a block between the minimum and maximum spring lengths.]]\n[[0,54,139,922,160|Four graphs versus spring length from its minimum to its maximum. A is an upward-opening parabola touching zero at the midpoint. B is an inverted V. C is a downward-opening parabola. B and C are zero at both ends. D is a positive horizontal line.]]",
     "stem": "Which graph can represent the kinetic energy of the block as a function of $x$?",
     "choices": {
       "A": "A",
@@ -2490,7 +2490,7 @@
     "source": [
       "e48a44a5d90307e6b7"
     ],
-    "context": "**Questions 18–19**\nA ball swings freely back and forth in an arc from point I to point IV, as shown. Point II is the lowest point in the path, III is located $0.5$ meter above II, and IV is $1$ meter above II. Air resistance is negligible.\n[[0,815,31,367,222|The ball swings from I on the left through II at the bottom, then through III to IV on the right. I and IV are at the same height.]]",
+    "context": "A ball swings freely back and forth in an arc from point I to point IV, as shown. Point II is the lowest point in the path, III is located $0.5$ meter above II, and IV is $1$ meter above II. Air resistance is negligible.\n[[0,815,31,367,222|The ball swings from I on the left through II at the bottom, then through III to IV on the right. I and IV are at the same height.]]",
     "stem": "If the potential energy is zero at point II, where will the kinetic and potential energies of the ball be equal?",
     "choices": {
       "A": "At point II",
@@ -2505,7 +2505,7 @@
       "cd9c315669e9bc818d",
       "2101bc8bc3f6734851"
     ],
-    "context": "**Questions 18–19**\nA ball swings freely back and forth in an arc from point I to point IV, as shown. Point II is the lowest point in the path, III is located $0.5$ meter above II, and IV is $1$ meter above II. Air resistance is negligible.\n[[1,815,1,367,221|The ball swings from I on the left through II at the bottom, then through III to IV on the right. I and IV are at the same height.]]",
+    "context": "A ball swings freely back and forth in an arc from point I to point IV, as shown. Point II is the lowest point in the path, III is located $0.5$ meter above II, and IV is $1$ meter above II. Air resistance is negligible.\n[[1,815,1,367,221|The ball swings from I on the left through II at the bottom, then through III to IV on the right. I and IV are at the same height.]]",
     "stem": "The speed of the ball at point II is most nearly",
     "choices": {
       "A": "$3.0\\,\\mathrm{m/s}$",
@@ -3223,7 +3223,7 @@
       "5b1e29a0f641410ac6",
       "fb0eb651fd7937fae2"
     ],
-    "context": "**Questions 18–19**\nA ball is tossed straight up from the surface of a small, spherical asteroid with no atmosphere. The ball rises to a height equal to the asteroid's radius and then falls straight down toward the surface of the asteroid.",
+    "context": "A ball is tossed straight up from the surface of a small, spherical asteroid with no atmosphere. The ball rises to a height equal to the asteroid's radius and then falls straight down toward the surface of the asteroid.",
     "stem": "What forces, if any, act on the ball while it is on the way up?",
     "choices": {
       "A": "Only a decreasing gravitational force that acts downward",
@@ -3237,7 +3237,7 @@
       "5b1e29a0f641410ac6",
       "ddaae94f58661481c1"
     ],
-    "context": "**Questions 18–19**\nA ball is tossed straight up from the surface of a small, spherical asteroid with no atmosphere. The ball rises to a height equal to the asteroid's radius and then falls straight down toward the surface of the asteroid.",
+    "context": "A ball is tossed straight up from the surface of a small, spherical asteroid with no atmosphere. The ball rises to a height equal to the asteroid's radius and then falls straight down toward the surface of the asteroid.",
     "stem": "The acceleration of the ball at the top of its path is",
     "choices": {
       "A": "equal to the acceleration at the surface of the asteroid",
@@ -3410,7 +3410,7 @@
       "f4898b4771a02ca236",
       "5914d23888e91181af"
     ],
-    "context": "**Questions 33–34**\nTwo stars orbit their common center of mass as shown in the diagram below. The masses of the two stars are $3M$ and $M$. The distance between the stars is $d$.\n[[0,483,85,261,185|The smaller star on the left moves upward and the larger star on the right moves downward. A cross marks the center of mass closer to the larger star.]]",
+    "context": "Two stars orbit their common center of mass as shown in the diagram below. The masses of the two stars are $3M$ and $M$. The distance between the stars is $d$.\n[[0,483,85,261,185|The smaller star on the left moves upward and the larger star on the right moves downward. A cross marks the center of mass closer to the larger star.]]",
     "stem": "What is the value of the gravitational potential energy of the two star system?",
     "choices": {
       "A": "$-\\frac{GM^2}{d}$",
@@ -3424,7 +3424,7 @@
       "f4898b4771a02ca236",
       "61c6b577142926a50c"
     ],
-    "context": "**Questions 33–34**\nTwo stars orbit their common center of mass as shown in the diagram below. The masses of the two stars are $3M$ and $M$. The distance between the stars is $d$.\n[[0,483,85,261,185|The smaller star on the left moves upward and the larger star on the right moves downward. A cross marks the center of mass closer to the larger star.]]",
+    "context": "Two stars orbit their common center of mass as shown in the diagram below. The masses of the two stars are $3M$ and $M$. The distance between the stars is $d$.\n[[0,483,85,261,185|The smaller star on the left moves upward and the larger star on the right moves downward. A cross marks the center of mass closer to the larger star.]]",
     "stem": "Determine the period of orbit for the star of mass $3M$.",
     "choices": {
       "A": "$\\pi\\sqrt{\\frac{d^3}{GM}}$",
@@ -3524,7 +3524,7 @@
       "03f779bf67bf41a98b",
       "3597001e60c11cd5ca"
     ],
-    "context": "**Questions 14–15**\n[[0,498,1,226,187|A 0.1 kg block hangs from a vertical spring of constant k. Downward gravitational acceleration is 10 m/s².]]\nA $0.1$-kilogram block is attached to an initially unstretched spring of force constant $k=40$ newtons per meter as shown above. The block is released from rest at time $t=0$.",
+    "context": "[[0,498,1,226,187|A 0.1 kg block hangs from a vertical spring of constant k. Downward gravitational acceleration is 10 m/s².]]\nA $0.1$-kilogram block is attached to an initially unstretched spring of force constant $k=40$ newtons per meter as shown above. The block is released from rest at time $t = 0\\,\\mathrm{s}$.",
     "stem": "What is the amplitude, in meters, of the resulting simple harmonic motion of the block?",
     "choices": {
       "A": "$\\frac{1}{40}\\,\\mathrm{m}$",
@@ -3538,7 +3538,7 @@
       "03f779bf67bf41a98b",
       "4ff42dd2b0f4011e2e"
     ],
-    "context": "**Questions 14–15**\n[[0,498,1,226,187|A 0.1 kg block hangs from a vertical spring of constant k. Downward gravitational acceleration is 10 m/s².]]\nA $0.1$-kilogram block is attached to an initially unstretched spring of force constant $k=40$ newtons per meter as shown above. The block is released from rest at time $t=0$.",
+    "context": "[[0,498,1,226,187|A 0.1 kg block hangs from a vertical spring of constant k. Downward gravitational acceleration is 10 m/s².]]\nA $0.1$-kilogram block is attached to an initially unstretched spring of force constant $k=40$ newtons per meter as shown above. The block is released from rest at time $t = 0\\,\\mathrm{s}$.",
     "stem": "What will the resulting period of oscillation be?",
     "choices": {
       "A": "$\\frac{\\pi}{40}\\,\\mathrm{s}$",
@@ -3564,7 +3564,7 @@
       "a128c45115be8cb390",
       "5a3027f50b4eebcc84"
     ],
-    "context": "**Questions 17–18** refer to the graph below of the displacement $x$ versus time $t$ for a particle in simple harmonic motion.\n[[0,449,74,314,133|One sinusoidal cycle begins at the origin, rises to a positive maximum, falls through zero to a negative minimum, and returns to zero at T.]]",
+    "context": "The graph below shows the displacement $x$ versus time $t$ for a particle in simple harmonic motion.\n[[0,449,74,314,133|One sinusoidal cycle begins at the origin, rises to a positive maximum, falls through zero to a negative minimum, and returns to zero at T.]]",
     "stem": "Which of the following graphs shows the kinetic energy $K$ of the particle as a function of time $t$ for one cycle of motion?",
     "choices": {
       "A": "[[1,75,70,216,183|A sinusoid starting at a maximum with a negative minimum halfway through.]]",
@@ -3604,7 +3604,7 @@
       "a128c45115be8cb390",
       "59856c3747a1a8fdea"
     ],
-    "context": "**Questions 17–18** refer to the graph below of the displacement $x$ versus time $t$ for a particle in simple harmonic motion.\n[[0,449,74,314,133|One sinusoidal cycle begins at the origin, rises to a positive maximum, falls through zero to a negative minimum, and returns to zero at T.]]",
+    "context": "The graph below shows the displacement $x$ versus time $t$ for a particle in simple harmonic motion.\n[[0,449,74,314,133|One sinusoidal cycle begins at the origin, rises to a positive maximum, falls through zero to a negative minimum, and returns to zero at T.]]",
     "stem": "Which of the following graphs shows the kinetic energy $K$ of the particle as a function of its displacement $x$?",
     "choices": {
       "A": "[[1,86,49,203,171|Upward-opening parabola with vertex at the origin.]]",
@@ -3642,7 +3642,7 @@
       "8ed67c2f0d452640eb",
       "dfe54f8c07dd06e748"
     ],
-    "context": "**Questions 21–22**\n[[0,374,0,450,131|A block at x = 0 is attached to a horizontal spring fixed to a wall. Positions −A and +A are marked.]]\nA block on a horizontal frictionless plane is attached to a spring, as shown above. The block oscillates along the $x$-axis with simple harmonic motion of amplitude $A$.",
+    "context": "[[0,374,0,450,131|A block at x = 0 is attached to a horizontal spring fixed to a wall. Positions −A and +A are marked.]]\nA block on a horizontal frictionless plane is attached to a spring, as shown above. The block oscillates along the $x$-axis with simple harmonic motion of amplitude $A$.",
     "stem": "Which of the following statements about the block is correct?",
     "choices": {
       "A": "At $x=0$, its acceleration is at a maximum.",
@@ -3799,7 +3799,7 @@
     "source": [
       "21a5440c4d29117386"
     ],
-    "stem": "A block of mass 4 kilograms, which has an initial speed of 6 meters per second at time $t = 0$, slides on a horizontal surface.\n(a) Calculate the work $W$ that must be done on the block to bring it to rest.\nIf a constant friction force of magnitude 8 newtons is exerted on the block by the surface, determine the following:\n(b) The speed $v$ of the block as a function of the time $t$.\n(c) The distance $x$ that the block slides as it comes to rest"
+    "stem": "A block of mass 4 kilograms, which has an initial speed of 6 meters per second at time $t = 0\\,\\mathrm{s}$, slides on a horizontal surface.\n(a) Calculate the work $W$ that must be done on the block to bring it to rest.\nIf a constant friction force of magnitude 8 newtons is exerted on the block by the surface, determine the following:\n(b) The speed $v$ of the block as a function of the time $t$.\n(c) The distance $x$ that the block slides as it comes to rest"
   },
   "WFE-6": {
     "source": [
@@ -3811,13 +3811,13 @@
     "source": [
       "c1f8af336624d4922a"
     ],
-    "stem": "[[0,130,0,285,112|A ball is launched horizontally to the right at 30 m/s from the top of an 80 m cliff.]]\nFrom the top of a cliff 80 meters high, a ball of mass 0.4 kilogram is launched horizontally with a velocity of 30 meters per second at time $t = 0$ as shown above. The potential energy of the ball is zero at the bottom of the cliff. Use $g = 10$ meters per second squared.\n(a) Calculate the potential, kinetic, and total energies of the ball at time $t = 0$.\n(b) On the axes below, sketch and label graphs of the potential, kinetic, and total energies of the ball as functions of the distance fallen from the top of the cliff.\n[[0,127,353,970,473|Blank axes for energy from 0 to 600 joules versus distance fallen from 0 m at the top of the cliff to 80 m at the bottom.]]\n(c) On the axes below sketch and label the kinetic and potential energies of the ball as functions of time until the ball hits.\n[[0,65,933,1054,454|Blank axes for energy from 0 to 600 joules versus time from 0 to 8 seconds.]]"
+    "stem": "[[0,130,0,285,112|A ball is launched horizontally to the right at 30 m/s from the top of an 80 m cliff.]]\nFrom the top of a cliff 80 meters high, a ball of mass 0.4 kilogram is launched horizontally with a velocity of 30 meters per second at time $t = 0\\,\\mathrm{s}$ as shown above. The potential energy of the ball is zero at the bottom of the cliff. Use $g = 10$ meters per second squared.\n(a) Calculate the potential, kinetic, and total energies of the ball at time $t = 0\\,\\mathrm{s}$.\n(b) On the axes below, sketch and label graphs of the potential, kinetic, and total energies of the ball as functions of the distance fallen from the top of the cliff.\n[[0,127,353,970,473|Blank axes for energy from 0 to 600 joules versus distance fallen from 0 m at the top of the cliff to 80 m at the bottom.]]\n(c) On the axes below sketch and label the kinetic and potential energies of the ball as functions of time until the ball hits.\n[[0,65,933,1054,454|Blank axes for energy from 0 to 600 joules versus time from 0 to 8 seconds.]]"
   },
   "WFE-8": {
     "source": [
       "a3fdb546b3182413e5"
     ],
-    "stem": "[[0,308,0,584,121|A 10 kg block on a rough horizontal surface with arrows for force F and velocity v both pointing to the right.]]\nA 10-kilogram block is pushed along a rough horizontal surface by a constant horizontal force $F$ as shown above. At time $t = 0$, the velocity $v$ of the block is 6.0 meters per second in the same direction as the force. The coefficient of sliding friction is 0.2. Assume $g = 10$ meters per second squared.\n(a) Calculate the force $F$ necessary to keep the velocity constant.\nThe force is now changed to a larger constant value $F'$. The block accelerates so that its kinetic energy increases by 60 joules while it slides a distance of 4.0 meters.\n(b) Calculate the force $F'$.\n(c) Calculate the acceleration of the block."
+    "stem": "[[0,308,0,584,121|A 10 kg block on a rough horizontal surface with arrows for force F and velocity v both pointing to the right.]]\nA 10-kilogram block is pushed along a rough horizontal surface by a constant horizontal force $F$ as shown above. At time $t = 0\\,\\mathrm{s}$, the velocity $v$ of the block is 6.0 meters per second in the same direction as the force. The coefficient of sliding friction is 0.2. Assume $g = 10$ meters per second squared.\n(a) Calculate the force $F$ necessary to keep the velocity constant.\nThe force is now changed to a larger constant value $F'$. The block accelerates so that its kinetic energy increases by 60 joules while it slides a distance of 4.0 meters.\n(b) Calculate the force $F'$.\n(c) Calculate the acceleration of the block."
   },
   "WFP-3": {
     "source": [
@@ -3847,7 +3847,7 @@
     "source": [
       "8ee53e765bbf2bb0e2"
     ],
-    "stem": "[[0,128,0,948,441|Graph of force against displacement. The force is 4 N from 0 to 12 m, then decreases linearly to 0 N at 20 m.]]\nA $0.20\\,\\mathrm{kg}$ object moves along a straight line. The net force acting on the object varies with the object’s displacement as shown in the graph above. The object starts from rest at displacement $x=0$ and time $t=0$ and is displaced a distance of $20\\,\\mathrm{m}$. Determine each of the following.\n(a) The acceleration of the particle when its displacement $x$ is $6\\,\\mathrm{m}$.\n(b) The time taken for the object to be displaced the first $12\\,\\mathrm{m}$.\n(c) The amount of work done by the net force in displacing the object the first $12\\,\\mathrm{m}$.\n(d) The speed of the object at displacement $x=12\\,\\mathrm{m}$.\n(e) The final speed of the object at displacement $x=20\\,\\mathrm{m}$.\n(f) The change in the momentum of the object as it is displaced from $x=12\\,\\mathrm{m}$ to $x=20\\,\\mathrm{m}$"
+    "stem": "[[0,128,0,948,441|Graph of force against displacement. The force is 4 N from 0 to 12 m, then decreases linearly to 0 N at 20 m.]]\nA $0.20\\,\\mathrm{kg}$ object moves along a straight line. The net force acting on the object varies with the object’s displacement as shown in the graph above. The object starts from rest at displacement $x=0$ and time $t = 0\\,\\mathrm{s}$ and is displaced a distance of $20\\,\\mathrm{m}$. Determine each of the following.\n(a) The acceleration of the particle when its displacement $x$ is $6\\,\\mathrm{m}$.\n(b) The time taken for the object to be displaced the first $12\\,\\mathrm{m}$.\n(c) The amount of work done by the net force in displacing the object the first $12\\,\\mathrm{m}$.\n(d) The speed of the object at displacement $x=12\\,\\mathrm{m}$.\n(e) The final speed of the object at displacement $x=20\\,\\mathrm{m}$.\n(f) The change in the momentum of the object as it is displaced from $x=12\\,\\mathrm{m}$ to $x=20\\,\\mathrm{m}$"
   },
   "WFE-18": {
     "source": [
@@ -3919,7 +3919,7 @@
     "source": [
       "b7276a578b69d6d101"
     ],
-    "stem": "[[0,20,0,1168,522|The rocket engine ignites on the ground at time zero and shuts down at 2 s. At maximum height the parachute deploys and the rocket descends.]]\n**Note:** Figures not drawn to scale.\nA model rocket of mass $0.250\\,\\mathrm{kg}$ is launched vertically with an engine that is ignited at time $t=0$, as shown above. The engine provides an impulse of $20.0\\,\\mathrm{N\\cdot s}$ by firing for $2.0\\,\\mathrm{s}$. Upon reaching its maximum height, the rocket deploys a parachute, and then descends vertically to the ground.\n(a) On the figures below, draw and label a free-body diagram for the rocket during each of the following intervals.\n(i) While the engine is firing\n[[0,70,857,264,162|Rocket for the force diagram while the engine is firing.]]\n(ii) After the engine stops, but before the parachute is deployed\n[[0,511,857,264,162|Rocket for the force diagram after engine shutdown and before parachute deployment.]]\n(iii) After the parachute is deployed\n[[0,912,857,264,162|Rocket for the force diagram after parachute deployment.]]\n(b) Determine the magnitude of the average acceleration of the rocket during the $2\\,\\mathrm{s}$ firing of the engine.\n(c) What maximum height will the rocket reach?\n(d) At what time after $t=0$ will the maximum height be reached?"
+    "stem": "[[0,20,0,1168,522|The rocket engine ignites on the ground at time zero and shuts down at 2 s. At maximum height the parachute deploys and the rocket descends.]]\n**Note:** Figures not drawn to scale.\nA model rocket of mass $0.250\\,\\mathrm{kg}$ is launched vertically with an engine that is ignited at time $t = 0\\,\\mathrm{s}$, as shown above. The engine provides an impulse of $20.0\\,\\mathrm{N\\cdot s}$ by firing for $2.0\\,\\mathrm{s}$. Upon reaching its maximum height, the rocket deploys a parachute, and then descends vertically to the ground.\n(a) On the figures below, draw and label a free-body diagram for the rocket during each of the following intervals.\n(i) While the engine is firing\n[[0,70,857,264,162|Rocket for the force diagram while the engine is firing.]]\n(ii) After the engine stops, but before the parachute is deployed\n[[0,511,857,264,162|Rocket for the force diagram after engine shutdown and before parachute deployment.]]\n(iii) After the parachute is deployed\n[[0,912,857,264,162|Rocket for the force diagram after parachute deployment.]]\n(b) Determine the magnitude of the average acceleration of the rocket during the $2\\,\\mathrm{s}$ firing of the engine.\n(c) What maximum height will the rocket reach?\n(d) At what time after $t = 0\\,\\mathrm{s}$ will the maximum height be reached?"
   },
   "WFP-17": {
     "source": [

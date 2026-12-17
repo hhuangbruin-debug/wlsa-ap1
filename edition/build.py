@@ -185,6 +185,8 @@ html = html.replace(
     "<style>"
     + Path("materials/practice.css").read_text()
     + "\n"
+    + Path("materials/frq-editor.css").read_text()
+    + "\n"
     + Path("materials/v3/lessons.css").read_text()
     + "</style></head>",
 )
@@ -200,7 +202,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "practice", "v3/trials", "v3/lessons")
+            for s in ("dashboard", "selection", "frq-editor", "practice", "v3/trials", "v3/lessons")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)

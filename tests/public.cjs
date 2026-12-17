@@ -27,7 +27,10 @@ for(const lang of ['zh','en']){
   for(const part of Object.keys(q.positions||{}))
    assert(visible.includes('data-question-part="'+part+'"'),q.id+' missing part '+part);
   for(const [,alt] of visible.matchAll(/<img [^>]*alt="([^"]*)"/g))assert(alt.trim(),q.id+' diagram needs alt text');
+  assert(!/Questions?\s+\d+\s*[–-]\s*\d+/i.test(html),q.id+' fixed workbook numbering');
   if(q.id==='WK-12'){
+   const times=[...visible.matchAll(/<math [^>]*>(.*?)<\/math>/gs)].map(m=>m[1].replace(/<[^>]*>|\s/g,''));
+   assert(times.includes('t=0s')&&times.includes('t=40s'),'typeset time with units');
    assert(visible.includes('Car Y is behind car X.')&&visible.includes('the areas under both curves are equal'));
    assert(visible.includes('<math ')&&visible.includes('<msub>'));
    assert(!visible.includes(q.q.at(-1)[0]+'.webp'),'text-only page loaded as a scan')
@@ -42,7 +45,15 @@ for(const lang of ['zh','en']){
     assert(content.includes('data-reading="'+letter+'"'),q.id+' missing choice '+letter);
     assert(content.includes('pt-crop')||content.includes('class="pt-line"'),q.id+' empty choice '+letter)
    }
-  }else assert(visible.includes('id="ptDraft"'),q.id+' missing response field')
+   assert(!visible.includes('pt-format'),q.id+' editor leaked into MCQ')
+  }else{
+   assert(!visible.includes('pt-separator'),q.id+' split FRQ');
+   assert(visible.includes('role="textbox"')&&visible.includes('contenteditable="true"'),q.id+' missing rich response');
+   const strip=visible.indexOf('class="pt-strip"'),stem=visible.indexOf('data-reading="stem"'),box=visible.indexOf('id="ptDraft"');
+   assert(strip>=0&&strip<stem&&stem<box,q.id+' unexpected FRQ order');
+   assert.deepEqual([...visible.matchAll(/data-edit="(\w+)"/g)].map(m=>m[1]),
+    ['bold','italic','underline','symbols','cut','copy','paste','undo','redo','superscript','subscript','indent','image'])
+  }
  }
  assert(visit('practice/topic/t43').includes('levels/t43/1'));
  visit('levels/t1/2');assert(location.target.endsWith('#levels/t1/2'));

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-17 14:26 · Two-car speed graph
+
+- The speed label v₀ now has a fixed left margin and an upright, lowered zero in WK-11 and WK-12. Both lines, the time scale and the intersection at 20 s are unchanged.
+- Verified both questions use the same corrected figure. The local route tests passed in both language settings, and the offline archive passed its integrity check.
+
 ## 2026-12-17 14:08 · Check Your Work spacing
 
 - The review page uses the Physics practice footer and leaves the area beneath the question card clear. An incomplete round shows a warning only when you try to submit it. You still have to answer every question before scoring.

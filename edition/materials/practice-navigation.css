@@ -302,3 +302,7 @@
  .pt-nav-anchor .bb-nav-popover{max-height:calc(100dvh - 80px);overflow:auto}
 }
 @media print{.bb-nav-popover{display:none}}
+
+.pt-work .pt-nav-anchor .bb-nav-toggle{transition:none}
+.pt-work .bb-nav-popover button,.pt-work .bb-review-grid button{transition:none}
+@media(max-width:650px){.pt-work .pt-bottom .pt-actions{gap:3px}}

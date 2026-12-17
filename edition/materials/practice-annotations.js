@@ -2,14 +2,15 @@
 // several text ranges or a single legacy rectangle on a diagram.
 function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,closeReference,finishHighlight}){
  const colors=['yellow','blue','pink'];
- const styles={solid:'Solid',dashed:'Dashed',dotted:'Dotted',none:'None'};
+ const styles={single:'Solid',dashed:'Dashed',dotted:'Dotted',none:'None'};
  const colorOf=h=>h?(colors.includes(h.color)||h.color==='none'?h.color:'yellow'):'none';
- const lineOf=h=>Object.hasOwn(styles,h?.line)?h.line:'none';
+ const lineOf=h=>h?.line==='solid'?'single':Object.hasOwn(styles,h?.line)?h.line:'none';
  const quote=h=>h.quote||h.ranges.map(r=>r.text).join(' ').trim().slice(0,500);
  const step=()=>current()?.current;
  const entries=()=>highlights(step()?.id);
  const lines=()=>$$('.pt-grid .pt-reading :is(.pt-line,th,td)');
  const available=()=>!!step()&&current().stage==='answer'&&!current().finished&&!dlg.open&&!!$('.pt-grid');
+ let keyboardOpener=null;
  let lastColor='yellow',lastLine='none',popup=null,drawer=null,frame=0,held=false;
  const trash=card=>`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"
    stroke="${card?'#1e1e1e':'#202020'}" stroke-width="${card?1.25:1.35}" stroke-linecap="round" stroke-linejoin="round">
@@ -154,7 +155,7 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
  }
  function reset(){
   if(frame)cancelAnimationFrame(frame);
-  frame=0;held=false;hideTools();hideNotes()
+  frame=0;held=false;keyboardOpener=null;hideTools();hideNotes()
  }
  function position(){
   if(!popup)return;
@@ -349,7 +350,7 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
   window.getSelection()?.removeAllRanges();hideTools();finishHighlight()
  }
  function queue(){
-  if(frame||held||!available())return;
+  if(frame||held||!available()||popup?.el.contains(document.activeElement))return;
   frame=requestAnimationFrame(()=>{
    frame=0;if(held||!available())return;
    const target=selection();
@@ -360,7 +361,7 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
  document.addEventListener('selectionchange',()=>{if(!held&&(!window.getSelection()?.isCollapsed||popup?.target.index<0))queue()});
  document.addEventListener('pointerdown',e=>{
   if(!available()||e.target.closest('.bb-selection-tools,[data-tool=notes],[data-act=applyHighlight]'))return;
-  hideTools();held=!!e.target.closest('.pt-reading')
+  keyboardOpener=null;hideTools();held=!!e.target.closest('.pt-reading')
  });
  document.addEventListener('pointercancel',()=>{held=false});
  document.addEventListener('pointerup',e=>{
@@ -376,9 +377,19 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
   if(!available())return;
   if(e.key==='Escape'&&(popup||drawer)){
    e.stopImmediatePropagation();e.preventDefault();
-   if(popup){hideTools();window.getSelection()?.removeAllRanges()}else hideNotes(true)
+   if(popup){
+    hideTools();window.getSelection()?.removeAllRanges();
+    if(keyboardOpener?.isConnected)keyboardOpener.focus({preventScroll:true});
+    keyboardOpener=null
+   }else hideNotes(true)
   }else if(e.ctrlKey&&e.key.toLowerCase()==='h'&&!e.target.closest('input,textarea,[contenteditable]')){
-   e.preventDefault();toggle()
+   e.preventDefault();
+   if(frame)cancelAnimationFrame(frame);frame=0;
+   if(!popup){const selected=selection();if(selected)showTools(selected)}
+   if(popup&&popup.el.style.visibility==='visible'){
+    keyboardOpener=document.activeElement;
+    popup.el.querySelector('.bb-selection-command:enabled').focus({preventScroll:true})
+   }else toggle()
   }
  });
  return {reset,restore,toggle,hideTools,hideNotes,highlightSelection}

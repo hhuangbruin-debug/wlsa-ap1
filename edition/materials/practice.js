@@ -128,7 +128,7 @@ const practiceUI=(()=>{
   return (seconds>=3600?Math.floor(seconds/3600)+':':'')+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60)
  };
  function timerText(){
-  return clockHidden?'–:––':duration(clockOwner?clockOwner.elapsed+Date.now()-startedAt:0)
+  return clockHidden?'—:——':duration(clockOwner?clockOwner.elapsed+Date.now()-startedAt:0)
  }
  function startClock(a){
   if(!a||clockOwner===a||a.finished)return;
@@ -1334,7 +1334,7 @@ const practiceUI=(()=>{
  }
  function navPanel(a){
   return `<section class="bb-nav-popover" role="dialog" aria-label="Question navigation">
-   <div class="bb-nav-heading"><strong>${navTitle(a)}</strong><button type="button" data-act="closeNav" aria-label="Close question navigation">${ic('X',21)}</button></div>
+   <div class="bb-nav-heading"><strong>${navTitle(a)}</strong><button type="button" data-act="closeNav" aria-label="Close question navigation"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
    ${legend(a,true)}${tiles(a,true)}
    <button type="button" class="bb-go-review" data-act="${a.finished?'record':'check'}">${a.finished?'View results':'Go to Review Page'}</button></section>`
  }
@@ -1381,8 +1381,8 @@ const practiceUI=(()=>{
    <button class="btn quiet" data-act="record">Exit review</button></div>`;
   return `<div class="pt-top" role="region" aria-label="Practice tools">
    <div class="pt-section-info"><h1>${title}</h1><button type="button" class="csa-directions-trigger" data-tool="directions" aria-expanded="false" aria-haspopup="dialog">Directions${caret}</button></div>
-   <div class="pt-clock"><span role="timer" aria-label="Elapsed practice time">${timerText()}</span>
-    <button data-act="clock">${clockHidden?'Show':'Hide'}</button></div>
+   <div class="pt-clock"><span role="timer" aria-label="${clockHidden?'Stopwatch hidden':'Elapsed practice time'}">${timerText()}</span>
+    <button data-act="clock" aria-pressed="${clockHidden}">${clockHidden?'Show':'Hide'}</button></div>
    <div class="pt-battery" aria-hidden="true"></div>
    <div class="pt-tools">${toolButton('notes',icons.notes)}${toolButton('calc',icons.calculator)}${toolButton('reference',icons.reference)}<div class="bb-more bb-more-csa"><button type="button" class="bb-more-trigger" data-tool="more" aria-label="More" aria-expanded="false" aria-haspopup="menu">${icons.more}<span>More</span></button></div></div>
   </div>`
@@ -1493,7 +1493,7 @@ const practiceUI=(()=>{
  function view(){
   annotations.reset();
   const [,tab,k]=route;
-  if(!['round','item'].includes(tab)){destroyCalc();readerTop=null}
+  if(!['round','item'].includes(tab)||calculator&&calculator.uid!==current()?.uid){destroyCalc();readerTop=null}
   if(tab!=='record')recordView=null;
   if(run&&study.attempt(run.uid))run=null;
   if(tab!=='item'&&tab!=='round')saveClock(true);
@@ -1619,6 +1619,8 @@ const practiceUI=(()=>{
   switch(d.act){
    case 'clock':
     clockHidden=!clockHidden;
+    button.setAttribute('aria-pressed',String(clockHidden));
+    $('.pt-clock [role=timer]').setAttribute('aria-label',clockHidden?'Stopwatch hidden':'Elapsed practice time');
     $('.pt-clock [role=timer]').textContent=timerText();
     button.textContent=clockHidden?t('Show','显示'):t('Hide','隐藏');break;
    case 'printQuestion':dlg.close();window.print();break;

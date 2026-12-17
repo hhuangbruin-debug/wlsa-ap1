@@ -329,7 +329,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 
 /* Only a live question takes over the guide's outer frame. */
 .pt-work,.pt-dialog{
- --exam-blue:#334bc8;--exam-pale:#e5edf8;--exam-text:#202124;
+ --exam-blue:#334bc8;--course-exam-action:#334bc8;--course-exam-action-hover:#253a9f;--exam-pale:#e5edf8;--exam-text:#202124;
  --exam-rule:repeating-linear-gradient(to right,#151515 0 22px,transparent 22px 24px);
  color:var(--exam-text);font:400 16px/1.45 "Practice Roboto",Arial,"PingFang SC","Microsoft YaHei",sans-serif
 }
@@ -446,8 +446,8 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-work .pt-verdict{margin:0 0 15px;border-radius:8px;scroll-margin-top:20px}
 .pt-dialog textarea{margin:10px 0 15px;min-height:clamp(140px,32dvh,380px);width:100%;padding:14px;border:1px solid #797d84;border-radius:8px;background:white;color:#151515;font:400 15px/24px "Practice Serif",Georgia,serif;resize:vertical}
 .pt-work .pt-actions,.pt-dialog-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
-.pt-work .pt-actions{gap:12px;padding-block:8px;flex-wrap:nowrap}
-.pt-bottom .pt-exit{padding:0 7px;font-size:19px;line-height:1.2;font-weight:500;justify-self:start;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.pt-work .pt-actions{gap:8px;padding-block:8px;flex-wrap:nowrap}
+.pt-bottom .pt-exit{padding:0;font-size:19px;line-height:1.2;font-weight:500;justify-self:start;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .pt-work .pt-actions .btn:disabled{background:var(--exam-blue);color:white;opacity:1}
 .pt-dialog{margin:auto;padding:0;width:min(495px,100vw - 24px);max-height:90dvh;border-radius:12px;border:none;box-shadow:0 5px 26px #0b142b40}
 .pt-dialog::backdrop{background:#121a3133;backdrop-filter:none}
@@ -566,7 +566,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-mark-hint span{margin-right:auto}
 .pt-mark-hint button{font:inherit;color:#172654;text-decoration:underline;padding:4px}
 @media screen and (max-width:720px){
- .pt-reading,.pt-choice .pt-reading{font-size:16px;line-height:24px}
+ .pt-reading,.pt-choice .pt-reading{font-size:15px;line-height:24px}
  .pt-reading :is(th,td){padding:5px 7px}
 }
 @media print{
@@ -625,7 +625,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  }
  .pt-work:has(>.pt-reference)>.pt-top{grid-area:1/1/2/-1}
  .pt-work:has(>.pt-reference)>.pt-bottom{grid-area:3/1/4/-1}
- .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview){grid-area:2/1/3/2;min-width:0}
+ .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview,.bb-section-review){grid-area:2/1/3/2;min-width:0}
  .pt-reference{grid-area:2/2/3/3}
  .pt-work:has(>.pt-reference.pt-wide)>:is(.pt-grid,.pt-overview){visibility:hidden}
  .pt-work>.pt-reference.pt-wide{grid-column:1/-1;z-index:3}
@@ -695,7 +695,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 @media screen and (max-width:960px){
  main>.pt-work:has(>.pt-reference){grid-template-columns:minmax(0,1fr)}
  .pt-work>.pt-reference{grid-column:1/-1;z-index:3}
- .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview){visibility:hidden}
+ .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview,.bb-section-review){visibility:hidden}
  .pt-ref-head button[data-act=expandRef]{display:none}
 }
 @media print{.pt-reference{display:none!important}}
@@ -736,3 +736,20 @@ math mo.pt-vector{font-size:.72em}
 .pt-work .pt-choice .pt-reading{font-size:15px;line-height:24px}
 .pt-work .pt-separator span{gap:1px;background:#202020}
 @media(max-width:740px){.pt-grid>.pt-doc,.pt-grid>.pt-controls{padding-top:20px}}
+
+.pt-clock:has([aria-pressed=true]) [role=timer]{color:#555}
+.pt-work .pt-tools>button{height:47px;padding:4px 0}
+.pt-work .pt-choice [data-option]:focus-visible{outline:3px solid #7898f2;outline-offset:3px}
+.pt-work .pt-choice button[data-strike]{font-weight:400}
+.pt-work .pt-choice.pt-removed button[data-strike]{font-weight:700}
+@media(max-width:900px){
+ .pt-top:not(.pt-review-bar){padding-bottom:60px;display:flex;align-items:center;position:relative;padding-top:0}
+ .pt-top .pt-tools{position:absolute;right:14px;bottom:2px;gap:4px}
+ .pt-top .pt-tools>button,.pt-top .pt-tools .bb-more-trigger{height:58px;gap:0;min-width:75px;padding:3px 12px}
+ .pt-top .pt-tools .bb-more-trigger{min-width:52px}
+ .pt-top .pt-section-info{max-width:calc(50% - 66px)}
+}
+@media(max-width:650px){
+ .pt-top .pt-tools{right:8px;left:8px;gap:6px;justify-content:space-evenly}
+ .pt-top .pt-tools>button,.pt-top .pt-tools .bb-more-trigger{min-width:44px;min-height:44px;font-size:11px;padding-inline:3px}
+}

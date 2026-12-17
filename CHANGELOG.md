@@ -2,12 +2,21 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
-## 2026-12-17 13:05 · Practice navigation, annotations and test tools
+## 2026-12-17 13:16 · Practice navigation, annotations and test tools
 
 - The question menu now opens above the footer. It shows where you are, which questions still need an answer and what you flagged. You can revisit answers before confirming submission.
 - Select words to highlight them, add an underline or save a note. The notes panel stays next to the question on large screens. Existing drafts, diagram marks and student responses stay in this browser.
 - Added a movable line reader, a break screen, keyboard controls and the two calculator tabs. Opening the online calculator loads Desmos without sending the page URL. The offline copy uses its built-in calculators.
 - Corrected vector accents on the equation sheet and in practice math. The local build, script checks, both language routes, grading tests and offline archive check passed with the local math fallback. The preview workflow runs the Pandoc build and Chrome comparisons.
+
+- The results grid keeps retired responses separate from questions awaiting self-check. The selected answer outline and mobile single-column width now follow the mock exam.
+
+## 2026-12-17 13:10 · Corrected three Practice Book questions
+
+- WP-15 now asks which statement is false (B). The question specifies a massless spring and a frictionless track. Choice D refers to the less massive car while the spring pushes. The original prompt asked for two true statements even though A, C and D could all hold.
+- Corrected WE-35 from D to C and WS-19 from D to A. WS-19 specifies the static extension of the same spring. English review and print now use the corrected derivations. The original scans remain available for comparison after submission.
+- Earlier WP-15 responses remain in history without affecting scores, proficiency or review queues. Incomplete drafts require a fresh choice on this item. For WE-35 and WS-19, the site recomputes prior scores from saved choices and keeps the original verdicts.
+- Verified the standard build, all Node tests, JavaScript syntax and offline ZIP integrity. Tested all four choices on each item, all nine select-two questions, saved drafts, regrading, reload and revocation. Chromium checks passed on the local site and extracted offline copy in both site languages at desktop and mobile sizes, including feedback, formulas, source images and print view.
 
 ## 2026-12-17 11:07 · Practice reference panel and answer choices (branch preview)
 

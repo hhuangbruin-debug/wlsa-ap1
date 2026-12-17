@@ -426,7 +426,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-choice .pt-letter{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;border:2px solid #555;font:700 14px/14px "Practice Roboto",Arial,sans-serif}
 .pt-choice button[data-option] svg{margin-left:auto}
 .pt-choice button[data-option][aria-checked=true]{background:white;border-color:#333;color:#202124;box-shadow:0 0 0 1px #333,inset 0 0 0 1px var(--exam-blue)}
-.pt-choice [data-option][aria-checked=true] .pt-letter{color:white;background:var(--exam-blue);border-color:var(--exam-blue)}
+.pt-choice [data-option][aria-checked=true] .pt-letter{color:white;background:var(--exam-blue)}
 .pt-choice button[data-option].right{color:#106948;background:#ecf8ef;border-color:#168459;box-shadow:inset 0 0 0 1px currentColor}
 .pt-choice button[data-option].wrong{color:#a02018;background:#fff0ed;border-color:#b3261e;box-shadow:inset 0 0 0 1px currentColor}
 .pt-choice [data-option].right .pt-letter{background:#106948;border-color:#106948;color:white}
@@ -492,6 +492,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-grid>.pt-doc:has(.pt-solution){display:contents}
  .pt-grid .pt-doc:has(.pt-solution)>*{padding:20px 18px 22px;flex:none;width:100%;margin:0}
  .pt-grid .pt-doc .pt-solution{order:3}
+ .pt-grid.pt-single:not(.pt-frq)>.pt-controls{overflow:auto;min-height:0;flex:1;padding-bottom:24px}
  .pt-grid:not(.pt-single)>.pt-controls{padding-top:14px;border-top:1px solid #bbb}
  .pt-strip .pt-star{padding:0 18px}
  .pt-picks .pt-options-row{gap:15px}
@@ -591,8 +592,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 
 /* Practice sessions, review and the submission record share the same frame. */
 .pt-work .pt-choice button[data-option]{min-width:0;min-height:47px;padding:10px 12px;gap:19px}
-.pt-choice button[data-option]:has(.pt-line):not(:has(.pt-crop,mfrac,msqrt)) .pt-letter{align-self:flex-start}
-.pt-choice button[data-option] .pt-letter{width:24px;height:24px}
+.pt-choice button[data-option] .pt-letter{width:24px;height:24px;align-self:flex-start}
 .pt-work .pt-picks .pt-options-row{gap:15px}
 .pt-reading math{font-size:1.09em;vertical-align:baseline;white-space:nowrap}
 .pt-reading .pt-line:has(> math:only-child){max-width:100%}
@@ -726,7 +726,6 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-work .pt-bottom{grid-template-columns:auto 1fr}
  .pt-work .pt-bottom .pt-exit{display:none}
  .pt-bottom .pt-actions{justify-self:end}
- .pt-work .pt-choice button[data-option]{gap:12px}
 }
 
 /* Keep the vector accent relative to the local math style, including scripts. */

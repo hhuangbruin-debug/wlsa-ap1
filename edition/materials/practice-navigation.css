@@ -282,6 +282,7 @@
 .pt-work .bb-review-intro h1:focus{outline:none}
 .pt-work .bb-review-message{text-align:center}
 .pt-review-card .bb-review-grid .bb-question-grid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));margin-bottom:22px}
+.pt-review-card .bb-review-grid .bb-square.is-unscored{background:#eef1f4;color:#374151;border:1px solid #77808e}
 .pt-review-card .bb-review-grid .bb-square.is-pending{background:#edf0f5;color:#354359;border:1px dashed #68768b}
 @media(max-width:650px){
  .pt-work .pt-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;min-height:60px}

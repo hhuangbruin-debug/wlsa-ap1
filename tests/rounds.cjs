@@ -106,4 +106,79 @@ for(const lang of ['zh','en']){
   assert(!review.includes('contenteditable="true"'),q.id+' unlocked review')
  }
  console.log(lang,'delayed release, navigation, resume, select-two, FRQ, grading and revocation passed');
+ // Exercise the actual selector, delayed scoring and both render paths, independently of the bank keys.
+ saved.clear();location.hash='#practice';env=launch();
+ for(const [id,key] of [['WP-15','B'],['WE-35','C'],['WS-19','A']]){
+  for(const letter of 'ABCD'){
+   const prompt=env.visit('practice/item/'+id);
+   assert.doesNotMatch(prompt,/pt-derivation|ptSolution|Correct answer|class="right"/);
+   if(id==='WP-15'){
+    assert.match(prompt,/FALSE/);assert.doesNotMatch(prompt,/Which TWO/);
+    assert.match(prompt,/less massive car/);
+   }
+   env.click('forward');env.submitRound();assert(!env.current().finished);
+   env.click('back');env.choose(letter);env.click('forward');env.click('submit');
+   const item=env.current().items[0];
+   assert.equal(item.answer,letter);assert.equal(item.key,key);assert.equal(item.ok,letter===key);
+   env.click('responses');
+   const [review,print]=env.html().split('<div class="pt-print">');
+   for(const panel of [review,print])assert.match(panel,/pt-derivation[\s\S]*?<math /);
+   assert.match(review,/Original (scoring guide|workbook pages)/);
+   assert.doesNotMatch(print,/local-practice\/slices/);
+   assert(review.includes('Correct answer <strong>'+key+'</strong>'));
+  }
+ }
+ env=launch();assert.equal(env.study.events().length,12);
+ assert.equal(env.study.events().filter(e=>e.ok).length,3);
+ const pairs=[...env.byId.values()].filter(q=>q.key?.length===2);
+ assert.equal(pairs.length,9);
+ for(const q of pairs){
+  env.visit('practice/item/'+q.id);
+  env.choose(q.key[1]);assert(!env.answered(env.current().current));
+  env.choose(q.key[0]);assert.equal(env.current().current.answer,q.key);
+  env.click('forward');env.click('submit');assert(env.current().items[0].ok)
+ }
+
+ // An old event may predate saved rounds. Do not reconstruct events from attempts:
+ // that would lose legacy activity or restore a revoked score.
+ saved.clear();
+ const logKey='wlsa-ap1-sources-log-v1';
+ const items=[['WP-15','A','B'],['WE-35','C','D'],['WS-19','D','D']].map(([id,answer,key])=>
+  ({id,answer,key,ok:answer===key,graded:true,ref:env.byId.get(id).ref}));
+ const old={uid:'prior',finished:true,mode:'topic',items,filters:{},elapsed:42,at:1000};
+ const events=items.map(e=>({key:e.id,ok:e.ok,answer:e.answer,at:1000,attempt:'prior'}));
+ events.push({key:'WS-19',answer:'A',ok:false,at:2000});
+ saved.set(logKey,JSON.stringify({events,attempts:[old,{...old,uid:'withdrawn',revoked:true}]}));
+ const draftKey='wlsa-ap1-practice-v1-single-WP-15';
+ saved.set(draftKey,JSON.stringify({uid:'prior-draft',mode:'single',stage:'check',index:0,filters:{},elapsed:0,
+  items:[{id:'WP-15',ref:'4.3',answer:'B',removed:['C'],note:'retain',flag:true}]}));
+ location.hash='#practice';env=launch();
+ assert.equal(env.study.events().length,3);
+ assert.deepEqual(Array.from(env.study.events(),e=>e.ok),[true,false,true]);
+ assert.equal(env.study.stats().flatMap(s=>s.a).length,3);
+ assert.deepEqual(Array.from(env.study.mistakes(),e=>e.key),['WS-19']);
+ assert.match(env.visit('dashboard'),/Not scored|旧版题目不计分/);
+ assert.match(env.visit('practice/record/prior'),/1 of 2 MCQs correct · 1 not scored/);
+ env.click('responses');assert.match(env.html(),/Your original answer/);
+ assert.doesNotMatch(env.html(),/Correct answer|class="(?:right|wrong)"/);
+ env.click('forward');assert.match(env.html(),/Correct answer <strong>C/);assert.match(env.html(),/answer key was corrected/);
+ env.click('forward');assert.match(env.html(),/Correct answer <strong>A/);
+ env.visit('practice/item/WP-15');env.submitRound();
+ assert(!env.current().finished);
+ assert.equal(env.current().current.previousDraft.answer,'B');
+ assert(!env.current().current.answer);assert(!env.current().current.removed);
+ assert.equal(env.current().current.note,'retain');assert(env.current().current.flag);
+ env.click('back');env.choose('B');env=launch();
+ assert.equal(env.current().current.answer,'B');
+ env.click('forward');env.click('submit');env=launch();
+ assert.equal(env.study.events().length,4);
+ assert.equal(env.study.events().at(-1).ok,true);
+ const [wp,we,ws]=env.study.attempt('prior').items;
+ assert(wp.unscored);assert.equal(wp.answer,'A');assert.equal(wp.ok,false);
+ assert.equal(we.originalKey,'D');assert.equal(we.originalOk,false);
+ assert.equal(ws.originalOk,true);assert.equal(ws.key,'A');
+ assert.equal(JSON.parse(saved.get(logKey)).events.length,5);
+ env.study.revoke('prior');env=launch();assert.equal(env.study.events().length,2);
+ assert(env.study.attempt('withdrawn').revoked);
+ console.log(lang,'workbook corrections, archived scores, drafts and all nine select-two items passed');
 }

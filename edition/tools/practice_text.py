@@ -27,6 +27,8 @@ def read_transcripts(questions, equations):
         assert set(row) <= {"source", "context", "stem", "choices", "labelMasks"}, name
         if q["kind"] == "FRQ":
             assert "choices" not in row and "context" not in row, name
+        elif re.search(r"\b(?:which|select|choose)\s+two\b", row["stem"].replace("*", ""), re.I):
+            assert len(set(q["key"])) == len(q["key"]) == 2, f"Expected two answers for {name}"
         if q.get("positions"):
             anchors = {m[1].lower() for line in row["stem"].splitlines() if (m := PART.match(line))}
             assert q["positions"].keys() <= anchors, f"Missing FRQ part in {name}"

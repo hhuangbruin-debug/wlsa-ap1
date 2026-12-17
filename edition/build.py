@@ -149,7 +149,21 @@ r = subprocess.run(
 assert not r.stderr, r.stderr
 m = re.findall(r"<semantics>(.*?)<annotation", r.stdout)
 assert len(m) == len(eq)
-eq = dict(zip(eq, m))
+
+
+# A combining right arrow has zero advance when typeset as an isolated mo.
+# Give the accent a spacing glyph. The base stays inside mover and any
+# subscript stays outside. Reserve some depth below the arrowhead so that
+# it clears the top of the base even in a small numerator.
+def center_vector_accents(markup):
+    return re.sub(
+        r'<mo(?:\s[^>]*)?>(?:\u20d7|&#8407;|&#x20[dD]7;)</mo>',
+        '<mpadded depth="0.15em"><mo class="pt-vector" stretchy="false" lspace="0em" rspace="0em">→</mo></mpadded>',
+        markup,
+    )
+
+
+eq = {key: center_vector_accents(value) for key, value in zip(eq, m)}
 for group in [*data.values(), *english.values(), list(notes.values())]:
     for x in group:
         for k, v in x.items():
@@ -177,20 +191,8 @@ reference = subprocess.run(
     check=True, text=True, stdout=subprocess.PIPE,
 ).stdout
 
-# A combining right arrow has zero advance when typeset as an isolated mo.
-# Give the accent a spacing glyph. The base stays inside mover and any
-# subscript stays outside. Reserve some depth below the arrowhead so that
-# it clears the top of the base even in a small numerator.
-def practice_vectors(markup):
-    return re.sub(
-        r'<mo(?:\s[^>]*)?>(?:\u20d7|&#8407;|&#x20[dD]7;)</mo>',
-        '<mpadded depth="0.15em"><mo class="pt-vector" stretchy="false" lspace="0em" rspace="0em">→</mo></mpadded>',
-        markup,
-    )
-
-
-reference = practice_vectors(reference)
-workbook_math = {key: practice_vectors(value) for key, value in {**eq, **unit_math}.items()}
+reference = center_vector_accents(reference)
+workbook_math = eq | {key: center_vector_accents(value) for key, value in unit_math.items()}
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
     + "\nconst BANK=isEnglish?"

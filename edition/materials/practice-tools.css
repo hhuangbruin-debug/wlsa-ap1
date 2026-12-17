@@ -214,7 +214,7 @@ dialog.csa-dialog{width:min(500px,100vw - 48px);font:400 15px/24px "Practice Rob
 dialog.csa-dialog::backdrop{background:#0006}
 dialog.csa-directions-dialog{font-family:"Practice Serif",Georgia,serif}
 .pt-top .bb-more{position:relative;align-self:center;justify-content:center;overflow:visible;border:0}
-.pt-top .bb-more .bb-more-trigger{height:47px;min-width:0;gap:4px;padding:4px 0;border-bottom-width:2px;font:500 12px/14px "Practice Roboto",Arial,sans-serif}
+.pt-top .bb-more .bb-more-trigger{height:47px;min-width:0;gap:4px;padding:4px 0;border-bottom-width:2px;font:500 12px/normal "Practice Roboto",Arial,sans-serif}
 .pt-top .bb-more-menu{max-height:calc(100dvh - 150px);overflow-y:auto;white-space:normal}
 .pt-top .bb-more-trigger[aria-expanded=true],.pt-top [data-tool=calc][aria-expanded=true]{border-bottom-color:#1d1d1d}
 .pt-tools>.bb-more:hover{color:inherit;text-decoration:none}
@@ -225,7 +225,9 @@ dialog.csa-directions-dialog{font-family:"Practice Serif",Georgia,serif}
 .bb-csa-utility-content #ptName{font:inherit;border:1px solid #777;min-width:0;width:55%;padding:5px}
 .pt-top [data-tool=directions][aria-expanded=true] svg{transform:rotate(180deg)}
 @media(max-width:650px){
- .pt-top .bb-more .bb-more-trigger{font-size:11px;min-width:44px;padding-inline:3px}
+ .pt-top .pt-tools .bb-more{height:auto;min-width:0;padding:0}
+ .pt-top .bb-more .bb-more-trigger{font-size:11px;min-width:44px;height:59px;gap:0;padding:3px;border-bottom-width:3px}
+ .pt-top .pt-tools>button{border-bottom-width:3px}
 }
 @media(max-width:350px){
  .shared-calculator .calculator-panel .work-panel-header .calculator-modes button{font-size:11px;padding:3px}

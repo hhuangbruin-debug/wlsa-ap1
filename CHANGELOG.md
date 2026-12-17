@@ -2,12 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
-## 2026-12-17 13:20 · Practice navigation, annotations and test tools
+## 2026-12-17 13:22 · Practice navigation, annotations and test tools
 
 - The question menu now opens above the footer. It shows where you are, which questions still need an answer and what you flagged. You can revisit answers before confirming submission.
 - Select words to highlight them, add an underline or save a note. The notes panel stays next to the question on large screens. Existing drafts, diagram marks and student responses stay in this browser.
 - Added a movable line reader, a break screen, keyboard controls and the two calculator tabs. Opening the online calculator loads Desmos without sending the page URL. The offline copy uses its built-in calculators.
-- Corrected vector accents on the equation sheet and in practice math. Added clearance between each arrow and the variable below it.
+- Centered vector arrows in the equation sheet, practice content and shared lesson formulas. Added clearance between each arrow and the variable below it.
 - The results grid keeps retired responses separate from questions awaiting self-check. The selected answer outline and mobile single-column width now follow the mock exam.
 - Verified the Pandoc build, offline archive and English practice in both language settings. Chrome tests covered the navigator, notes and answer selection on desktop, mobile and offline. Grading tests included saved scores and all nine select-two questions.
 

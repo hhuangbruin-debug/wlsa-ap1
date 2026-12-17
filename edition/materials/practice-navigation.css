@@ -285,6 +285,8 @@
 .pt-work .pt-bottom .pt-actions .btn:hover{background:#21389d}
 .pt-work .pt-bottom .pt-actions .btn:disabled{background:#d5d9e1;color:#474d57;border-color:transparent}
 .pt-work .bb-review-intro h1:focus{outline:none}
+/* Physics practice uses a smaller section label and a two-column footer on review. */
+.pt-work:has(>.bb-section-review) .pt-section-info h1{font-size:15px}
 .bb-section-review .bb-review-message:empty{display:none}
 .bb-section-review .bb-review-message p{margin:0;color:#a32a3a;font:700 14px/1.5 "Practice Roboto",Arial,sans-serif}
 .pt-work .pt-bottom.pt-check-footer{
@@ -295,8 +297,9 @@
 .pt-work .pt-check-footer .pt-actions{grid-column:2;justify-self:end;padding:0}
 .pt-work .pt-check-footer .pt-actions .btn{height:40px;font:700 14px/1.2 "Practice Roboto",Arial,sans-serif}
 .pt-work .pt-check-footer .pt-actions .quiet{color:var(--course-exam-action-hover);background:#fff}
-.pt-work .pt-check-footer .pt-actions .quiet:hover{color:#fff}
+.pt-work .pt-check-footer .pt-actions .quiet:hover{background:#f0f3fa}
 @media(max-width:650px){
+ .pt-work:has(>.bb-section-review) .pt-section-info h1{font-size:12px}
  .pt-work .pt-bottom.pt-check-footer .pt-actions .btn{height:40px;min-width:44px;font-size:12px}
 }
 .pt-review-card .bb-review-grid .bb-question-grid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));margin-bottom:22px}

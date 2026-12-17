@@ -2,10 +2,10 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
-## 2026-12-17 14:04 · Check Your Work spacing
+## 2026-12-17 14:08 · Check Your Work spacing
 
 - The review page uses the Physics practice footer and leaves the area beneath the question card clear. An incomplete round shows a warning only when you try to submit it. You still have to answer every question before scoring.
-- Expanded the browser check to include the heading, instructions, question grid and footer on desktop, mobile and offline.
+- Chrome checks passed for desktop, phone and the offline guide. Compared the complete review area for the three questions in topic 1.4 with the APStudy Physics component. The title, instructions, grid and surrounding space matched at both tested viewport widths (1470 and 390 pixels).
 
 ## 2026-12-17 13:25 · Practice navigation, annotations and test tools
 

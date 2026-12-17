@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-17 19:16 · Contact feedback prototype
+
+- Added a standalone Contact us prototype for review. It does not send or store feedback and is not linked from the live site.
+- Checked the prototype JavaScript syntax. The full site build could not finish because the KaTeX dependency was unavailable locally; bilingual, offline and browser checks were not run for this prototype.
+
 ## 2026-12-17 14:53 · Square roots in practice
 
 - In WG-23, the bar of the square root touched the 2 in choices B and D. Short radicals now have extra clearance, including in denominators and the reference sheet. The expressions and answer keys are unchanged.

@@ -428,7 +428,7 @@ const practiceUI=(()=>{
   const title=answer?t('Scoring','评分定位'):focus?t('Focus on','重点做'):t('Jump to part','小问定位');
   const parts=Object.keys(q.positions).filter(k=>!focus||highlighted.has(k));
   return `<div class="pt-focus-part"><strong>${title}</strong>
-   ${parts.map(k=>`<button type="button" data-part="${k}" aria-pressed="${selected===k}" data-side="${answer?'a':'q'}">(${focus?.includes(k.toUpperCase())?k.toUpperCase():k})</button>`).join('')}
+   ${parts.map(k=>`<button type="button" data-part="${k}" aria-pressed="${selected===k}" data-side="${answer?'a':'q'}">${answer?'('+k+')':'Part '+k.toUpperCase()}</button>`).join('')}
    ${focus&&!answer?`<span>${t('Click to jump to the selected part.','点击小问，跳到对应位置')}</span>`:''}
   </div>`
  }
@@ -546,9 +546,12 @@ const practiceUI=(()=>{
  }
  function changeScale(button){
   const fig=button.closest('.pt-figure'),body=fig.querySelector('.pt-zoomed');
-  const delta=Number(button.dataset.scale),current=parseInt(body.style.width)||100;
+  const delta=Number(button.dataset.scale),current=Number(fig.dataset.zoom)||100;
   const scale=delta?Math.min(300,Math.max(50,current+delta)):100;
-  body.style.width=scale+'%';
+  fig.dataset.zoom=String(scale);
+  fig.style.setProperty('--scale',scale/100);
+  fig.classList.toggle('pt-enlarged',scale>100);
+  if(!delta)body.parentElement.scrollTo(0,0);
   fig.querySelector('.pt-figure-tools span').textContent=scale+'%';
   for(const b of fig.querySelectorAll('[data-scale]'))b.disabled=scale===300&&b.dataset.scale==='25'||scale===50&&b.dataset.scale==='-25'
  }

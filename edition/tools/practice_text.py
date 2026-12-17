@@ -1,8 +1,8 @@
 """Validate workbook transcriptions and compile them into offline reading blocks.
 
 Paragraph breaks are newlines, pipe-delimited rows form a table, and a line
-[[slice,x,y,width,height|alternative text]] refers to a diagram in a source
-scan. Never use a scan as fallback text or infer a key from the transcription.
+[[slice,x,y,width,height|alternative text]] identifies the source for a redrawn
+figure. Never use a scan as fallback text or infer a key from the transcription.
 """
 import json
 import re

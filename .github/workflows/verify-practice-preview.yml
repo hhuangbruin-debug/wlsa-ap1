@@ -189,6 +189,19 @@ jobs:
               assert.equal(await roman.locator('li').count(),3);
               assert.equal(await roman.evaluate(el=>getComputedStyle(el).listStyleType),'lower-roman');
               assert.equal(await roman.locator('li').first().locator('.pt-caption').textContent(),'Figure 2');
+              if(width===1470){
+               const small=roman.locator('li').first().locator('figure');
+               const dimensions=()=>small.evaluate(f=>[f.clientWidth,f.clientHeight,f.querySelector('img').clientWidth]);
+               const old=await dimensions();
+               for(let n=0;n<8;n++)await small.locator('[data-scale="25"]').click();
+               const grown=await dimensions();
+               console.log('Figure dimensions',old,grown);
+               assert(grown[0]>old[0]*2.5&&grown[2]===old[2]*3);
+               await page.mouse.move(0,0);
+               await page.screenshot({path:'preview/Zoomed.png',animations:'disabled'});
+               await small.locator('[data-scale="0"]').click();
+               assert.deepEqual(await dimensions(),old);
+              }
               if(width===390) {
                await page.locator('.pt-grid .pt-part').first().evaluate(n=>n.scrollIntoView({block:'start'}));
                await page.screenshot({path:'preview/RocketMobileParts.png',animations:'disabled'});
@@ -282,7 +295,15 @@ jobs:
              assert.deepEqual(errors,[]);
              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&Array.from(document.querySelectorAll('.pt-work button,.pt-work a')).every(b=>b.getBoundingClientRect().right<=innerWidth+1)));
              if(id.startsWith('WF')){
-              if(id==='WFK-1')await testEditor(page,name,width);
+              if(id==='WFK-1'){
+               await page.locator('[data-tool=more]').click();
+               const jump=page.locator('dialog[open] [data-side=q][data-part]').first();
+               if(await jump.count()){
+                await jump.click();
+                assert.equal(await page.locator('.pt-grid .pt-part.pt-current-part').count(),1);
+               }else await page.keyboard.press('Escape');
+               await testEditor(page,name,width);
+              }
               await page.locator('#ptDraft').fill('W = Fd');
               await page.reload();
               assert.equal((await page.locator('#ptDraft').innerText()).trim(),'W = Fd');

@@ -11,13 +11,19 @@
 .pt-reading .pt-caption{text-align:center;margin:0 0 10px}
 .pt-reading .pt-captioned .pt-static-figure{margin-block:0}
 .pt-frq .pt-writing{margin:24px 0 0}
-.pt-frq .pt-sheet .pt-figure.pt-diagram{width:min(100%,max(222px,var(--size)))}
+/* At larger scales let a small figure use the available column before panning. */
+.pt-frq .pt-captioned{container-type:inline-size}
+.pt-frq .pt-sheet .pt-figure.pt-diagram{
+ --base-size:min(100cqw,max(222px,var(--size)));
+ width:min(100%,calc(var(--base-size) * max(1,var(--scale,1))))
+}
+.pt-frq .pt-zoomed{width:calc((var(--base-size) - 2px) * var(--scale,1))}
 .pt-frq .pt-viewport{max-height:min(60dvh,540px)}
-.pt-frq .pt-viewport:has(.pt-zoomed[style]){max-height:min(48dvh,310px)}
+.pt-frq .pt-enlarged .pt-viewport{max-height:min(60dvh,540px,max(218px,calc(var(--base-size) / var(--aspect))))}
 .pt-frq .pt-figure-tools{font-size:14px}
 .pt-viewer-page .pt-figure{margin:0 auto;font:400 14px/1 "Practice Roboto",Arial,sans-serif}
 .pt-viewer-page .pt-figure .pt-viewport{max-height:calc(92dvh - 108px)}
-.pt-viewer-page .pt-zoomed{width:min(100%,max(320px,calc(var(--aspect) * 64dvh)),calc(2 * var(--size)))}
+.pt-viewer-page .pt-zoomed{width:calc(var(--scale,1) * min(100%,max(320px,calc(var(--aspect) * 64dvh)),calc(2 * var(--size))))}
 .pt-viewer-page .pt-figure-tools{position:sticky;top:0;z-index:1}
 .pt-figure .pt-crop:has(img[src$=".jpg"]){box-sizing:content-box;width:94%;padding:3%}
 .pt-format{

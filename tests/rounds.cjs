@@ -1,0 +1,109 @@
+// Run with node tests/rounds.cjs after building. Exercise the shipped runtime
+// in both locales using disposable browser storage, including a full reload.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=['icons','data','runtime'].map(f=>fs.readFileSync('dist/'+f+'.js','utf8')).join('\n');
+const noop=()=>{};
+for(const lang of ['zh','en']){
+ const saved=new Map();
+ const store={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)};
+ const location={href:'https://example.org/?lang='+lang,hash:'#practice',replace:noop};
+ function launch(){
+  const root={focus:noop},dialog={open:false,setAttribute:noop,close(){this.open=false}},listeners={};
+  let test;
+  const document={documentElement:{},querySelector:s=>s==='main'?root:s==='dialog'?dialog:s==='#lab'||s[0]==='.'||s[0]==='['?null:{setAttribute:noop},
+   querySelectorAll:()=>[],addEventListener:(k,fn)=>(listeners[k]??=[]).push(fn),hasFocus:()=>true};
+  const runtime=source.replaceAll('return {view,inReader,',()=>`expose({current,render,study,saveDraft,choose,strike,start,answered,referencePanel,calcValue,submitRound,markFRQ,navigate,byId,saveCurrent,question});return {view,inReader,`);
+  vm.runInNewContext(runtime,{URL,console,location,document,window:{localStorage:store,sessionStorage:store,addEventListener:noop,scrollTo:noop,confirm:()=>true},
+   localStorage:store,sessionStorage:store,history:{replaceState(a,b,c){location.hash=c}},requestAnimationFrame:noop,cancelAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,expose:x=>test=x});
+  const visit=h=>{location.hash='#'+h;test.render();return root.innerHTML};
+  const click=(act,props={})=>{
+   const button={dataset:{act,...props},tagName:'BUTTON',closest:s=>s==='button'||s==='button,a'?button:null};
+   for(const fn of listeners.click)fn({target:button,preventDefault:noop});
+   if(location.hash&&!location.hash.startsWith('#'))visit(location.hash);
+  };
+  return {...test,visit,click,html:()=>root.innerHTML}
+ }
+ let env=launch();
+ const draft=()=>{
+  assert.doesNotMatch(env.html(),/ptSolution|pt-outcome|pt-verdict|class="(?:right|wrong)"|Correct answer|Scoring guide|\p{Script=Han}/u);
+  assert.equal(env.study.events().length,0)
+ };
+ env.visit('practice/auto');
+ assert.equal(env.current().items.length,5);draft();
+ let a=env.current(),ids=a.items.map(e=>e.id);
+ assert.equal(new Set(ids).size,5);
+ const first=env.byId.get(ids[0]);
+ env.choose(first.key[0]);env.click('forward');draft();
+ assert.equal(env.current().index,1);env.click('back');
+ assert.equal(env.current().current.id,first.id);assert.equal(env.current().current.answer,first.key[0]);
+ env.current().current.elimination=true;env.strike(first.key[0]);assert.equal(env.current().current.answer,'');
+ env.current().current.note='Test note';env.current().current.flag=true;env.saveCurrent();
+ env.click('check');draft();assert.match(env.html(),/Check Your Work/);
+ env.submitRound();draft();assert(!a.finished);
+ env=launch();a=env.current();assert.equal(a.stage,'check');assert(a.current.flag);assert.equal(a.current.note,'Test note');
+ for(const [i,e] of a.items.entries()){
+  env.navigate(i);const q=env.byId.get(e.id);
+  for(const c of (i===0?[...q.choices].filter(c=>!q.key.includes(c)).slice(0,q.key.length):q.key))env.choose(c);
+  draft()
+ }
+ env.click('forward');assert.equal(a.stage,'check');draft();
+ env.click('submit');assert.equal(env.study.events().length,5);assert.match(env.html(),/4 of 5 MCQs correct/);
+ env.click('responses');assert.match(env.html(),/Correct answer/);assert.match(env.html(),/Incorrect/);
+ const final=env.current().current.answer;env.choose(first.key[0]);assert.equal(env.current().current.answer,final);
+ env.submitRound();assert.equal(env.study.events().length,5);
+ const sheet=env.referencePanel();
+ assert.doesNotMatch(sheet,/\p{Script=Han}|<merror|katex-error/u);
+ assert.equal((sheet.match(/<summary>/g)||[]).length,8);
+ assert.equal((sheet.match(/<table>/g)||[]).length,2);
+ assert.equal((sheet.match(/role="img"/g)||[]).length,2);
+ assert.match(sheet,/Simple Harmonic Motion, and Fluids/);
+ assert.match(sheet,/Geometry and Trigonometry/);
+ assert.match(sheet,/Expand All/);assert.match(sheet,/Collapse All/);
+ assert((sheet.match(/<math /g)||[]).length>150);
+ assert.doesNotMatch(fs.readFileSync('edition/materials/practice.css','utf8'),/\.pt-(?:choice|options-row)[^{}]*:hover/);
+ assert.equal(env.calcValue('2x^2+1',true,0,3),19);
+ const frq=env.byId.get('WFK-1');
+ env.visit('practice/item/'+frq.id);env.saveDraft(frq,['',['br'],'  ']);env.click('forward');
+ assert(!env.answered(env.current().current));env.click('submit');assert.equal(env.study.events().length,5);
+ env.click('back');env.saveDraft(frq,['',['b','My response']]);env.click('forward');env.click('submit');
+ assert.match(env.html(),/self-checked/);assert.equal(env.study.events().length,5);
+ env.click('responses');assert.match(env.html(),/My response/);assert.match(env.html(),/ptSolution/);assert.doesNotMatch(env.html(),/contenteditable="true"/);
+ env.markFRQ(false);env.markFRQ(true);assert.equal(env.study.events().length,6);
+ env.study.revoke(a.uid);env.study.revoke(a.uid);assert.equal(env.study.events().length,1);assert(env.study.attempt(a.uid).revoked);
+ env=launch();assert.equal(env.study.events().length,1);
+ env.visit('practice/record/'+a.uid);assert.match(env.html(),/Attempt revoked/);
+ env.click('retry');assert.equal(env.current().items.length,5);assert.equal(env.current().current.answer,undefined);assert(!env.current().current.flag);
+ assert.equal(env.current().current.note,undefined);
+ const two=[...env.byId.values()].find(q=>q.key.length===2);
+ env.visit('practice/item/'+two.id);env.choose(two.key[0]);assert(!env.answered(env.current().current));
+ env.choose(two.key[1]);assert(env.answered(env.current().current));
+ // Topic 2.8 includes both formats. Feedback must wait for both.
+ env.visit('practice/topic/t13');
+ const mixed=env.current(),frIndex=mixed.items.findIndex(e=>env.byId.get(e.id).kind==='FRQ');
+ assert(frIndex>0);
+ for(let i=0;i<frIndex;i++){
+  env.navigate(i);for(const c of env.byId.get(mixed.current.id).key)env.choose(c)
+ }
+ env.navigate(frIndex);assert.match(env.html(),/Section II/);assert.doesNotMatch(env.html(),/ptSolution|pt-eliminate|Correct answer/);
+ env.click('check');env.submitRound();assert.equal(env.study.events().length,1);
+ for(let i=frIndex;i<mixed.items.length;i++){
+  env.navigate(i);env.saveDraft(env.byId.get(mixed.current.id),'Free response '+i)
+ }
+ env.navigate(0);assert.equal(mixed.current.answer,env.byId.get(mixed.current.id).key);
+ env.click('check');env.click('submit');assert.equal(env.study.events().length,1+frIndex);
+ assert.match(env.html(),/self-checked/);
+ // Check the full submitted view for every item under either site language.
+ for(const q of env.byId.values()){
+  env.visit('practice/item/'+q.id);
+  const a=env.current();
+  Object.assign(a.current,q.kind==='MCQ'?{answer:q.key,key:q.key,ok:true}:{draft:'My response'});
+  a.current.graded=true;
+  a.finished=true;
+  a.stage='feedback';
+  const review=env.question(a);
+  assert.doesNotMatch(review,/\p{Script=Han}|<merror|katex-error/u,q.id+' review');
+  assert.match(review,q.kind==='MCQ'?/Correct answer/:/Your response/,q.id);
+  assert(!review.includes('contenteditable="true"'),q.id+' unlocked review')
+ }
+ console.log(lang,'delayed release, navigation, resume, select-two, FRQ, grading and revocation passed');
+}

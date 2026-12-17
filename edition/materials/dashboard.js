@@ -16,7 +16,8 @@ const study = (()=>{
    const ref=q.parts&&Object.hasOwn(q.parts,e.ref)?e.ref:q.ref;
    events.push({...e,i:T.findIndex(x=>x.ref===ref),ref,k:q.kind==='MCQ'?0:1})
   }
-  return {events,seconds:value?.seconds||{}}
+  const attempts=Array.isArray(value?.attempts)?value.attempts.filter(a=>a?.finished&&/^[a-z0-9-]+$/.test(a.uid)&&Array.isArray(a.items)&&a.items.length&&a.items.every(e=>known.has(e?.id))):[];
+  return {attempts,events,seconds:value?.seconds||{}}
  }
  log=clean(log);
  window.addEventListener('storage',e=>{if(e.key===storage&&!volatile){try{log=clean(JSON.parse(e.newValue));revision++}catch{}}});
@@ -123,7 +124,40 @@ const study = (()=>{
   const csv=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='AP1-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
  }
- return {title,dashboard,record,links,topicIndex,mistakes,stats,events:()=>log.events.slice(),revision:()=>revision,isTemporary:()=>volatile}
+ // A single storage write commits the record and its dashboard events.
+ // Older events have no attempt ID and are never removed by revocation.
+ const attempt=uid=>log.attempts.find(a=>a.uid===uid);
+ function sync(){
+  if(!volatile)try{log=clean(JSON.parse(localStorage.getItem(storage)||'null'))}catch{volatile=true}
+ }
+ function post(a,e){
+  const q=known.get(e.id),ref=practiceRef(q,e.ref);
+  log.events.push({i:T.findIndex(x=>x.ref===ref),ref,key:e.id,k:q.kind==='MCQ'?0:1,
+   ok:e.ok,answer:e.answer||'',at:Date.now(),seconds:Math.round((e.ms||0)/1000),attempt:a.uid})
+ }
+ function submit(a){
+  sync();
+  if(attempt(a.uid))return;
+  const entry=JSON.parse(JSON.stringify(a));
+  log.attempts.push(entry);
+  for(const e of entry.items)if(typeof e.ok==='boolean')post(entry,e);
+  revision++;active=0;saveLog()
+ }
+ function assess(uid,key,ok){
+  sync();
+  const a=attempt(uid),e=a?.items.find(s=>s.id===key);
+  if(!e||a.revoked||typeof e.ok==='boolean'||known.get(key)?.kind!=='FRQ')return false;
+  e.ok=ok;post(a,e);revision++;saveLog();return true
+ }
+ function revoke(uid){
+  sync();
+  const a=attempt(uid);
+  if(!a||a.revoked)return;
+  a.revoked=true;
+  log.events=log.events.filter(e=>e.attempt!==uid);
+  revision++;saveLog()
+ }
+ return {title,dashboard,record,attempt,submit,assess,revoke,history:()=>log.attempts.slice().reverse(),links,topicIndex,mistakes,stats,events:()=>log.events.slice(),revision:()=>revision,isTemporary:()=>volatile}
 })();
 
 nav.dashboard=study.title;

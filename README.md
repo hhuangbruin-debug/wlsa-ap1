@@ -12,6 +12,12 @@
 
 Henry Huang · WLSA Shanghai Academy
 
+## Practice builds
+
+Run `npm ci --prefix edition --ignore-scripts` before `python3 build.py`. The build uses Node.js, KaTeX with mhchem, and Pandoc. Students need no network connection for math. Each inline expression stays together in a single MathML tree. Keep a complete physical quantity inside one pair of dollar signs, for example `$9.8\,\mathrm{m/s^2}$`. The compiler also accepts explicit `\pu{...}` and `\ce{...}` expressions.
+
+Use `#practice` for topic sets or `#practice/item/WK-50` for a single question. Scores appear after submission. The question text and response fields use stable workbook IDs. Attempts, notes, and attached work stay in the current browser profile.
+
 ## V3.0 正式站
 
 - 在项目根目录运行 `python3 build.py`。V3.0 源文件位于 `edition/src` 和 `edition/materials`。构建会先生成原版，再保留到 `dist/classic/`。旧版专题与原创题仍用下文说明的 materials、questions 和 dist 下的源文件。

@@ -18,17 +18,56 @@ for(const lang of ['zh','en']){
  for(const [key,n] of [['u',8],['t',43],['m',28]])for(let i=1;i<=n;i++)visit(key+i);
  for(const q of JSON.parse(fs.readFileSync('edition/workbook.json'))){
   const html=visit('practice/item/'+q.id);
+  assert.doesNotMatch(html,/\p{Script=Han}/u,q.id+' localized reader text under '+lang);
+  assert(html.includes('class="pt-work" lang="en"')&&html.includes('Mark for Review'));
   const visible=html.split('<div class="pt-print">')[0];
-  for(const [key] of q.q)assert(visible.includes(key+'.webp'),q.id+' missing scan');
+  assert(visible.includes('data-reading="stem"'),q.id+' missing typeset stem');
+  assert(visible.includes('class="pt-line"'),q.id+' missing native text');
+  assert(!visible.includes('class="pt-slices'),q.id+' showed an uncut page');
+  assert(!/AP Physics (?:Free Response|Multiple Choice) Practice|\(modified\)|\b(?:19|20)\d\dB\d|local-practice\/slices\//i.test(visible),q.id+' workbook header or scan');
+  for(const [,image] of visible.matchAll(/<img [^>]*src="(local-practice\/figures\/[^"]+)"/g))assert(fs.existsSync('dist/'+image),image);
+  assert(!visible.includes('pt-fragments')&&!visible.includes('[[choice|'),q.id+' unfinished text');
+  assert(html.split('<div class="pt-print">')[1].includes('data-reading="stem"'),q.id+' missing print text');
+  for(const part of Object.keys(q.positions||{}))
+   assert(visible.includes('data-question-part="'+part+'"'),q.id+' missing part '+part);
+  for(const [,alt] of visible.matchAll(/<img [^>]*alt="([^"]*)"/g))assert(alt.trim(),q.id+' diagram needs alt text');
+  assert(!/Questions?\s+\d+\s*[–-]\s*\d+/i.test(html),q.id+' fixed workbook numbering');
+  if(q.id==='WK-12'){
+   const times=[...visible.matchAll(/<math [^>]*>(.*?)<\/math>/gs)].map(m=>m[1].replace(/<[^>]*>|\s/g,''));
+   assert(times.includes('t=0s')&&times.includes('t=40s'),'typeset time with units');
+   assert(visible.includes('Car Y is behind car X.')&&visible.includes('the areas under both curves are equal'));
+   assert(visible.includes('<math ')&&visible.includes('<msub>'));
+   assert(!visible.includes(q.q.at(-1)[0]+'.webp'),'text-only page loaded as a scan')
+  }
+  if(q.id==='WFK-1')assert(visible.includes('the sprinter’s constant acceleration'));
+  if(q.id==='WFP-5')assert(visible.includes('<table>')&&visible.includes('<th scope="col">'));
   assert(!visible.includes('id="ptSolution"'),q.id+' showed the guide early');
   if(q.kind==='MCQ'){
    const choices=[...visible.matchAll(/data-option="([A-Z])"[^>]*>([\s\S]*?)<\/button>/g)];
    assert.equal(choices.map(m=>m[1]).join(''),q.choices,q.id+' option order');
    for(const [,letter,content] of choices){
-    assert(content.includes('pt-crop')||content.includes('<span lang="en">'),q.id+' missing choice '+letter)
+    assert(content.includes('data-reading="'+letter+'"'),q.id+' missing choice '+letter);
+    assert(content.includes('pt-crop')||content.includes('class="pt-line"'),q.id+' empty choice '+letter)
    }
-  }else assert(visible.includes('id="ptDraft"'),q.id+' missing response field')
+   assert(!visible.includes('pt-format'),q.id+' editor leaked into MCQ')
+  }else{
+   assert(visible.includes('pt-separator')&&visible.includes('data-reading="context"'),q.id+' missing split FRQ');
+   if(q.id!=='WFE-2')assert(visible.includes('data-question-part="a">Part A</h2>'),q.id+' missing heading');
+   if(q.id==='WFP-14'){
+    assert(visible.includes('<ol class="pt-subparts" type="i">'));
+    assert.equal((visible.match(/<li>/g)||[]).length,3);
+    assert(visible.includes('<strong>draw</strong> and <strong>label</strong>'));
+    assert(visible.includes('class="pt-caption">Figure 4</div>'));
+   }
+   assert(visible.includes('role="textbox"')&&visible.includes('contenteditable="true"'),q.id+' missing rich response');
+   const strip=visible.indexOf('class="pt-strip"'),stem=visible.indexOf('data-reading="stem"'),box=visible.indexOf('id="ptDraft"');
+   assert(strip>=0&&strip<stem&&stem<box,q.id+' unexpected FRQ order');
+   assert.deepEqual([...visible.matchAll(/data-edit="(\w+)"/g)].map(m=>m[1]),
+    ['bold','italic','underline','symbols','cut','copy','paste','undo','redo','superscript','subscript','indent','image'])
+  }
  }
+ assert.doesNotMatch(visit('practice'),/\p{Script=Han}/u,'English practice overview');
+ assert.doesNotMatch(visit('practice/wrong'),/\p{Script=Han}/u,'English review queue');
  assert(visit('practice/topic/t43').includes('levels/t43/1'));
  visit('levels/t1/2');assert(location.target.endsWith('#levels/t1/2'));
  console.log(lang,'V3 public routes passed')

@@ -7,6 +7,8 @@ import zipfile
 from pathlib import Path
 
 import shutil
+from tools.practice_figures import build_figures
+from tools.practice_text import read_transcripts, compile_transcripts
 from tools.study.book import (
     compile_lessons,
     compile_trials,
@@ -84,6 +86,16 @@ for group, rows in data.items():
         english[group].append(x)
 
 eq = {}
+transcripts = read_transcripts(practice, eq)
+# The equation compiler returns MathML fragments, just like the Pandoc pass.
+# Keep these overrides local to the workbook, even for shared lesson formulas.
+unit_keys = [key for key in eq if re.search(r"\\(?:mathrm|ce|pu)\{", key)]
+unit_math = json.loads(subprocess.run(
+    ["node", "tools/practice_math.cjs"], input=json.dumps(unit_keys),
+    text=True, check=True, stdout=subprocess.PIPE,
+).stdout)
+for key in unit_keys:
+    del eq[key]
 manuscript, drawings = raw_lessons(data["topics"])
 diagrams = prepare(manuscript, drawings, eq)
 trials = read_trials(refs, manuscript, eq)
@@ -125,29 +137,12 @@ zh_book = compile_lessons(manuscript, eq, "zh")
 en_book = compile_lessons(manuscript, eq, "en")
 data["models"] = directory(manuscript, zh_book, "zh")
 english["models"] = directory(manuscript, en_book, "en")
-# Image viewports only. Never mix display coordinates into workbook or scoring data.
-layout = json.loads(Path("materials/practice-layout.json").read_text())
-for question in practice:
-    for key, width, height in question["q"]:
-        figure = layout["figures"].get(key, {})
-        areas = figure.get("intro", []) + figure.get("after", [])
-        if "bounds" in figure:
-            areas.append(figure["bounds"])
-        for x, y, w, h in areas:
-            assert 0 <= x < x + w <= width and 0 <= y < y + h <= height, question["id"]
-        view = layout["scans"].get(key)
-        if not view:
-            continue
-        assert list(view["choices"]) == list(question["choices"]), question["id"]
-        assert 0 <= view["end"] <= height
-        boxes = [box for choice in view["choices"].values() for box in choice]
-        boxes.extend(view.get("lines", []))
-        if "mask" in view:
-            boxes.append(view["mask"])
-        for x, y, w, h in boxes:
-            assert 0 <= x < x + w <= width and 0 <= y < y + h <= height, question["id"]
-
 relationships = compile_trials(trials, eq)
+artwork = build_figures(dest / "figures")
+reference = subprocess.run(
+    ["node", "tools/practice_reference.cjs"],
+    check=True, text=True, stdout=subprocess.PIPE,
+).stdout
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
     + "\nconst BANK=isEnglish?"
@@ -165,10 +160,10 @@ relationships = compile_trials(trials, eq)
     + ";\n"
     + "const PRACTICE="
     + packed(practice)
-    + ", PRACTICE_LAYOUT="
-    + packed(layout["scans"])
-    + ", PRACTICE_FIGURES="
-    + packed(layout["figures"])
+    + ", PRACTICE_TEXT="
+    + packed(compile_transcripts(transcripts, {**eq, **unit_math}, artwork))
+    + ", PRACTICE_REFERENCE="
+    + packed(reference)
     + ", TOPIC_NAMES="
     + packed(topics_index)
     + ";\n"
@@ -204,8 +199,12 @@ assets = {
 html = Path("materials/index.html").read_text().replace("{{COUNT}}", str(len(practice)))
 html = html.replace(
     "</head>",
+    '<link rel="preload" as="font" type="font/woff2" href="fonts/NotoSerif-Regular.woff2" crossorigin>'
+    '<link rel="preload" as="font" type="font/otf" href="fonts/latinmodern-math.otf" crossorigin>'
     "<style>"
     + Path("materials/practice.css").read_text()
+    + "\n"
+    + Path("materials/frq-editor.css").read_text()
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
     + "</style></head>",
@@ -222,7 +221,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "practice", "v3/trials", "v3/lessons")
+            for s in ("dashboard", "selection", "frq-editor", "practice", "v3/trials", "v3/lessons")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
@@ -284,6 +283,8 @@ with zipfile.ZipFile(
     with zipfile.ZipFile(P / "classic/AP_Physics_1_2027.zip") as original:
         for name in original.namelist():
             z.writestr("classic/"+name,original.read(name))
+    for figure in sorted((dest / "figures").iterdir()):
+        z.write(figure, figure.relative_to(P))
     for src in slices:
         z.write(P / src, src, compress_type=zipfile.ZIP_STORED)
 (P / "AP_Physics_1_2027.zip.tmp").replace(P / "AP_Physics_1_2027.zip")

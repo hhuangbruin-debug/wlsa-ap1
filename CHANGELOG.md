@@ -2,6 +2,44 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-17 11:07 · Practice reference panel and answer choices (branch preview)
+
+- Hovering over an answer leaves its border and background alone. Selection and keyboard focus remain visible.
+- Reference opens alongside the question on a wide screen. It includes eight expandable sections, equations, two geometry diagrams, and tables. Students can enlarge it, return to the question, and keep their place as they navigate.
+- The local checks passed for English practice in both site languages and the offline build using the KaTeX fallback. Added checks for pointer hover, reference layout, and submission in Chrome on the preview branch.
+
+## 2026-12-17 10:42 · English practice and end-of-round review (local preview)
+
+- Practice now stays in English under either site language. Students can move through the set, save drafts, flag items, and change answers until they submit. Each item needs a response.
+- Multiple-choice scores, explanations, and free-response scoring guides appear after submission. Students can self-check written work, revisit attempts, and exclude a submitted round from their progress.
+- The reader uses the existing 326 typed questions and original keys. Build-time KaTeX and mhchem keep quantities together in MathML. The test interface includes a resizable reading panel, rich-text responses, highlights, notes, and an English reference sheet.
+- Local checks passed for the question and review views in both locales, mixed rounds, resume, answer locking, progress history, JavaScript syntax, and the offline archive. Local testing used KaTeX in place of unavailable Pandoc for other formulas. Browser layout and the normal Pandoc build still need verification.
+
+## 2026-12-17 09:50 · 卡车、滑冰题图和小问版式（分支预览）
+
+- 卡车图用两条细线分别标出牵引车和挂车，补上连接处和水平路面。滑冰图调整了母子的身高比例、视线、屈肘姿势和双手接触的位置，四只冰刀落在同一条冰面线上。题目、数据和答案不变。
+- Part 标题、图号和题目中的任务动词改用与正文同版本的 Noto Serif 粗体。调整大屏上的 FRQ 行距、小问和题图之间的留白，以及放大、缩小和复位按钮的间距。手机上缩短图前后的间隔。
+- 离线页面已内嵌粗体字库。[标准构建和 Chrome 检查](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/49953867411)通过。桌面和手机上检查了全部 326 题的题图加载、缩放按钮、100% 下的显示范围、选项顺序和小问定位。确认粗体已加载，抽查了 300% 放大及复位、原图对照、答题框、草稿恢复、高亮、自评和中英文页面。JavaScript 语法和离线包检查通过。临时测试工作流已移除，尚未合并或上线。
+
+## 2026-12-17 09:36 · 练习题图和 FRQ 小问排版（分支预览）
+
+- 重新绘制练习页中的图和图形选项。331 处原图引用中有两张跨页图，拼合后共显示 329 处。坐标、曲线、力和尺寸标注使用矢量图；没有给出方程的曲线按原图关键点重画。卡车和滑冰场景参考生成的草图重绘成矢量线稿，保留驾驶室、车身连接、冰刀和双手接触位置。放大按钮直接查看新图，原始扫描件保留在「更多」里。
+- 桌面端将 FRQ 共用题干与小问分栏，手机端上下排列。去掉旧页眉、年份和固定题号，按原题层级显示 Part A、Part B 及小写罗马数字，突出任务动词，图号居中。原有答题框、评分参考、答案和自评方式保留。
+- 新图按内容去重，离线包内共 301 张 SVG。[标准构建和 Chrome 检查](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/49951821202)通过。桌面和手机上检查了全部 326 题的题图加载、100% 下的显示范围、选项顺序和小问定位。抽查了 300% 放大及复位、原图对照、答题框、草稿恢复、高亮、自评和中英文页面。JavaScript 语法和离线包检查通过。临时测试工作流已移除，尚未合并或上线。
+
+## 2026-12-17 09:04 · 自由回答题作答区和时间量排版（分支预览）
+
+- 44 道 FRQ 改成单栏阅读，题目下方可直接作答。工具栏支持格式、希腊字母、上下标、撤销重做和插入本机图片。旧版文字草稿仍能打开。作答和图片只保存在当前浏览器，计时和说明移到「更多」。
+- 55 处共用题干去掉原书固定题号，练习序号以当前轮次为准。时间等式里的变量、数字和单位统一用数学排版。原图和判分规则不变。
+- 查看答题框示例（[电脑](.github/previews/frq-desktop.png) / [手机](.github/previews/frq-mobile.png)）。[构建和 Chrome 检查](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/49947112109)通过。桌面和手机宽度下检查了全部 326 题。另检查 320、390 和 1470 像素宽的 FRQ 答题区、中文界面、上下标、希腊字母、粗体、撤销与重做、长答案滚动、本机图片、刷新恢复及自评。离线包解压、文字与公式显示、草稿恢复及 JavaScript 语法检查通过。临时工作流已移除，尚未合并或上线。
+
+## 2026-12-17 00:14 · 专项练习改为文字排版（分支预览）
+
+- 282 道选择题和 44 道自由作答题改用可选取、可换行的文字。题干、选项和小问支持复制，公式随页面生成 MathML，打印和回顾也使用文字版。图形保留原图，点「更多」可以对照原题。评分参考仍用原页。
+- 保留题号、选项次序、站内勘误和判分数据。对照图示和原解析补回 WD-4 的力符号和 WFK-1 的起跑距离。原题中个别题干与答案疑有出入，留待核对。
+- [标准构建和 Chrome 检查](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/49842409926)通过。在 1470 × 686 和 390 × 844 两种尺寸下逐题检查正文、选项顺序、小问定位及横向溢出。抽查公式、图表、文字和图形高亮、撤销、笔记、作答及自评。解压离线包后也核对了文字、题图和公式。另用模拟 DOM 验证 326 道题的中英文作答及回顾流程。686 张原图哈希、JS 语法和 ZIP 完整性检查通过。
+- WP-15 的题面要求双选，题库仅设了单选。WE-35 和 WS-19 的答案标注也建议复核。这里保留原判分数据，详见 [#1](https://github.com/hhuangbruin-debug/wlsa-ap1/issues/1)。已移除临时检查工作流，等待预览确认，尚未合并或上线。
+
 ## 2026-12-16 23:29 · 专项练习答题页更新
 
 做带图的题时，电脑上可以一边看图一边选答案，拖动中间的分隔线就能给图腾出更多空间。手机上题图排在上面，往下滑就能作答。想对照整页原题，点右上角的「更多」就能找到。

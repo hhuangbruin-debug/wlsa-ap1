@@ -2,6 +2,10 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 07:39 · Diagram font dependencies
+
+- The first branch build exposed a missing SVG label helper. Included it and the three font subsets used by the new diagrams. Verified that the local build embeds the labels and that all referenced figures are in the offline archive.
+
 ## 2026-12-18 07:37 · Graph practice and answer choices
 
 - Added 40 practice MCQs with worked solutions. Choose Graph practice to try eight original questions, one per unit. Three ask you to pick the correct graph. The other sets include 16 original AP Physics B–style questions, eight PhysicsBowl-style originals, and eight credited adaptations of earlier British Physics Olympiad problems. The 326 workbook questions and mock exam are unchanged.

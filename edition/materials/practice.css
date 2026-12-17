@@ -386,9 +386,8 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-print{display:none}
 .pt-scan{display:block;position:relative;flex:none;width:100%}
 .pt-scan img{display:block;width:100%;height:auto;max-width:none;user-select:none}
-.pt-mask{position:absolute;background:white}
 .pt-crop{display:block;overflow:hidden;position:relative;width:100%}
-.pt-sheet .pt-figure.pt-diagram{width:min(100%,490px,max(204px,calc(var(--aspect) * min(40dvh,320px))))}
+.pt-sheet .pt-figure.pt-diagram{width:min(100%,max(205px,min(var(--size),max(490px,calc(var(--aspect) * 320px)))))}
 .pt-sheet .pt-figure{margin:0 auto;overflow:hidden;border:1px solid #aaa;border-radius:7px 7px 0 0;background:white}
 .pt-figure-tools{height:33px;display:flex;align-items:center;justify-content:flex-end;gap:3px;padding-inline:5px;color:#1d1d1d;background:#efefef;border-bottom:1px solid #aaa;font-size:14px;line-height:1}
 .pt-figure-tools button{min-width:26px;height:26px;padding:2px 4px;border-radius:2px;color:#161616}
@@ -555,7 +554,6 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 }
 .pt-reading .pt-line{display:block}
 .pt-reading>.pt-line+.pt-line{margin-top:12px}
-.pt-reading .pt-line[data-question-part]{padding-left:2em;text-indent:-2em;scroll-margin-top:20px}
 .pt-reading .pt-current-part{box-shadow:-3px 0 var(--exam-blue);background:#f0f5ff}
 .pt-reading math{
  font-family:LM,"Latin Modern Math","Cambria Math",math;color:inherit;

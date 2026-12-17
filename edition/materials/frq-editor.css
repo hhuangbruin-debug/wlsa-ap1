@@ -1,29 +1,25 @@
-/* Keep the review strip, multipart prompt and response in one reading column. */
-.pt-work[data-kind=FRQ] .pt-tools{align-self:center;margin:0}
-.pt-work[data-kind=FRQ] .pt-section-info h1{font-size:18px;line-height:23px}
-.pt-work[data-kind=FRQ] .pt-bottom{min-height:80px}
-.pt-work[data-kind=FRQ] .pt-navigator{align-self:center;margin:0}
-.pt-menu .pt-clock{position:static;transform:none;width:auto;flex-direction:row;justify-content:flex-start;gap:16px}
-.pt-menu .pt-clock span{font-size:16px}
-.pt-menu .pt-clock button{min-height:24px}
-.pt-frq .pt-pane{max-width:664px}
-.pt-frq .pt-controls{padding:34px 48px 46px 40px}
-.pt-frq .pt-strip{height:33px;margin-bottom:12px}
-.pt-frq .pt-strip>strong{font-size:16px;background:#1f1f1f}
-.pt-frq .pt-strip .pt-star{gap:8px;padding:0 20px}
-.pt-frq .pt-sheet .pt-reading{
- font:400 14px/1.4 "Practice Roboto",Arial,sans-serif;color:#333
-}
-.pt-frq .pt-sheet .pt-reading>.pt-line[data-question-part]{padding-left:0;text-indent:0}
-.pt-frq .pt-sheet .pt-reading>*+*{margin-top:14px}
-.pt-frq .pt-sheet .pt-figure{margin-inline:0;width:min(100%,648px,max(240px,calc(var(--aspect) * 310px)))}
-.pt-frq .pt-sheet .pt-figure:first-child{margin-top:14px}
-.pt-frq .pt-sheet .pt-viewport{max-height:none}
-.pt-frq .pt-writing{margin:9px 0 0}
-.pt-frq .pt-handwrite{
- margin:0 0 15px;color:#1e1e1e;font:500 15px/1.5 "Practice Roboto",Arial,"PingFang SC",sans-serif
-}
-.pt-handwrite span{margin-right:.5em;background:#151515;color:#fff;border-radius:3.75px;padding:4px 8px;white-space:nowrap}
+/* Split stimulus and tasks use the same serif face as the rest of the exam. */
+.pt-frq .pt-handwrite{font:700 18px/1.5 "Practice Serif","Times New Roman",serif;color:#1d1d1d;margin:0 0 20px}
+.pt-reading .pt-part{font:inherit;font-weight:700;letter-spacing:normal;color:inherit;margin:24px 0 10px;scroll-margin-top:16px;break-after:avoid}
+.pt-reading .pt-part:first-child{margin-top:0}
+.pt-reading .pt-subparts{list-style:lower-roman outside;padding:0 0 0 48px;margin:10px 0 0;font:inherit;color:inherit}
+.pt-reading .pt-subparts li{display:list-item;font:inherit;margin:0;padding:0}
+.pt-reading .pt-subparts li+li,.pt-subparts .pt-line+.pt-line{margin-top:10px}
+.pt-reading .pt-line strong,.pt-reading .pt-caption{font-weight:700}
+.pt-reading .pt-captioned{margin:20px auto;break-inside:avoid}
+.pt-reading .pt-captioned:first-child{margin-top:0}
+.pt-reading .pt-caption{text-align:center;margin:0 0 10px}
+.pt-reading .pt-captioned .pt-static-figure{margin-block:0}
+.pt-frq .pt-writing{margin:24px 0 0}
+.pt-frq .pt-sheet .pt-figure.pt-diagram{width:min(100%,max(222px,var(--size)))}
+.pt-frq .pt-viewport{max-height:min(60dvh,540px)}
+.pt-frq .pt-viewport:has(.pt-zoomed[style]){max-height:min(48dvh,310px)}
+.pt-frq .pt-figure-tools{font-size:14px}
+.pt-viewer-page .pt-figure{margin:0 auto;font:400 14px/1 "Practice Roboto",Arial,sans-serif}
+.pt-viewer-page .pt-figure .pt-viewport{max-height:calc(92dvh - 108px)}
+.pt-viewer-page .pt-zoomed{width:min(100%,max(320px,calc(var(--aspect) * 64dvh)),calc(2 * var(--size)))}
+.pt-viewer-page .pt-figure-tools{position:sticky;top:0;z-index:1}
+.pt-figure .pt-crop:has(img[src$=".jpg"]){box-sizing:content-box;width:94%;padding:3%}
 .pt-format{
  display:flex;align-items:center;flex-wrap:wrap;background:white;padding-left:3px;
  border:1px solid #b2b2b2;border-bottom-color:transparent;border-radius:3.75px 3.75px 0 0
@@ -51,27 +47,13 @@
 :is(#ptDraft,.pt-past-draft) blockquote{margin:0 0 0 32px}
 :is(#ptDraft,.pt-past-draft) img{max-width:100%;max-height:300px;height:auto;vertical-align:middle}
 :is(#ptDraft,.pt-past-draft) :is(sup,sub){line-height:0}
-@media(min-width:901px){
- .pt-work[data-kind=FRQ] .pt-tools{gap:28px;margin-right:7px}
-}
-@media(max-width:800px){
- .pt-frq .pt-controls{padding-inline:18px}
-}
 @media(max-width:720px){
- .pt-work[data-kind=FRQ] .pt-top{height:97px;grid-template-rows:auto 1fr;padding-top:11px}
- .pt-work[data-kind=FRQ] .pt-section-info h1{font-size:16px}
- .pt-work[data-kind=FRQ] .pt-bottom{min-height:64px}
- .pt-frq .pt-controls{padding-block:20px 26px}
- .pt-frq .pt-sheet .pt-reading{font-size:15px;line-height:1.45}
+ .pt-frq .pt-handwrite{font-size:17px;margin-bottom:16px}
+ .pt-reading .pt-subparts{padding-left:32px}
+ .pt-reading .pt-part{margin-top:20px}
  .pt-writing #ptDraft{font-size:16px;line-height:23px;max-height:min(350px,48dvh)}
  .pt-format{row-gap:1px}
  .pt-format button{height:34px}
- .pt-frq .pt-handwrite{margin-top:14px}
- .pt-frq .pt-strip .pt-star{padding-inline:14px}
-}
-@media(max-height:520px) and (max-width:720px){
- .pt-work[data-kind=FRQ] .pt-top{height:60px;padding-top:6px}
- .pt-work[data-kind=FRQ] .pt-bottom{min-height:52px}
 }
 
 dialog.pt-symbols{

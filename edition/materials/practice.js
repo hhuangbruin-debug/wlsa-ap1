@@ -492,38 +492,29 @@ const practiceUI=(()=>{
    `<span class="pt-scan" data-slice="${i}"><img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${answer?'':paintMarks(q.id,i)}</span>`).join('')}${answer?'':workbookNote(q,true)}</div>`
  }
  const hasSolution=q=>!!(q.a.length||LOCAL_EXPLANATIONS[q.id]);
- // Only diagrams use image coordinates. Every line, choice and table cell
- // comes from the same escaped, typeset blocks for practice, review and print.
- function drawing(q,{slice:i,bounds,alt,mask}){
-  const [key,w,h]=q.q[i], [x,y,cw,ch]=bounds;
-  const overlay=mask?`<span class="pt-mask" style="left:${mask[0]/w*100}%;top:${mask[1]/h*100}%;width:${mask[2]/w*100}%;height:${mask[3]/h*100}%"></span>`:'';
-  return `<span class="pt-crop" style="--original-width:${cw}px;aspect-ratio:${cw}/${ch}">
-   <span class="pt-scan" data-slice="${i}" style="position:absolute;left:${-100*x/cw}%;top:${-100*y/ch}%;width:${100*w/cw}%">
-    <img draggable="false" width="${w}" height="${h}" src="local-practice/slices/${key}.webp" alt="${esc(alt)}">
-    ${overlay}${paintMarks(q.id,i)}</span></span>`
+ // The offline build supplies self-contained artwork shared by practice, review and print.
+ function drawing(q,{slice:i,file,width,height,alt}){
+  return `<span class="pt-crop" style="--original-width:${width}px;aspect-ratio:${width}/${height}">
+   <span class="pt-scan" data-slice="${i}">
+    <img draggable="false" width="${width}" height="${height}" src="local-practice/figures/${file}" alt="${esc(alt)}">
+    ${paintMarks(q.id,i)}</span></span>`
  }
  function reading(q,field,interactive=true){
   const row=PRACTICE_TEXT[q.id],option=field.length===1;
   const blocks=option?row.choices[field]:row[field];
   if(!blocks.length)return '';
   let body='';
-  for(let i=0;i<blocks.length;i++){
-   const block=blocks[i];
+  for(const block of blocks){
    if(typeof block==='string'){
     body+=block;
     continue
    }
-   let content=drawing(q,block),height=block.bounds[3];
-   // A diagram may cross a boundary between two original page regions.
-   const next=blocks[i+1];
-   if(next?.slice===block.slice+1&&next.bounds[2]===block.bounds[2]&&next.bounds[1]===0){
-    content+=drawing(q,next);
-    height+=next.bounds[3];
-    i++
-   }
-   if(option)body+=content;
-   else if(interactive)body+=figure(content,`style="--aspect:${block.bounds[2]/height}"`);
-   else body+=`<div class="pt-static-figure" style="--size:${block.bounds[2]}px">${content}</div>`
+   const content=drawing(q,block),size=`--size:${block.width}px;--aspect:${block.width/block.height}`;
+   if(option){body+=content;continue}
+   const visual=interactive?figure(content,`style="${size}"`):
+    `<div class="pt-static-figure" style="${size}">${content}</div>`;
+   body+=block.caption?`<div class="pt-captioned" role="group" aria-label="${block.caption}">
+    <div class="pt-caption">${block.caption}</div>${visual}</div>`:visual
   }
   const tag=option?'span':'div';
   return `<${tag} class="pt-reading" lang="en" data-reading="${field}">${body}</${tag}>`
@@ -546,7 +537,7 @@ const practiceUI=(()=>{
     <span aria-live="polite">100%</span>
     <button data-scale="0">${t('Reset','重置')}</button>
     <i></i>
-    <button data-act="zoom" aria-label="${t('Enlarge original question','放大原题')}">
+    <button data-act="zoom" aria-label="${t('Enlarge figure','放大图形')}">
      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3h6M3 3l7 7m5-7h6v6m0-6-7 7M3 15v6h6m-6 0 7-7m5 7h6v-6m0 6-7-7"/></svg>
     </button>
    </div>
@@ -556,10 +547,10 @@ const practiceUI=(()=>{
  function changeScale(button){
   const fig=button.closest('.pt-figure'),body=fig.querySelector('.pt-zoomed');
   const delta=Number(button.dataset.scale),current=parseInt(body.style.width)||100;
-  const scale=delta?Math.min(400,Math.max(50,current+delta)):100;
+  const scale=delta?Math.min(300,Math.max(50,current+delta)):100;
   body.style.width=scale+'%';
   fig.querySelector('.pt-figure-tools span').textContent=scale+'%';
-  for(const b of fig.querySelectorAll('[data-scale]'))b.disabled=scale===400&&b.dataset.scale==='25'||scale===50&&b.dataset.scale==='-25'
+  for(const b of fig.querySelectorAll('[data-scale]'))b.disabled=scale===300&&b.dataset.scale==='25'||scale===50&&b.dataset.scale==='-25'
  }
  function choices(q,step){
   const title=q.key.length===2?t('Select two answers','选择两项'):t('Select one answer','选择一项');
@@ -817,10 +808,8 @@ const practiceUI=(()=>{
      <div class="pt-meta">${citation(q)}<span>${q.id} · ${labels[q.level]}</span></div>
      ${reason?`<p>${reason}</p>`:''}
      <div class="pt-menu">
-     ${q.kind==='FRQ'?`<button data-tool="directions">${ic('BookOpen',17)}${toolNames.directions}</button>
-     <div class="pt-clock"><span role="timer" aria-label="${t('Elapsed practice time','本次练习用时')}">${timerText()}</span>
-      <button data-act="clock">${clockHidden?t('Show','显示'):t('Hide','隐藏')}</button></div>`:''}
-     <button data-act="original">${ic('Search',17)}${t('Enlarge original question','放大原题')}</button>
+     ${q.kind==='FRQ'?partControls(q,step):''}
+     <button data-act="original">${ic('Search',17)}${t('View original scan','查看原始扫描件')}</button>
      ${a!==solo&&!step.graded?`<button data-act="skip">${t('Skip','跳过此题')}</button>
      ${canMark(a)?`<button data-act="known">${t('I know this topic','已会此考点')}</button>`:''}`:''}
      <a href="#${x.id}">${ic('BookOpen')}${t('Review concept','回顾考点')} ${x.ref}</a>
@@ -1048,7 +1037,7 @@ const practiceUI=(()=>{
   const action=step.graded?nextActions(a,q):mc?
    `<button class="btn blue" data-act="submit" title="${t('Check answer','提交答案')}" ${step.answer?.length===q.key.length?'':'disabled'}>${t('Next','下一步')}</button>`:
    step.shown?cta('miss',t('Review','需复习'),'quiet')+cta('pass',t('Understood','已掌握')):cta('reveal',t('Next','下一步'));
-  const single=!mc||!PRACTICE_TEXT[q.id].context.length;
+  const single=!PRACTICE_TEXT[q.id].context.length;
   requestAnimationFrame(()=>{
    if($('.pt-work')?.dataset.question!==q.id)return;
    restoreTextMarks(q.id);
@@ -1058,13 +1047,12 @@ const practiceUI=(()=>{
   showBattery();
   return `<div class="pt-work" data-question="${q.id}" data-kind="${q.kind}">
    <div class="pt-top" role="region" aria-label="${t('Practice tools','练习工具')}">
-    ${mc?`<div class="pt-section-info"><h1>${t('Section I','第一部分')}</h1>
+    <div class="pt-section-info"><h1>${mc?t('Section I','第一部分'):t('Section II','第二部分')}</h1>
      <button type="button" data-tool="directions" aria-haspopup="dialog">${toolNames.directions}${caret}</button>
     </div>
     <div class="pt-clock"><span role="timer" aria-label="${t('Elapsed practice time','本次练习用时')}">${timerText()}</span>
      <button data-act="clock">${clockHidden?t('Show','显示'):t('Hide','隐藏')}</button></div>
-    <div class="pt-battery" aria-hidden="true"></div>`:
-     `<div class="pt-section-info"><h1>${t('Free-response practice','自由回答题练习')}</h1></div>`}
+    <div class="pt-battery" aria-hidden="true"></div>
     <div class="pt-tools">
      ${toolButton('notes',icons.notes)}${toolButton('calc',icons.calculator)}
      <a href="AP_Physics_1_Bilingual_Reference.pdf#page=2" target="_blank" rel="noopener">${icons.reference}<span>${t('Reference','公式表')}</span></a>
@@ -1073,7 +1061,9 @@ const practiceUI=(()=>{
    </div>
    <div class="pt-grid${mc?'':' pt-frq'}${single?' pt-single':''}">
     ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="${t('Question','题目')}">
-     <article class="pt-sheet">${reading(q,'context')}</article>
+     <article class="pt-sheet">
+      ${mc?'':`<p class="pt-handwrite">${t('On exam day, you’ll write your answer in the free-response booklet.','考试当天，请在自由回答题答题册上作答。')}</p>`}
+      ${reading(q,'context')}</article>
      ${guide}
     </div>
     <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="${t('Resize question panel','调整题目宽度')}"><span></span></div>`}
@@ -1084,7 +1074,7 @@ const practiceUI=(()=>{
       </div>
       ${undo}
       ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
-       `<article class="pt-sheet">${partControls(q,step)}${reading(q,'stem')}</article>
+       `<article class="pt-sheet">${reading(q,'stem')}</article>
         ${step.graded?(draftFor(q)?`<div class="pt-past-draft">${frqEditor.format(draftFor(q))}</div>`:''):frqEditor.view(draftFor(q))}`}
       ${step.graded?verdict(a,q):''}
       ${!mc&&step.shown&&!step.graded?cta('solution',t('Go to guide','定位评分参考'),'quiet'):''}
@@ -1180,12 +1170,14 @@ const practiceUI=(()=>{
   }
   return directory()
  }
- function zoom(){
+ function zoom(fig){
   const q=byId.get(current().current.id);
   dlg.classList.add('pt-viewer');
-  dlg.setAttribute('aria-label',t('Enlarged question','放大原题'));
-  dlg.innerHTML=`<div class="pt-viewer-bar"><strong>${sourceTag(q)}</strong><button data-do="close" aria-label="${t('Close','关闭')}">${ic('X',24)}</button></div>
-   <div class="pt-viewer-page">${region(q)}</div>`;
+  const title=fig?.closest('.pt-captioned')?.getAttribute('aria-label')||t('Figure','图形');
+  dlg.setAttribute('aria-label',fig?title:t('Enlarged question','放大原题'));
+  dlg.innerHTML=`<div class="pt-viewer-bar"><strong>${fig?title:sourceTag(q)}</strong><button data-do="close" aria-label="${t('Close','关闭')}">${ic('X',24)}</button></div>
+   <div class="pt-viewer-page">${fig?fig.outerHTML:region(q)}</div>`;
+  if(fig)dlg.querySelector('[data-act="zoom"]').remove();
   dlg.addEventListener('close',()=>{
    dlg.classList.remove('pt-viewer');dlg.setAttribute('aria-label',t('Site search','全站搜索'))
   },{once:true});
@@ -1225,7 +1217,7 @@ const practiceUI=(()=>{
   if(d.history!==undefined)return openTool('history',Number(d.history));
   if(d.strike)return strike(d.strike);
   if(d.restore)return undoDismiss(d.restore);
-  if(d.part)return jumpPart(d.part,d.side==='a');
+  if(d.part){if(dlg.open)dlg.close();return jumpPart(d.part,d.side==='a')}
   if(d.option){
    const selection=window.getSelection?.();
    if($('.pt-marking')||e.detail&&selection&&!selection.isCollapsed&&button.contains(selection.anchorNode))return;
@@ -1271,8 +1263,8 @@ const practiceUI=(()=>{
    case 'retry':solo.current={id:solo.current.id,ref:refOf(solo.current)};saveCurrent();render();break;
    case 'finish':if(dlg.open)dlg.close();endRound();break;
    case 'original':
-    dlg.addEventListener('close',zoom,{once:true});dlg.close();break;
-   case 'zoom':zoom();break;
+    dlg.addEventListener('close',()=>zoom(),{once:true});dlg.close();break;
+   case 'zoom':zoom(button.closest('.pt-figure'));break;
    case 'solution':jumpPart(null,true);break;
    case 'prompt':jumpPart();break;
    case 'harder':start('topic',{ref:refOf(run.steps.find(e=>!e.skip)),kind:'FRQ'});break;

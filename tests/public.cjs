@@ -22,6 +22,8 @@ for(const lang of ['zh','en']){
   assert(visible.includes('data-reading="stem"'),q.id+' missing typeset stem');
   assert(visible.includes('class="pt-line"'),q.id+' missing native text');
   assert(!visible.includes('class="pt-slices'),q.id+' showed an uncut page');
+  assert(!/AP Physics (?:Free Response|Multiple Choice) Practice|\(modified\)|\b(?:19|20)\d\dB\d|local-practice\/slices\//i.test(visible),q.id+' workbook header or scan');
+  for(const [,image] of visible.matchAll(/<img [^>]*src="(local-practice\/figures\/[^"]+)"/g))assert(fs.existsSync('dist/'+image),image);
   assert(!visible.includes('pt-fragments')&&!visible.includes('[[choice|'),q.id+' unfinished text');
   assert(html.split('<div class="pt-print">')[1].includes('data-reading="stem"'),q.id+' missing print text');
   for(const part of Object.keys(q.positions||{}))
@@ -47,7 +49,14 @@ for(const lang of ['zh','en']){
    }
    assert(!visible.includes('pt-format'),q.id+' editor leaked into MCQ')
   }else{
-   assert(!visible.includes('pt-separator'),q.id+' split FRQ');
+   assert(visible.includes('pt-separator')&&visible.includes('data-reading="context"'),q.id+' missing split FRQ');
+   if(q.id!=='WFE-2')assert(visible.includes('data-question-part="a">Part A</h2>'),q.id+' missing heading');
+   if(q.id==='WFP-14'){
+    assert(visible.includes('<ol class="pt-subparts" type="i">'));
+    assert.equal((visible.match(/<li>/g)||[]).length,3);
+    assert(visible.includes('<strong>draw</strong> and <strong>label</strong>'));
+    assert(visible.includes('class="pt-caption">Figure 4</div>'));
+   }
    assert(visible.includes('role="textbox"')&&visible.includes('contenteditable="true"'),q.id+' missing rich response');
    const strip=visible.indexOf('class="pt-strip"'),stem=visible.indexOf('data-reading="stem"'),box=visible.indexOf('id="ptDraft"');
    assert(strip>=0&&strip<stem&&stem<box,q.id+' unexpected FRQ order');

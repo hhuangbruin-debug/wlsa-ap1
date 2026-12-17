@@ -12,7 +12,7 @@ from pathlib import Path
 
 FIGURE = re.compile(r"\[\[(\d+),(\d+),(\d+),(\d+),(\d+)\|([^|\[\]]+)\]\]")
 EQUATION = re.compile(r"\$([^$\n]+)\$")
-PART = re.compile(r"^\s*(?:\*\*)?\(([a-zA-Z])\)")
+PART = re.compile(r"^\s*(?:\*\*)?\(([a-hA-H])\)")
 EMPHASIS = re.compile(r"(\*\*|\*)(.+?)\1")
 
 
@@ -86,9 +86,59 @@ def table(rows, equations):
             + "</tbody></table></div>")
 
 
-def blocks(body, equations):
+
+# Lines that introduce the *next* task, including diagrams above a new part.
+# Move these with that task instead of nesting them under the last Roman numeral.
+LEAD_INS = {
+    "WFE-11": ("d", 1), "WFD-6": ("c", 1), "WFD-11": ("b", 1),
+    "WFE-13": ("c", 1), "WFC-1": ("c", 2), "WFC-2": ("c", 1),
+    "WFC-4": ("d", 1), "WFT-1": ("c", 1), "WFE-5": ("b", 1),
+    "WFE-8": ("b", 1), "WFP-3": ("b", 1), "WFE-14": ("d", 1),
+    "WFE-18": ("e", 2), "WFE-25": ("d", 2), "WFP-7": ("d", 1),
+    "WFP-8": ("c", 1), "WFP-11": ("c", 1), "WFS-8": ("c", 1),
+}
+ROMAN = re.compile(r"^\((i{1,3}|iv|v)\)\s*")
+COMMAND = re.compile(
+    r"\b(?:Determine|Calculate|Derive|Draw|Label|Indicate|Sketch|Justify|Explain|"
+    r"State|Show|Identify|Write|Describe|Compare|Express|Find|Plot|List|Rank|"
+    r"draw|label|indicate|sketch|identify|calculate|write|(?<!can )(?<!to )determine)\b"
+)
+
+
+def instruction(line):
+    # Use the existing emphasis and math parser. Only mark commands in prose.
+    chunks = EQUATION.split(line)
+    for i in range(0, len(chunks), 2):
+        chunks[i] = COMMAND.sub(r"**\g<0>**", chunks[i])
+    return "$".join(chunks)
+
+
+def frq_parts(name, lines):
+    if name == "WFE-2":  # one unlettered task
+        setup, question = lines[0].split(" If 60 percent")
+        return [setup, lines[1]], [("", ["If 60 percent" + question])]
+    intro, tasks = [], []
+    for line in lines:
+        part = PART.match(line)
+        if part:
+            letter = part[1].lower()
+            assert letter == chr(97 + len(tasks)), (name, letter)
+            preface = []
+            target, count = LEAD_INS.get(name, (None, 0))
+            if target == letter:
+                previous = tasks[-1][1]
+                preface = previous[-count:]
+                del previous[-count:]
+            tasks.append((letter, preface))
+            line = line[part.end():].strip()
+        if line:
+            (tasks[-1][1] if tasks else intro).append(line)
+    assert intro and tasks, name
+    return intro, tasks
+
+
+def blocks(lines, equations, diagram, task=False):
     result = []
-    lines = (line.strip() for line in body.splitlines() if line.strip())
     for is_table, group in groupby(lines, lambda s: s.startswith("|") and s.endswith("|")):
         if is_table:
             result.append(table(list(group), equations))
@@ -96,30 +146,76 @@ def blocks(body, equations):
         for line in group:
             match = FIGURE.fullmatch(line)
             if match:
-                i, x, y, w, h = map(int, match.groups()[:5])
-                result.append({"slice": i, "bounds": [x, y, w, h], "alt": match[6]})
-                continue
-            part = PART.match(line)
-            anchor = f' data-question-part="{part[1].lower()}"' if part else ""
-            result.append(f'<span class="pt-line"{anchor}>{inline_text(line, equations)}</span>')
+                diagram(result, match[6])
+            else:
+                if task:
+                    line = re.sub(r"(?:parts? )?\(([a-f])\)", lambda m: "Part " + m[1].upper(), line)
+                    line = instruction(line)
+                result.append(f'<span class="pt-line">{inline_text(line, equations)}</span>')
     return result
 
 
-def compile_transcripts(rows, equations):
+def task_blocks(tasks, equations, diagram):
+    result = []
+    for letter, lines in tasks:
+        if letter:
+            result.append(f'<h2 class="pt-part" data-question-part="{letter}">Part {letter.upper()}</h2>')
+        nested = 0
+        pending = []
+        for line in lines:
+            numeral = ROMAN.match(line)
+            if numeral:
+                nested += 1
+                assert numeral[1] == ("i", "ii", "iii", "iv", "v")[nested-1]
+                result.extend(blocks(pending, equations, diagram, task=True))
+                result.append('<ol class="pt-subparts" type="i"><li>' if nested == 1 else '</li><li>')
+                pending = []
+                line = line[numeral.end():]
+            if line:
+                pending.append(line)
+        result.extend(blocks(pending, equations, diagram, task=True))
+        if nested:
+            result.append("</li></ol>")
+    return result
+
+
+def compile_transcripts(rows, equations, artwork):
+    remaining = artwork.copy()
     result = {}
     for name, row in rows.items():
-        choices = {k: blocks(v, equations) for k, v in row.get("choices", {}).items()}
-        # A few printed choice letters overlap the bounding box of a graph.
-        for letter, mask in row.get("labelMasks", {}).items():
-            diagram, = choices[letter]
-            x, y, w, h = diagram["bounds"]
-            a, b, mw, mh = mask
-            assert a < x + w and a + mw > x and b < y + h and b + mh > y, name
-            assert all(isinstance(n, int) and n >= 0 for n in mask), name
-            diagram["mask"] = mask
-        result[name] = {
-            "context": blocks(row.get("context", ""), equations),
-            "stem": blocks(row["stem"], equations),
-            "choices": choices,
-        }
+        def reader(field):
+            index = 0
+
+            def add(result, alt):
+                nonlocal index
+                key = f"{name}:{field}:{index}"
+                image = remaining.pop(key)
+                index += 1
+                if image is None:
+                    result[-1]["alt"] += " " + alt
+                    return
+                # Keep annotations on scans and each modern figure independent.
+                slot = ("context", "stem", *"ABCDE").index(field)
+                result.append({**image, "alt": alt, "slice": 1000 + slot * 100 + index})
+            return add
+
+        def read(field, value):
+            return blocks(value.splitlines(), equations, reader(field))
+
+        choices = {k: read(k, v) for k, v in row.get("choices", {}).items()}
+        if choices:
+            context = read("context", row.get("context", ""))
+            stem = read("stem", row["stem"])
+        else:
+            intro, tasks = frq_parts(name, row["stem"].splitlines())
+            diagram = reader("stem")
+            context = blocks(intro, equations, diagram, task=True)
+            stem = task_blocks(tasks, equations, diagram)
+            number = 0
+            for block in context + stem:
+                if isinstance(block, dict):
+                    number += 1
+                    block["caption"] = f"Figure {number}"
+        result[name] = {"context": context, "stem": stem, "choices": choices}
+    assert not remaining, f"Unexpected figures: {list(remaining)}"
     return result

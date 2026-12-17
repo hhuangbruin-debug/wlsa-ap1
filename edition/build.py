@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 import shutil
+from tools.practice_figures import build_figures
 from tools.practice_text import read_transcripts, compile_transcripts
 from tools.study.book import (
     compile_lessons,
@@ -128,6 +129,7 @@ en_book = compile_lessons(manuscript, eq, "en")
 data["models"] = directory(manuscript, zh_book, "zh")
 english["models"] = directory(manuscript, en_book, "en")
 relationships = compile_trials(trials, eq)
+artwork = build_figures(dest / "figures")
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
     + "\nconst BANK=isEnglish?"
@@ -146,7 +148,7 @@ relationships = compile_trials(trials, eq)
     + "const PRACTICE="
     + packed(practice)
     + ", PRACTICE_TEXT="
-    + packed(compile_transcripts(transcripts, eq))
+    + packed(compile_transcripts(transcripts, eq, artwork))
     + ", TOPIC_NAMES="
     + packed(topics_index)
     + ";\n"
@@ -264,6 +266,8 @@ with zipfile.ZipFile(
     with zipfile.ZipFile(P / "classic/AP_Physics_1_2027.zip") as original:
         for name in original.namelist():
             z.writestr("classic/"+name,original.read(name))
+    for figure in sorted((dest / "figures").iterdir()):
+        z.write(figure, figure.relative_to(P))
     for src in slices:
         z.write(P / src, src, compress_type=zipfile.ZIP_STORED)
 (P / "AP_Physics_1_2027.zip.tmp").replace(P / "AP_Physics_1_2027.zip")

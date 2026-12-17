@@ -182,7 +182,6 @@ const frqEditor=(()=>{
  function view(draft){
   const label=t('Enter your response to the question here','在这里输入你的答案');
   return `<div class="pt-writing">
-   <p class="pt-handwrite"><span>${t('Note','注意')}</span>${t('On your AP Exam, you will handwrite your responses to free-response questions in a test booklet','AP 考试时，自由回答题须在答题册上手写作答。')}</p>
    <div class="pt-format" role="toolbar" aria-label="${t('Response formatting','答案格式')}">
     ${groups.map(g=>'<div>'+g.map(control).join('')+'</div>').join('')}
    </div>

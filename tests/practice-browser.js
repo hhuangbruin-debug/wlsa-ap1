@@ -57,7 +57,7 @@ async function checkRadicals(browser,width,height,lang,url){
     for(let y=0;y<h;y++){
      let ink=0;
      for(let x=Math.ceil(w*.58);x<w;x++)if(pixels[(y*w+x)*4]<160)ink++;
-     if(ink>w*.28)bar=y;
+     if(y<h/3&&ink>=w*.16)bar=y;
      else if(ink&&bar>=0)return y-bar-1
     }
     return -1

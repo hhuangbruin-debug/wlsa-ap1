@@ -549,7 +549,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
    radicand on its baseline and let the native bar grow with the padding.
    A fraction under a root already has its own vertical clearance. */
 :is(.pt-reading,.pt-reference) msqrt:not(:has(mfrac)){math-style:normal}
-:is(.pt-reading,.pt-reference) msqrt:not(:has(mfrac)) > :only-child{padding:.1em .07em 0 .02em}
+:is(.pt-reading,.pt-reference) msqrt:not(:has(mfrac)) > :only-child{padding:.065em .07em 0 .02em}
 .pt-reading .pt-line:has(math:only-child){overflow-wrap:break-word}
 .pt-grid .pt-reading ::selection{background:#bcd7ff;color:#121212}
 .pt-marking .pt-grid .pt-reading ::selection{background:#ffe785}

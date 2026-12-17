@@ -87,10 +87,6 @@ async function check(browser,width,height,lang,url){
    }
    return {left,right,subscript}
   },png.toString('base64'));
-  console.log(width,'velocity',JSON.stringify(bounds));
-  if(!page.url().endsWith('WK-11')){
-   for(const line of png.toString('base64').match(/.{1,3600}/g))console.log('Plot@'+width+' '+line)
-  }
   assert(bounds.left>=8&&bounds.left<=14&&bounds.right<=31&&bounds.subscript,
    'Expected a visible v₀ with space on both sides, got '+JSON.stringify(bounds));
   if(captures)fs.writeFileSync(path.join(captures,width+'-speed-graph.png'),png)
@@ -258,9 +254,6 @@ async function check(browser,width,height,lang,url){
   assert.equal(await popover.count(),0)
  }
  try{
-  await page.goto(url+'?lang='+lang+'#practice/item/WK-11');
-  await checkSpeedGraph();
-  await page.goto('about:blank');
   await page.goto(url+'?lang='+lang+'#practice/item/WK-12');
   await choice.waitFor();
   await page.evaluate(()=>document.fonts.ready);

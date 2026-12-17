@@ -179,11 +179,12 @@ reference = subprocess.run(
 
 # A combining right arrow has zero advance when typeset as an isolated mo.
 # Give the accent a spacing glyph. The base stays inside mover and any
-# subscript stays outside, so the accent follows the letter at script sizes.
+# subscript stays outside. Reserve some depth below the arrowhead so that
+# it clears the top of the base even in a small numerator.
 def practice_vectors(markup):
     return re.sub(
         r'<mo(?:\s[^>]*)?>(?:\u20d7|&#8407;|&#x20[dD]7;)</mo>',
-        '<mo class="pt-vector" stretchy="false" lspace="0em" rspace="0em">→</mo>',
+        '<mpadded depth="0.15em"><mo class="pt-vector" stretchy="false" lspace="0em" rspace="0em">→</mo></mpadded>',
         markup,
     )
 

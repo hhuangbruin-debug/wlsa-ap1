@@ -213,6 +213,15 @@ async function check(browser,width,height,lang,url){
     console.log(width,'MCQ positions',key,JSON.stringify(clip));
     emit('choices-'+key,await p.screenshot({clip}))
    };
+   const measure=(p,selectors)=>p.evaluate(list=>list.map(sel=>{
+    const n=document.querySelector(sel);if(!n)return null;
+    const {x,y,width,height}=n.getBoundingClientRect(),c=getComputedStyle(n);
+    return [x,y,width,height,c.fontSize,c.fontWeight,c.lineHeight,c.color,c.letterSpacing,c.padding,c.borderColor,c.borderRadius,c.gap,c.boxShadow]
+   }),selectors)
+   const refSelectors=['.mechanics-section-heading strong','.csa-directions-trigger','.ap-tool-actions>button','.bb-more-trigger','.footer-brand','.bb-nav-toggle','.flag','.mechanics-option.selected','.mechanics-option-content','.option-letter','.bb-eliminate-circle','.bb-elimination-toggle','.chapter-question-prompt','.bb-eliminate-undo'];
+   const ulSelectors=['.pt-section-info h1','.csa-directions-trigger','.pt-tools>button','.bb-more-trigger','.pt-exit','.bb-nav-toggle','.pt-star','[data-option=D]','.pt-choice .pt-reading','.pt-letter','[data-strike] span','.pt-eliminate','.pt-prompt .pt-reading','.pt-removed [data-strike]'];
+   const t=await measure(fixture,refSelectors),u=await measure(page,ulSelectors);
+   for(let i=0;i<u.length;i++)if(t[i]&&u[i])console.log('Compared',width,ulSelectors[i],JSON.stringify(t[i].map((a,j)=>a===u[i][j]?null:[j,a,u[i][j]]).filter(Boolean)));
    await group(fixture,'.question-bar','.mechanics-option-row','apstudy');
    await group(page,'.pt-strip','.pt-choice','wlsa');
    await by('.bb-nav-popover').evaluate(n=>{n.hidden=false;n.style.display=''});
@@ -298,7 +307,7 @@ async function check(browser,width,height,lang,url){
   assert.equal(await scroll.evaluate(e=>e.scrollWidth-e.clientWidth),0);
   assert.equal(await by('.pt-reference merror').count(),0);
   const vectors=await by('.pt-reference mover').evaluateAll(nodes=>nodes.map(node=>{
-   const [base,arrow]=[...node.children].map(e=>e.getBoundingClientRect());
+   const [base,arrow]=[node.firstElementChild,node.querySelector("mo.pt-vector")].map(e=>e.getBoundingClientRect());
    return [Math.abs(base.x+base.width/2-arrow.x-arrow.width/2),arrow.width,base.y+base.height/2-arrow.y-arrow.height/2]
   }));
   console.log(width,'vectors',vectors.length,'max offset',Math.max(...vectors.map(r=>r[0])));
@@ -306,7 +315,7 @@ async function check(browser,width,height,lang,url){
   await sample.scrollIntoViewIfNeeded();
   if(width!==390){
    const eq=by('.pt-ref-eq').filter({has:by('mover')});
-   await eq.first().evaluate(e=>e.scrollIntoView({block:'start'}));
+   await eq.first().evaluate(e=>{e.scrollIntoView({block:'start'});e.closest('.pt-ref-scroll').scrollTop-=26});
    const a=await eq.first().boundingBox(),b=await eq.nth(4).boundingBox();
    emit('vectors',await page.screenshot({clip:{x:a.x-14,y:a.y-8,width:218,height:b.y+b.height-a.y+20}}))
   }

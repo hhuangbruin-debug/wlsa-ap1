@@ -1011,7 +1011,14 @@ const practiceUI=(()=>{
   observer.observe(header);dialog.addEventListener('close',()=>{observer.disconnect();button.setAttribute('aria-expanded','false')},{once:true})
  }
  function confirmPractice(){
-  if(!current()?.items.every(answered)||current().stage!=='check')return;
+  const a=current();
+  if(a?.stage!=='check')return;
+  if(!a.items.every(answered)){
+   const message=$('.bb-review-message');
+   message.innerHTML='<p role="alert">Answer all questions before submitting.</p>';
+   message.scrollIntoView({block:'nearest'});
+   return
+  }
   const dialog=practiceDialog('csa-dialog','Submit your practice?',`<button class="csa-dialog-close" data-do="close" aria-label="Close confirmation">${ic('X',24)}</button>
    <h2>Submit your practice?</h2><div class="csa-dialog-description"><p>You won’t be able to change your answers after you submit.</p></div>
    <div class="csa-dialog-actions"><button data-do="close" class="csa-dialog-cancel">Cancel</button><button class="csa-dialog-confirm" data-act="submit">Submit</button></div>`);
@@ -1406,15 +1413,14 @@ const practiceUI=(()=>{
  function bottom(a,check=false){
   const name=esc(load('studentName','')||'Student');
   const backButton=cta(a.index===0&&!check?(a.finished?'record':'exit'):'back','Back','quiet');
-  const actions=check?`<button class="btn blue" data-act="requestSubmit" ${a.items.every(answered)?'':'disabled'}>Submit</button>`:
+  const actions=check?`<button class="btn blue" data-act="requestSubmit">Submit assessment</button>`:
     cta('forward',a.finished&&a.index===a.items.length-1?'Done':'Next');
-  return `<div class="pt-bottom">
+  return `<div class="pt-bottom${check?' pt-check-footer':''}">
    <span class="pt-exit" title="${name}">${name}</span>
-   ${check?'<span></span>':navButton(a)}
+   ${check?'':navButton(a)}
    <div class="pt-actions">${check||a.index>0||a.finished?backButton:''}${actions}</div></div>`
  }
  function checkWork(a){
-  const missing=a.items.filter(e=>!answered(e)).length;
   requestAnimationFrame(()=>$('.bb-review-intro h1')?.focus({preventScroll:true}));
   return `<div class="pt-work" lang="en">${chrome(a,section(byId.get(a.current.id)))}
    <section class="bb-section-review" aria-labelledby="ptReviewHeading">
@@ -1424,7 +1430,7 @@ const practiceUI=(()=>{
      <div class="bb-review-card-header"><h2 id="ptReviewQuestions">${navTitle(a)}</h2>${legend(a,false)}</div>
      ${tiles(a)}
     </section>
-    <div class="bb-review-message" role="status">${missing?`Complete ${missing} more question${missing===1?'':'s'} to submit.`:'All questions are answered. Submit to see your results. You cannot change answers after submission.'}</div>
+    <div class="bb-review-message"></div>
    </section>${bottom(a,true)}</div>`
  }
  function summary(a){

@@ -143,6 +143,55 @@ async function check(browser,width,height,lang,url){
   await page.context().setOffline(false)
  }
 
+ async function reviewSpacing(){
+  await page.evaluate(()=>document.fonts.ready);
+  const review=await box('.bb-section-review'), heading=await box('.bb-review-intro h1');
+  const intro=await box('.bb-review-intro p'), card=await box('.bb-review-card');
+  const footer=await box('.pt-check-footer'), header=await box('.pt-top');
+  const small=width<=600;
+  const gap=(a,b)=>b.y-a.y-a.height;
+  assert.equal(await by('.pt-section-info h1').evaluate(n=>getComputedStyle(n).fontSize),width<=650?'12px':'15px');
+  assert.equal(gap(header,review),0);
+  assert.equal(heading.y-review.y,small?24:36);
+  assert.equal(heading.height,40);
+  assert.equal(gap(heading,intro),small?16:28);
+  assert.equal(gap(intro,card),24);
+  assert.equal(card.width,Math.min(766,width-(small?28:48)));
+  assert.equal(card.x+card.width/2,width/2);
+  assert.equal(gap(review,footer),0);
+  assert.equal(footer.height,64);
+  assert.equal(footer.y+footer.height,height);
+  assert.equal(await by('.bb-review-message').isVisible(),false);
+  assert.equal(await by('.bb-review-message').innerText(),'');
+  const tiles=await by('.bb-review-card .bb-square').evaluateAll(ns=>ns.map(n=>{
+    const {x,y,width,height}=n.getBoundingClientRect();return {x,y,width,height}
+  }));
+  assert(tiles.every(t=>t.width===40&&t.height===40));
+  if(tiles.length>1&&tiles[0].y===tiles[1].y)assert.equal(tiles[1].x-tiles[0].x,50);
+  console.log(width,'review spacing',tiles.length,'tiles',heading.y-review.y,gap(heading,intro),gap(intro,card),footer.height)
+ }
+ async function incompleteSubmission(){
+  await by('[data-act=requestSubmit]').click();
+  assert.equal(await by('.bb-review-message [role=alert]').innerText(),'Answer all questions before submitting.');
+  assert.equal(await by('dialog[open],.pt-response,#ptSolution').count(),0);
+  await by('[data-act=requestSubmit]').click();
+  assert.equal(await by('.bb-review-message [role=alert]').count(),1)
+ }
+ async function threeQuestions(){
+  // Topic 1.4 has three MCQs. Reproduce the short, entirely unanswered review.
+  page.once('dialog',dialog=>dialog.accept());
+  await page.goto(url+'?lang='+lang+'#practice/topic/t4');
+  await by('.pt-navigator').click();
+  await by('.bb-go-review').click();
+  await by('.bb-review-card').waitFor();
+  assert.equal(await by('.bb-review-grid .is-unanswered').count(),3);
+  await reviewSpacing();
+  await shot('review-three');
+  await incompleteSubmission();
+  await by('[data-act=back]').click();
+  await by('.pt-navigator').click();await by('.bb-go-review').click();
+  assert.equal(await by('.bb-review-message [role=alert]').count(),0)
+ }
  async function checkNavigator(){
   await by('[data-act=closeRef]').click();
   const nav=by('.pt-navigator'),popover=by('.bb-nav-popover');
@@ -170,10 +219,11 @@ async function check(browser,width,height,lang,url){
    await compare('toggle','.bb-nav-toggle',referenceUI.toggle.replace('navigator-toggle','pt-navigator'))
   }
   await by('.bb-go-review').click();await shot('review');
-  assert.equal(await by('[data-act=requestSubmit]').isDisabled(),true);
+  await reviewSpacing();
   assert.equal(await by('.bb-review-grid .bb-current-pin').count(),0);
   assert.equal(await by('.bb-review-grid .is-answered').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(51, 75, 200)');
-  if(!await by('.bb-review-group').count())await compare('review','.bb-review-card',referenceUI.review.slice(referenceUI.review.indexOf('<section'),referenceUI.review.lastIndexOf('</section>')+10));
+  if(!await by('.bb-review-group').count())await compare('review','.bb-section-review',referenceUI.review.replace('<main ','<section ').replace('</main>','</section>'));
+  await incompleteSubmission();
   await by('.bb-square[data-goto="1"]').click();
   await nav.click();await by('[aria-label="Close question navigation"]').click();
   assert.equal(await popover.count(),0)
@@ -244,6 +294,7 @@ async function check(browser,width,height,lang,url){
   assert.equal(await sheet.count(),0);
   assert.equal(await choice.getAttribute('aria-checked'),'true');
   await by('[data-act=forward]').click();
+  await reviewSpacing();
   assert.equal(await by('[data-act=requestSubmit]').isEnabled(),true);
   await by('[data-act=requestSubmit]').click();
   await shot('confirmation');await by('.csa-dialog-cancel').click();
@@ -282,8 +333,9 @@ async function check(browser,width,height,lang,url){
   await by('.pt-navigator').click();
   await by('.bb-go-review').click();
   assert.equal(await by('.bb-review-group').count(),2);
-  assert.equal(await by('[data-act=requestSubmit]').isDisabled(),true);
+  await incompleteSubmission();
   assert.doesNotMatch(await by('.pt-work').innerText(),/\p{Script=Han}/u);
+  await threeQuestions();
   assert.deepEqual(errors,[]);
   console.log(width,lang,'reference layout, hover, grading and response checks passed');
  }catch(error){

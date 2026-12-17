@@ -149,7 +149,21 @@ r = subprocess.run(
 assert not r.stderr, r.stderr
 m = re.findall(r"<semantics>(.*?)<annotation", r.stdout)
 assert len(m) == len(eq)
-eq = dict(zip(eq, m))
+
+
+# A combining right arrow has zero advance when typeset as an isolated mo.
+# Give the accent a spacing glyph. The base stays inside mover and any
+# subscript stays outside. Reserve some depth below the arrowhead so that
+# it clears the top of the base even in a small numerator.
+def center_vector_accents(markup):
+    return re.sub(
+        r'<mo(?:\s[^>]*)?>(?:\u20d7|&#8407;|&#x20[dD]7;)</mo>',
+        '<mpadded depth="0.15em"><mo class="pt-vector" stretchy="false" lspace="0em" rspace="0em">→</mo></mpadded>',
+        markup,
+    )
+
+
+eq = {key: center_vector_accents(value) for key, value in zip(eq, m)}
 for group in [*data.values(), *english.values(), list(notes.values())]:
     for x in group:
         for k, v in x.items():
@@ -176,6 +190,9 @@ reference = subprocess.run(
     ["node", "tools/practice_reference.cjs"],
     check=True, text=True, stdout=subprocess.PIPE,
 ).stdout
+
+reference = center_vector_accents(reference)
+workbook_math = eq | {key: center_vector_accents(value) for key, value in unit_math.items()}
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
     + "\nconst BANK=isEnglish?"
@@ -194,7 +211,7 @@ reference = subprocess.run(
     + "const PRACTICE="
     + packed(practice)
     + ", PRACTICE_TEXT="
-    + packed(compile_transcripts(transcripts, {**eq, **unit_math}, artwork))
+    + packed(compile_transcripts(transcripts, workbook_math, artwork))
     + ", PRACTICE_REFERENCE="
     + packed(reference)
     + ", TOPIC_NAMES="
@@ -237,6 +254,9 @@ html = html.replace(
     "<style>"
     + Path("materials/practice.css").read_text()
     + "\n"
+    + Path("materials/practice-annotations.css").read_text()
+    + Path("materials/practice-tools.css").read_text()
+    + Path("materials/practice-navigation.css").read_text()
     + Path("materials/frq-editor.css").read_text()
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
@@ -254,7 +274,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "practice", "v3/trials", "v3/lessons")
+            for s in ("dashboard", "selection", "frq-editor", "practice-annotations", "practice", "v3/trials", "v3/lessons")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)

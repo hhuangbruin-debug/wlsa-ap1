@@ -12,6 +12,12 @@ const styles=button=>button.evaluate(async node=>{
   const css=getComputedStyle(node);
   return [css.backgroundColor,css.borderColor,css.boxShadow,css.outline,css.color,css.transform]
 });
+// Static APStudy render for five anonymous questions. The fourth is answered and the second is flagged.
+const referenceUI={
+ "nav": "<section class=\"bb-nav-popover\" role=\"dialog\" aria-label=\"Question navigation\"><div class=\"bb-nav-heading\"><strong>Section I Questions</strong><button type=\"button\" aria-label=\"Close question navigation\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button></div><div class=\"bb-legend\"><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin\" aria-hidden=\"true\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg>Current</span><span><i class=\"bb-legend-unanswered\" aria-hidden=\"true\"></i>Unanswered</span><span><i class=\"bb-legend-flag\" aria-hidden=\"true\"></i>For Review</span></div><div class=\"bb-question-grid\"><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 1, unanswered\"><span class=\"bb-square-number\">1</span></button><button type=\"button\" class=\"bb-square is-marked is-unanswered\" aria-label=\"Question 2, unanswered, marked for review\"><span class=\"bb-square-number\">2</span><span class=\"bb-corner-flag\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 3, unanswered\"><span class=\"bb-square-number\">3</span></button><button type=\"button\" class=\"bb-square is-current is-answered\" aria-current=\"step\" aria-label=\"Question 4, answered\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-map-pin bb-current-pin\" aria-hidden=\"true\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"></path><circle cx=\"12\" cy=\"10\" r=\"3\"></circle></svg><span class=\"bb-square-number\">4</span></button><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 5, unanswered\"><span class=\"bb-square-number\">5</span></button></div><button class=\"bb-go-review\" type=\"button\">Go to Review Page</button></section>",
+ "toggle": "<button type=\"button\" class=\"navigator-toggle bb-nav-toggle\" aria-expanded=\"true\" aria-haspopup=\"dialog\" aria-label=\"Question 4 of 5\"><svg class=\"bb-nav-toggle-arrow is-open\" viewBox=\"5 5 14 14\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M11.29 8.70998L6.7 13.3C6.31 13.69 6.31 14.32 6.7 14.71C7.09 15.1 7.72 15.1 8.11 14.71L12 10.83L15.88 14.71C16.27 15.1 16.9 15.1 17.29 14.71C17.68 14.32 17.68 13.69 17.29 13.3L12.7 8.70998C12.32 8.31998 11.68 8.31998 11.29 8.70998Z\"></path></svg><span class=\"bb-nav-toggle-label\"><span class=\"bb-nav-toggle-content\"><span>Question</span><span>4 of 5</span></span></span></button>",
+ "review": "<main class=\"bb-section-review\" aria-labelledby=\"_R_0_\"><header class=\"bb-review-intro\"><h1 id=\"_R_0_\" tabindex=\"-1\">Check Your Work</h1><p>Select a question number to review your work.</p></header><section class=\"bb-review-card\" aria-labelledby=\"_R_0_-questions\"><div class=\"bb-review-card-header\"><h2 id=\"_R_0_-questions\">Section I Questions</h2><div class=\"bb-legend\"><span><i class=\"bb-legend-unanswered\" aria-hidden=\"true\"></i>Unanswered</span><span><i class=\"bb-legend-flag\" aria-hidden=\"true\"></i>For Review</span></div></div><div class=\"bb-review-grid\"><div class=\"bb-question-grid\"><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 1, unanswered\"><span class=\"bb-square-number\">1</span></button><button type=\"button\" class=\"bb-square is-marked is-unanswered\" aria-label=\"Question 2, unanswered, marked for review\"><span class=\"bb-square-number\">2</span><span class=\"bb-corner-flag\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 3, unanswered\"><span class=\"bb-square-number\">3</span></button><button type=\"button\" class=\"bb-square is-answered\" aria-label=\"Question 4, answered\"><span class=\"bb-square-number\">4</span></button><button type=\"button\" class=\"bb-square is-unanswered\" aria-label=\"Question 5, unanswered\"><span class=\"bb-square-number\">5</span></button></div></div></section></main>"
+};
 async function check(browser,width,height,lang,url){
  const page=await browser.newPage({viewport:{width,height}});
  page.setDefaultTimeout(8000);
@@ -26,10 +32,157 @@ async function check(browser,width,height,lang,url){
  const tool=by('[data-tool=reference]'),sheet=by('.pt-reference'),choice=by('[data-option=D]');
  const box=selector=>by(selector).boundingBox();
  const scroll=by('.pt-ref-scroll');
+
+ // Compare anonymous APStudy component markup against the rendered controls.
+ // Keep the browser, fonts, theme and content identical in each pair.
+ async function compare(component,selector,markup){
+  const target=by(selector);
+  const take=()=>target.screenshot({animations:'disabled'});
+  const candidate=await take();
+  const original=await target.elementHandle();
+  await original.evaluate((node,html)=>{
+   const tmp=document.createElement('template');tmp.innerHTML=html;
+   node.replaceWith(tmp.content.firstElementChild)
+  },markup);
+  const reference=await take();
+  await target.evaluate((node,old)=>node.replaceWith(old),original);
+  const diff=await page.evaluate(async pair=>{
+   const images=await Promise.all(pair.map(async data=>{
+    const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();return img
+   }));
+   const canvas=document.createElement('canvas');
+   const w=canvas.width=Math.max(...images.map(i=>i.width)),h=canvas.height=Math.max(...images.map(i=>i.height));
+   const ctx=canvas.getContext('2d');
+   const pixels=images.map(img=>{ctx.clearRect(0,0,w,h);ctx.drawImage(img,0,0);return ctx.getImageData(0,0,w,h).data});
+   let count=0;
+   for(let i=0;i<w*h*4;i+=4)if([0,1,2,3].some(j=>pixels[0][i+j]!==pixels[1][i+j]))count++;
+   return {width:w,height:h,changed:count}
+  },[reference,candidate].map(b=>b.toString('base64')));
+  console.log(width,component,JSON.stringify(diff));
+  if(captures){
+   fs.writeFileSync(path.join(captures,width+'-'+component+'-apstudy.png'),reference);
+   fs.writeFileSync(path.join(captures,width+'-'+component+'-wlsa.png'),candidate)
+  }
+  // Only the curved corners of the trigger can differ at half-pixel positions.
+  assert(diff.changed <= (component==='toggle'?24:0),component+' differs from the reference by '+diff.changed+' pixels')
+ }
+ async function selectText(){
+  const line=by('.pt-grid .pt-reading .pt-line').filter({hasText:/[A-Za-z]{3}/}).first();
+  await line.scrollIntoViewIfNeeded();
+  await line.evaluate(el=>{
+   const it=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   let text;while((text=it.nextNode())&&(text.parentElement.closest('math')||!text.data.trim())){}
+   if(!text)throw Error('No selectable words');
+   const r=document.createRange();r.setStart(text,0);r.setEnd(text,Math.min(text.length,20));
+   const s=window.getSelection();s.removeAllRanges();s.addRange(r)
+  });
+  await by('.bb-selection-row').waitFor()
+ }
+ async function notes(){
+  await selectText();
+  const toolbar=await box('.bb-selection-tools');
+  assert(toolbar.x>=0&&toolbar.x+toolbar.width<=width);
+  await shot('selection');
+  await page.keyboard.press('Control+h');
+  assert.equal(await by('[data-highlight=yellow]').evaluate(n=>n===document.activeElement),true);
+  await by('[data-highlight=blue]').click();
+  await by('.bb-underline-command').click();
+  await shot('underline');
+  await by('[data-line=dashed]').click();
+  await by('.bb-note-command').click();
+  const note=by('.ap-annotation-note-input').first();
+  await note.fill('Check the axis.');
+  await shot('note');
+  await by('.ap-annotation-toggle').click();
+  await page.reload();
+  await by('mark[data-color=blue][data-underline=dashed]').first().waitFor();
+  await by('[data-tool=notes]').click();
+  assert.equal(await note.inputValue(),'Check the axis.');
+  await by('[data-delete]').click();
+  await by('[data-no]').click();
+  await note.fill('Keep this highlight.');
+  await by('[data-delete]').click();await by('[data-yes]').click();
+  assert.equal(await by('mark[data-has-note]').count(),0);
+  const mark=by('.pt-grid mark[data-ink]').first();await mark.click();
+  await by('.bb-remove-command').click();
+  assert.equal(await by('mark[data-ink]').count(),0)
+ }
+ async function utilities(){
+  await by('[data-tool=directions]').click();
+  await shot('directions');await by('.csa-directions-actions button').click();
+  const more=by('[data-tool=more]');
+  await more.click();
+  assert.equal(await by('.bb-more-menu button').count(),6);
+  await shot('more');await page.keyboard.press('End');
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.utility),'exit');
+  await page.keyboard.press('Escape');
+  for(const action of ['reader','shortcuts','accessibility','pause','exit','help']){
+   await more.click();await by('[data-utility='+action+']').click();
+   if(action==='reader'){
+    const y=(await box('.bb-csa-line-reader')).y;
+    await page.keyboard.press('ArrowUp');
+    assert.equal((await box('.bb-csa-line-reader')).y,y-12);
+    await shot('reader');await page.keyboard.press('Escape')
+   }else{
+    await by('dialog.bb-csa-utility-dialog').waitFor();
+    await shot(action);await by('dialog [data-do=close]').click()
+   }
+  }
+  // Exercise the local fallback without contacting a third party in CI.
+  await page.context().setOffline(true);
+  await by('[data-tool=calc]').click();
+  await by('[data-tab=scientific]').click();
+  await by('.pt-calc input').fill('2^3');
+  await by('.pt-calc input').press('Enter');
+  assert.equal(await by('.pt-calc input').inputValue(),'8');
+  await by('[data-tab=graph]').click();await by('.pt-graph input').fill('x^2');
+  const before=await box('.calculator-panel');
+  await by('.calculator-move').press('ArrowDown');
+  assert((await box('.calculator-panel')).y>=before.y);
+  await shot('calculator');await by('[data-close-calc]').click();
+  await page.context().setOffline(false)
+ }
+
+ async function checkNavigator(){
+  await by('[data-act=closeRef]').click();
+  const nav=by('.pt-navigator'),popover=by('.bb-nav-popover');
+  await by('.pt-strip .pt-star').click();
+  await nav.click();await by('.bb-corner-flag').waitFor();
+  assert.equal(await by('.bb-nav-popover .bb-square').count(),5);
+  await page.keyboard.press('Escape');assert.equal(await popover.count(),0);
+  assert.equal(await nav.evaluate(n=>n===document.activeElement),true);
+  await nav.click();await by('.pt-section-info h1').click();
+  assert.equal(await popover.count(),0);
+  await nav.click();await by('.bb-square[data-goto="3"]').click();
+  await by('[data-option=A]').click();
+  if(await by('[data-option=B][role=checkbox]').count())await by('[data-option=B]').click();
+  await nav.click();await page.mouse.move(0,0);
+  const rect=await box('.bb-nav-popover'),footer=await box('.pt-bottom');
+  assert(rect.x>0&&rect.x+rect.width<=width&&rect.y>=0&&rect.y+rect.height< footer.y+5);
+  assert.equal(rect.width,Math.min(495,width-24));
+  assert.equal(await by('dialog[open]').count(),0);
+  assert.equal(await by('.bb-nav-popover [aria-current=step]').getAttribute('data-goto'),'3');
+  assert.equal(await by('.bb-nav-popover .bb-square.is-answered').count(),1);
+  assert.equal(await by('.bb-nav-popover .bb-corner-flag').count(),1);
+  await shot('navigator');
+  if(!await by('.bb-nav-sections').count()){
+   await compare('navigator','.bb-nav-popover',referenceUI.nav);
+   await compare('toggle','.bb-nav-toggle',referenceUI.toggle.replace('navigator-toggle','pt-navigator'))
+  }
+  await by('.bb-go-review').click();await shot('review');
+  assert.equal(await by('[data-act=requestSubmit]').isDisabled(),true);
+  assert.equal(await by('.bb-review-grid .bb-current-pin').count(),0);
+  assert.equal(await by('.bb-review-grid .is-answered').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(51, 75, 200)');
+  if(!await by('.bb-review-group').count())await compare('review','.bb-review-card',referenceUI.review.slice(referenceUI.review.indexOf('<section'),referenceUI.review.lastIndexOf('</section>')+10));
+  await by('.bb-square[data-goto="1"]').click();
+  await nav.click();await by('[aria-label="Close question navigation"]').click();
+  assert.equal(await popover.count(),0)
+ }
  try{
   await page.goto(url+'?lang='+lang+'#practice/item/WK-12');
   await choice.waitFor();
   await page.evaluate(()=>document.fonts.ready);
+  await notes();await utilities();
   await by('.pt-eliminate').click();
   await page.mouse.move(0,0);
   const normal=await styles(choice);
@@ -56,7 +209,16 @@ async function check(browser,width,height,lang,url){
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await scroll.evaluate(e=>e.scrollWidth-e.clientWidth),0);
   assert.equal(await by('.pt-reference merror').count(),0);
+  const vectors=await by('.pt-reference mover').evaluateAll(nodes=>nodes.map(node=>{
+   const [base,arrow]=[node.firstElementChild,node.querySelector("mo.pt-vector")].map(e=>e.getBoundingClientRect());
+   return [Math.abs(base.x+base.width/2-arrow.x-arrow.width/2),arrow.width,base.y+base.height/2-arrow.y-arrow.height/2]
+  }));
+  console.log(width,'vectors',vectors.length,'max offset',Math.max(...vectors.map(r=>r[0])));
+  const sample=by('.pt-ref-eq').filter({has:by('mover')}).first();
+  await sample.scrollIntoViewIfNeeded();
   await shot('equations');
+  assert.equal(vectors.length,22);
+  assert(vectors.every(([d,w,h])=>d<=0.1&&w>0&&h>0));
   if(width>960){
    await choice.click();
    await by('[data-act=expandRef]').click();
@@ -82,7 +244,10 @@ async function check(browser,width,height,lang,url){
   assert.equal(await sheet.count(),0);
   assert.equal(await choice.getAttribute('aria-checked'),'true');
   await by('[data-act=forward]').click();
-  assert.equal(await by('[data-act=submit]').isEnabled(),true);
+  assert.equal(await by('[data-act=requestSubmit]').isEnabled(),true);
+  await by('[data-act=requestSubmit]').click();
+  await shot('confirmation');await by('.csa-dialog-cancel').click();
+  await by('[data-act=requestSubmit]').click();
   await by('[data-act=submit]').click();
   await by('[data-act=responses]').click();
   await by('.pt-response').waitFor();
@@ -98,11 +263,32 @@ async function check(browser,width,height,lang,url){
   await by('.pt-reference summary').first().click();
   await by('[data-act=forward]').click();
   await by('.pt-reference details[open]').waitFor();
-  assert.match(await by('.pt-navigator').innerText(),/Question 2 of/);
+  assert.match(await by('.pt-navigator').getAttribute('aria-label'),/Question 2 of/);
+  await checkNavigator();
+
+  // A mixed practice round must reach both sections, including on small screens.
+  page.once('dialog',dialog=>dialog.accept());
+  await page.goto(url+'?lang='+lang+'#practice/topic/t13');
+  await by('.pt-navigator').click();
+  const sections=by('.bb-nav-section');
+  await sections.nth(1).waitFor();
+  assert.deepEqual(await by('.bb-nav-section-title').allTextContents(),['Section I: Multiple Choice','Section II: Free Response']);
+  const panel=await box('.bb-nav-popover');
+  assert(panel.y>=0&&panel.y+panel.height<=height);
+  await shot('mixed');
+  await sections.nth(1).locator('.bb-square').first().click();
+  await by('#ptDraft').waitFor();
+  assert.equal(await by('#ptSolution,.pt-response').count(),0);
+  await by('.pt-navigator').click();
+  await by('.bb-go-review').click();
+  assert.equal(await by('.bb-review-group').count(),2);
+  assert.equal(await by('[data-act=requestSubmit]').isDisabled(),true);
+  assert.doesNotMatch(await by('.pt-work').innerText(),/\p{Script=Han}/u);
   assert.deepEqual(errors,[]);
   console.log(width,lang,'reference layout, hover, grading and response checks passed');
  }catch(error){
   console.error('JavaScript errors',errors);
+  console.error('Failure state',await page.evaluate(()=>[location.hash,document.activeElement?.outerHTML.slice(0,100),document.querySelector('.pt-work')?.innerText.slice(0,320)]));
   await shot('failure');throw error
  }finally{await page.close()}
 }

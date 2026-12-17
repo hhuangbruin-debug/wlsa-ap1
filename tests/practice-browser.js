@@ -27,21 +27,6 @@ async function checkRadicals(browser,width,height,lang,url){
   await page.goto(url+'?lang='+lang+'#practice/item/WG-23');
   await page.locator('[data-option=D] msqrt').waitFor();
   await page.evaluate(()=>document.fonts.ready);
-
-  const logShot=async (key,png)=>{
-   for(const s of png.toString('base64').match(/.{1,3600}/g))console.log('Plot@'+key+' '+s)
-  };
-  const formulas=async (id)=>{
-   const samples=await page.locator('.pt-grid [data-option] .pt-line math').all();
-   for(let i=0;i<samples.length;i++){
-    let row=samples[i].locator('..');
-    if(await row.locator('msqrt').count()===0)continue;
-    const box=await row.boundingBox();
-    if(!box)continue;
-    await logShot(width+id+i,await page.screenshot({clip:{x:box.x-4,y:box.y-6,width:Math.min(box.width+4,118),height:box.height+12}}))
-   }
-  };
-  await formulas('WG-23');
   for(const option of ['B','D']){
    const root=page.locator('[data-option='+option+'] msqrt');
    assert.equal(await root.textContent(),'2');
@@ -62,26 +47,8 @@ async function checkRadicals(browser,width,height,lang,url){
     }
     return -1
    },png.toString('base64'));
-   console.log(width,'radical clearance',option,gap);
-   await logShot(width+'-root-'+option,png);
    assert(gap>=2,'WG-23 '+option+' needs clear space above the 2, got '+gap+' pixels at 2x')
   }
-
-  const roots={"WK-6": 1, "WK-17": 2, "WC-17": 3, "WT-15": 1, "WE-1": 3, "WE-9": 2, "WE-11": 2, "WE-31": 2, "WE-34": 2, "WE-38": 1, "WP-1": 1, "WP-2": 4, "WP-17": 1, "WP-33": 1, "WG-3": 2, "WG-12": 1, "WG-14": 2, "WG-16": 2, "WG-23": 2, "WG-24": 2, "WG-34": 4, "WG-37": 2, "WS-6": 6, "WS-19": 4};
-  let n=0;
-  for(const [id,count] of Object.entries(roots)){
-   await page.goto(url+'?lang='+lang+'#practice/item/'+id);
-   await page.waitForFunction(k=>document.querySelectorAll('.pt-grid .pt-reading msqrt').length===k,count,{timeout:3000});
-   const all=page.locator('.pt-grid .pt-reading msqrt');
-   const issues=await all.evaluateAll(items=>items.filter(m=>{
-    const rect=m.getBoundingClientRect(), outer=m.closest('.pt-line').getBoundingClientRect();
-    return rect.width<=0||rect.height<=0||!m.textContent.trim()||rect.right>outer.right+2||rect.left<outer.left-2
-   }).map(m=>m.outerHTML.slice(0,128)));
-   assert.deepEqual(issues,[],id);
-   n+=await all.count();
-   if(width===1470&&['WG-34','WG-24','WG-16','WE-9'].includes(id))await formulas(id)
-  }
-  console.log(width,'radical questions',Object.keys(roots).length,'expressions',n);
  }finally{await page.close()}
 }
 

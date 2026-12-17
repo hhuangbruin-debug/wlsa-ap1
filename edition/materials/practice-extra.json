@@ -89,7 +89,7 @@
       "D": "$1.0\\,\\mathrm{m/s}$ east"
     },
     "key": "C",
-    "solution": "Take east as positive. The total momentum is $2(3)+1(-4)+1(0)=2\\,\\mathrm{kg\\cdot m/s}$. All three carts contribute to the total mass, so $v_{\\rm cm}=2/4=0.50\\,\\mathrm{m/s}$ east.",
+    "solution": "Take east as positive. The total momentum is $2(3)+1(-4)+1(0)=2\\,\\mathrm{kg\\cdot m/s}$. All three carts contribute to the total mass, so $v_{\\text{cm}}=2/4=0.50\\,\\mathrm{m/s}$ east.",
     "context": "Three carts are on a straight track. Their masses and instantaneous velocities are shown below.\n|Cart|Mass (kg)|Velocity (m/s)|\n|P|2.0|3.0 east|\n|Q|1.0|4.0 west|\n|R|1.0|0|"
   },
   {
@@ -182,7 +182,7 @@
       "D": "$\\frac12$"
     },
     "key": "C",
-    "solution": "Using $\\omega=v/R$ gives $K_{\\rm rot}=\\frac14 Mv^2$. The translational kinetic energy is $\\frac12 Mv^2$. Rotation therefore accounts for one third of the total."
+    "solution": "Using $\\omega=v/R$ gives $K_{\\text{rot}}=\\frac14 Mv^2$. The translational kinetic energy is $\\frac12 Mv^2$. Rotation therefore accounts for one third of the total."
   },
   {
     "id": "APB-13",

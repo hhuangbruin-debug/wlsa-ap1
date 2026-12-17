@@ -2,6 +2,10 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 07:40 · Equation compatibility
+
+- Pandoc rejected the legacy font command in the rotational kinetic energy solution. Switched the two descriptive subscripts in APB-06 and APB-12 to upright text. The physics and answer keys are unchanged.
+
 ## 2026-12-18 07:39 · Diagram font dependencies
 
 - The first branch build exposed a missing SVG label helper. Included it and the three font subsets used by the new diagrams. Verified that the local build embeds the labels and that all referenced figures are in the offline archive.

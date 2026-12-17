@@ -1,7 +1,6 @@
 // Rich responses are local to this browser. Legacy drafts are plain strings.
 // Store only text and a small vocabulary of formatting, never student HTML.
 const frqEditor=(()=>{
- const t=trLevel;
  const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const tags=new Set(['b','i','u','strong','em','sub','sup','div','p','blockquote','br']);
  const imageId=/^[a-f0-9-]{36}$/;
@@ -17,7 +16,7 @@ const frqEditor=(()=>{
   if(node.style?.textDecorationLine.includes('underline'))children=[['u',...children]];
   return ['',...children]
  }
- const photoAlt=t('Attached work','作答图片');
+ const photoAlt='Attached work';
  function format(item){
   if(typeof item==='string')return escape(item);
   if(!Array.isArray(item))return '';
@@ -56,11 +55,13 @@ const frqEditor=(()=>{
     const src=await photo(img.dataset.photo);
     if(!/^data:image\/(webp|png|jpeg);base64,/.test(src))throw Error();
     img.src=src
-   }catch{img.alt=t('Image unavailable in this browser','当前浏览器无法读取此图片')}
+   }catch{img.alt='Image unavailable in this browser'}
   }
  }
+ let pending=0;
  async function attach(file,insert){
   if(!file)return;
+  pending++;
   try{
    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))throw Error();
    const bitmap=await createImageBitmap(file);
@@ -73,7 +74,7 @@ const frqEditor=(()=>{
    const key=crypto.randomUUID(),data=canvas.toDataURL('image/webp',.88);
    await photo(key,data);
    insert('insertHTML','<img data-photo="'+key+'" alt="'+photoAlt+'" src="'+data+'">')
-  }catch{flash(t('Could not save the image locally. Check storage or try a PNG or JPEG.','图片未能保存在本机，请检查存储空间或改用 PNG、JPEG。'))}
+  }catch{flash('Could not save the image locally. Check storage or try a PNG or JPEG.')}finally{pending--}
  }
  const frqIcons={
   bold:'<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 3h6.6c3 0 4.7 1.3 4.7 3.7 0 1.4-.7 2.4-1.9 3 1.7.4 2.6 1.6 2.6 3.3 0 2.6-2 4-5.1 4H4zM7.2 5.5v3.1h3.1q1.8 0 1.8-1.6t-1.9-1.5zM7.2 11v3.5h3.5q2.1 0 2.1-1.8T10.6 11z"/>',
@@ -96,21 +97,21 @@ const frqEditor=(()=>{
  function openFrqSymbols(button,insert){
   const latin='áéíóúýÁÉÍÓÚÝàèìòùỳÀÈÌÒÙỲäëïöüÿÄËÏÖÜŸãñõÃÑÕâêîôûĀāĒēĪīŌōŪūÇçÅåÆæØøŒœß';
   const groups=[
-   [t('Common','常用'),'°±×÷≈≠≤≥∞√πΔΩμθλ→↔'],
-   [t('Currency','货币'),'₽$£€¥¢₹₩'],
-   [t('Greek Alphabet','希腊字母'),'ΑαΒβΓγΔδΕεΖζΗηΘθΙιΚκΛλΜμΝνΞξΟοΠπΡρΣσςΤτΥυΦφΧχΨψΩωϵϑϕ'],
-   [t('Latin','拉丁字母'),latin],
-   [t('Mathematical','数学'),'°±∓−×÷⋅·∙√∛∞∝≈≃≅≡≠≤≥≪≫∑∏∫∂∇∆∠⊥∥⊗⊙←↑→↓↔↕↗↘⇒⇔∈∉∪∩∅½⅓⅔¼¾¹²³'],
-   [t('Text','文字'),'¡¿§¶†‡•…–—‘’“”«»©®™']
+   ['Common','°±×÷≈≠≤≥∞√πΔΩμθλ→↔'],
+   ['Currency','₽$£€¥¢₹₩'],
+   ['Greek Alphabet','ΑαΒβΓγΔδΕεΖζΗηΘθΙιΚκΛλΜμΝνΞξΟοΠπΡρΣσςΤτΥυΦφΧχΨψΩωϵϑϕ'],
+   ['Latin',latin],
+   ['Mathematical','°±∓−×÷⋅·∙√∛∞∝≈≃≅≡≠≤≥≪≫∑∏∫∂∇∆∠⊥∥⊗⊙←↑→↓↔↕↗↘⇒⇔∈∉∪∩∅½⅓⅔¼¾¹²³'],
+   ['Text','¡¿§¶†‡•…–—‘’“”«»©®™']
   ];
-  groups.unshift([t('All','全部'),[...new Set(latin+groups.map(g=>g[1]).join(''))].join('')]);
+  groups.unshift(['All',[...new Set(latin+groups.map(g=>g[1]).join(''))].join('')]);
   const popup=document.createElement('dialog');
   popup.className='pt-symbols';
   popup.setAttribute('aria-labelledby','pt-symbols-title');
-  popup.innerHTML=`<div class="pt-symbols-head"><h2 id="pt-symbols-title">${t('Special characters','特殊字符')}</h2>
-   <button type="button" aria-label="${t('Close','关闭')}">${ic('X',20)}</button></div>
-   <label><span>${t('Category','类别')}</span><select>${groups.map(([name])=>`<option>${name}</option>`).join('')}</select></label>
-   <div class="pt-symbols-list" role="group" aria-label="${t('Characters','字符')}"></div>`;
+  popup.innerHTML=`<div class="pt-symbols-head"><h2 id="pt-symbols-title">Special characters</h2>
+   <button type="button" aria-label="Close">${ic('X',20)}</button></div>
+   <label><span>Category</span><select>${groups.map(([name])=>`<option>${name}</option>`).join('')}</select></label>
+   <div class="pt-symbols-list" role="group" aria-label="Characters"></div>`;
   const select=popup.querySelector('select'),list=popup.querySelector('.pt-symbols-list');
   function showGroup(){
    list.replaceChildren(...Array.from(groups[select.selectedIndex][1],(symbol,i)=>{
@@ -165,29 +166,28 @@ const frqEditor=(()=>{
   window.addEventListener('resize',position)
  }
  const groups=[
-  [['bold','Bold (Ctrl+B)','粗体 (Ctrl+B)'],['italic','Italic (Ctrl+I)','斜体 (Ctrl+I)'],['underline','Underline (Ctrl+U)','下划线 (Ctrl+U)']],
-  [['symbols','Special characters','特殊字符']],
-  [['cut','Cut (Ctrl+X)','剪切 (Ctrl+X)'],['copy','Copy (Ctrl+C)','复制 (Ctrl+C)'],['paste','Paste (Ctrl+V)','粘贴 (Ctrl+V)']],
-  [['undo','Undo (Ctrl+Z)','撤销 (Ctrl+Z)'],['redo','Redo (Ctrl+Y)','重做 (Ctrl+Y)']],
-  [['superscript','Superscript','上标'],['subscript','Subscript','下标']],
-  [['indent','Indent','增加缩进'],['image','Image Upload','插入本机图片']]
+  [['bold','Bold (Ctrl+B)'],['italic','Italic (Ctrl+I)'],['underline','Underline (Ctrl+U)']],
+  [['symbols','Special characters']],
+  [['cut','Cut (Ctrl+X)'],['copy','Copy (Ctrl+C)'],['paste','Paste (Ctrl+V)']],
+  [['undo','Undo (Ctrl+Z)'],['redo','Redo (Ctrl+Y)']],
+  [['superscript','Superscript'],['subscript','Subscript']],
+  [['indent','Indent'],['image','Image Upload']]
  ];
  const toggles=['bold','italic','underline','superscript','subscript'];
- function control([key,en,zh]){
-  const label=t(en,zh);
+ function control([key,label]){
   return `<button type="button" data-edit="${key}" title="${label}" aria-label="${label}" aria-controls="ptDraft"
    ${toggles.includes(key)?'aria-pressed="false"':''} ${key==='symbols'?'aria-haspopup="dialog"':''}
    ${key==='undo'||key==='redo'?'disabled':''}>${frqIcon(key)}</button>`
  }
  function view(draft){
-  const label=t('Enter your response to the question here','在这里输入你的答案');
+  const label='Enter your response to the question here';
   return `<div class="pt-writing">
-   <div class="pt-format" role="toolbar" aria-label="${t('Response formatting','答案格式')}">
+   <div class="pt-format" role="toolbar" aria-label="Response formatting">
     ${groups.map(g=>'<div>'+g.map(control).join('')+'</div>').join('')}
    </div>
    <input type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif">
    <div id="ptDraft" role="textbox" contenteditable="true" spellcheck="false" aria-multiline="true" aria-label="${label}" aria-describedby="ptDraftHelp">${format(draft)}</div>
-   <span hidden id="ptDraftHelp">${t('Responses and attached images are saved only in this browser.','作答内容和图片只保存在当前浏览器。')}</span>
+   <span hidden id="ptDraftHelp">Responses and attached images are saved only in this browser.</span>
   </div>`
  }
  // Use the browser's native editing history for typing, formatting and inserts.
@@ -234,15 +234,15 @@ const frqEditor=(()=>{
    if(command==='image')return picker.click();
    if(command==='paste'){
     try{apply('insertText',await navigator.clipboard.readText())}
-    catch{box.focus();flash(t('Press Ctrl+V or ⌘V to paste.','按 Ctrl+V 或 ⌘V 粘贴。'))}
+    catch{box.focus();flash('Press Ctrl+V or ⌘V to paste.')}
     return
    }
    if((command==='cut'||command==='copy')&&!saved?.toString()&&!saved?.cloneContents().querySelector('img')){
-    flash(t('Select part of your response first.','请先选中作答内容。'));
+    flash('Select part of your response first.');
     return
    }
    if(!apply(e.shiftKey&&command==='indent'?'outdent':command)&&['cut','copy'].includes(command)){
-    flash(t('Use your keyboard shortcut to cut or copy.','请用键盘快捷键剪切或复制。'))
+    flash('Use your keyboard shortcut to cut or copy.')
    }
   });
   picker.addEventListener('change',()=>{
@@ -276,5 +276,5 @@ const frqEditor=(()=>{
   const box=document.activeElement;
   if(box?.id==='ptDraft')box.frqUpdate?.()
  });
- return {view,read,format,mount,restoreImages}
+ return {view,read,format,mount,restoreImages,busy(){if(pending)flash('Wait for the attachment to finish saving.');return pending>0}}
 })();

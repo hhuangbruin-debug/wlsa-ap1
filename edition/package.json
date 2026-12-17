@@ -1,0 +1,7 @@
+{
+  "name": "wlsa-ap1-equations",
+  "private": true,
+  "dependencies": {
+    "katex": "0.19.1"
+  }
+}

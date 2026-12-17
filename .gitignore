@@ -5,4 +5,4 @@ dist/AP_Physics_1_2027.zip
 .DS_Store
 dist/runtime.js
 dist/refresh.js
-
+edition/node_modules/

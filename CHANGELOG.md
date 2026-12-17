@@ -2,6 +2,19 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-17 11:07 · Practice reference panel and answer choices (branch preview)
+
+- Hovering over an answer leaves its border and background alone. Selection and keyboard focus remain visible.
+- Reference opens alongside the question on a wide screen. It includes eight expandable sections, equations, two geometry diagrams, and tables. Students can enlarge it, return to the question, and keep their place as they navigate.
+- The local checks passed for English practice in both site languages and the offline build using the KaTeX fallback. Added checks for pointer hover, reference layout, and submission in Chrome on the preview branch.
+
+## 2026-12-17 10:42 · English practice and end-of-round review (local preview)
+
+- Practice now stays in English under either site language. Students can move through the set, save drafts, flag items, and change answers until they submit. Each item needs a response.
+- Multiple-choice scores, explanations, and free-response scoring guides appear after submission. Students can self-check written work, revisit attempts, and exclude a submitted round from their progress.
+- The reader uses the existing 326 typed questions and original keys. Build-time KaTeX and mhchem keep quantities together in MathML. The test interface includes a resizable reading panel, rich-text responses, highlights, notes, and an English reference sheet.
+- Local checks passed for the question and review views in both locales, mixed rounds, resume, answer locking, progress history, JavaScript syntax, and the offline archive. Local testing used KaTeX in place of unavailable Pandoc for other formulas. Browser layout and the normal Pandoc build still need verification.
+
 ## 2026-12-17 09:50 · 卡车、滑冰题图和小问版式（分支预览）
 
 - 卡车图用两条细线分别标出牵引车和挂车，补上连接处和水平路面。滑冰图调整了母子的身高比例、视线、屈肘姿势和双手接触的位置，四只冰刀落在同一条冰面线上。题目、数据和答案不变。

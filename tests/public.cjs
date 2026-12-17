@@ -18,6 +18,8 @@ for(const lang of ['zh','en']){
  for(const [key,n] of [['u',8],['t',43],['m',28]])for(let i=1;i<=n;i++)visit(key+i);
  for(const q of JSON.parse(fs.readFileSync('edition/workbook.json'))){
   const html=visit('practice/item/'+q.id);
+  assert.doesNotMatch(html,/\p{Script=Han}/u,q.id+' localized reader text under '+lang);
+  assert(html.includes('class="pt-work" lang="en"')&&html.includes('Mark for Review'));
   const visible=html.split('<div class="pt-print">')[0];
   assert(visible.includes('data-reading="stem"'),q.id+' missing typeset stem');
   assert(visible.includes('class="pt-line"'),q.id+' missing native text');
@@ -64,6 +66,8 @@ for(const lang of ['zh','en']){
     ['bold','italic','underline','symbols','cut','copy','paste','undo','redo','superscript','subscript','indent','image'])
   }
  }
+ assert.doesNotMatch(visit('practice'),/\p{Script=Han}/u,'English practice overview');
+ assert.doesNotMatch(visit('practice/wrong'),/\p{Script=Han}/u,'English review queue');
  assert(visit('practice/topic/t43').includes('levels/t43/1'));
  visit('levels/t1/2');assert(location.target.endsWith('#levels/t1/2'));
  console.log(lang,'V3 public routes passed')

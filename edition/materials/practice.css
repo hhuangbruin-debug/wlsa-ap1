@@ -146,7 +146,6 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-why{color:#2458be;font-size:.97rem;margin-bottom:10px;font-weight:590}
 .pt-options-row{display:flex;gap:8px;margin:17px 0 20px}
 .pt-options-row button{flex:1;min-width:0;border:1px solid #cdd8e7;border-radius:10px;font-weight:610;font-size:1.16rem;color:#324768;height:51px;background:#fff}
-.pt-options-row button:not(:disabled):hover{background:#f5f9ff;border-color:#8daef5}
 .pt-options-row button[aria-pressed=true]{background:#e7efff;border-color:#2763e8;box-shadow:inset 0 0 0 1.5px #2763e8;color:#184fb9}
 .pt-options-row button.right{background:#e9f8f2;color:#00725a;box-shadow:inset 0 0 0 1px #169476;border-color:#169476}
 .pt-options-row button.wrong{background:#fff0ed;color:#ad331e;box-shadow:inset 0 0 0 1px #cf654f;border-color:#cf654f}
@@ -426,9 +425,8 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-choice button[data-option]{border:1px solid #505050;border-radius:9px;flex:1;gap:20px;min-height:48px;height:auto;justify-content:flex-start;text-align:left;padding:9px 10px;font:400 14px/24px "Practice Serif",Georgia,serif;color:#202124;background:white}
 .pt-choice .pt-letter{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;border:2px solid #555;font:700 14px/14px "Practice Roboto",Arial,sans-serif}
 .pt-choice button[data-option] svg{margin-left:auto}
-.pt-choice button[data-option]:not(:disabled):hover{background:#f5f7ff;border-color:var(--exam-blue)}
-.pt-choice button[data-option][aria-pressed=true]{background:white;border-color:#333;color:#202124;box-shadow:inset 0 0 0 1px var(--exam-blue)}
-.pt-choice [data-option][aria-pressed=true] .pt-letter{color:white;background:var(--exam-blue);border-color:var(--exam-blue)}
+.pt-choice button[data-option][aria-checked=true]{background:white;border-color:#333;color:#202124;box-shadow:inset 0 0 0 1px var(--exam-blue)}
+.pt-choice [data-option][aria-checked=true] .pt-letter{color:white;background:var(--exam-blue);border-color:var(--exam-blue)}
 .pt-choice button[data-option].right{color:#106948;background:#ecf8ef;border-color:#168459;box-shadow:inset 0 0 0 1px currentColor}
 .pt-choice button[data-option].wrong{color:#a02018;background:#fff0ed;border-color:#b3261e;box-shadow:inset 0 0 0 1px currentColor}
 .pt-choice [data-option].right .pt-letter{background:#106948;border-color:#106948;color:white}
@@ -481,7 +479,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-menu{display:grid;gap:4px}
 .pt-menu>*{display:flex;align-items:center;justify-content:start;gap:12px;text-align:left;padding:11px;border-radius:6px}
 @media screen{
- body:has(main>.pt-work)>:is(header,footer){display:none}
+ body:has(main>.pt-work)>:is(header,footer,#newRelease){display:none}
  body:has(main>.pt-work){overflow:hidden;background:white}
  body:has(main>.pt-work) #toast{bottom:84px}
  main.shell:has(>.pt-work){padding:0;width:100%;margin:0;min-height:0}
@@ -608,3 +606,165 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-calc button:is([data-calc-key="="],[aria-pressed=true]){background:#334bc8;color:white}
 .pt-calc button:hover{border-color:#334bc8;filter:brightness(.96)}
 .pt-calc :is(input,button):focus-visible{outline:2px solid #334bc8;outline-offset:2px}
+
+/* Practice sessions, review and the submission record share the same frame. */
+.pt-work .pt-choice button[data-option]{min-width:0;min-height:47px;padding:10px 12px;gap:19px}
+.pt-choice button[data-option]:has(.pt-line):not(:has(.pt-crop,mfrac,msqrt)) .pt-letter{align-self:flex-start}
+.pt-choice button[data-option] .pt-letter{width:24px;height:24px}
+.pt-work .pt-picks .pt-options-row{gap:15px}
+.pt-reading math{font-size:1.09em;vertical-align:baseline;white-space:nowrap}
+.pt-reading .pt-line:has(> math:only-child){max-width:100%}
+.pt-work .pt-choices,.pt-work .pt-choice{min-width:0}
+.pt-response{border-top:1px solid #ced5df;padding:18px 0 24px;overflow-wrap:anywhere}
+.pt-response h2{font-size:18px}
+.pt-response p{margin:0 0 14px}
+.pt-outcome{padding:4px 12px;font-size:14px}
+.pt-overview{flex:1;overflow:auto;background:#f7f9fc;padding:clamp(24px,5vh,64px) 20px;text-align:center}
+.pt-overview h1{font:400 32px/1.25 "Practice Roboto",Arial,sans-serif;margin:0 0 14px}
+.pt-review-card{max-width:766px;padding:30px 32px 32px;background:white;box-shadow:0 2px 12px #1a34551c;border-radius:10px;margin:32px auto 24px;text-align:left}
+.pt-review-card h2,.pt-review-bar h1{font-size:21px}
+.pt-review-card h3,.pt-dialog .pt-content h3{font-size:15px;font-weight:500;letter-spacing:0;margin:14px 0}
+.pt-review-card .pt-tiles,.pt-dialog .pt-tiles{display:grid;grid-template-columns:repeat(auto-fill,40px);gap:24px 10px;border:none;margin:0;padding:12px 0 16px}
+.pt-review-card .pt-tiles button{width:40px;height:40px;font-size:24px;font-weight:700}
+.pt-dialog .pt-tiles{grid-template-columns:repeat(auto-fill,29px);column-gap:8px}
+.pt-dialog .pt-tiles button{width:29px;height:29px;font-size:19px}
+.pt-tiles button:hover{box-shadow:0 0 0 3px #dce3ec}
+.pt-tiles button[aria-current]:before{border-top-color:#222}
+.pt-dialog .pt-legend,.pt-review-card .pt-legend{border-bottom:1px solid #b9bfc8;padding-bottom:18px;gap:18px}
+.pt-tiles button.correct,.pt-scored span:first-child:before{background:#156c47;color:white;border:none}
+.pt-tiles button.missed,.pt-scored span:nth-child(2):before{background:#b3261e;color:white;border:none}
+.pt-tiles button.pending,.pt-scored span:last-child:before{content:"";display:inline-block;background:#fff4da;color:#744505;border:1px solid #b27914}
+.pt-scored span:last-child:before{width:14px;height:14px}
+.pt-review-bar{height:80px;display:flex;justify-content:space-between;padding-block:10px}
+.pt-review-bar .pt-section-info{gap:2px}
+.pt-work .pt-actions button[data-act=submit]:disabled{background:#d5d9e1;color:#474d57;cursor:not-allowed}
+.pt-link{font-size:15px;color:#223fa1;text-decoration:underline;text-underline-offset:4px}
+.pt-recent{padding:16px 20px;background:white;border:1px solid #dce4f0;border-radius:10px;margin-top:14px}
+.pt-recent summary{font-weight:600}
+.pt-recent>a{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #dce4f0;padding:16px 0;font-size:14px;margin-top:8px;flex-wrap:wrap}
+.pt-recent>a:hover{color:#334bc8}
+.pt-dialog input#ptName{min-width:0;width:52%;padding:6px;border:1px solid #888;border-radius:4px}
+.pt-inks{display:flex;gap:6px;border-radius:25px;padding:5px 8px;align-items:center;background:white;border:1px solid #ddd;box-shadow:0 2px 12px #0002;position:fixed;z-index:20}
+.pt-inks button{width:34px;height:34px;border:1px solid #babdc3;border-radius:50%}
+.pt-inks select{width:55px;border:none}
+.pt-inks [data-color=yellow]{background:#fffadc}
+.pt-inks [data-color=blue]{background:#ebf5fe}
+.pt-inks [data-color=pink]{background:#fbe6f7}
+.pt-quote{display:block;width:100%;text-align:left;padding:10px;border-left:3px solid #f4cb30;margin:8px 0;background:#fffadc;overflow-wrap:anywhere}
+.pt-grid [data-ink]{color:inherit;cursor:pointer}
+/* Reference shares the workspace with the question. The title bar stays
+   fixed while the section controls scroll with the equations. */
+@media screen{
+ main>.pt-work:has(>.pt-reference){
+  display:grid;grid-template-columns:minmax(0,1fr) max(368px,33%);grid-template-rows:auto minmax(0,1fr) auto
+ }
+ .pt-work:has(>.pt-reference)>.pt-top{grid-area:1/1/2/-1}
+ .pt-work:has(>.pt-reference)>.pt-bottom{grid-area:3/1/4/-1}
+ .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview){grid-area:2/1/3/2;min-width:0}
+ .pt-reference{grid-area:2/2/3/3}
+ .pt-work:has(>.pt-reference.pt-wide)>:is(.pt-grid,.pt-overview){visibility:hidden}
+ .pt-work>.pt-reference.pt-wide{grid-column:1/-1;z-index:3}
+}
+.pt-tools [data-tool=reference][aria-expanded=true]{border-bottom-color:currentColor;text-decoration:none;color:#1e1e1e}
+.pt-reference{
+ display:flex;flex-direction:column;min-width:0;min-height:0;background:white;color:#1e1e1e;
+ font:400 15px/24px "Practice Serif","Times New Roman",serif;container-type:inline-size;text-align:left
+}
+.pt-ref-head{flex:none;background:#1e1e1e;color:white;display:flex;align-items:center;height:44px;padding:0 9px 0 16px}
+.pt-reference .pt-ref-head h2{margin:0 auto 0 0;color:white;font:700 16px/20px "Practice Roboto",Arial,sans-serif}
+.pt-ref-head button{width:43px;height:42px;outline-offset:-3px}
+.pt-ref-head button[aria-pressed=false] path+path,.pt-ref-head button[aria-pressed=true] path:first-child{display:none}
+.pt-ref-scroll{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;background:#f6f7fd;border-left:1px solid #a1a1a1;outline-offset:-3px}
+.pt-ref-scroll::-webkit-scrollbar{width:16px;background:white}
+.pt-ref-scroll::-webkit-scrollbar-thumb{border:4px solid white;border-radius:12px;background:#808080}
+.pt-ref-actions{display:flex;align-items:center;justify-content:flex-end;gap:0;height:42px;background:white}
+.pt-ref-actions button{height:24px;color:var(--exam-blue);font:700 14px/20px "Practice Roboto",Arial,sans-serif;padding:0 24px}
+.pt-ref-actions button+button{border-left:1px solid #d7d7d7;padding:0 12px 0 28px}
+.pt-reference details{margin:0;padding:0;border:0;border-bottom:1px solid white;border-radius:0}
+.pt-reference summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 24px;color:#2b3894;background:var(--exam-pale);font:700 16px/24px "Practice Roboto",Arial,sans-serif;outline-offset:-3px}
+.pt-reference summary:hover,.pt-ref-actions button:hover{text-decoration:underline}
+.pt-reference summary:after{content:"";border:0;transform:none;margin:0;flex:0 0 16px;width:16px;height:16px;align-self:center;
+ background:linear-gradient(#202020,#202020) center / 100% 2px no-repeat,linear-gradient(#202020,#202020) center / 2px 100% no-repeat}
+.pt-reference details[open]>summary:after{margin:0;transform:none;background-size:100% 2px,0 0}
+.pt-ref-block{padding:24px;min-width:0;overflow-x:auto}
+.pt-ref-block+.pt-ref-block{border-top:3px solid white}
+.pt-ref-columns{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.pt-ref-column{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:24px}
+.pt-ref-eq,.pt-ref-def,.pt-ref-entry{max-width:100%;min-width:0;line-height:26px}
+.pt-ref-eq,.pt-ref-entry{overflow-x:auto;overflow-y:hidden;padding-block:1px}
+.pt-ref-defs,.pt-ref-defs .pt-ref-column{gap:0}
+.pt-ref-def{line-height:30px}
+.pt-reference math{color:#1e1e1e;font:400 18px/1.15 LM,"Latin Modern Math","Cambria Math",math;white-space:nowrap}
+.pt-reference .pt-ref-def math{font-size:19.5px}
+.pt-reference h3{margin:0 0 8px;color:inherit;font:700 15px/24px "Practice Serif","Times New Roman",serif;letter-spacing:normal}
+.pt-ref-entry{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pt-ref-entry h3{margin:0}
+.pt-ref-entry math{flex:none}
+.pt-reference ul{margin:0;padding-left:18px;list-style:disc}
+.pt-reference li{margin:0;line-height:24px}
+.pt-ref-shapes{display:grid;gap:10px;max-width:100%;color:#1e1e1e}
+.pt-ref-shapes svg{display:block;max-width:100%;height:auto;font-family:"Times New Roman","Liberation Serif",serif}
+.pt-reference table{margin:0;border-collapse:collapse;table-layout:fixed;width:100%;background:white;font-size:15px;color:#1e1e1e}
+.pt-reference :is(th,td){text-align:left;border:1px solid #b1b1b1;padding:8px;line-height:24px;vertical-align:middle}
+.pt-reference th{font-weight:700;background:#efefef}
+.pt-reference td math{font-size:17px}
+@container (min-width:660px){
+ .pt-ref-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pt-ref-constants{grid-template-columns:1fr}
+}
+@container (min-width:1180px){
+ .pt-ref-columns{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pt-ref-constants{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pt-reference table{width:calc(50% - 12px)}
+}
+@container (max-width:410px){
+ .pt-ref-block{padding:18px 14px}
+ .pt-reference summary{padding-inline:14px;font-size:15px}
+ .pt-ref-actions button,.pt-ref-actions button+button{padding-inline:14px}
+ .pt-reference math{font-size:16px}
+ .pt-reference :is(td,th){padding:6px 4px}
+}
+@media screen and (max-width:1150px){
+ .pt-work:has(>.pt-reference) .pt-grid>:is(.pt-doc,.pt-controls){padding-inline:16px}
+}
+@media screen and (max-width:960px){
+ main>.pt-work:has(>.pt-reference){grid-template-columns:minmax(0,1fr)}
+ .pt-work>.pt-reference{grid-column:1/-1;z-index:3}
+ .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview){visibility:hidden}
+ .pt-ref-head button[data-act=expandRef]{display:none}
+}
+@media print{.pt-reference{display:none!important}}
+.pt-modes{display:flex;gap:16px;margin-bottom:10px;border-bottom:1px solid #c9d0db}
+.pt-modes button{padding:5px 0;border-bottom:3px solid transparent}
+.pt-modes [aria-selected=true]{border-color:#334bc8;color:#334bc8}
+.pt-graph canvas{display:block;width:100%;max-height:38dvh;object-fit:contain;margin:12px auto}
+.pt-graph input{font:inherit;padding:6px;width:80%;border:1px solid #888;border-radius:4px}
+.pt-graph button{min-width:40px;min-height:32px;border:1px solid #ccc;margin-right:6px;padding:5px;border-radius:4px}
+.pt-dialog[data-panel=calc]{resize:both;overflow:auto}
+.pt-choice .pt-figure-zoom{color:#334bc8;min-width:26px;align-self:center}
+@media(min-width:901px){
+ .pt-review-card .pt-tiles{grid-template-columns:repeat(10,40px)}
+ .pt-bottom .pt-navigator{min-width:154px}
+ .pt-top{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:900px) and (min-width:721px){
+ .pt-top:not(.pt-review-bar){height:132px;grid-template-columns:1fr;grid-template-rows:1fr 58px}
+ .pt-tools{align-self:center;justify-content:center;margin:0;gap:25px}
+}
+@media(max-width:720px){
+ .pt-review-card{padding:20px 16px;margin-top:22px}
+ .pt-review-card .pt-legend{gap:10px}
+ .pt-review-card .pt-legend span{font-size:12px}
+ .pt-review-card .pt-dialog-actions .btn{padding-inline:12px}
+ .pt-work .pt-review-bar{min-height:64px;height:auto;padding:12px 16px;align-items:center}
+ .pt-review-bar h1{font-size:17px}
+ .pt-overview{padding:22px 12px}
+ .pt-overview h1{font-size:26px}
+ .pt-bottom .pt-navigator{gap:5px}
+}
+@media(max-width:450px){
+ .pt-work .pt-bottom{grid-template-columns:auto 1fr}
+ .pt-work .pt-bottom .pt-exit{display:none}
+ .pt-bottom .pt-actions{justify-self:end}
+ .pt-work .pt-choice button[data-option]{gap:12px}
+}

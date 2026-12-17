@@ -1,5 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)), root=$('main'),dlg=$('dialog');
+const searchLabel=dlg.getAttribute?.('aria-label')||'Site search';
 const {topics:T,models:M}=BANK;
 const release=typeof embedded==='undefined'?document.documentElement?.dataset?.release:'';
 const labels=['运动学','力与平动动力学','功、能量与功率','线动量','力矩与转动动力学','转动系统的能量与动量','振动','流体'];
@@ -96,8 +97,15 @@ function render(stay=false){
  let x=id(page),k=x?.id[0];
  let fn={mock:()=>'<section class="paper mockPlaceholder"><h1>incoming</h1></section>',dashboard:study.dashboard,home,guide,concepts:list,formulas:list,models:list,practice:practiceUI.view,saved}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
- frame();root.innerHTML=(typeof fn==='function'?fn:home)();
- document.title=(x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
+ if(page==='practice'){
+  $('header').innerHTML='<div class="shell bar"><a href="#home" class="brand">AP Physics 1</a><a href="#practice">Practice</a></div>';
+  $('footer').innerHTML='<span>Practice history and drafts are saved in this browser.</span><a href="#home">Return home</a>';
+ }else frame();
+ root.innerHTML=(typeof fn==='function'?fn:home)();
+ const reader=practiceUI.inReader();
+ document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
+ dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);
+ document.title=(reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
  if($('#lab'))createLab(unit(x).n,x.id);
  if(!stay){root.focus({preventScroll:true});if(page==='guide'&&route[1]==='sources')$('#sources').scrollIntoView();else window.scrollTo(0,0)}
 }
@@ -131,7 +139,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='term')search(e.target.value)});
 document.addEventListener('keydown',e=>{
- if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!dlg.open)openSearch();else $('#term')?.focus()}
+ if(!practiceUI.inReader()&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!dlg.open)openSearch();else $('#term')?.focus()}
  if(dlg.open&&e.key==='Enter'&&e.target.id==='term'&&$('.result')){e.preventDefault();$('.result').click()}
  if(e.key==='Escape'&&$('nav.open'))$('.burger').click()
 });

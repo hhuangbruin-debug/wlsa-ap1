@@ -87,6 +87,15 @@ for group, rows in data.items():
 
 eq = {}
 transcripts = read_transcripts(practice, eq)
+# The equation compiler returns MathML fragments, just like the Pandoc pass.
+# Keep these overrides local to the workbook, even for shared lesson formulas.
+unit_keys = [key for key in eq if re.search(r"\\(?:mathrm|ce|pu)\{", key)]
+unit_math = json.loads(subprocess.run(
+    ["node", "tools/practice_math.cjs"], input=json.dumps(unit_keys),
+    text=True, check=True, stdout=subprocess.PIPE,
+).stdout)
+for key in unit_keys:
+    del eq[key]
 manuscript, drawings = raw_lessons(data["topics"])
 diagrams = prepare(manuscript, drawings, eq)
 trials = read_trials(refs, manuscript, eq)
@@ -130,6 +139,10 @@ data["models"] = directory(manuscript, zh_book, "zh")
 english["models"] = directory(manuscript, en_book, "en")
 relationships = compile_trials(trials, eq)
 artwork = build_figures(dest / "figures")
+reference = subprocess.run(
+    ["node", "tools/practice_reference.cjs"],
+    check=True, text=True, stdout=subprocess.PIPE,
+).stdout
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
     + "\nconst BANK=isEnglish?"
@@ -148,7 +161,9 @@ artwork = build_figures(dest / "figures")
     + "const PRACTICE="
     + packed(practice)
     + ", PRACTICE_TEXT="
-    + packed(compile_transcripts(transcripts, eq, artwork))
+    + packed(compile_transcripts(transcripts, {**eq, **unit_math}, artwork))
+    + ", PRACTICE_REFERENCE="
+    + packed(reference)
     + ", TOPIC_NAMES="
     + packed(topics_index)
     + ";\n"
@@ -184,6 +199,8 @@ assets = {
 html = Path("materials/index.html").read_text().replace("{{COUNT}}", str(len(practice)))
 html = html.replace(
     "</head>",
+    '<link rel="preload" as="font" type="font/woff2" href="fonts/NotoSerif-Regular.woff2" crossorigin>'
+    '<link rel="preload" as="font" type="font/otf" href="fonts/latinmodern-math.otf" crossorigin>'
     "<style>"
     + Path("materials/practice.css").read_text()
     + "\n"

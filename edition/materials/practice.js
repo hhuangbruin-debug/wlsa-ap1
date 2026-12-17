@@ -62,6 +62,16 @@ const practiceUI=(()=>{
  const current=()=>recordView||(route[1]==='item'?solo:run);
  let solo=null,recordView=null,clockOwner=null,startedAt=0,clockId,clockHidden=false;
  function bind(a){
+  // A choice made on the retired two-answer prompt cannot answer a new question.
+  if(!a.finished)for(const e of a.items){
+   const version=byId.get(e.id).promptVersion;
+   if(!version||e.promptVersion===version)continue;
+   if(e.answer||e.removed?.length||e.marks?.length){
+    e.previousDraft={answer:e.answer,removed:e.removed,marks:e.marks};
+    delete e.answer;delete e.removed;delete e.marks
+   }
+   e.promptVersion=version
+  }
   // Keep one copy of each response when serializing a sitting.
   Object.defineProperty(a,'current',{get(){return this.items[this.index]},configurable:true});
   return a
@@ -532,6 +542,7 @@ const practiceUI=(()=>{
  };
  function workbookNote(q,original=false){
   if(q.src!=='wb')return '';
+  if(original&&q.id==='WP-15')return '<p class="pt-repaired">Retired wording. This scan asks for two true statements. The revised question asks for one false statement.</p>';
   const hint=given[q.id];
   const lang='en';
   if(relabelled.has(q.id))return `<div class="pt-repaired">
@@ -652,18 +663,22 @@ const practiceUI=(()=>{
   saveCurrent();
   refreshChoices(step,'[data-strike="'+letter+'"]')
  }
- function solution(q,step){
+ function explanation(q,step,print=false){
   const note=LOCAL_EXPLANATIONS[q.id]?.en;
-  const guide=region(q,true);
+  if(!note)return region(q,true);
+  const label=q.id==='WP-15'?'Original workbook pages (retired question)':'Original scoring guide (incorrect answer label)';
+  const warning=step.unscored?'<p>The original question asked for two true statements. If “smaller” means less massive, A, C and D are all true. This item does not count toward your score. The revised question asks which statement is false.</p>':'';
+  return `<div class="pt-derivation">${warning}<b>${q.id==='WP-15'?'Revised question':'Corrected answer'} · ${q.key}</b>
+   ${note.split('\n').map(line=>'<p>'+line+'</p>').join('')}
+   ${print?'':`<details><summary>${label}</summary>${q.id==='WP-15'&&!step.unscored?region(q):''}${region(q,true)}</details>`}
+  </div>`
+ }
+ function solution(q,step){
   return `<section class="pt-solution" id="ptSolution">
    <div class="pt-sheet-heading"><h2>${q.kind==='MCQ'?t('Explanation','答案解析'):t('Scoring guide','评分参考')}</h2>
     <span class="pt-origin" title="${esc(q.guidePdf)}">${badge(q)}<span>${!q.a.length?t('Answer key','答案出处'):t('Scoring guide','评分参考')} · p. ${q.answerPage}</span></span></div>
     ${partControls(q,step,true)}
-    ${note?`<div class="pt-derivation">
-      <b>${q.a.length?t('Supplementary working','本站补充推导'):t('Site explanation · original guide gives the key only','本站解析 · 原评分指南仅提供答案')}</b>
-      ${note.split('\n').map(line=>'<p>'+line+'</p>').join('')}
-      ${q.a.length?`<details><summary>${t('Original guide with a truncated formula','对照原评分页（原文件公式显示不全）')}</summary>${guide}</details>`:''}
-    </div>`:guide}
+    ${explanation(q,step)}
    </section>`
  }
  // Session-only scratch work. Parse a fixed math grammar so typed input never runs as code.
@@ -1195,6 +1210,7 @@ const practiceUI=(()=>{
  }
  function section(q){return q.kind==='MCQ'?'Section I':'Section II'}
  function status(e){
+  if(e.unscored)return 'Not scored';
   if(!e.graded)return answered(e)?'Answered':e.answer?'Incomplete':'Unanswered';
   if(byId.get(e.id).kind==='FRQ')return e.ok===undefined?'Self-check pending':e.ok?'Understood':'Needs review';
   return e.ok?'Correct':'Incorrect'
@@ -1203,11 +1219,11 @@ const practiceUI=(()=>{
   const group=kind=>a.items.map((e,i)=>{
    if(byId.get(e.id).kind!==kind)return '';
    const label=status(e),marked=e.flag;
-   const cls=e.graded?(e.ok===undefined?'pending':e.ok?'correct':'missed'):answered(e)?'pt-answered':'';
+   const cls=e.unscored?'unscored':e.graded?(e.ok===undefined?'pending':e.ok?'correct':'missed'):answered(e)?'pt-answered':'';
    return `<button type="button" data-goto="${i}" class="${cls}" ${i===a.index&&popup?'aria-current="step"':''}
     aria-label="Question ${i+1}, ${label}${marked?', marked for review':''}">${i+1}${marked?ic('Bookmark',13):''}</button>`
   }).join('');
-  const label=a.finished?'<span>Correct</span><span>Incorrect</span><span>Pending</span>':
+  const label=a.finished?`<span>Correct</span><span>Incorrect</span>${a.items.some(e=>e.unscored)?'<span class="unscored">Not scored</span>':''}<span>Pending</span>`:
    `<span>Answered</span><span>Unanswered</span><span>${ic('Bookmark',15)} For review</span>`;
   return `<div class="pt-legend ${a.finished?'pt-scored':''}">${label}</div>`+
    ['MCQ','FRQ'].map(kind=>{
@@ -1252,11 +1268,12 @@ const practiceUI=(()=>{
    </div>${bottom(a,true)}</div>`
  }
  function summary(a){
-  const mc=a.items.filter(e=>byId.get(e.id).kind==='MCQ');
-  const pending=a.items.filter(e=>e.ok===undefined).length;
-  const frq=a.items.length-mc.length;
+  const scored=a.items.filter(e=>!e.unscored),excluded=a.items.length-scored.length;
+  const mc=scored.filter(e=>byId.get(e.id).kind==='MCQ');
+  const pending=scored.filter(e=>e.ok===undefined).length;
+  const frq=scored.length-mc.length;
   return [mc.length?`${mc.filter(e=>e.ok).length} of ${mc.length} MCQs correct`:'',
-   frq?`${frq-pending} of ${frq} FRQs self-checked`:'',duration(a.elapsed)].filter(Boolean).join(' · ')
+   frq?`${frq-pending} of ${frq} FRQs self-checked`:'',excluded?`${excluded} not scored`:'',duration(a.elapsed)].filter(Boolean).join(' · ')
  }
  const when=a=>new Date(a.at).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
  function attemptHistory(){
@@ -1265,7 +1282,7 @@ const practiceUI=(()=>{
     ${list.map(a=>`<a href="#practice/record/${a.uid}"><strong>${when(a)}</strong><span>${a.revoked?'Revoked':summary(a)}</span>${ic('ChevronRight',16)}</a>`).join('')}</details>`:''
  }
  function results(a){
-  const pending=a.items.findIndex(e=>e.ok===undefined);
+  const pending=a.items.findIndex(e=>!e.unscored&&e.ok===undefined);
   return `<div class="pt-work" lang="en"><div class="pt-top pt-review-bar"><h1>AP Physics 1</h1>${btn('practice','All practice','','quiet')}</div>
    <div class="pt-overview"><h1>${a.revoked?'Attempt revoked':'Practice complete'}</h1>
    <p>${when(a)} · ${duration(a.elapsed)} elapsed</p>
@@ -1302,8 +1319,9 @@ const practiceUI=(()=>{
    }
   });
   const guide=review&&hasSolution(q)?solution(q,step):'';
+  const regraded=step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
   const mark=review?`<span class="pt-outcome">${status(step)} · ${duration(step.ms||0)}</span>`:reviewMark(q,x.ref);
-  const feedback=!review?'':mc?`<p>Your answer <strong>${esc(step.answer)}</strong> · Correct answer <strong>${esc(step.key)}</strong></p>`:
+  const feedback=!review?'':step.unscored?`<p>Your original answer <strong>${esc(step.answer)}</strong> · Not scored. Start a new attempt to answer the revised question.</p>`:mc?`<p>Your answer <strong>${esc(step.answer)}</strong> · Correct answer <strong>${esc(step.key)}</strong></p>`:
    `<h2>Your response</h2><div class="pt-past-draft">${frqEditor.format(step.draft)}</div>
    ${!a.revoked&&step.ok===undefined?`<p>Compare your work with the scoring guide.</p><div class="pt-dialog-actions">${cta('miss','Needs review','quiet')}${cta('pass','Understood')}</div>`:''}`;
   if(!review)showBattery();
@@ -1318,16 +1336,16 @@ const practiceUI=(()=>{
       <div class="pt-strip"><strong>${a.index+1}</strong>${mark}
        ${mc&&!review?`<button class="pt-eliminate" data-act="elimination" aria-label="Eliminate choices" title="Eliminate choices" aria-pressed="${!!step.elimination}">ABC</button>`:''}
       </div>
-      ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
+      ${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
        `<article class="pt-sheet">${reading(q,'stem')}</article>${review?'':frqEditor.view(step.draft||'')}`}
-      ${review?`<div class="pt-response">${feedback}${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
+      ${review?`<div class="pt-response">${feedback}${regraded}${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
         ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}</div>`:''}
       ${single?guide:''}
      </div>
     </div>
    </div>
    ${bottom(a)}
-   <div class="pt-print">${paper(q)}${guide?region(q,true):''}</div>
+   <div class="pt-print">${step.unscored?region(q):paper(q)}${guide?explanation(q,step,true):''}</div>
   </div>`
  }
  function view(){

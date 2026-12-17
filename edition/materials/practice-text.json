@@ -2848,12 +2848,12 @@
     "source": [
       "8bc3fc2181ecfe44d8"
     ],
-    "stem": "Two toy cars with different masses originally at rest are pushed apart by a spring between them. Which TWO of the following statements would be true?",
+    "stem": "Two toy cars of unequal mass start at rest on a frictionless horizontal track. A compressed, massless spring pushes them apart. Which statement is **FALSE**?",
     "choices": {
-      "A": "both toy cars will acquire equal but opposite momenta",
-      "B": "both toy cars will acquire equal kinetic energies",
-      "C": "the more massive toy car will acquire the least speed",
-      "D": "the smaller toy car will experience an acceleration of the greatest magnitude"
+      "A": "The cars acquire momenta of equal magnitude in opposite directions.",
+      "B": "The cars acquire equal kinetic energies.",
+      "C": "The more massive car acquires the lower speed.",
+      "D": "While the spring pushes, the less massive car has the greater acceleration magnitude."
     }
   },
   "WP-16": {
@@ -3617,7 +3617,7 @@
     "source": [
       "bf52a26f66a1bd86ac"
     ],
-    "stem": "A mass $m$ is attached to a vertical spring stretching it distance $d$. Then, the mass is set oscillating on a spring with an amplitude of $A$, the period of oscillation is proportional to",
+    "stem": "A mass $m$ hangs at equilibrium from a vertical spring, stretching it a distance $d$ from its natural length. The mass then oscillates on the same spring with amplitude $A$. The period of oscillation is proportional to",
     "choices": {
       "A": "$\\sqrt{\\frac{d}{g}}$",
       "B": "$\\sqrt{\\frac{g}{d}}$",

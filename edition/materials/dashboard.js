@@ -8,15 +8,30 @@ const study = (()=>{
  try{log=JSON.parse(localStorage.getItem(storage)||'null')}catch{volatile=true}
  const saveLog=()=>{try{localStorage.setItem(storage,JSON.stringify(log))}catch{volatile=true}};
  const known=new Map(PRACTICE.map(q=>[q.id,q]));
+ // An event's key is an item ID. A submitted item's key is its answer key.
+ // Keep the original responses and first verdict even after repeated reloads.
+ function reconcile(e,q,item=false){
+  if(q.promptVersion && e.promptVersion!==q.promptVersion){
+   e.unscored=true;
+   return
+  }
+  if(q.id!=='WE-35'&&q.id!=='WS-19')return;
+  if(typeof e.answer!=='string'||e.answer.length!==1||!q.choices.includes(e.answer))return;
+  const ok=e.answer===q.key;
+  if(e.ok!==ok){e.originalOk??=e.ok;e.ok=ok}
+  if(item&&e.key!==q.key){e.originalKey??=e.key;e.key=q.key}
+ }
  function clean(value){
   const events=[];
   if(Array.isArray(value?.events))for(const e of value.events){
    const q=known.get(e?.key);
    if(!q||typeof e.ok!=='boolean'||!Number.isFinite(e.at))continue;
+   reconcile(e,q);
    const ref=q.parts&&Object.hasOwn(q.parts,e.ref)?e.ref:q.ref;
    events.push({...e,i:T.findIndex(x=>x.ref===ref),ref,k:q.kind==='MCQ'?0:1})
   }
   const attempts=Array.isArray(value?.attempts)?value.attempts.filter(a=>a?.finished&&/^[a-z0-9-]+$/.test(a.uid)&&Array.isArray(a.items)&&a.items.length&&a.items.every(e=>known.has(e?.id))):[];
+  for(const a of attempts)for(const e of a.items)reconcile(e,known.get(e.id),true);
   return {attempts,events,seconds:value?.seconds||{}}
  }
  log=clean(log);
@@ -37,14 +52,15 @@ const study = (()=>{
   window.addEventListener('hashchange',()=>{tick();active=0})
  }
  const record=(i,key,k,ok,answer='')=>{
-  tick();revision++;log.events.push({i,ref:T[i].ref,key,k,ok,answer,at:Date.now(),seconds:active});active=0;saveLog()
+  tick();revision++;log.events.push({i,ref:T[i].ref,key,k,ok,answer,promptVersion:known.get(key)?.promptVersion,at:Date.now(),seconds:active});active=0;saveLog()
  };
- const auto=e=>e.k===0, pct=events=>events.length?Math.round(100*events.filter(e=>e.ok).length/events.length):null;
+ const counted=e=>!e.unscored;
+ const auto=e=>e.k===0&&counted(e), pct=events=>events.length?Math.round(100*events.filter(e=>e.ok).length/events.length):null;
  const percent=x=>x==null?'—':x+'%';
  function mistakes(){
   const items=new Map();
   for(const e of log.events){
-   if(e.ok===null)continue;
+   if(!counted(e)||e.ok===null)continue;
    // One prompt can have several weak subparts. A pass or a miss on
    // one topic must not replace a scheduled review on another.
    const key=e.key+'@'+e.ref,prev=items.get(key);
@@ -85,7 +101,7 @@ const study = (()=>{
   const poly=r=>U.map((u,j)=>point(j,r(u))).join(' ');
   return `<svg role="img" aria-label="${t('Unit mastery','单元掌握度')}" viewBox="0 0 260 230">${[20,40,60,80].map(r=>`<polygon fill="none" stroke="#ccd9ef" points="${poly(()=>r)}"/>`).join('')}${U.map((u,j)=>`<path stroke="#d9e4f6" d="M130 115L${point(j,80)}"/><text text-anchor="middle" x="${point(j,100)[0]}" y="${point(j,100)[1]+4}" font-size="12" fill="#274276">U${j+1}</text>`).join('')}<polygon stroke-width="2.5" stroke="#205ce0" fill="#3976ff40" points="${poly(u=>80*practiceUI.masteredCount(u)/Math.max(1,practiceUI.capacity(u)))}"/></svg>`
  }
- const resultText=e=>e.k===1&&e.ok?t('Checked','已自查'):e.ok?t('Correct','正确'):t('Review','需复习');
+ const resultText=e=>e.unscored?t('Not scored (retired question)','旧版题目不计分'):e.k===1&&e.ok?t('Checked','已自查'):e.ok?t('Correct','正确'):t('Review','需复习');
  function dashboard(){
   tick();
   const s=stats(),all=log.events,graded=all.filter(auto),queue=mistakes(),due=queue.filter(e=>e.due<=Date.now());
@@ -105,7 +121,7 @@ const study = (()=>{
   <p id="daily">${today()} · ${cal[34].num} ${t('attempts','次作答')} · ${duration(cal[34].sec)}</p>
   <small>${t('Estimated active time, paused after 90 s of inactivity. Select a day for details.','估算前台活跃时间，静置 90 秒后暂停。点日期查看详情。')}</small>
   <h2>${t('Practice mix','练习分布')}</h2>
-  ${kinds.map((l,k)=>{let a=all.filter(e=>e.k===k);return `<div class="studyRow"><span>${l}</span><b>${a.length} · ${k===0?percent(pct(a)):t('Self-check','自查')}</b></div>`}).join('')}
+  ${kinds.map((l,k)=>{let a=all.filter(e=>e.k===k&&counted(e));return `<div class="studyRow"><span>${l}</span><b>${a.length} · ${k===0?percent(pct(a)):t('Self-check','自查')}</b></div>`}).join('')}
   </section></div>${trend(graded)}
   <section class="paper"><h2>${t('Focus areas','薄弱点推荐')}</h2><small>${t('Below 80% on first attempts at the latest five distinct MCQs per topic. Proficient topics are excluded.','每个考点最近 5 道不同选择题的首答正确率低于 80%，不足 5 道按已有记录计算。已达标考点不列入。')}</small>
   ${weak.map(z=>`<h3>${z.x.ref} · ${z.x.name} · ${z.recent}%</h3>${links(z.i,z.a.at(-1)?.key)}`).join('')||t('No flagged topics yet.','暂无标记的薄弱考点。')}</section>
@@ -133,7 +149,7 @@ const study = (()=>{
  function post(a,e){
   const q=known.get(e.id),ref=practiceRef(q,e.ref);
   log.events.push({i:T.findIndex(x=>x.ref===ref),ref,key:e.id,k:q.kind==='MCQ'?0:1,
-   ok:e.ok,answer:e.answer||'',at:Date.now(),seconds:Math.round((e.ms||0)/1000),attempt:a.uid})
+   ok:e.ok,answer:e.answer||'',promptVersion:e.promptVersion,at:Date.now(),seconds:Math.round((e.ms||0)/1000),attempt:a.uid})
  }
  function submit(a){
   sync();
@@ -157,7 +173,7 @@ const study = (()=>{
   log.events=log.events.filter(e=>e.attempt!==uid);
   revision++;saveLog()
  }
- return {title,dashboard,record,attempt,submit,assess,revoke,history:()=>log.attempts.slice().reverse(),links,topicIndex,mistakes,stats,events:()=>log.events.slice(),revision:()=>revision,isTemporary:()=>volatile}
+ return {title,dashboard,record,attempt,submit,assess,revoke,history:()=>log.attempts.slice().reverse(),links,topicIndex,mistakes,stats,events:()=>log.events.filter(counted),revision:()=>revision,isTemporary:()=>volatile}
 })();
 
 nav.dashboard=study.title;

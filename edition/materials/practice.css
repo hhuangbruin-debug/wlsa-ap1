@@ -633,6 +633,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-dialog .pt-legend,.pt-review-card .pt-legend{border-bottom:1px solid #b9bfc8;padding-bottom:18px;gap:18px}
 .pt-tiles button.correct,.pt-scored span:first-child:before{background:#156c47;color:white;border:none}
 .pt-tiles button.missed,.pt-scored span:nth-child(2):before{background:#b3261e;color:white;border:none}
+.pt-tiles button.unscored,.pt-scored span.unscored:before{background:#eef1f4;color:#374151;border:1px solid #77808e}
 .pt-tiles button.pending,.pt-scored span:last-child:before{content:"";display:inline-block;background:#fff4da;color:#744505;border:1px solid #b27914}
 .pt-scored span:last-child:before{width:14px;height:14px}
 .pt-review-bar{height:80px;display:flex;justify-content:space-between;padding-block:10px}

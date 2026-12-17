@@ -41,7 +41,40 @@ assert refs == [t["ref"] for t in data["topics"]]
 practice = json.loads(Path("workbook.json").read_text())
 assert len(practice)==len({q["id"] for q in practice})==326
 assert all(q["src"]=="wb" and q["questionPdf"]==q["guidePdf"]=="workbook1.pdf" and q["id"].startswith("W") and q["a"] for q in practice)
-notes = {}
+# Keep the source scans intact. Corrections are typeset with the lesson formulas.
+notes = {
+    "WP-15": {
+        "en": (
+            r"B is false. The cars start at rest, so their final momenta are equal in magnitude and opposite in direction. "
+            r"At the same momentum magnitude $p$, the more massive car has both a lower speed $v=p/m$ and less kinetic energy $K=p^2/(2m)$."
+            "\n"
+            r"The spring exerts equally strong forces on the cars. Since $a=F/m$, the less massive car has the greater acceleration magnitude while the spring pushes."
+        ),
+        "zh": (
+            r"B 错误。两车初始总动量为零，分离后动量大小相等、方向相反。由 $v=p/m$ 和 $K=p^2/(2m)$ 可知，重车的速度和动能都较小。"
+            r"弹簧推力大小相等，由 $a=F/m$ 可知轻车的加速度大小更大。"
+        ),
+    },
+    "WE-35": {
+        "en": (
+            r"C is correct. At a turning point, all the mechanical energy is stored in the spring. At equilibrium, the block has its maximum speed."
+            "\n"
+            r"Conservation of energy gives $\frac12 kA^2=\frac12 Mv_m^2$. The factors of $\frac12$ cancel, so $k=\frac{Mv_m^2}{A^2}$."
+        ),
+        "zh": r"选 C。端点的弹性势能等于平衡位置的动能，$\frac12 kA^2=\frac12 Mv_m^2$。约去两边的 $\frac12$，得 $k=\frac{Mv_m^2}{A^2}$。",
+    },
+    "WS-19": {
+        "en": (
+            r"A is correct. At static equilibrium, the spring force balances the weight, so $kd=mg$ and $k=mg/d$."
+            "\n"
+            r"Substitution gives $T=2\pi\sqrt{m/k}=2\pi\sqrt{d/g}$. The period is independent of the amplitude."
+        ),
+        "zh": r"选 A。静止平衡时 $kd=mg$，所以 $k=mg/d$。代入周期公式得 $T=2\pi\sqrt{m/k}=2\pi\sqrt{d/g}$，与振幅无关。",
+    },
+}
+for item in practice:
+    if item["id"] in notes:
+        notes[item["id"]]["ref"] = item["ref"]
 mcq = sum(q["kind"] == "MCQ" for q in practice)
 slices = sorted(
     {"local-practice/slices/" + z[0] + ".webp" for q in practice for z in q["q"] + q["a"]}

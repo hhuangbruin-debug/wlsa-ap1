@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 21:43 · Formal Style Revision Notes
+
+- Add the APStudy-derived revision text as eight unit Markdown files and a README index in [Formal Style Revision Notes](./Formal%20Style%20Revision%20Notes/README.md). Equations use LaTeX; figures are represented by descriptions and captions.
+- Verified the nine files, 101 note headings, index links and paired display-math delimiters. This documentation-only update does not change the website, question bank or offline build.
+
 ## 2026-12-18 13:43 · 日活与回访统计（独立开发版）
 
 - 新增 analytics/ 自愿参与客户端、Worker、D1 表、教师报表及模拟预览生成器。未接入网站或离线包，未上线采集。

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 13:43 · 日活与回访统计（独立开发版）
+
+- 新增 analytics/ 自愿参与客户端、Worker、D1 表、教师报表及模拟预览生成器。未接入网站或离线包，未上线采集。
+- Node 24 + SQLite 模拟测试通过（北京时间跨天、去重、回访、D1/7/30、小样本、访问校验、删除）。尚未在 Cloudflare 或真实浏览器验证。未修改网站构建。
+
 ## 2026-12-18 07:40 · Equation compatibility
 
 - Pandoc rejected the legacy font command in the rotational kinetic energy solution. Switched the two descriptive subscripts in APB-06 and APB-12 to upright text. The physics and answer keys are unchanged.

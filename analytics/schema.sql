@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS visits(day TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY(day, visitor)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS history ON visits(visitor,day);

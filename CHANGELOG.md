@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 10:00 · Reviewing submitted practice
+
+- After submission, the question grid shows MCQ accuracy separately from FRQ self-checks. Open a numbered question to compare your answer with the key and read the explanation. On phones, Feedback and Back to question jump between the two sections.
+- Submitted choices stay locked. The review includes saved notes, the original free response, its scoring guide and the existing self-check and AI review options. Retired questions stay out of the score.
+- Compared the layout with the saved APStudy examples. Live Mechanics results were unavailable. A rendering check using the bank metadata and sample answers covered 322 MCQs, including nine select-two questions, and 44 FRQs. The preview workflow checks the full build, offline ZIP and Chrome layouts.
+
 ## 2026-12-18 07:40 · Equation compatibility
 
 - Pandoc rejected the legacy font command in the rotational kinetic energy solution. Switched the two descriptive subscripts in APB-06 and APB-12 to upright text. The physics and answer keys are unchanged.

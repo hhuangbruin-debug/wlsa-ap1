@@ -302,9 +302,6 @@
  .pt-work:has(>.bb-section-review) .pt-section-info h1{font-size:12px}
  .pt-work .pt-bottom.pt-check-footer .pt-actions .btn{height:40px;min-width:44px;font-size:12px}
 }
-.pt-review-card .bb-review-grid .bb-question-grid{grid-template-columns:repeat(auto-fill,minmax(36px,1fr));margin-bottom:22px}
-.pt-review-card .bb-review-grid .bb-square.is-unscored{background:#eef1f4;color:#374151;border:1px solid #77808e}
-.pt-review-card .bb-review-grid .bb-square.is-pending{background:#edf0f5;color:#354359;border:1px dashed #68768b}
 @media(max-width:650px){
  .pt-work .pt-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;min-height:60px}
  .pt-work .pt-bottom .pt-exit{display:block;font-size:12px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;max-height:42px}
@@ -326,3 +323,81 @@
 .pt-work .pt-nav-anchor .bb-nav-toggle{transition:none}
 .pt-work .bb-nav-popover button,.pt-work .bb-review-grid button{transition:none}
 @media(max-width:650px){.pt-work .pt-bottom .pt-actions{gap:3px}}
+
+/* Submitted practice shares the APStudy question grid, including its container
+   breakpoints. Override the blue "answered" fill only for graded outcomes. */
+.pt-work[data-review] .pt-review-bar{gap:12px}
+.pt-work[data-review] .pt-review-bar .pt-section-info{max-width:none;margin:0;gap:4px}
+.pt-review-bar .pt-section-info :is(h1,strong){font:700 18px/1.25 "Practice Roboto",Arial,sans-serif}
+.pt-review-bar .pt-section-info span{font-size:14px;line-height:1.35}
+.pt-review-bar .btn{flex:none}
+.pt-work[data-review] .bb-legend-result.is-correct{background:var(--exam-blue)}
+.pt-work[data-review] .bb-square.is-correct{background:var(--exam-blue);border:1px solid var(--exam-blue);color:white}
+.pt-work[data-review] .bb-square.is-incorrect{background:#b6253f;border:1px solid #b6253f;color:white}
+.pt-work[data-review] .bb-square:is(.is-pending,.is-unscored){background:#edf0f5;color:#354359;border:1px solid #68768b}
+.pt-work[data-review] .bb-square.is-pending{border-style:dashed}
+@media(hover:hover){
+ .pt-work[data-review] .bb-square.is-correct:hover{background:var(--course-exam-action-hover)}
+ .pt-work[data-review] .bb-square.is-incorrect:hover{background:#921e34}
+ .pt-work[data-review] .bb-square:is(.is-pending,.is-unscored):hover{background:#dfe4ed}
+}
+.pt-work[data-review] .bb-review-card .pt-dialog-actions{margin:28px 0 0;padding-top:22px;border-top:1px solid #ccc}
+.pt-work[data-review] .bb-review-message{text-align:center}
+.pt-work[data-review] .pt-pending{margin:22px 0 0;font-size:15px}
+.pt-work[data-review] .bb-nav-popover{max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
+.pt-work[data-review] .bb-nav-popover>.bb-question-grid{max-height:none;overflow:visible}
+
+/* Keep the completed question intact on the left. Explanation, response,
+   and self-assessment share one reading order on desktop and phones. */
+.pt-work[data-review] :is(.pt-sheet,.pt-pane){max-width:672px}
+.pt-work[data-review] .pt-sheet>.pt-reading+.pt-reading{margin-top:20px}
+.pt-work[data-review] .pt-outcome{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;font:700 14px/20px "Practice Roboto",Arial,sans-serif}
+.pt-outcome.is-correct{color:var(--course-exam-action-hover)}
+.pt-outcome.is-incorrect{color:#ac1f38}
+.pt-work[data-review] .pt-spent{margin:0 12px 0 auto;font-size:14px;font-variant-numeric:tabular-nums}
+.pt-work[data-review] .pt-jump{display:none}
+.pt-work[data-review] [data-option]:disabled{opacity:1;-webkit-text-fill-color:currentColor;cursor:text;user-select:text}
+.pt-work[data-review] [data-option]:is(.right,.wrong){
+ color:#1d1d1d;border-color:var(--result-ink);background:var(--result-wash);
+ box-shadow:inset 0 0 0 1px var(--result-ink)
+}
+.pt-work[data-review] .right{--result-ink:#2844b4;--result-wash:#f0f4ff}
+.pt-work[data-review] .wrong{--result-ink:#b6253f;--result-wash:#fff3f5}
+.pt-work[data-review] [data-option]:is(.right,.wrong) .pt-letter{background:white;color:var(--result-ink);border-color:var(--result-ink)}
+.pt-work[data-review] [data-option][aria-checked=true] .pt-letter{background:var(--result-ink);color:#fff}
+.pt-work[data-review] [data-option]>svg{color:var(--result-ink)}
+.pt-work[data-review] .pt-response{overflow-wrap:anywhere}
+.pt-work[data-review] :is(.pt-response,.pt-solution,.pt-self-check) h2{font:700 19px/1.3 "Practice Roboto",Arial,sans-serif}
+.pt-answer-pair{display:grid;grid-template-columns:1fr 1fr;padding:16px 0;background:#f4f6fa}
+.pt-answer-pair p{display:grid;gap:6px;text-align:center;padding:0 8px;font-size:15px}
+.pt-answer-pair p+p{border-left:1px solid #b4bac6}
+.pt-answer-pair strong{color:#2844b4;font:700 24px/1.2 "Practice Roboto",Arial,sans-serif}
+.pt-response.is-incorrect .pt-answer-pair p:first-child strong{color:#b6253f}
+.pt-response>*+p,.pt-self-check p{margin-top:12px}
+.pt-work[data-review] .pt-solution,.pt-self-check,.pt-review-notes{margin:24px 0 0;padding:20px 0 0;border-top:1px solid #aaa}
+.pt-work[data-review] .pt-solution .pt-sheet-heading{padding:0;margin:0 0 18px}
+.pt-work[data-review] .pt-sheet-heading :is(.pt-origin,.pt-source){font-size:13px;padding:0;background:none;color:#53575c}
+.pt-work[data-review] .pt-derivation{padding:0;font:400 15px/24px "Practice Serif","Times New Roman",serif}
+.pt-work[data-review] .pt-derivation p{padding-block:0;overflow-x:auto}
+.pt-work[data-review] .pt-derivation .pt-credit{font:400 13px/1.55 "Practice Roboto",Arial,sans-serif}
+.pt-review-tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pt-work[data-review] .pt-self-check .btn{width:auto}
+.pt-review-notes summary{color:#253a9f;font-weight:700;cursor:pointer}
+.pt-review-notes :is(p,blockquote){white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+.pt-review-notes blockquote{padding:6px 12px;border-left:3px solid #334bc8;background:#f1f4fe;font:400 15px/24px "Practice Serif",serif}
+@media(max-width:720px){
+ .pt-work[data-review] .pt-review-bar :is(h1,strong){font-size:16px}
+ .pt-work[data-review] .pt-review-bar .pt-section-info span{font-size:12px}
+ .pt-work[data-review] .pt-review-bar .btn{padding-inline:12px;font-size:13px}
+ .pt-work[data-review] .pt-jump{display:inline-flex;min-height:36px;font-size:14px;margin-right:10px}
+ .pt-work[data-review] .pt-pane>.pt-jump{margin:20px 0 0}
+ .pt-work[data-review] .pt-controls{padding-top:22px}
+ .pt-work[data-review] .pt-choice button[data-option]{gap:12px}
+ .pt-work[data-review] .pt-dialog-actions{gap:10px}
+ .pt-work[data-review] .pt-dialog-actions .btn{font-size:13px;padding-inline:14px}
+}
+@media(max-width:450px){
+ .pt-work[data-review] .bb-review-card .pt-dialog-actions{flex-direction:column-reverse}
+ .pt-work[data-review] .bb-review-card .btn{width:100%}
+ .pt-work[data-review] .pt-outcome{padding-inline:8px}
+}

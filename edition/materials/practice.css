@@ -603,15 +603,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-reading math{font-size:1.09em;vertical-align:baseline;white-space:nowrap}
 .pt-reading .pt-line:has(> math:only-child){max-width:100%}
 .pt-work .pt-choices,.pt-work .pt-choice{min-width:0}
-.pt-response{border-top:1px solid #ced5df;padding:18px 0 24px;overflow-wrap:anywhere}
-.pt-response h2{font-size:18px}
-.pt-response p{margin:0 0 14px}
-.pt-outcome{padding:4px 12px;font-size:14px}
-.pt-overview{flex:1;overflow:auto;background:#f7f9fc;padding:clamp(24px,5vh,64px) 20px;text-align:center}
-.pt-overview h1{font:400 32px/1.25 "Practice Roboto",Arial,sans-serif;margin:0 0 14px}
-.pt-review-card{max-width:766px;padding:30px 32px 32px;background:white;box-shadow:0 2px 12px #1a34551c;border-radius:10px;margin:32px auto 24px;text-align:left}
-.pt-review-card h2,.pt-review-bar h1{font-size:21px}
-.pt-review-card h3,.pt-dialog .pt-content h3{font-size:15px;font-weight:500;letter-spacing:0;margin:14px 0}
+.pt-dialog .pt-content h3{font-size:15px;font-weight:500;letter-spacing:0;margin:14px 0}
 .pt-scored span:last-child:before{width:14px;height:14px}
 .pt-review-bar{height:80px;display:flex;justify-content:space-between;padding-block:10px}
 .pt-review-bar .pt-section-info{gap:2px}
@@ -631,9 +623,9 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  }
  .pt-work:has(>.pt-reference)>.pt-top{grid-area:1/1/2/-1}
  .pt-work:has(>.pt-reference)>.pt-bottom{grid-area:3/1/4/-1}
- .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview,.bb-section-review){grid-area:2/1/3/2;min-width:0}
+ .pt-work:has(>.pt-reference)>:is(.pt-grid,.bb-section-review){grid-area:2/1/3/2;min-width:0}
  .pt-reference{grid-area:2/2/3/3}
- .pt-work:has(>.pt-reference.pt-wide)>:is(.pt-grid,.pt-overview){visibility:hidden}
+ .pt-work:has(>.pt-reference.pt-wide)>:is(.pt-grid){visibility:hidden}
  .pt-work>.pt-reference.pt-wide{grid-column:1/-1;z-index:3}
 }
 .pt-tools [data-tool=reference]>svg{height:14px}
@@ -702,7 +694,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 @media screen and (max-width:960px){
  main>.pt-work:has(>.pt-reference){grid-template-columns:minmax(0,1fr)}
  .pt-work>.pt-reference{grid-column:1/-1;z-index:3}
- .pt-work:has(>.pt-reference)>:is(.pt-grid,.pt-overview,.bb-section-review){visibility:hidden}
+ .pt-work:has(>.pt-reference)>:is(.pt-grid,.bb-section-review){visibility:hidden}
  .pt-ref-head button[data-act=expandRef]{display:none}
 }
 @media print{.pt-reference{display:none!important}}
@@ -721,12 +713,12 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-tools{align-self:center;justify-content:center;margin:0;gap:25px}
 }
 @media(max-width:720px){
- .pt-review-card{padding:20px 16px;margin-top:22px}
- .pt-review-card .pt-dialog-actions .btn{padding-inline:12px}
+
+
  .pt-work .pt-review-bar{min-height:64px;height:auto;padding:12px 16px;align-items:center}
  .pt-review-bar h1{font-size:17px}
- .pt-overview{padding:22px 12px}
- .pt-overview h1{font-size:26px}
+
+
 }
 @media(max-width:450px){
  .pt-work .pt-bottom{grid-template-columns:auto 1fr}

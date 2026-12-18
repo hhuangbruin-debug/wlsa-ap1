@@ -1391,9 +1391,33 @@ const practiceUI=(()=>{
  function navTitle(a){
   return new Set(a.items.map(e=>byId.get(e.id).kind)).size>1?'All questions':section(byId.get(a.items[0].id))+' Questions'
  }
+ function outcome(e){
+  return e.unscored?'unscored':e.ok===undefined?'pending':e.ok?'correct':'incorrect'
+ }
+ function reviewProgress(a){
+  if(a.revoked)return 'Attempt revoked';
+  const q=byId.get(a.current.id);
+  const items=a.items.filter(e=>!e.unscored&&byId.get(e.id).kind===q.kind);
+  if(!items.length)return 'Not scored';
+  const mc=q.kind==='MCQ';
+  const total=items.filter(e=>mc?e.ok:e.ok!==undefined).length;
+  return `${section(q)} · ${total}/${items.length} ${mc?'MCQs correct':'FRQs self-checked'}`
+ }
+ function resultLegend(a){
+  const kinds=new Set(a.items.map(e=>byId.get(e.id).kind));
+  const self=kinds.has('FRQ')&&!kinds.has('MCQ');
+  const states=new Set(a.items.map(outcome));
+  const labels={correct:self?'Understood':'Correct',incorrect:self?'Needs review':'Incorrect',pending:'Self-check pending',unscored:'Not scored'};
+  // A mixed round includes self-assessment, never an automatic FRQ grade.
+  if(kinds.size>1&&a.items.some(e=>byId.get(e.id).kind==='FRQ'&&e.ok!==undefined)){
+   labels.correct='Correct / Understood';labels.incorrect='Incorrect / Needs review'
+  }
+  const key=Object.entries(labels).filter(([state])=>states.has(state)||(!self&&['correct','incorrect'].includes(state)))
+   .map(([state,label])=>`<span><i class="bb-legend-result is-${state}" aria-hidden="true"></i>${label}</span>`).join('');
+  return key+(a.items.some(e=>e.flag)?'<span><i class="bb-legend-flag" aria-hidden="true"></i>For Review</span>':'')
+ }
  function legend(a,popup){
-  const states=a.finished?['correct','incorrect',...(a.items.some(e=>e.unscored)?['unscored']:[]),...(a.items.some(e=>!e.unscored&&e.ok===undefined)?['pending']:[])].map(s=>
-   `<span><i class="bb-legend-result is-${s}" aria-hidden="true"></i>${s==='unscored'?'Not scored':s==='pending'?'Self-check pending':s==='correct'?'Correct':'Incorrect'}</span>`).join(''):
+  const states=a.finished?resultLegend(a):
    '<span><i class="bb-legend-unanswered" aria-hidden="true"></i>Unanswered</span><span><i class="bb-legend-flag" aria-hidden="true"></i>For Review</span>';
   return `<div class="bb-legend${a.finished?' bb-feedback-legend':''}">${popup?`<span>${pin(19)}Current</span>`:''}${states}</div>`
  }
@@ -1401,7 +1425,7 @@ const practiceUI=(()=>{
   const byKind=new Map();
   a.items.forEach((e,i)=>{
    const kind=byId.get(e.id).kind,here=popup&&i===a.index;
-   const result=a.finished?' is-'+(e.unscored?'unscored':e.ok===undefined?'pending':e.ok?'correct':'incorrect'):'';
+   const result=a.finished?' is-'+outcome(e):'';
    const cls=(here?' is-current':'')+(e.flag?' is-marked':'')+(answered(e)?' is-answered':' is-unanswered')+result;
    const tile=`<button type="button" data-goto="${i}" class="bb-square${cls}" ${here?'aria-current="step"':''}
     aria-label="Question ${i+1}, ${status(e).toLowerCase()}${e.flag?', marked for review':''}">${here?pin(18):''}<span class="bb-square-number${i>=99?' is-compact-label':''}">${i+1}</span>${e.flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
@@ -1462,7 +1486,7 @@ const practiceUI=(()=>{
   if(readerTop!==null&&!a.finished)requestAnimationFrame(()=>{if($('.pt-work'))lineReader()});
   if(sheet?.uid!==a.uid||a.finished)sheet=null;
   if(sheet?.open)requestAnimationFrame(()=>mountReference(a));
-  if(a.finished)return `<div class="pt-top pt-review-bar"><div class="pt-section-info"><h1>AP Physics 1</h1>Answer review</div>
+  if(a.finished)return `<div class="pt-top pt-review-bar"><div class="pt-section-info"><h1>Review Your Answers</h1><span>${reviewProgress(a)}</span></div>
    <button class="btn quiet" data-act="record">Exit review</button></div>`;
   return `<div class="pt-top" role="region" aria-label="Practice tools">
    <div class="pt-section-info"><h1>${title}</h1><button type="button" class="csa-directions-trigger" data-tool="directions" aria-expanded="false" aria-haspopup="dialog">Directions${caret}</button></div>
@@ -1495,13 +1519,15 @@ const practiceUI=(()=>{
     <div class="bb-review-message"></div>
    </section>${bottom(a,true)}</div>`
  }
- function summary(a){
+ function summary(a,showScore=false){
   const scored=a.items.filter(e=>!e.unscored),excluded=a.items.length-scored.length;
   const mc=scored.filter(e=>byId.get(e.id).kind==='MCQ');
   const pending=scored.filter(e=>e.ok===undefined).length;
   const frq=scored.length-mc.length;
-  return [mc.length?`${mc.filter(e=>e.ok).length} of ${mc.length} MCQs correct`:'',
-   frq?`${frq-pending} of ${frq} FRQs self-checked`:'',excluded?`${excluded} not scored`:'',duration(a.elapsed)].filter(Boolean).join(' · ')
+  const correct=mc.filter(e=>e.ok).length;
+  const percent=showScore&&mc.length?Math.round(correct*100/mc.length)+'% MCQ accuracy':'';
+  return [percent,mc.length?`${correct} of ${mc.length} MCQs correct`:'',
+   frq?`${frq-pending} of ${frq} FRQs self-checked`:'',excluded?`${excluded} not scored`:'',showScore?'':duration(a.elapsed)].filter(Boolean).join(' · ')
  }
  const when=a=>new Date(a.at).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
  function attemptHistory(){
@@ -1510,26 +1536,89 @@ const practiceUI=(()=>{
     ${list.map(a=>`<a href="#practice/record/${a.uid}"><strong>${when(a)}</strong><span>${a.revoked?'Revoked':summary(a)}</span>${ic('ChevronRight',16)}</a>`).join('')}</details>`:''
  }
  function results(a){
-  const pending=a.items.findIndex(e=>!e.unscored&&e.ok===undefined);
-  return `<div class="pt-work" lang="en"><div class="pt-top pt-review-bar"><h1>AP Physics 1</h1>${btn('practice','All practice','','quiet')}</div>
-   <div class="pt-overview"><h1>${a.revoked?'Attempt revoked':'Practice complete'}</h1>
-   <p>${when(a)} · ${duration(a.elapsed)} elapsed</p>
-   <div class="pt-review-card">
-    <h2>${a.revoked?'Excluded from your progress':summary(a)}</h2>
-    ${!a.revoked&&pending!==-1?'<p>Review your free responses against the scoring guides. Only multiple-choice answers count toward accuracy.</p>':''}
-    ${legend(a,false)}${tiles(a)}
-    <div class="pt-dialog-actions">${cta('retry','Start new attempt','quiet')}${cta('responses','Review responses')}</div>
+  const pending=a.items.some(e=>!e.unscored&&byId.get(e.id).kind==='FRQ'&&e.ok===undefined);
+  requestAnimationFrame(()=>$('#ptResultsTitle')?.focus({preventScroll:true}));
+  return `<div class="pt-work" lang="en" data-review="results">
+   <div class="pt-top pt-review-bar">
+    <div class="pt-section-info"><strong>AP Physics 1</strong><span>${when(a)} · ${duration(a.elapsed)} elapsed</span></div>
+    ${btn('practice','All practice','','quiet')}
    </div>
-   ${!a.revoked?'<button class="pt-link" data-tool="revoke">Revoke attempt</button>':''}
-   ${study.isTemporary()||temporary?'<p role="alert">Storage unavailable. Keep this tab open to retain your work.</p>':''}
-   </div></div>`
+   <section class="bb-section-review" aria-labelledby="ptResultsTitle">
+    <div class="bb-review-intro">
+     <h1 id="ptResultsTitle" tabindex="-1">${a.revoked?'Attempt revoked':'Your Results'}</h1>
+     <p>${a.revoked?'Excluded from your progress':summary(a,true)}</p>
+    </div>
+    <section class="bb-review-card" aria-labelledby="ptResultsQuestions">
+     <div class="bb-review-card-header"><h2 id="ptResultsQuestions">${navTitle(a)}</h2>${legend(a,false)}</div>
+     ${tiles(a)}
+     ${!a.revoked&&pending?'<p class="pt-pending">Compare your free responses with the scoring guides. Self-checks do not affect your MCQ score.</p>':''}
+     <div class="pt-dialog-actions">${cta('retry','Start new attempt','quiet')}${cta('responses','Review Your Answers')}</div>
+    </section>
+    <div class="bb-review-message">
+     ${!a.revoked?'<button class="pt-link" data-tool="revoke">Revoke attempt</button>':''}
+     ${study.isTemporary()||temporary?'<p role="alert">Storage unavailable. Keep this tab open to retain your work.</p>':''}
+    </div>
+   </section></div>`
+ }
+ const divider='<div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize question panel"><span></span></div>';
+ function reviewNotes(step){
+  const notes=(step.marks||[]).filter(m=>m.note).map(m=>{
+   const quote=m.quote||m.ranges?.map(r=>r.text).join(' ');
+   return `${quote?`<blockquote>${esc(quote)}</blockquote>`:''}<p>${esc(m.note)}</p>`
+  });
+  if(step.note)notes.unshift(`<p>${esc(step.note)}</p>`);
+  return notes.length?`<details class="pt-review-notes"><summary>My notes (${notes.length})</summary>${notes.join('')}</details>`:''
+ }
+ function comparison(step,q){
+  if(step.unscored)return `<p>Your original answer <strong>${esc(step.answer)}</strong></p>
+   <p>This question has changed. Your original answer is excluded from your score.</p>`;
+  const letters=value=>esc([...value].join(', '));
+  return `<div class="pt-answer-pair">
+   <p>Your answer <strong>${letters(step.answer||'')}</strong></p>
+   <p>Correct answer <strong>${letters(step.key||q.key)}</strong></p>
+  </div>${step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':''}`
+ }
+ function reviewQuestion(a,q,step){
+  const mc=q.kind==='MCQ',guide=hasSolution(q)?solution(q,step):'';
+  const result=outcome(step);
+  const prompt=step.unscored?region(q):reading(q,'context')+reading(q,'stem')+
+   (mc?workbookNote(q)+choices(q,step):'');
+  const response=mc?comparison(step,q):`<h2>Your response</h2><div class="pt-past-draft">${frqEditor.format(step.draft)}</div>
+   <div class="pt-review-tools">${guide?'<button class="pt-link" data-act="solution">View scoring guide</button>':''}
+    <button type="button" class="pt-link" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button></div>`;
+  const assess=!mc&&!a.revoked&&result==='pending'?`<section class="pt-self-check" aria-label="Self-check">
+   <h2>How did you do?</h2><p>Compare your response with the scoring guide.</p>
+   <div class="pt-dialog-actions">${cta('miss','Needs review','quiet')}${cta('pass','Understood')}</div></section>`:'';
+  return `<div class="pt-work" lang="en" data-review="answers" data-question="${q.id}" data-kind="${q.kind}">
+   ${chrome(a,section(q))}
+   <div class="pt-grid${mc?'':' pt-frq'}">
+    <div class="pt-doc" tabindex="0" role="region" aria-label="Question ${a.index+1}">
+     <article class="pt-sheet">
+      <div class="pt-strip"><strong>${a.index+1}</strong>
+       <span class="pt-outcome is-${result}">${step.flag?'<i class="bb-legend-flag" title="Marked for Review" role="img" aria-label="Marked for Review"></i>':''}${status(step)}</span>
+       <span class="pt-spent">${duration(step.ms||0)}</span>
+       <button type="button" class="pt-link pt-jump" data-act="toFeedback">Feedback</button>
+      </div>
+      ${prompt}
+     </article>
+    </div>${divider}
+    <div class="pt-controls" tabindex="0" role="region" aria-label="Answer feedback">
+     <div class="pt-pane">
+      <div class="pt-response is-${result}">${response}</div>
+      ${guide}${assess}${reviewNotes(step)}
+      <button type="button" class="pt-link pt-jump" data-act="toQuestion">Back to question</button>
+     </div>
+    </div>
+   </div>
+   ${bottom(a)}
+   <div class="pt-print">${step.unscored?region(q):paper(q)}${guide?explanation(q,step,true):''}</div>
+  </div>`
  }
  function question(a){
   if(!a.finished)startClock(a);
-  if(a.stage==='check')return checkWork(a);
-  if(a.stage==='score')return results(a);
-  const step=a.current,q=byId.get(step.id),x=topics.get(refOf(step)),mc=q.kind==='MCQ';
-  const single=!PRACTICE_TEXT[q.id].context.length;
+  if(!a.finished&&a.stage==='check')return checkWork(a);
+  if(a.finished&&a.stage==='score')return results(a);
+  const step=a.current,q=byId.get(step.id),mc=q.kind==='MCQ';
   const review=a.finished;
   requestAnimationFrame(()=>{
    if($('.pt-work')?.dataset.question!==q.id)return;
@@ -1540,34 +1629,27 @@ const practiceUI=(()=>{
    }
    preloadRound(a)
   });
-  const guide=review&&hasSolution(q)?solution(q,step):'';
-  const regraded=step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
-  const mark=review?`<span class="pt-outcome">${status(step)} · ${duration(step.ms||0)}</span>`:reviewMark(q,x.ref);
-  const feedback=!review?'':step.unscored?`<p>Your original answer <strong>${esc(step.answer)}</strong> · Not scored. Start a new attempt to answer the revised question.</p>`:mc?`<p>Your answer <strong>${esc(step.answer)}</strong> · Correct answer <strong>${esc(step.key)}</strong></p>`:
-   `<h2>Your response</h2><div class="pt-past-draft">${frqEditor.format(step.draft)}</div>
-   ${!a.revoked&&step.ok===undefined?`<p>Compare your work with the scoring guide.</p><div class="pt-dialog-actions">${cta('miss','Needs review','quiet')}${cta('pass','Understood')}</div>`:''}`;
-  if(!review)showBattery();
+  if(review)return reviewQuestion(a,q,step);
+  const single=!PRACTICE_TEXT[q.id].context.length,x=topics.get(refOf(step));
+  showBattery();
   return `<div class="pt-work" lang="en" data-question="${q.id}" data-kind="${q.kind}">
    ${chrome(a,section(q))}
    <div class="pt-grid${mc?'':' pt-frq'}${single?' pt-single':''}">
     ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="Question">
-     <article class="pt-sheet">${reading(q,'context')}</article>${guide}
-    </div><div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize question panel"><span></span></div>`}
+     <article class="pt-sheet">${reading(q,'context')}</article>
+    </div>${divider}`}
     <div class="pt-controls" tabindex="0" role="region" aria-label="Response">
      <div class="pt-pane">
-      <div class="pt-strip"><strong>${a.index+1}</strong>${mark}
-       ${mc&&!review?`<button class="pt-eliminate" data-act="elimination" aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="${!!step.elimination}"><span>ABC</span></button>`:''}
+      <div class="pt-strip"><strong>${a.index+1}</strong>${reviewMark(q,x.ref)}
+       ${mc?`<button class="pt-eliminate" data-act="elimination" aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="${!!step.elimination}"><span>ABC</span></button>`:''}
       </div>
-      ${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
-       `<article class="pt-sheet">${reading(q,'stem')}</article>${review?'':frqEditor.view(step.draft||'')}`}
-      ${review?`<div class="pt-response">${feedback}${regraded}${!mc?`<button type="button" class="btn quiet" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button>`:''}${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
-        ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}</div>`:''}
-      ${single?guide:''}
+      ${mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
+       `<article class="pt-sheet">${reading(q,'stem')}</article>${frqEditor.view(step.draft||'')}`}
      </div>
     </div>
    </div>
    ${bottom(a)}
-   <div class="pt-print">${step.unscored?region(q):paper(q)}${guide?explanation(q,step,true):''}</div>
+   <div class="pt-print">${paper(q)}</div>
   </div>`
  }
  function view(){
@@ -1755,6 +1837,11 @@ const practiceUI=(()=>{
    case 'expandRef':resizeReference(button);break;
    case 'closeRef':toggleReference();break;
    case 'zoom':zoom(button.closest('.pt-figure'));break;
+   case 'toFeedback':
+   case 'toQuestion':{
+    const target=$(d.act==='toFeedback'?'.pt-controls':'.pt-doc');
+    target?.focus({preventScroll:true});target?.scrollIntoView({block:'start'});break
+   }
    case 'solution':jumpPart(null,true);break;
    case 'prompt':jumpPart();break;
 

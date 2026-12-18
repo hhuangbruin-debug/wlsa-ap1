@@ -48,7 +48,15 @@ for(const lang of ['zh','en']){
  }
  env.click('forward');assert.equal(a.stage,'check');draft();
  env.click('submit');assert.equal(env.study.events().length,5);assert.match(env.html(),/4 of 5 MCQs correct/);
+ assert.match(env.html(),/80% MCQ accuracy/);
+ assert.match(env.html(),/data-review="results"/);
+ assert.equal((env.html().match(/bb-square [^"]*is-incorrect/g)||[]).length,1);
  env.click('responses');assert.match(env.html(),/Correct answer/);assert.match(env.html(),/Incorrect/);
+ assert.match(env.html(),/pt-review-notes[\s\S]+Test note/);
+ assert.match(env.html(),/class="pt-doc"[\s\S]+data-option=[\s\S]+class="pt-controls"[\s\S]+pt-answer-pair/);
+ env.click('forward');assert.match(env.html(),/pt-response is-correct/);
+ env.click('record');assert.match(env.html(),/data-review="results"/);
+ env.click('responses');assert.equal(env.current().index,0);
  const final=env.current().current.answer;env.choose(first.key[0]);assert.equal(env.current().current.answer,final);
  env.submitRound();assert.equal(env.study.events().length,5);
  const sheet=env.referencePanel();
@@ -68,7 +76,12 @@ for(const lang of ['zh','en']){
  env.click('back');env.saveDraft(frq,['',['b','My response']]);env.click('forward');env.click('submit');
  assert.match(env.html(),/self-checked/);assert.equal(env.study.events().length,5);
  env.click('responses');assert.match(env.html(),/My response/);assert.match(env.html(),/ptSolution/);assert.doesNotMatch(env.html(),/contenteditable="true"/);
+ assert.match(env.html(),/pt-self-check/);
+ assert.doesNotMatch(env.html(),/MCQ accuracy|pt-answer-pair/);
  env.markFRQ(false);env.markFRQ(true);assert.equal(env.study.events().length,6);
+ assert.doesNotMatch(env.html(),/pt-self-check/);
+ env.click('forward');assert.match(env.html(),/1 of 1 FRQs self-checked/);
+ assert.match(env.html(),/Needs review/);assert.doesNotMatch(env.html(),/Incorrect/);
  env.study.revoke(a.uid);env.study.revoke(a.uid);assert.equal(env.study.events().length,1);assert(env.study.attempt(a.uid).revoked);
  env=launch();assert.equal(env.study.events().length,1);
  env.visit('practice/record/'+a.uid);assert.match(env.html(),/Attempt revoked/);
@@ -103,7 +116,13 @@ for(const lang of ['zh','en']){
   const review=env.question(a);
   assert.doesNotMatch(review,/\p{Script=Han}|<merror|katex-error/u,q.id+' review');
   assert.match(review,q.kind==='MCQ'?/Correct answer/:/Your response/,q.id);
-  assert(!review.includes('contenteditable="true"'),q.id+' unlocked review')
+  assert(!review.includes('contenteditable="true"'),q.id+' unlocked review');
+  assert.match(review,/data-review="answers"/);
+  assert.doesNotMatch(review,/data-strike=|data-act="elimination"|data-act="submit"/);
+  if(q.kind==='MCQ'){
+   assert.equal((review.match(/aria-checked="true" disabled/g)||[]).length,q.key.length,q.id);
+   assert(review.includes('Correct answer <strong>'+[...q.key].join(', ')+'</strong>'))
+  }else assert.match(review,/data-ai-grade[\s\S]+id="ptSolution"/,q.id)
  }
  console.log(lang,'delayed release, navigation, resume, select-two, FRQ, grading and revocation passed');
  // A full graph set can be resumed without disturbing the other practice sources.

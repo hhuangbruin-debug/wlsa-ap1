@@ -368,15 +368,57 @@ async function check(browser,width,height,lang,url){
   await shot('confirmation');await by('.csa-dialog-cancel').click();
   await by('[data-act=requestSubmit]').click();
   await by('[data-act=submit]').click();
+  await by('[data-review=results]').waitFor();
+  await by('.bb-review-grid .bb-square').waitFor();
+  assert.match(await by('#ptResultsTitle').innerText(),/Your Results/);
+  assert.equal((await box('.bb-review-card')).width,Math.min(766,width-(width<=600?28:48)));
+  await shot('results');
   await by('[data-act=responses]').click();
   await by('.pt-response').waitFor();
   assert.match(await by('.pt-response').innerText(),/Correct answer/);
+  const left=await box('.pt-doc'),right=await box('.pt-controls');
+  assert(await choice.isDisabled());
+  assert.equal(await by('.pt-doc [data-strike],.pt-doc #ptSolution').count(),0);
+  assert.match(await by('.pt-review-bar h1').innerText(),/Review Your Answers/);
+  assert.equal(await by('[data-act=forward]').innerText(),'Done');
+  assert.doesNotMatch(await by('.pt-work').innerText(),/\p{Script=Han}/u);
+  if(width>720){
+   assert.equal(right.x-left.x-left.width,4);
+   assert.equal(right.y,left.y)
+  }else{
+   assert(left.y+left.height<=right.y+1);
+   await by('[data-act=toFeedback]').click();
+   assert(await by('.pt-controls').evaluate(n=>n===document.activeElement))
+  }
+  await shot('answer-review');
+  await by('.pt-navigator').click();
+  await by('.bb-nav-popover .bb-square[aria-current=step]').waitFor();
+  await shot('review-navigator');
+  await by('.bb-go-review').click();
+  await by('.bb-review-grid .bb-square').click();
+  await by('[data-act=forward]').click();
+  await by('[data-review=results]').waitFor();
   await page.goto(url+'?lang='+lang+'#practice/item/WFK-1');
   await by('#ptDraft').fill('A written response');
   await tool.click();
   if(width>960)await by('#ptDraft').press('End');
   await by('[data-act=closeRef]').click();
   assert.match(await by('#ptDraft').innerText(),/A written response/);
+  await by('[data-act=forward]').click();
+  await by('[data-act=requestSubmit]').click();
+  await by('[data-act=submit]').click();
+  await by('.bb-review-grid .is-pending').click();
+  await by('.pt-response .pt-past-draft').waitFor();
+  assert.equal(await by('#ptDraft').count(),0);
+  assert.match(await by('.pt-past-draft').innerText(),/A written response/);
+  await by('.pt-controls #ptSolution').waitFor();
+  if(width<=720)await by('[data-act=toFeedback]').click();
+  await shot('frq-feedback');
+  await by('[data-act=pass]').click();
+  await by('.pt-outcome.is-correct').waitFor();
+  await by('.pt-review-bar [data-act=record]').click();
+  assert.match(await by('.bb-review-intro').innerText(),/1 of 1 FRQs self-checked/);
+  assert.equal(await by('.bb-review-grid .is-correct').count(),1);
   await page.goto(url+'?lang='+lang+'#practice/auto');
   await tool.click();
   await by('.pt-reference summary').first().click();
@@ -426,6 +468,21 @@ async function check(browser,width,height,lang,url){
    await by('[data-strike=C]').click();
    await shot(id+'-choices')
   }
+  // A diagram answer and its worked explanation remain visible after reload.
+  await by('[data-option=C]').click();
+  await by('[data-act=forward]').click();
+  await by('[data-act=requestSubmit]').click();
+  await by('[data-act=submit]').click();
+  await by('[data-review=results]').waitFor();
+  await page.reload();
+  await by('.bb-review-grid .is-incorrect').click();
+  await by('.pt-controls .pt-derivation').waitFor();
+  assert.equal(await by('.pt-doc .pt-choice img').count(),4);
+  assert.equal(await by('.pt-doc .wrong[aria-checked=true]').count(),1);
+  assert.match(await by('.pt-answer-pair').innerText(),/Correct answer\s*B/);
+  assert(await by('.pt-grid').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+  if(width<=720)await by('[data-act=toFeedback]').click();
+  await shot('graph-feedback');
   assert.deepEqual(errors,[]);
   console.log(width,lang,'reference layout, hover, grading and response checks passed');
  }catch(error){

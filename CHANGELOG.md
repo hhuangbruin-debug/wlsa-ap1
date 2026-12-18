@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 10:33 · APStudy answer review
+
+- After submitting, choose Review answers to see the correct answer, your choice, time spent and the explanation. Assessment overview opens the question grid, retry and revoke controls.
+- New attempts record question visits and answer changes in this browser. The history does not save keystrokes or extra copies of written work. Older records keep their existing timing and have no invented timeline.
+- Compared a five-question sample in APStudy’s own components and the WLSA reader in Chrome at 1470 and 390 pixels. Checked WK-12 and WFK-1 with isolated test data. Kept workbook credits, free-response self-checks and local dashboard links.
+- The local build used a math compiler fallback. Local script, grading and offline archive checks passed. The preview workflow checks the final CSS, the production Pandoc build and Chrome behavior.
+
 ## 2026-12-18 10:00 · Reviewing submitted practice
 
 - After submission, the question grid shows MCQ accuracy separately from FRQ self-checks. Open a numbered question to compare your answer with the key and read the explanation. On phones, Feedback and Back to question jump between the two sections.

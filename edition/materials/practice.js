@@ -72,6 +72,7 @@ const practiceUI=(()=>{
     e.previousDraft={answer:e.answer,removed:e.removed,marks:e.marks};
     delete e.answer;delete e.removed;delete e.marks
    }
+   delete e.activity;delete e.activeMs;
    e.promptVersion=version
   }
   // Keep one copy of each response when serializing a sitting.
@@ -82,9 +83,46 @@ const practiceUI=(()=>{
   const uid=Date.now().toString(36)+'-'+newSeed().toString(36);
   return bind({uid,mode:options.mode,filters:options.filters,items,index:0,stage:'answer',elapsed:0,finished:false})
  }
+ // The review records actions and time, never keystrokes, text revisions or images.
+ // Reserve the final slot for leaving a question. Older attempts have no timeline.
+ let visit=null;
+ function activity(type,option){
+  if(!visit||document.hidden)return;
+  const {step,since}=visit,events=step.activity;
+  if(events.length>=511)return;
+  events.push({type,atMs:(step.activeMs||0)+Math.max(0,Date.now()-since),...(option?{option}:{})})
+ }
+ function leaveVisit(){
+  if(!visit)return;
+  const {step,since}=visit;
+  step.activeMs=(step.activeMs||0)+Math.max(0,Date.now()-since);
+  if(step.activity.length<512)step.activity.push({type:'left',atMs:step.activeMs});
+  visit=null
+ }
+ function enterVisit(a){
+  if(!a||a.finished||a.stage!=='answer'||document.hidden||visit?.step===a.current)return;
+  leaveVisit();
+  const step=a.current;
+  step.activity??=[];
+  visit={step,since:Date.now()};
+  if(step.activity.length<511)activity('opened')
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){leaveVisit();saveClock()}
+  else enterVisit(clockOwner)
+ });
+ function photoCount(value){
+  if(!Array.isArray(value))return 0;
+  return value[0]==='img'?1:value.reduce((n,x)=>n+photoCount(x),0)
+ }
+
  function saveDraft(q,value){
   const a=current();
   if(!a?.current||a.finished||a.current.id!==q.id)return;
+  const previous=a.current.draft,diff=photoCount(value)-photoCount(previous);
+  if(diff)activity(diff>0?'attached':'removed');
+  else if(filled(value)!==filled(previous))activity(filled(value)?'response-started':'response-cleared');
+  else if(filled(value)&&a.current.activity?.at(-1)?.type==='opened')activity('response-updated');
   a.current.draft=value;saveCurrent()
  }
  function saveBrowse(){saveLocal('browse',browse,'sessionStorage')}
@@ -126,6 +164,7 @@ const practiceUI=(()=>{
   if(warn&&temporary)flash('Storage is full or unavailable. Keep this tab open and copy your work.')
  }
  function saveClock(stop=false){
+  if(stop)leaveVisit();
   if(!clockOwner)return;
   const a=clockOwner,now=Date.now(),ms=Math.max(0,now-startedAt);
   a.elapsed+=ms;a.current.ms=(a.current.ms||0)+ms;startedAt=now;
@@ -143,9 +182,10 @@ const practiceUI=(()=>{
   return clockHidden?'—:——':duration(clockOwner?clockOwner.elapsed+Date.now()-startedAt:0)
  }
  function startClock(a){
-  if(!a||clockOwner===a||a.finished)return;
+  if(!a||a.finished)return;
+  if(clockOwner===a)return enterVisit(a);
   saveClock(true);
-  clockOwner=a;startedAt=Date.now();
+  clockOwner=a;startedAt=Date.now();enterVisit(a);
   function tick(){
    if(clockOwner!==a)return;
    const el=$('.pt-clock [role=timer]');
@@ -193,7 +233,8 @@ const practiceUI=(()=>{
   const a=current();
   if(!a||!Number.isInteger(i)||!a.items[i]||frqEditor.busy())return;
   if(dlg.open)dlg.close();
-  saveClock();a.index=i;a.stage=stage||(a.finished?'feedback':'answer');
+  if(a.finished&&stage==='score')a.restoreReviewFocus=true;
+  leaveVisit();saveClock();a.index=i;a.stage=stage||(a.finished?'feedback':'answer');
   saveCurrent();render()
  }
  function submitRound(){
@@ -486,7 +527,7 @@ const practiceUI=(()=>{
  function choose(letter){
   const step=current()?.current,q=byId.get(step?.id);
   if(!q||current().stage!=='answer'||step.graded||!q.choices.includes(letter))return;
-  const selected=new Set(step.answer||'');
+  const previous=step.answer,selected=new Set(previous||'');
   if(q.key.length===1)step.answer=letter;
   else{
    if(selected.has(letter))selected.delete(letter);
@@ -494,6 +535,7 @@ const practiceUI=(()=>{
    else{flash(t('Deselect a choice first.','请先取消一个选项。'));return}
    step.answer=[...selected].sort().join('')
   }
+  if(previous!==step.answer)activity(step.answer?'selected':'cleared',step.answer);
   step.removed=step.removed?.filter(ch=>ch!==letter);
   saveCurrent();
   refreshChoices(step,'[data-option="'+letter+'"]')
@@ -713,7 +755,10 @@ const practiceUI=(()=>{
   if(removed.has(letter))removed.delete(letter);
   else{
    removed.add(letter);
-   step.answer=(step.answer||'').replace(letter,'')
+   if(step.answer?.includes(letter)){
+    step.answer=step.answer.replace(letter,'');
+    activity(step.answer?'selected':'cleared',step.answer)
+   }
   }
   step.removed=[...removed];
   saveCurrent();
@@ -726,10 +771,10 @@ const practiceUI=(()=>{
   if(q.src==='bowl')return 'Original practice. Related problem in AAPT’s '+link+'.';
   return 'Adapted from © British Physics Olympiad, '+link+' (<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Wording and options revised. Data and figures may differ.'
  }
- function explanation(q,step,print=false){
+ function explanation(q,step,print=false,inlineCredit=true){
   const note=LOCAL_EXPLANATIONS[q.id]?.en;
   if(!note)return region(q,true);
-  if(q.src!=='wb')return '<div class="pt-derivation"><div class="pt-reading" lang="en">'+note+'</div><p class="pt-credit">'+credit(q)+'</p></div>';
+  if(q.src!=='wb')return '<div class="pt-derivation"><div class="pt-reading" lang="en">'+note+'</div>'+(inlineCredit?'<p class="pt-credit">'+credit(q)+'</p>':'')+'</div>';
   const label=q.id==='WP-15'?'Original workbook pages (retired question)':'Original scoring guide (incorrect answer label)';
   const warning=step.unscored?'<p>The original question asked for two true statements. If “smaller” means less massive, A, C and D are all true. This item does not count toward your score. The revised question asks which statement is false.</p>':'';
   return `<div class="pt-derivation">${warning}<b>${q.id==='WP-15'?'Revised question':'Corrected answer'} · ${q.key}</b>
@@ -738,12 +783,11 @@ const practiceUI=(()=>{
   </div>`
  }
  function solution(q,step){
-  return `<section class="pt-solution" id="ptSolution">
-   <div class="pt-sheet-heading"><h2>${q.kind==='MCQ'?t('Explanation','答案解析'):t('Scoring guide','评分参考')}</h2>
-    ${q.src!=='wb'?citation(q):`<span class="pt-origin" title="${esc(q.guidePdf)}">${badge(q)}<span>${!q.a.length?t('Answer key','答案出处'):t('Scoring guide','评分参考')} · p. ${q.answerPage}</span></span>`}</div>
-    ${partControls(q,step,true)}
-    ${explanation(q,step)}
-   </section>`
+  const mc=q.kind==='MCQ';
+  return `<section class="${mc?'mcq-feedback-explanation':'frq-feedback-section'}" id="ptSolution" aria-labelledby="question-explanation">
+    <h2 id="question-explanation">${mc?'Explanation':'Scoring feedback'}</h2>
+    ${partControls(q,step,true)}${explanation(q,step,false,false)}
+   </section>${q.src==='wb'?`<p class="pt-credit" title="${esc(q.guidePdf)}">${badge(q)} · ${q.a.length?'Scoring guide':'Answer key'} · p. ${q.answerPage}</p>`:`<p class="pt-credit">${credit(q)}</p>`}`
  }
  // Session-only scratch work. Parse a fixed math grammar so typed input never runs as code.
  const calcState={entry:'',degrees:true,answer:0,previous:''};
@@ -1394,16 +1438,37 @@ const practiceUI=(()=>{
  function outcome(e){
   return e.unscored?'unscored':e.ok===undefined?'pending':e.ok?'correct':'incorrect'
  }
- function reviewProgress(a){
-  if(a.revoked)return 'Attempt revoked';
-  const q=byId.get(a.current.id);
-  const items=a.items.filter(e=>!e.unscored&&byId.get(e.id).kind===q.kind);
-  if(!items.length)return 'Not scored';
-  const mc=q.kind==='MCQ';
-  const total=items.filter(e=>mc?e.ok:e.ok!==undefined).length;
-  return `${section(q)} · ${total}/${items.length} ${mc?'MCQs correct':'FRQs self-checked'}`
+ const reviewIcons={"Check":"<path d=\"M20 6 9 17l-5-5\"></path>","X":"<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>","Minus":"<path d=\"M5 12h14\"></path>","Hourglass":"<path d=\"M5 22h14\"></path><path d=\"M5 2h14\"></path><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"></path><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"></path>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path><path d=\"M12 7v5l4 2\"></path>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"></path><path d=\"M22 10v6\"></path><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"></path>","Waves":"<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\"></path><path d=\"M2 19q2.5 2 5 0t5 0 5 0 5 0\"></path><path d=\"M2 5q2.5 2 5 0t5 0 5 0 5 0\"></path>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"></path>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"></rect><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"></path><path d=\"M12 11h4\"></path><path d=\"M12 16h4\"></path><path d=\"M8 11h.01\"></path><path d=\"M8 16h.01\"></path>"};
+ const reviewIcon=(name,size)=>`<svg width="${size}" height="${size}" stroke="currentColor" stroke-width="2" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${reviewIcons[name]}</svg>`;
+ function reviewScore(a){
+  const mc=a.items.filter(e=>!e.unscored&&byId.get(e.id).kind==='MCQ');
+  const written=a.items.filter(e=>!e.unscored&&byId.get(e.id).kind==='FRQ');
+  return {count:mc.length,correct:mc.filter(e=>e.ok).length,frq:written.length,checked:written.filter(e=>e.ok!==undefined).length}
  }
- function resultLegend(a){
+ function reviewPosition(a){
+  const mc=byId.get(a.current.id).kind==='MCQ';
+  const indexes=a.items.map((e,i)=>byId.get(e.id).kind===byId.get(a.current.id).kind?i:-1).filter(i=>i>=0);
+  return {index:indexes.indexOf(a.index),count:indexes.length,section:indexes.length===a.items.length?'':mc?'Section I - MCQ':'Section II - FRQ'}
+ }
+ function feedbackHeader(a){
+  const {correct,count,frq}=reviewScore(a),{section}=reviewPosition(a);
+  const score=a.revoked?'Attempt revoked':count?`${correct}/${count}`:'';
+  return `<div class="mechanics-header pt-review-bar">
+   <div class="mechanics-feedback-heading"><h1>AP Physics 1</h1><span>Answer review${section?' · '+section:''}</span></div>
+   <div class="mechanics-feedback-header-actions">
+    ${score?`<span class="mechanics-feedback-score">${a.revoked?'':frq?'MCQ score ':'Score '}<strong>${score}</strong></span>`:''}
+    <button type="button" class="mcq-feedback-exit" data-act="record">Exit review</button>
+   </div></div>`
+ }
+ function feedbackFooter(a){
+  const name=esc(load('studentName','')||'Student');
+  return `<div class="mechanics-footer">
+   <span class="footer-brand" title="${name}">${name}</span>${navButton(a)}
+   <div class="footer-actions">
+    ${a.index?cta('back','Back','outline'):''}${cta('forward',a.index===a.items.length-1?'Done':'Next','primary')}
+   </div></div>`
+ }
+ function resultLegend(a,popup){
   const kinds=new Set(a.items.map(e=>byId.get(e.id).kind));
   const self=kinds.has('FRQ')&&!kinds.has('MCQ');
   const states=new Set(a.items.map(outcome));
@@ -1414,25 +1479,26 @@ const practiceUI=(()=>{
   }
   const key=Object.entries(labels).filter(([state])=>states.has(state)||(!self&&['correct','incorrect'].includes(state)))
    .map(([state,label])=>`<span><i class="bb-legend-result is-${state}" aria-hidden="true"></i>${label}</span>`).join('');
-  return key+(a.items.some(e=>e.flag)?'<span><i class="bb-legend-flag" aria-hidden="true"></i>For Review</span>':'')
+  return key+(!popup&&a.items.some(e=>e.flag)?'<span><i class="bb-legend-flag" aria-hidden="true"></i>For Review</span>':'')
  }
  function legend(a,popup){
-  const states=a.finished?resultLegend(a):
+  const states=a.finished?resultLegend(a,popup):
    '<span><i class="bb-legend-unanswered" aria-hidden="true"></i>Unanswered</span><span><i class="bb-legend-flag" aria-hidden="true"></i>For Review</span>';
   return `<div class="bb-legend${a.finished?' bb-feedback-legend':''}">${popup?`<span>${pin(19)}Current</span>`:''}${states}</div>`
  }
  function tiles(a,popup=false){
-  const byKind=new Map();
+  const byKind=new Map(),numbers={MCQ:0,FRQ:0};
   a.items.forEach((e,i)=>{
    const kind=byId.get(e.id).kind,here=popup&&i===a.index;
+   const marked=e.flag&&!(popup&&a.finished),number=popup&&a.finished?++numbers[kind]:i+1;
    const result=a.finished?' is-'+outcome(e):'';
-   const cls=(here?' is-current':'')+(e.flag?' is-marked':'')+(answered(e)?' is-answered':' is-unanswered')+result;
+   const cls=(here?' is-current':'')+(marked?' is-marked':'')+(answered(e)?' is-answered':' is-unanswered')+result;
    const tile=`<button type="button" data-goto="${i}" class="bb-square${cls}" ${here?'aria-current="step"':''}
-    aria-label="Question ${i+1}, ${status(e).toLowerCase()}${e.flag?', marked for review':''}">${here?pin(18):''}<span class="bb-square-number${i>=99?' is-compact-label':''}">${i+1}</span>${e.flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
+    aria-label="Question ${number}, ${status(e).toLowerCase()}${marked?', marked for review':''}">${here?pin(18):''}<span class="bb-square-number${number>99?' is-compact-label':''}">${number}</span>${marked?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
    byKind.set(kind,(byKind.get(kind)||'')+tile)
   });
   const lists=[...byKind].map(([kind,squares])=>{
-   const title=kind==='MCQ'?'Section I: Multiple Choice':'Section II: Free Response';
+   const title=popup&&a.finished?(kind==='MCQ'?'Section I - MCQ':'Section II - FRQ'):kind==='MCQ'?'Section I: Multiple Choice':'Section II: Free Response';
    const grid=`<div class="bb-question-grid">${squares}</div>`;
    const list=popup?grid:`<div class="bb-review-grid">${grid}</div>`;
    if(byKind.size===1)return list;
@@ -1443,13 +1509,14 @@ const practiceUI=(()=>{
  }
  function navPanel(a){
   return `<section class="bb-nav-popover" role="dialog" aria-label="Question navigation">
-   <div class="bb-nav-heading"><strong>${navTitle(a)}</strong><button type="button" data-act="closeNav" aria-label="Close question navigation"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+   <div class="bb-nav-heading"><strong>${a.finished?(reviewPosition(a).section?'Answer review questions':'AP Physics 1 Questions'):navTitle(a)}</strong><button type="button" data-act="closeNav" aria-label="Close question navigation"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
    ${legend(a,true)}${tiles(a,true)}
-   <button type="button" class="bb-go-review" data-act="${a.finished?'record':'check'}">${a.finished?'View results':'Go to Review Page'}</button></section>`
+   ${a.finished?'':'<button type="button" class="bb-go-review" data-act="check">Go to Review Page</button>'}</section>`
  }
  function navButton(a){
-  const position=`${a.index+1} of ${a.items.length}`;
-  return `<div class="pt-nav-anchor"><button type="button" class="pt-navigator bb-nav-toggle${byId.get(a.current.id).kind==='FRQ'?' is-free-response':''}" data-tool="navigator"
+  const pos=a.finished?reviewPosition(a):a;
+  const position=`${pos.index+1} of ${pos.count||a.items.length}`;
+  return `<div class="pt-nav-anchor${a.finished?' navigator':''}"><button type="button" class="pt-navigator bb-nav-toggle${a.finished?' navigator-toggle':''}${byId.get(a.current.id).kind==='FRQ'?' is-free-response':''}" data-tool="navigator"
    aria-expanded="false" aria-haspopup="dialog" aria-label="Question ${position}">
    <svg class="bb-nav-toggle-arrow" viewBox="5 5 14 14" width="16" height="16" aria-hidden="true"><path d="M11.29 8.70998L6.7 13.3C6.31 13.69 6.31 14.32 6.7 14.71C7.09 15.1 7.72 15.1 8.11 14.71L12 10.83L15.88 14.71C16.27 15.1 16.9 15.1 17.29 14.71C17.68 14.32 17.68 13.69 17.29 13.3L12.7 8.70998C12.32 8.31998 11.68 8.31998 11.29 8.70998Z"/></svg>
    <span class="bb-nav-toggle-label"><span class="bb-nav-toggle-content"><span>Question</span><span>${position}</span></span></span></button></div>`
@@ -1486,8 +1553,7 @@ const practiceUI=(()=>{
   if(readerTop!==null&&!a.finished)requestAnimationFrame(()=>{if($('.pt-work'))lineReader()});
   if(sheet?.uid!==a.uid||a.finished)sheet=null;
   if(sheet?.open)requestAnimationFrame(()=>mountReference(a));
-  if(a.finished)return `<div class="pt-top pt-review-bar"><div class="pt-section-info"><h1>Review Your Answers</h1><span>${reviewProgress(a)}</span></div>
-   <button class="btn quiet" data-act="record">Exit review</button></div>`;
+  if(a.finished)return feedbackHeader(a);
   return `<div class="pt-top" role="region" aria-label="Practice tools">
    <div class="pt-section-info"><h1>${title}</h1><button type="button" class="csa-directions-trigger" data-tool="directions" aria-expanded="false" aria-haspopup="dialog">Directions${caret}</button></div>
    <div class="pt-clock"><span role="timer" aria-label="${clockHidden?'Stopwatch hidden':'Elapsed practice time'}">${timerText()}</span>
@@ -1498,13 +1564,13 @@ const practiceUI=(()=>{
  }
  function bottom(a,check=false){
   const name=esc(load('studentName','')||'Student');
-  const backButton=cta(a.index===0&&!check?(a.finished?'record':'exit'):'back','Back','quiet');
+  const backButton=cta(a.index===0&&!check?'exit':'back','Back','quiet');
   const actions=check?`<button class="btn blue" data-act="requestSubmit">Submit assessment</button>`:
-    cta('forward',a.finished&&a.index===a.items.length-1?'Done':'Next');
+    cta('forward','Next');
   return `<div class="pt-bottom${check?' pt-check-footer':''}">
    <span class="pt-exit" title="${name}">${name}</span>
    ${check?'':navButton(a)}
-   <div class="pt-actions">${check||a.index>0||a.finished?backButton:''}${actions}</div></div>`
+   <div class="pt-actions">${check||a.index>0?backButton:''}${actions}</div></div>`
  }
  function checkWork(a){
   requestAnimationFrame(()=>$('.bb-review-intro h1')?.focus({preventScroll:true}));
@@ -1536,29 +1602,46 @@ const practiceUI=(()=>{
     ${list.map(a=>`<a href="#practice/record/${a.uid}"><strong>${when(a)}</strong><span>${a.revoked?'Revoked':summary(a)}</span>${ic('ChevronRight',16)}</a>`).join('')}</details>`:''
  }
  function results(a){
-  const pending=a.items.some(e=>!e.unscored&&byId.get(e.id).kind==='FRQ'&&e.ok===undefined);
-  requestAnimationFrame(()=>$('#ptResultsTitle')?.focus({preventScroll:true}));
-  return `<div class="pt-work" lang="en" data-review="results">
-   <div class="pt-top pt-review-bar">
-    <div class="pt-section-info"><strong>AP Physics 1</strong><span>${when(a)} · ${duration(a.elapsed)} elapsed</span></div>
-    ${btn('practice','All practice','','quiet')}
+  const {count,correct,frq,checked}=reviewScore(a);
+  const name=load('studentName','')||'Student';
+  const fact=(label,value)=>`<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  const title=a.revoked?'Attempt revoked':'Assessment submitted';
+  const primary=`<button type="button" class="assessment-overview-primary" data-act="responses">Review answers</button>`;
+  const facts=a.revoked?fact('Status','Excluded from your progress'):
+   (count?fact(frq?'Multiple choice':'Total score',`${correct} / ${count}`)+fact(frq?'MCQ percentage':'Percentage',`${Math.round(correct*100/count)}%`):'')+
+   (frq?fact('Free response',`${checked} of ${frq} FRQs self-checked`):'')+
+   (count+frq<a.items.length?fact('Excluded',`${a.items.length-count-frq} not scored`):'');
+  requestAnimationFrame(()=>$('.pt-work[data-review="results"] '+(a.restoreReviewFocus?'[data-act=responses]':'#ptResultsTitle'))?.focus({preventScroll:true}));
+  return `<div class="pt-work course-shell assessment-overview-shell" lang="en" data-review="results">
+   <div class="course-header ap-study-header">
+    <div class="ap-study-header-start">
+     <a class="ap-study-brand" href="#home" aria-label="AP Physics 1 home"><span class="ap-study-mark">${reviewIcon('GraduationCap',21)}</span><strong>APStudy</strong></a>
+     <div class="course-switcher"><a href="#practice" class="course-switch-trigger"><span class="course-switch-icon">${reviewIcon('Waves',18)}</span><span class="course-switch-name">AP Physics 1: Algebra-Based</span></a></div>
+    </div>
+    <details class="student-account"><summary class="student-account-trigger" aria-label="Practice record, ${esc(name)}"><span class="profile-avatar">${esc([...name][0].toUpperCase())}</span><span class="course-profile-name">${esc(name)}</span>${reviewIcon('ChevronDown',15)}</summary>
+     <div class="pt-record-menu"><a href="#dashboard">Student dashboard</a><a href="#practice">All practice</a></div></details>
    </div>
-   <section class="bb-section-review" aria-labelledby="ptResultsTitle">
-    <div class="bb-review-intro">
-     <h1 id="ptResultsTitle" tabindex="-1">${a.revoked?'Attempt revoked':'Your Results'}</h1>
-     <p>${a.revoked?'Excluded from your progress':summary(a,true)}</p>
-    </div>
-    <section class="bb-review-card" aria-labelledby="ptResultsQuestions">
-     <div class="bb-review-card-header"><h2 id="ptResultsQuestions">${navTitle(a)}</h2>${legend(a,false)}</div>
-     ${tiles(a)}
-     ${!a.revoked&&pending?'<p class="pt-pending">Compare your free responses with the scoring guides. Self-checks do not affect your MCQ score.</p>':''}
-     <div class="pt-dialog-actions">${cta('retry','Start new attempt','quiet')}${cta('responses','Review Your Answers')}</div>
+   <div class="assessment-overview-main">
+    <a class="assessment-overview-return" href="#practice">Back to assignments</a>
+    <section class="assessment-overview-panel" aria-labelledby="ptResultsTitle">
+     <div class="assessment-overview-heading">
+      <span class="assessment-overview-icon">${reviewIcon('ClipboardList',23)}</span>
+      <div><p class="assessment-overview-context">AP Physics 1</p><h1 id="ptResultsTitle" tabindex="-1">${title}</h1></div>
+     </div>
+     <dl class="assessment-overview-facts" aria-label="Assessment details">${facts}${fact('Elapsed time',duration(a.elapsed))}</dl>
+     <div class="assessment-overview-controls"><div class="assessment-overview-actions">${primary}
+      <button type="button" data-act="overview" aria-controls="ptOverview" aria-expanded="false">Assessment overview</button>
+     </div></div>
     </section>
-    <div class="bb-review-message">
-     ${!a.revoked?'<button class="pt-link" data-tool="revoke">Revoke attempt</button>':''}
-     ${study.isTemporary()||temporary?'<p role="alert">Storage unavailable. Keep this tab open to retain your work.</p>':''}
-    </div>
-   </section></div>`
+    <section id="ptOverview" class="bb-section-review" hidden>
+     <div class="bb-review-card">
+      <div class="bb-review-card-header"><h2>${navTitle(a)}</h2>${legend(a,false)}</div>${tiles(a)}
+      <p>${when(a)} · ${a.revoked?'Excluded from your progress':summary(a)}</p>
+      <div class="assessment-overview-actions">${cta('retry','Start new attempt','quiet')}${!a.revoked?'<button type="button" data-tool="revoke">Revoke attempt</button>':''}</div>
+     </div>
+    </section>
+    ${study.isTemporary()||temporary?'<p role="alert">Storage unavailable. Keep this tab open to retain your work.</p>':''}
+   </div></div>`
  }
  const divider='<div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize question panel"><span></span></div>';
  function reviewNotes(step){
@@ -1569,48 +1652,84 @@ const practiceUI=(()=>{
   if(step.note)notes.unshift(`<p>${esc(step.note)}</p>`);
   return notes.length?`<details class="pt-review-notes"><summary>My notes (${notes.length})</summary>${notes.join('')}</details>`:''
  }
- function comparison(step,q){
-  if(step.unscored)return `<p>Your original answer <strong>${esc(step.answer)}</strong></p>
-   <p>This question has changed. Your original answer is excluded from your score.</p>`;
-  const letters=value=>esc([...value].join(', '));
-  return `<div class="pt-answer-pair">
-   <p>Your answer <strong>${letters(step.answer||'')}</strong></p>
-   <p>Correct answer <strong>${letters(step.key||q.key)}</strong></p>
-  </div>${step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':''}`
+ function spent(ms){
+  if(ms===undefined)return 'Not recorded';
+  if(ms===null)return 'Not visited';
+  const seconds=Math.floor(ms/1000);
+  if(seconds<1&&ms>0)return '&lt;1 s';
+  return seconds<60?`${seconds} s`:`${Math.floor(seconds/60)} min ${seconds%60} s`
+ }
+ function historyDialog(events,label){
+  const labels={opened:'Opened question',left:'Left question',cleared:'Cleared answer',
+   'response-started':'Started response','response-cleared':'Cleared response',
+   'response-updated':'Updated response',attached:'Attached response file',removed:'Removed response file'};
+  const lines=events.map(e=>{
+   const ms=Number(e.atMs)||0,minutes=Math.floor(ms/60000),seconds=(Math.floor(ms/100)%600/10).toFixed(1);
+   const time=minutes?`${minutes}:${seconds.padStart(4,'0')}`:`${seconds} s`;
+   const action=e.type==='selected'?'Selected '+esc([...e.option].join(', ')):labels[e.type];
+   return `<li><span>${action}</span><time datetime="PT${ms/1000}S">${time}</time></li>`
+  }).join('');
+  return `<dialog class="bb-answer-history" aria-labelledby="ptHistoryTitle" aria-describedby="ptHistoryHelp">
+   <div class="pt-history-head"><h2 id="ptHistoryTitle">${label}</h2><button type="button" aria-label="Close ${label.toLowerCase()}" data-act="closeHistory">${reviewIcon('X',21)}</button></div>
+   <div class="bb-answer-history-body"><p id="ptHistoryHelp">Times show active time on this question.</p><ol>${lines}</ol></div>
+  </dialog>`
+ }
+ function recap(q,step){
+  const mc=q.kind==='MCQ',name=mc?'Answer':'Response',label=name+' history';
+  const logged=Array.isArray(step.activity)&&step.activity.length;
+  const letters=value=>value?esc([...value].join(', ')):'Unanswered';
+  const answer=mc?`<div><dt>${step.unscored?'Your original answer':'Your answer'}</dt><dd class="is-${outcome(step)}">${letters(step.answer)}</dd></div>`:'';
+  const key=mc&&!step.unscored?`<div><dt>Correct answer</dt><dd>${letters(step.key||q.key)}</dd></div>`:'';
+  return `<section class="bb-question-feedback pt-response" aria-label="${name} recap">
+   <dl>${answer}${key}<div><dt>Time spent</dt><dd>${spent(step.activeMs??step.ms)}</dd></div></dl>
+   ${logged?`<button class="bb-history-open" data-act="history" type="button">${reviewIcon('History',16)} ${label}</button>`:''}
+  </section>${logged?historyDialog(step.activity,label):''}`
+ }
+ function reviewedOptions(q,step){
+  return `<div class="mechanics-options" role="list" aria-label="Answer choices">${[...q.choices].map(letter=>{
+   const chosen=step.answer?.includes(letter),correct=(step.key||q.key).includes(letter);
+   const result=correct?' is-correct':chosen?' is-incorrect':'';
+   const label=correct?(chosen?'Your answer · Correct':'Correct answer'):'Your answer · Incorrect';
+   return `<div class="mechanics-option mcq-reviewed-option${result}" role="listitem">
+    <span class="option-letter">${letter}</span><div class="mcq-option-text">
+     <div class="mcq-option-content">${reading(q,letter,false)}</div>
+     ${result?`<span class="mcq-option-outcome">${label}</span>`:''}
+    </div>
+   </div>`
+  }).join('')}</div>`
  }
  function reviewQuestion(a,q,step){
-  const mc=q.kind==='MCQ',guide=hasSolution(q)?solution(q,step):'';
-  const result=outcome(step);
-  const prompt=step.unscored?region(q):reading(q,'context')+reading(q,'stem')+
-   (mc?workbookNote(q)+choices(q,step):'');
-  const response=mc?comparison(step,q):`<h2>Your response</h2><div class="pt-past-draft">${frqEditor.format(step.draft)}</div>
-   <div class="pt-review-tools">${guide?'<button class="pt-link" data-act="solution">View scoring guide</button>':''}
-    <button type="button" class="pt-link" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button></div>`;
-  const assess=!mc&&!a.revoked&&result==='pending'?`<section class="pt-self-check" aria-label="Self-check">
-   <h2>How did you do?</h2><p>Compare your response with the scoring guide.</p>
-   <div class="pt-dialog-actions">${cta('miss','Needs review','quiet')}${cta('pass','Understood')}</div></section>`:'';
+  const mc=q.kind==='MCQ',result=outcome(step),pos=reviewPosition(a);
+  const stimulus=step.unscored?'':reading(q,'context'),guide=hasSolution(q)?solution(q,step):'';
+  const icon={correct:'Check',incorrect:'X',pending:'Hourglass',unscored:'Minus'}[result];
+  const prompt=step.unscored?region(q):reading(q,'stem')+(mc?workbookNote(q):'');
+  const question=mc?`<fieldset class="mechanics-question" aria-labelledby="chapter-question-prompt">
+    <div class="chapter-question-prompt pt-prompt" id="chapter-question-prompt" tabindex="-1">${prompt}</div>
+    ${step.unscored?'':(q.key.length===2?'<p class="pt-select-two">Select two answers</p>':'')+reviewedOptions(q,step)}
+   </fieldset>`:`<article class="frq-feedback-prompt pt-sheet" id="chapter-question-prompt" tabindex="-1">${prompt}</article>
+    <section class="frq-feedback-section" aria-labelledby="ptYourResponse"><h2 id="ptYourResponse">Your response</h2>
+     <div class="pt-past-draft">${frqEditor.format(step.draft)||'No response on file.'}</div>
+    </section>`;
+  const assess=!mc&&!a.revoked&&result==='pending'?`<div class="assessment-overview-actions pt-self-check">
+   ${cta('miss','Needs review','outline')}${cta('pass','Understood','primary')}</div>`:'';
+  const correction=step.unscored?'<p>This question has changed. Your original answer is excluded from your score.</p>':
+   step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
   return `<div class="pt-work" lang="en" data-review="answers" data-question="${q.id}" data-kind="${q.kind}">
    ${chrome(a,section(q))}
-   <div class="pt-grid${mc?'':' pt-frq'}">
-    <div class="pt-doc" tabindex="0" role="region" aria-label="Question ${a.index+1}">
-     <article class="pt-sheet">
-      <div class="pt-strip"><strong>${a.index+1}</strong>
-       <span class="pt-outcome is-${result}">${step.flag?'<i class="bb-legend-flag" title="Marked for Review" role="img" aria-label="Marked for Review"></i>':''}${status(step)}</span>
-       <span class="pt-spent">${duration(step.ms||0)}</span>
-       <button type="button" class="pt-link pt-jump" data-act="toFeedback">Feedback</button>
+   <div class="mechanics-workspace" role="region" aria-label="Answer review">
+    <div class="pt-grid mechanics-panes ${stimulus?'split':'single'}${mc?'':' pt-frq bb-frq-panes'}">
+     ${stimulus?`<div class="pt-doc mechanics-source-pane" tabindex="0" role="region" aria-label="Question stimulus"><article class="pt-sheet">${stimulus}</article></div>${divider}`:''}
+     <div class="pt-controls mechanics-answer-pane" role="region" aria-label="Question and answer">
+      <div class="question-bar${mc?'':' bb-frq-question-bar'}"><span class="question-number">${pos.index+1}</span>
+       <span class="mcq-question-outcome is-${result}">${reviewIcon(icon,17)}${status(step)}</span>
       </div>
-      ${prompt}
-     </article>
-    </div>${divider}
-    <div class="pt-controls" tabindex="0" role="region" aria-label="Answer feedback">
-     <div class="pt-pane">
-      <div class="pt-response is-${result}">${response}</div>
-      ${guide}${assess}${reviewNotes(step)}
-      <button type="button" class="pt-link pt-jump" data-act="toQuestion">Back to question</button>
+      ${question}${recap(q,step)}${correction}${guide}${assess}
+      ${mc?'':`<button type="button" class="pt-link" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button>`}
+      ${reviewNotes(step)}
      </div>
     </div>
    </div>
-   ${bottom(a)}
+   ${feedbackFooter(a)}
    <div class="pt-print">${step.unscored?region(q):paper(q)}${guide?explanation(q,step,true):''}</div>
   </div>`
  }
@@ -1623,6 +1742,7 @@ const practiceUI=(()=>{
   requestAnimationFrame(()=>{
    if($('.pt-work')?.dataset.question!==q.id)return;
    restoreTextMarks(q.id);
+   if(review)$('#chapter-question-prompt')?.focus({preventScroll:true});
    if(!mc){
     if(review)frqEditor.restoreImages($('.pt-grid'));
     else frqEditor.mount($('.pt-frq'))
@@ -1837,10 +1957,14 @@ const practiceUI=(()=>{
    case 'expandRef':resizeReference(button);break;
    case 'closeRef':toggleReference();break;
    case 'zoom':zoom(button.closest('.pt-figure'));break;
-   case 'toFeedback':
-   case 'toQuestion':{
-    const target=$(d.act==='toFeedback'?'.pt-controls':'.pt-doc');
-    target?.focus({preventScroll:true});target?.scrollIntoView({block:'start'});break
+   case 'history':$('.bb-answer-history')?.showModal();break;
+   case 'closeHistory':$('.bb-answer-history')?.close();break;
+   case 'overview':{
+    const panel=$('#ptOverview');
+    panel.hidden=!panel.hidden;
+    button.setAttribute('aria-expanded',String(!panel.hidden));
+    if(!panel.hidden)panel.scrollIntoView({block:'nearest'});
+    break
    }
    case 'solution':jumpPart(null,true);break;
    case 'prompt':jumpPart();break;

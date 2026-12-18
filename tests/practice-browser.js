@@ -101,6 +101,28 @@ async function check(browser,width,height,lang,url){
   // Only the curved corners of the trigger can differ at half-pixel positions.
   assert(diff.changed <= (component==='toggle'?24:0),component+' differs from the reference by '+diff.changed+' pixels')
  }
+ // APStudy sample measurements at the desktop and phone viewports. Keep the
+ // original question mounted again for the interaction and screenshot tests.
+ async function checkAnswerLayout(){
+  await page.evaluate(()=>document.fonts.ready);
+  const sizes=await by('.mechanics-panes').evaluate(real=>{
+   const sample=real.cloneNode(true);
+   sample.classList.replace('split','single');
+   sample.querySelectorAll('.pt-doc,.pt-separator,.pt-credit').forEach(el=>el.remove());
+   sample.querySelector('.chapter-question-prompt').textContent='Which of the following statements is correct?';
+   const texts=['The average velocity is zero.','The acceleration is constant.','The object is at rest.','The displacement is positive.'];
+   sample.querySelectorAll('.mcq-option-content').forEach((el,i)=>{el.textContent=texts[i]});
+   real.replaceWith(sample);
+   try{
+    const rect=selector=>sample.querySelector(selector).getBoundingClientRect();
+    const bar=rect('.question-bar'),choices=rect('.mechanics-options'),recap=rect('.bb-question-feedback');
+    return [bar.x,bar.y,bar.width,choices.y,choices.height,recap.y,recap.height]
+   }finally{sample.replaceWith(real)}
+  });
+  const baseline=width===390?[18,92,354,178,273.39,473.39,119.19]:[(width-672)/2,113,672,199,273.39,494.39,71.19];
+  console.log(width,'answer review positions and sizes',sizes);
+  sizes.forEach((n,i)=>assert(Math.abs(n-baseline[i])<0.05,'review geometry '+i+' expected '+baseline[i]+' got '+n))
+ }
  async function checkSpeedGraph(){
   const graph=by('.pt-figure img[alt^="Speed versus time for cars X and Y"]');
   await graph.evaluate(img=>img.decode());
@@ -369,35 +391,46 @@ async function check(browser,width,height,lang,url){
   await by('[data-act=requestSubmit]').click();
   await by('[data-act=submit]').click();
   await by('[data-review=results]').waitFor();
-  await by('.bb-review-grid .bb-square').waitFor();
-  assert.match(await by('#ptResultsTitle').innerText(),/Your Results/);
-  assert.equal((await box('.bb-review-card')).width,Math.min(766,width-(width<=600?28:48)));
+  assert.equal(await by('#ptResultsTitle').innerText(),'Assessment submitted');
+  const resultBox=await box('.assessment-overview-panel');
+  assert(Math.abs(resultBox.width-(Math.min(width,992)-2*Math.min(40,Math.max(16,width*.04))))<1);
+  assert.match(await by('.assessment-overview-facts').innerText(),/Total score\s*0 \/ 1/);
+  assert.equal(await by('#ptOverview').isVisible(),false);
   await shot('results');
   await by('[data-act=responses]').click();
   await by('.pt-response').waitFor();
   assert.match(await by('.pt-response').innerText(),/Correct answer/);
   const left=await box('.pt-doc'),right=await box('.pt-controls');
-  assert(await choice.isDisabled());
-  assert.equal(await by('.pt-doc [data-strike],.pt-doc #ptSolution').count(),0);
-  assert.match(await by('.pt-review-bar h1').innerText(),/Review Your Answers/);
+  assert.equal(await by('[data-option],[data-strike],[data-act=back]').count(),0);
+  assert.match(await by('.mcq-reviewed-option.is-incorrect').innerText(),/Your answer · Incorrect/);
+  assert.match(await by('.mcq-reviewed-option.is-correct').innerText(),/Correct answer/);
+  assert.equal(await by('.pt-review-bar h1').innerText(),'AP Physics 1');
+  assert.equal((await box('.mechanics-footer')).height,64);
+  assert.equal((await box('.question-bar')).height,33);
   assert.equal(await by('[data-act=forward]').innerText(),'Done');
   assert.doesNotMatch(await by('.pt-work').innerText(),/\p{Script=Han}/u);
   if(width>720){
    assert.equal(right.x-left.x-left.width,4);
    assert.equal(right.y,left.y)
-  }else{
-   assert(left.y+left.height<=right.y+1);
-   await by('[data-act=toFeedback]').click();
-   assert(await by('.pt-controls').evaluate(n=>n===document.activeElement))
-  }
+  }else assert(left.y+left.height<=right.y+1);
+  await checkAnswerLayout();
   await shot('answer-review');
   await by('.pt-navigator').click();
   await by('.bb-nav-popover .bb-square[aria-current=step]').waitFor();
   await shot('review-navigator');
-  await by('.bb-go-review').click();
-  await by('.bb-review-grid .bb-square').click();
+  assert.equal(await by('.bb-go-review').count(),0);
+  await by('.bb-nav-popover .bb-square.is-incorrect').click();
+  await by('.bb-history-open').click();
+  await by('.bb-answer-history[open]').waitFor();
+  assert.match(await by('.bb-answer-history-body').innerText(),/Opened question[\s\S]+Selected D[\s\S]+Left question/);
+  await shot('answer-history');
+  await page.keyboard.press('Escape');
+  await by('.bb-answer-history[open]').waitFor({state:'detached'});
   await by('[data-act=forward]').click();
   await by('[data-review=results]').waitFor();
+  await by('[data-act=overview]').click();
+  await by('.bb-review-grid .bb-square').click();
+  await by('[data-act=record]').click();
   await page.goto(url+'?lang='+lang+'#practice/item/WFK-1');
   await by('#ptDraft').fill('A written response');
   await tool.click();
@@ -407,17 +440,18 @@ async function check(browser,width,height,lang,url){
   await by('[data-act=forward]').click();
   await by('[data-act=requestSubmit]').click();
   await by('[data-act=submit]').click();
+  await by('[data-act=overview]').click();
   await by('.bb-review-grid .is-pending').click();
-  await by('.pt-response .pt-past-draft').waitFor();
+  await by('.frq-feedback-section .pt-past-draft').waitFor();
   assert.equal(await by('#ptDraft').count(),0);
   assert.match(await by('.pt-past-draft').innerText(),/A written response/);
   await by('.pt-controls #ptSolution').waitFor();
-  if(width<=720)await by('[data-act=toFeedback]').click();
+  assert.equal(await by('.bb-history-open').innerText(),'Response history');
   await shot('frq-feedback');
   await by('[data-act=pass]').click();
-  await by('.pt-outcome.is-correct').waitFor();
+  await by('.mcq-question-outcome.is-correct').waitFor();
   await by('.pt-review-bar [data-act=record]').click();
-  assert.match(await by('.bb-review-intro').innerText(),/1 of 1 FRQs self-checked/);
+  assert.match(await by('.assessment-overview-facts').innerText(),/1 of 1 FRQs self-checked/);
   assert.equal(await by('.bb-review-grid .is-correct').count(),1);
   await page.goto(url+'?lang='+lang+'#practice/auto');
   await tool.click();
@@ -475,13 +509,14 @@ async function check(browser,width,height,lang,url){
   await by('[data-act=submit]').click();
   await by('[data-review=results]').waitFor();
   await page.reload();
+  await by('[data-act=overview]').click();
   await by('.bb-review-grid .is-incorrect').click();
   await by('.pt-controls .pt-derivation').waitFor();
-  assert.equal(await by('.pt-doc .pt-choice img').count(),4);
-  assert.equal(await by('.pt-doc .wrong[aria-checked=true]').count(),1);
-  assert.match(await by('.pt-answer-pair').innerText(),/Correct answer\s*B/);
+  assert.equal(await by('.mechanics-option img').count(),4);
+  assert.equal(await by('.mechanics-option.is-incorrect').count(),1);
+  assert.match(await by('.bb-question-feedback').innerText(),/Correct answer\s*B/);
   assert(await by('.pt-grid').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
-  if(width<=720)await by('[data-act=toFeedback]').click();
+  await by('.bb-question-feedback').scrollIntoViewIfNeeded();
   await shot('graph-feedback');
   assert.deepEqual(errors,[]);
   console.log(width,lang,'reference layout, hover, grading and response checks passed');

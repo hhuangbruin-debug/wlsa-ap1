@@ -48,13 +48,19 @@ for(const lang of ['zh','en']){
  }
  env.click('forward');assert.equal(a.stage,'check');draft();
  env.click('submit');assert.equal(env.study.events().length,5);assert.match(env.html(),/4 of 5 MCQs correct/);
- assert.match(env.html(),/80% MCQ accuracy/);
+ assert.match(env.html(),/Percentage<\/dt><dd>80%/);
  assert.match(env.html(),/data-review="results"/);
  assert.equal((env.html().match(/bb-square [^"]*is-incorrect/g)||[]).length,1);
  env.click('responses');assert.match(env.html(),/Correct answer/);assert.match(env.html(),/Incorrect/);
  assert.match(env.html(),/pt-review-notes[\s\S]+Test note/);
- assert.match(env.html(),/class="pt-doc"[\s\S]+data-option=[\s\S]+class="pt-controls"[\s\S]+pt-answer-pair/);
- env.click('forward');assert.match(env.html(),/pt-response is-correct/);
+ assert.match(env.html(),/mcq-reviewed-option is-incorrect[\s\S]+bb-question-feedback/);
+ assert.doesNotMatch(env.html(),/data-option=|data-act="back"/);
+ assert.match(env.html(),/Answer history[\s\S]*Opened question[\s\S]*Cleared answer/);
+ const log=env.current().current.activity;
+ assert.equal(log.at(-1).type,'left');
+ assert.equal(log.at(-1).atMs,env.current().current.activeMs);
+ assert(log.every((event,i)=>!i||event.atMs>=log[i-1].atMs));
+ env.click('forward');assert.match(env.html(),/mcq-question-outcome is-correct/);
  env.click('record');assert.match(env.html(),/data-review="results"/);
  env.click('responses');assert.equal(env.current().index,0);
  const final=env.current().current.answer;env.choose(first.key[0]);assert.equal(env.current().current.answer,final);
@@ -77,7 +83,7 @@ for(const lang of ['zh','en']){
  assert.match(env.html(),/self-checked/);assert.equal(env.study.events().length,5);
  env.click('responses');assert.match(env.html(),/My response/);assert.match(env.html(),/ptSolution/);assert.doesNotMatch(env.html(),/contenteditable="true"/);
  assert.match(env.html(),/pt-self-check/);
- assert.doesNotMatch(env.html(),/MCQ accuracy|pt-answer-pair/);
+ assert.doesNotMatch(env.html(),/MCQ accuracy|Correct answer/);
  env.markFRQ(false);env.markFRQ(true);assert.equal(env.study.events().length,6);
  assert.doesNotMatch(env.html(),/pt-self-check/);
  env.click('forward');assert.match(env.html(),/1 of 1 FRQs self-checked/);
@@ -120,9 +126,9 @@ for(const lang of ['zh','en']){
   assert.match(review,/data-review="answers"/);
   assert.doesNotMatch(review,/data-strike=|data-act="elimination"|data-act="submit"/);
   if(q.kind==='MCQ'){
-   assert.equal((review.match(/aria-checked="true" disabled/g)||[]).length,q.key.length,q.id);
-   assert(review.includes('Correct answer <strong>'+[...q.key].join(', ')+'</strong>'))
-  }else assert.match(review,/data-ai-grade[\s\S]+id="ptSolution"/,q.id)
+   assert.equal((review.match(/mcq-reviewed-option is-correct/g)||[]).length,q.key.length,q.id);
+   assert(review.includes('Correct answer</dt><dd>'+[...q.key].join(', ')+'</dd>'))
+  }else assert.match(review,/id="ptSolution"[\s\S]+data-ai-grade/,q.id)
  }
  console.log(lang,'delayed release, navigation, resume, select-two, FRQ, grading and revocation passed');
  // A full graph set can be resumed without disturbing the other practice sources.
@@ -163,7 +169,7 @@ for(const lang of ['zh','en']){
    for(const panel of [review,print])assert.match(panel,/pt-derivation[\s\S]*?<math /);
    assert.match(review,/Original (scoring guide|workbook pages)/);
    assert.doesNotMatch(print,/local-practice\/slices/);
-   assert(review.includes('Correct answer <strong>'+key+'</strong>'));
+   assert(review.includes('Correct answer</dt><dd>'+key+'</dd>'));
   }
  }
  env=launch();assert.equal(env.study.events().length,12);
@@ -197,10 +203,10 @@ for(const lang of ['zh','en']){
  assert.deepEqual(Array.from(env.study.mistakes(),e=>e.key),['WS-19']);
  assert.match(env.visit('dashboard'),/Not scored|旧版题目不计分/);
  assert.match(env.visit('practice/record/prior'),/1 of 2 MCQs correct · 1 not scored/);
- env.click('responses');assert.match(env.html(),/Your original answer/);
+ env.click('responses');assert.match(env.html(),/Your original answer/);assert.doesNotMatch(env.html(),/bb-history-open/);
  assert.doesNotMatch(env.html(),/Correct answer|class="(?:right|wrong)"/);
- env.click('forward');assert.match(env.html(),/Correct answer <strong>C/);assert.match(env.html(),/answer key was corrected/);
- env.click('forward');assert.match(env.html(),/Correct answer <strong>A/);
+ env.click('forward');assert.match(env.html(),/Correct answer<\/dt><dd>C/);assert.match(env.html(),/answer key was corrected/);
+ env.click('forward');assert.match(env.html(),/Correct answer<\/dt><dd>A/);
  env.visit('practice/item/WP-15');env.submitRound();
  assert(!env.current().finished);
  assert.equal(env.current().current.previousDraft.answer,'B');

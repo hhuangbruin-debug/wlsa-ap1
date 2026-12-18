@@ -2,6 +2,10 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-18 10:35 · Review layout verification
+
+- The Pandoc build and grading tests passed. Chrome on Linux reserved 15 pixels for the scrollbar, leaving 657 pixels for choices in a 672-pixel column. The test now measures that gutter explicitly and still checks the full column width, card spacing and recap position.
+
 ## 2026-12-18 10:33 · APStudy answer review
 
 - After submitting, choose Review answers to see the correct answer, your choice, time spent and the explanation. Assessment overview opens the question grid, retry and revoke controls.

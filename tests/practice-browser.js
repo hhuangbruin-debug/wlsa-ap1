@@ -116,7 +116,12 @@ async function check(browser,width,height,lang,url){
    try{
     const rect=selector=>sample.querySelector(selector).getBoundingClientRect();
     const bar=rect('.question-bar'),choices=rect('.mechanics-options'),recap=rect('.bb-question-feedback');
-    return [bar.x,bar.y,bar.width,choices.y,choices.height,recap.y,recap.height]
+    // Both apps reserve the system scrollbar. On Linux the gutter occupies
+    // layout space, while macOS overlay scrollbars leave the full width.
+    const pane=sample.querySelector('.mechanics-answer-pane');
+    if(getComputedStyle(pane).scrollbarGutter!=='stable')throw Error('Review requires a stable scrollbar gutter');
+    const gutter=pane.offsetWidth-pane.clientWidth;
+    return [bar.x,bar.y,bar.width+gutter,choices.y,choices.height,recap.y,recap.height]
    }finally{sample.replaceWith(real)}
   });
   const baseline=width===390?[18,92,354,178,273.39,473.39,119.19]:[(width-672)/2,113,672,199,273.39,494.39,71.19];

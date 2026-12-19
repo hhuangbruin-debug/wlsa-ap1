@@ -14,3 +14,5 @@
 - The original production site is owned by Victor-dwh1220. Olive is the staging target.
 - Publishing or promoting a release to https://wlsa-ap1.vercel.app/ requires the user's explicit approval for that release. Do not configure automatic original-domain releases.
 - Preserve the original site's features and students' existing saved attempts when integrating approved updates. Keep the original origin and existing storage identifiers.
+
+- The original-site merge is currently deferred. Deploy to olive for presentation to Victor and wait for a fresh decision before updating production.

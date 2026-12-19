@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:45 · Olive presentation release and deferred production merge
+
+- Updated the saved deployment preference and integration documentation following the user's clarification. Deploy this presentation to olive only. The user and Victor will decide on the original-site merge later, with fresh approval required.
+- Prepared the current main implementation for olive, including the interactive FRQ scoring features and collaborators' latest practice feedback and diagram corrections. The candidate passed the full build, JavaScript syntax, Node suites and offline ZIP checks. Vercel's upload manifest matches the tested distribution.
+- The original production site and its student records remain unchanged. Its additional library and timed exam implementation are documented for the later integration.
+
 ## 2026-12-19 22:43 · Olive staging policy and production compatibility audit
 
 - Recorded olive as the default deployment target in persistent local memory and repository agent instructions. Future original-domain releases require the user's approval. The current requested integration is already authorized.

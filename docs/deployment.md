@@ -51,8 +51,8 @@ OLIVE and the original domain currently use separate localStorage and IndexedDB 
 
 ## Current presentation release
 
-Olive now serves the original-interface parity edition, release `bd53a491bad21754`, deployment `dpl_94DvMczCKaY2QpDXASvEqDSpKK4Z`, from source commit `a41ab1d` on `codex/olive-original-parity`. The reader remains built into OLIVE; revision assets are compiled by the ordinary `python3 build.py` pipeline and included in its release digest and offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this edition.
+Olive now serves the full-topic review edition, release `296a9e6f5eaa8022`, deployment `dpl_2kNDtkNaL3RBR2rRa9JroadM2Vwh`, from source commit `254ece2` on `codex/olive-original-parity`. The reader remains built into OLIVE; revision assets are compiled by the ordinary `python3 build.py` pipeline and included in its release digest and offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this edition.
 
-The previous combined FRQ and revision release was `b963bc4a02815ce7`, deployment `dpl_2q9HBTqnpKnqySdW1LWYBAJqEXo4`, and remains available for rollback. The original production site is unchanged.
+The previous original-interface parity release was `bd53a491bad21754`, deployment `dpl_94DvMczCKaY2QpDXASvEqDSpKK4Z`, and remains available for rollback. The original production site is unchanged.
 
 Verify the actual olive alias after uploading a candidate. Explicitly promote the intended tested deployment when needed, and check for concurrent releases before replacing the shared alias.

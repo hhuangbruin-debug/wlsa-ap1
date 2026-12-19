@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 04:01 · Full-topic review verified on OLIVE
+
+- Promoted deployment `dpl_2kNDtkNaL3RBR2rRa9JroadM2Vwh`, release `296a9e6f5eaa8022`, from branch commit `254ece2` to `wlsa-ap1-olive.vercel.app`. GitHub Actions [50532575734](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50532575734) passed.
+- Chrome verified the OLIVE alias opens topic 3.4 as Question 1 of 28. On the candidate deployment it downloaded the assembled offline ZIP; its SHA-256 matched the local build and archive integrity passed. The online manifest and all seven static pieces are present, and the unit-bank card rewrite still responds successfully.
+- The original `wlsa-ap1.vercel.app` still serves release `3a66c114aa4e5096`. The discontinued preview was not used. Existing saved attempts and unfinished drafts were left intact.
+
 ## 2026-12-20 03:54 · Deliver the updated offline archive in smaller files
 
 - Split the built 52 MB offline ZIP into seven static download pieces for OLIVE. The site assembles the same ZIP after a student clicks Download offline edition; the build retains and checks the complete ZIP locally. The deploy folder excludes that complete copy to avoid a stalled single-file Vercel upload.

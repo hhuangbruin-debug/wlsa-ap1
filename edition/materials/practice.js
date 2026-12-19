@@ -180,7 +180,10 @@ const practiceUI=(()=>{
  function start(mode,filters={},redirect=false){
   filters={...filters,src:browse.src};
   const p=plan(),options={mode,filters,seed:mode==='smart'?upcoming:newSeed()};
-  const limit=mode==='repeat'&&filters.src==='graphs'&&!filters.ref?bank.filter(q=>inBank(q,'graphs')).length:filters.kind==='FRQ'?2:5;
+  const wholeTopic=!!filters.ref&&(mode==='topic'||mode==='repeat');
+  if(wholeTopic)options.mode='repeat';
+  const limit=wholeTopic?p.possible(filters,'repeat').length:
+   mode==='repeat'&&filters.src==='graphs'&&!filters.ref?bank.filter(q=>inBank(q,'graphs')).length:filters.kind==='FRQ'?2:5;
   let items=fill(options,[],limit,p);
   if(!items.length&&mode==='topic'){options.mode='repeat';items=fill(options,[],limit,p)}
   if(!items.length){
@@ -394,11 +397,10 @@ const practiceUI=(()=>{
   if(!matches.length)return !filters.src&&!byTopic.get(x.ref).length&&!filters.kind&&!filters.level?original(x):'';
   const s=p.status(x.ref),[status,txt]=stateText(s,x);
   const counts=[mc?'MCQ '+mc:'',fr?'FRQ '+fr:''].filter(Boolean).join('　');
-  const available=matches.some(q=>p.available(q,'topic',x.ref));
-  const text=available?t('Practice','练习'):t('Redo','重练');
+  const text=t('Review all ','复习全部 ')+matches.length;
   const tag=`<span class="pt-code">${x.ref}</span><span class="pt-topic-title"><strong>${topicName(x)}</strong><span>${counts}</span></span>
   <span class="pt-status ${status}">${txt}</span><span class="pt-go">${text} ${ic('ChevronRight',17)}</span>`;
-  return `<button class="pt-topic" type="button" data-choose="${x.id}" data-mode="${available?'topic':'repeat'}">${tag}</button>`
+  return `<button class="pt-topic" type="button" data-choose="${x.id}" data-mode="repeat">${tag}</button>`
  }
  function unitLinks(u){
   const p=plan();
@@ -446,7 +448,7 @@ const practiceUI=(()=>{
        <button type="button" class="btn blue" data-switch="${other.n}">${other.n} · ${titles[other.n-1]} ${ic('ChevronRight',17)}</button></div>`:
      `<div class="pt-none"><strong>${t('No topics match those filters','没有符合条件的题目')}</strong><p>${t('Try another keyword, source or difficulty.','试试更短的关键词，或放宽难度和来源限制。')}</p>${cta('clear',t('Reset filters','重置筛选'),'quiet')}</div>`}
    ${questions.length?`<details class="pt-question-directory" ${browse.questionsOpen?'open':''}><summary>${t('Browse individual questions','逐题浏览')} · ${amount(questions.length)}</summary>
-    <p>${t('Open any question directly. Starting a topic above creates a short round instead.','可直接打开任意题目；点上方考点则开始短轮练习。')}</p>
+    <p>${t('Open any question directly, or choose a topic above to review every matching question.','可直接打开任意一道题，也可点击上方考点复习全部匹配题目。')}</p>
     <div class="pt-list">${questions.map(({q,ref})=>itemRow(q,'',ref)).join('')}</div></details>`:''}
    </section></div>`
  }
@@ -480,7 +482,7 @@ const practiceUI=(()=>{
    </div>${recommendation(p)}${attemptHistory()}${resumeSingles()}
    <div class="pt-by-topic"><h2>${t('Choose a topic','按考点练习')}</h2><span id="ptTotals" aria-live="polite">${totals()}</span>
     <a href="#practice/frq">${t('Browse 44 FRQs by unit','按单元浏览 44 道 FRQ')}</a></div>
-   <p class="pt-directory-note">${t('Start check selects five MCQs. Topic rounds contain up to five questions, or up to two when FRQ is selected. FRQs are in Practice Book; choose a unit below and expand Browse individual questions to open any item.','诊断练习选 5 道选择题。考点短轮最多 5 题，选 FRQ 时最多 2 题。自由回答题收录于 Practice Book；选单元后展开逐题浏览即可打开任意题目。')}</p>
+   <p class="pt-directory-note">${t('Choose a topic to review all matching questions, including MCQs and FRQs when All is selected. Filters narrow the set. The separate diagnostic check selects five MCQs. Expand Browse individual questions to open any item directly.','选择考点即可复习全部匹配题目；选“全部”时同时包含选择题和自由回答题，筛选器可缩小范围。单独的诊断练习选 5 道选择题。展开逐题浏览可直接打开任意题目。')}</p>
    <div id="ptFilter">${filtersBar()}</div>
    <div id="ptBody">${listBody()}</div>
    ${levelHelp()}</div>`

@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 03:16 · Review every question in a selected topic
+
+- Topic buttons now build a review containing every matching question, including previously attempted items. With All selected, topic 3.4 includes its 15 MCQs and 13 FRQs; MCQ, FRQ, source and difficulty filters still narrow the set. Direct topic links use the same full selection.
+- Labeled each topic action “Review all” with its actual question count and updated the directory instructions. The separate five-question diagnostic remains available as a distinct action. Existing saved attempts and unfinished drafts retain their stored question lists.
+- Validation: `python3 build.py`, all Node suites, syntax checks for every generated JavaScript file, and offline ZIP integrity passed. Both-language selector regression checks confirmed all 28 unique questions for 3.4, previously answered inclusion, and all 13 FRQs under the FRQ filter. Local Chrome showed “Question 1 of 28”, a navigator with 15 Section I and 13 Section II questions, Chinese navigation, and a mobile navigator that fits at 390 pixels. The extracted offline archive also opened topic 3.4 with 28 questions. Online promotion and alias verification remain pending.
+
 ## 2026-12-20 00:07 · Original-interface parity released on OLIVE
 
 - Promoted tested deployment `dpl_94DvMczCKaY2QpDXASvEqDSpKK4Z`, release `bd53a491bad21754`, to `wlsa-ap1-olive.vercel.app` from branch `codex/olive-original-parity`. GitHub Actions [50508415898](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50508415898) passed for source commit `a41ab1d`.

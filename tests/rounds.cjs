@@ -23,6 +23,22 @@ for(const lang of ['zh','en']){
   };
   return {...test,visit,click,html:()=>root.innerHTML}
  }
+ const topicRef='3.4';
+ const probe=launch();
+ const pool=[...probe.byId.values()].filter(q=>q.ref===topicRef||Object.hasOwn(q.parts||{},topicRef));
+ const seen=pool.find(q=>q.kind==='MCQ');
+ saved.set('wlsa-ap1-sources-log-v1',JSON.stringify({events:[{key:seen.id,ref:topicRef,answer:seen.key,ok:true,at:Date.now()}],attempts:[]}));
+ const full=launch();
+ full.visit('practice/topic/t18');
+ assert.equal(pool.length,28);
+ assert.equal(full.current().items.length,28,'topic review should include its full question pool');
+ assert.equal(new Set(full.current().items.map(e=>e.id)).size,28);
+ assert(full.current().items.some(e=>e.id===seen.id),'completed questions remain available for review');
+ assert.equal(full.current().items.filter(e=>full.byId.get(e.id).kind==='MCQ').length,15);
+ assert.equal(full.current().items.filter(e=>full.byId.get(e.id).kind==='FRQ').length,13);
+ full.start('repeat',{ref:topicRef,kind:'FRQ'});
+ assert.equal(full.current().items.length,13,'the FRQ filter should still include every matching FRQ');
+ saved.clear();location.hash='#practice';
  let env=launch();
  const draft=()=>{
   assert.doesNotMatch(env.html(),/ptSolution|pt-outcome|pt-verdict|class="(?:right|wrong)"|Correct answer|Scoring guide|\p{Script=Han}/u);

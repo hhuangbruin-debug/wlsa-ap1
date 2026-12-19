@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:11 · Diagram time and velocity subscripts
+
+- Replaced font-dependent Unicode subscripts with positioned, upright SVG digits in the three-car time diagram (WK-44–46) and the time/velocity compass diagram (WK-14). Raised the three-car labels to clear the arrows and explicitly kept the existing WK-11/12 velocity zero upright.
+- Verified on the latest main `a720859`: `python3 build.py` passed with Pandoc 3.1.11.1, generated JavaScript passed `node --check`, the public-route and physics Node suites passed, and the offline ZIP passed integrity checks (1,032 entries). In Chrome, English and Chinese online pages and the English offline page loaded WK-44, WK-14 and WK-11; all expected numeric subscripts were present, lowered and upright, and the three-car zoom control worked at 125%. Visually checked the rendered diagrams.
+
 ## 2026-12-19 22:08 · Vercel 版教材原文笔记连续阅读预览
 
 - 新预览分支以 `wlsa-ap1.vercel.app` 的 `3a66c114aa4e5096` 线上构建为冻结基线，保留 1,286 道单元题库题目、模拟卷与现有训练界面；用站内侧栏入口打开教材原文笔记。线上构建的作者源码仓库当前不可访问，因此基线记录为静态快照；题库卡片经 Vercel 重写继续从原站读取。

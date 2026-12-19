@@ -49,6 +49,15 @@ class Drawing:
             f'font-size="{size}"{transform}>{content}</text>'
         )
 
+    def subscript(self, x, y, symbol, index, size=20, prefix=""):
+        """Draw an italic symbol with a positioned, upright numeric subscript."""
+        self.parts.append(
+            f'<text x="{x:g}" y="{y:g}" text-anchor="middle" font-size="{size}">'
+            f'{escape(prefix)}<tspan font-style="italic">{escape(symbol)}</tspan>'
+            f'<tspan dy="{size * .24:g}" font-size="{size * .72:g}" '
+            f'font-style="normal">{index}</tspan></text>'
+        )
+
     def arrow(self, x, y, x2, y2, w=1.55, head=9):
         dx, dy = x2 - x, y2 - y
         length = hypot(dx, dy)
@@ -118,7 +127,7 @@ def cars():
     d.parts.append(
         '<text x="11" y="161" font-size="21" aria-label="v₀">'
         '<tspan font-style="italic">v</tspan>'
-        '<tspan x="22" dy="5" font-size="15">0</tspan></text>'
+        '<tspan x="22" dy="5" font-size="15" font-style="normal">0</tspan></text>'
     )
     for t in (10, 20, 30, 40):
         x = 38 + 7 * t
@@ -151,15 +160,15 @@ def trajectory():
 
 def directions():
     d = Drawing(404, 206)
-    for x, num in ((98, "₁"), (306, "₂")):
+    for x, num in ((98, 1), (306, 2)):
         for dx, dy, label in ((-1, 0, "W"), (1, 0, "E"), (0, -1, "N"), (0, 1, "S")):
             d.arrow(x, 87, x + dx * 69, 87 + dy * 62)
             d.text(x + dx * 84, 93 + dy * 77, label)
-        d.text(x, 199, "Time $t$" + num)
+        d.subscript(x, 199, "t", num, 18, "Time ")
     d.arrow(98, 87, 98 + 44 * cos(radians(30)), 65, 3.4, 12)
-    d.text(151, 65, "$V$₁", 19)
+    d.subscript(151, 65, "V", 1, 19)
     d.arrow(306, 87, 306, 43, 3.4, 12)
-    d.text(328, 53, "$V$₂", 19)
+    d.subscript(328, 53, "V", 2, 19)
     return d.svg()
 
 
@@ -540,9 +549,9 @@ def three_cars():
             x = 130 + 13 * pos
             d.line(x, y, x, y + 6, 1.3)
             d.text(x, y + 24, f"{pos} m")
-        for sub, pos in zip("₀₁₂₃₄₅", row):
+        for sub, pos in enumerate(row):
             x = 130 + 13 * pos
-            d.text(x, y - 26, "$t$" + sub, 20)
+            d.subscript(x, y - 30, "t", sub)
             if pos:
                 d.arrow(x, y - 19, x, y, 1.2, 7)
     return d.svg()

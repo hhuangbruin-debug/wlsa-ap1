@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 172" font-family="Georgia, serif" fill="#183457" font-size="21" font-style="italic">
+  <path d="M94 139H222A128 128 0 0 0 158 28.15Z" fill="#e9f1ff"/>
+  <path d="M94 139H222" stroke="#627999" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M94 139L158 28.15" stroke="#2358d5" stroke-width="3"/>
+  <path d="M222 139A128 128 0 0 0 158 28.15" fill="none" stroke="#087565" stroke-width="3.5"/>
+  <path d="M187 51l4 13 8-7Z" fill="#087565"/>
+  <path d="M132 139A38 38 0 0 0 113 106.09" fill="none" stroke="#2358d5" stroke-width="2"/>
+  <path d="M113 106l5 9 5-7Z" fill="#2358d5"/>
+  <path d="M209 139v-13h13" fill="none" stroke="#627999" stroke-width="1.6"/>
+  <path d="M222 139V43" stroke="#b74710" stroke-width="3.5"/>
+  <path d="M222 33l-6 14h12Z" fill="#b74710"/>
+  <circle cx="94" cy="139" r="5"/><circle cx="222" cy="139" r="4" fill="#b74710"/><circle cx="158" cy="28.15" r="4" fill="#087565"/>
+  <text x="68" y="150">O</text>
+  <text x="105" y="78" fill="#204fc5">r</text>
+  <text x="137" y="115" fill="#204fc5">Δθ</text>
+  <text x="192" y="36" fill="#087565">s</text>
+  <text x="236" y="52" fill="#b74710">F</text>
+</svg>

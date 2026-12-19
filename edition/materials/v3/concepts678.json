@@ -186,6 +186,15 @@
           "每转过一弧度，力矩做功的大小是 3 焦耳。要乘每秒转过的弧度数，才能得到每秒做功。",
           "$P=(+3)(-4)=-12\\,\\mathrm{W}$。负号表示制动力矩使车轮损失能量。"
         ]
+      },
+      "note": {
+        "title": "为什么力矩乘转角就得到功？",
+        "intro": "在半径为 $r$ 的轮子边缘，始终沿切线方向施加大小恒定的力 $F$。轮子顺着推力转过 $\\Delta\\theta$ 弧度时，手沿圆弧移动的距离为 $s=r\\Delta\\theta$。",
+        "alt": "半径 r 逆时针转过角度 Δθ，端点沿圆弧移动距离 s。轮缘处的切向力 F 与半径垂直。",
+        "equation": "$W=Fs=(Fr)\\Delta\\theta=\\tau\\Delta\\theta$",
+        "why": "这里的 $Fr$ 就是力矩。力矩变化时，把力矩与转角图分成许多窄条。每一条的带符号面积代表这一小段转角内所做的功。",
+        "ask": "恒定力矩 $6\\,\\mathrm{N\\,m}$ 使轮子转过 $2\\,\\mathrm{rad}$。如果力矩减半，要转过多少弧度才能做同样多的功？",
+        "answer": "转角加倍，变为 $4\\,\\mathrm{rad}$。两次做功都是 $12\\,\\mathrm{J}$。在力矩与转角图上，第二个矩形的高减半，宽加倍，面积相同。"
       }
     },
     "en": {
@@ -246,6 +255,15 @@
           "The torque does 3 J of work in magnitude per radian. Multiply by radians per second to get work per second.",
           "$P=(+3)(-4)=-12\\,\\mathrm{W}$. The negative sign means the brake takes energy from the wheel."
         ]
+      },
+      "note": {
+        "title": "From a push to rotational work",
+        "intro": "Push the rim of a wheel of radius $r$. Keep the force $F$ tangential and constant in magnitude. As the wheel turns $\\Delta\\theta$ radians in the direction of the push, your hand travels an arc of length $s=r\\Delta\\theta$.",
+        "alt": "A radius turns counterclockwise through an angle Δθ. The tip traces an arc of length s. At the rim, the force F is perpendicular to the radius r.",
+        "equation": "$W=Fs=(Fr)\\Delta\\theta=\\tau\\Delta\\theta$",
+        "why": "The product $Fr$ is the torque. When torque varies, split the graph into narrow strips. The signed area of each strip gives the work for that small turn.",
+        "ask": "A torque of $6\\,\\mathrm{N\\,m}$ turns a wheel through $2\\,\\mathrm{rad}$. Halve the torque. What angle gives the same work?",
+        "answer": "Twice as far, or $4\\,\\mathrm{rad}$. Both turns transfer $12\\,\\mathrm{J}$. On a torque–angle graph the second rectangle is half as tall and twice as wide."
       }
     }
   },

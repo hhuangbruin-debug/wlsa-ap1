@@ -50,6 +50,15 @@
           "先向左 6 米，再向右 3 米。路程是 9 米，终点比起点靠左 3 米。",
           "3 米是首尾的直线距离。折返点两侧走过的 6 米和 3 米都要计入路程。"
         ]
+      },
+      "note": {
+        "title": "怎样读速度矢量图？",
+        "intro": "比较三辆小车的运动，取向右为正。速度箭头的方向表示运动方向，长度表示速率。",
+        "alt": "1 号车向右，每秒 5 米。2 号车向左，每秒 5 米。3 号车向右，每秒 10 米，箭头长度是 1 号车的两倍。",
+        "equation": "$v_1=+5\\,\\mathrm{m/s},\\; v_2=-5\\,\\mathrm{m/s}$",
+        "why": "1 号车和 2 号车的速率相等，速度方向相反。3 号车的速率是 1 号车的两倍，所以箭头也要画成两倍长。",
+        "ask": "如果改取向左为正，3 号车的哪些量会改变？",
+        "answer": "3 号车的速度分量变为 $-10\\,\\mathrm{m/s}$。箭头仍指向右，速率仍为 $10\\,\\mathrm{m/s}$。改变的只是坐标轴的正方向。"
       }
     },
     "en": {
@@ -102,6 +111,15 @@
           "The walker covers 6 m left and 3 m right, totaling 9 m. The finish is 3 m left of the start.",
           "The endpoints are 3 m apart. The path includes both the 6 m outward leg and the 3 m return leg."
         ]
+      },
+      "note": {
+        "title": "Reading velocity arrows",
+        "intro": "Compare three carts. Take right as positive. Each arrow points in the direction the cart moves. Its length shows the speed.",
+        "alt": "Cart 1 moves right at 5 meters per second. Cart 2 moves left at the same speed. Cart 3 moves right at 10 meters per second with an arrow twice as long.",
+        "equation": "$v_1=+5\\,\\mathrm{m/s},\\; v_2=-5\\,\\mathrm{m/s}$",
+        "why": "Carts 1 and 2 have the same speed and opposite velocities. Cart 3 moves twice as fast as cart 1, so its arrow is twice as long.",
+        "ask": "If you choose left as positive, what changes for cart 3?",
+        "answer": "Its velocity component becomes $-10\\,\\mathrm{m/s}$. The arrow still points right and its speed is still $10\\,\\mathrm{m/s}$. Only the choice of axis changed."
       }
     }
   },

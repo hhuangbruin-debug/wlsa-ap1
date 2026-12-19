@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:00 · Bilingual revision notes pilot
+
+- Added optional [revision notes for 1.1 and 6.2](./prototypes/revision-notes/README.md). Students can compare velocity arrows or derive rotational work from arc length, then check their reasoning. The notes open at `#t1/notes` and `#t31/notes`. Standard topic links keep them folded.
+- Added two original diagrams and bilingual checks for the note content and equations. Opening a note preserves the existing lesson response and leaves mastery and scores unchanged.
+- Verified on top of the 44 FRQ scoring guides update. The Pandoc build, all Node suites, JavaScript syntax, ZIP integrity and the Chrome practice suite passed. Checked both lessons in English and Chinese at 320, 390 and 1300 px in the local site and the extracted offline guide. Branch preview only.
+
 ## 2026-12-19 20:58 · Individual FRQ scoring guides
 
 - Added unofficial, workbook-based practice rubrics for all 44 FRQs. The 155 parts include 282 one-point criteria, worked examples, scoring notes, a momentum table and 23 vector diagrams. The original solution remains available below each guide. WFP-5 now explains the correct velocity components in the collision.

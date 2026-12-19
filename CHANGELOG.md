@@ -8,6 +8,12 @@
 - 复习题采用原站的浅灰题干区和可展开 “Show the reasoning” 解答区；“Check Your Understanding” 保留默认折叠答案，并用同一套边框与标题层级呈现。
 - 验证：合并远端 `main` 至 `1b2bdec` 后运行 `python3 build.py`、全部现有 Node 测试、快照叠加构建、教材 376 页与 432 处图像引用检查、JavaScript 语法与离线 ZIP 完整性检查，均通过。Chrome 抽查英文桌面 P.1 例题、Review 的 10 组题干/折叠解答、中文手机的例题与理解检查，未出现横向溢出。独立预览线上复验待部署后记录。
 
+## 2026-12-19 22:45 · Olive presentation release and deferred production merge
+
+- Updated the saved deployment preference and integration documentation following the user's clarification. Deploy this presentation to olive only. The user and Victor will decide on the original-site merge later, with fresh approval required.
+- Prepared the current main implementation for olive, including the interactive FRQ scoring features and collaborators' latest practice feedback and diagram corrections. The candidate passed the full build, JavaScript syntax, Node suites and offline ZIP checks. Vercel's upload manifest matches the tested distribution.
+- The original production site and its student records remain unchanged. Its additional library and timed exam implementation are documented for the later integration.
+
 ## 2026-12-19 22:43 · Olive staging policy and production compatibility audit
 
 - Recorded olive as the default deployment target in persistent local memory and repository agent instructions. Future original-domain releases require the user's approval. The current requested integration is already authorized.

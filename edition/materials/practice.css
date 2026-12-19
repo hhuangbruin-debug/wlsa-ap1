@@ -606,6 +606,8 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-response{border-top:1px solid #ced5df;padding:18px 0 24px;overflow-wrap:anywhere}
 .pt-response h2{font-size:18px}
 .pt-response p{margin:0 0 14px}
+.pt-frq .pt-response-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:24px 0 12px}
+.pt-frq .pt-response-actions .btn{height:auto;min-height:46px;padding:10px 16px;white-space:normal}
 .pt-outcome{padding:4px 12px;font-size:14px}
 .pt-overview{flex:1;overflow:auto;background:#f7f9fc;padding:clamp(24px,5vh,64px) 20px;text-align:center}
 .pt-overview h1{font:400 32px/1.25 "Practice Roboto",Arial,sans-serif;margin:0 0 14px}

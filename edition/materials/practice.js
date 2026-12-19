@@ -1539,9 +1539,16 @@ const practiceUI=(()=>{
   const guide=review&&hasSolution(q)?solution(q,step):'';
   const regraded=step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
   const mark=review?`<span class="pt-outcome">${status(step)} · ${duration(step.ms||0)}</span>`:reviewMark(q,x.ref);
+  const selfCheck=review&&!mc&&!step.unscored&&!a.revoked&&step.ok===undefined;
   const feedback=!review?'':step.unscored?`<p>Your original answer <strong>${esc(step.answer)}</strong> · Not scored. Start a new attempt to answer the revised question.</p>`:mc?`<p>Your answer <strong>${esc(step.answer)}</strong> · Correct answer <strong>${esc(step.key)}</strong></p>`:
    `<h2>Your response</h2><div class="pt-past-draft">${frqEditor.format(step.draft)}</div>
-   ${!a.revoked&&step.ok===undefined?`<p>Compare your work with the scoring guide.</p><div class="pt-dialog-actions">${cta('miss','Needs review','quiet')}${cta('pass','Understood')}</div>`:''}`;
+   ${selfCheck?'<p>Compare your work with the scoring guide.</p>':''}`;
+  const responseActions=!review?'':`<div class="pt-response-actions">
+   ${selfCheck?cta('miss','Needs review','quiet')+cta('pass','Understood'):''}
+   ${!mc?`<button type="button" class="btn quiet" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button>`:''}
+   ${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
+  </div>`;
+  const prompt=step.unscored?region(q):paper(q);
   if(!review)showBattery();
   return `<div class="pt-work" lang="en" data-question="${q.id}" data-kind="${q.kind}">
    ${chrome(a,section(q))}
@@ -1556,14 +1563,14 @@ const practiceUI=(()=>{
       </div>
       ${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
        `<article class="pt-sheet">${reading(q,'stem')}</article>${review?'':frqEditor.view(step.draft||'')}`}
-      ${review?`<div class="pt-response">${feedback}${regraded}${!mc?`<button type="button" class="btn quiet" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button>`:''}${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
+      ${review?`<div class="pt-response">${feedback}${regraded}${responseActions}
         ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}</div>`:''}
       ${single?guide:''}
      </div>
     </div>
    </div>
    ${bottom(a)}
-   <div class="pt-print">${step.unscored?region(q):paper(q)}${guide?explanation(q,step,true):''}</div>
+   <div class="pt-print">${guide&&FRQ_GUIDES[q.id]?frqGuides.question(q,prompt):prompt}${guide?explanation(q,step,true):''}</div>
   </div>`
  }
  function view(){
@@ -1699,6 +1706,7 @@ const practiceUI=(()=>{
     button.textContent=clockHidden?t('Show','显示'):t('Hide','隐藏');break;
    case 'printQuestion':dlg.close();window.print();break;
    case 'printGuide':frqGuides.printGuide();break;
+   case 'printWithQuestion':window.print();break;
    case 'highlight':startHighlight();break
    case 'closeNav':closeNav(true);break;
    case 'applyHighlight':annotations.highlightSelection();break;

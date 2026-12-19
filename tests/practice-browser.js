@@ -386,14 +386,45 @@ async function check(browser,width,height,lang,url){
    await by('[data-act='+act+']').click()
   }
   const guide=by('#ptSolution .sg-guide'),first=guide.locator('[data-guide-part=a]');
+  const actions=by('.pt-response-actions .btn');
+  const checkActions=async count=>{
+   const boxes=await actions.evaluateAll(buttons=>buttons.map(b=>b.getBoundingClientRect().toJSON()));
+   assert.equal(boxes.length,count);
+   boxes.forEach((box,i)=>{
+    assert(box.height>=44);
+    if(i)assert(box.top-boxes[i-1].bottom>=16,'Review buttons must be separated');
+   })
+  };
+  await checkActions(4);
   assert.equal(await guide.locator('output').innerText(),'8 points');
   assert.equal(await guide.locator('[data-guide-part]').count(),4);
   assert.equal(await guide.locator('table tbody tr').count(),2);
   assert.equal(await guide.locator('[data-score][aria-pressed=true]').count(),0);
+  const highlighted=first.locator('.sg-highlight');
+  assert.equal(await guide.locator(':checked').count(),0);
+  assert.deepEqual(await guide.locator('.sg-highlight').allTextContents(),['3','2','2','1']);
+  assert.equal(await first.locator('.sg-description strong').innerText(),'all');
+  assert.equal(await guide.locator('[data-guide-part=b] .sg-description strong').innerText(),'both');
+  assert.equal(await first.locator('.sg-condition').count(),2);
+  await page.evaluate(()=>{window.print=()=>{}});
+  await guide.locator('[data-act=printGuide]').click();
+  assert.equal(await by('.pt-print.sg-only').count(),1);
+  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  await guide.locator('[data-act=printWithQuestion]').click();
+  assert.equal(await by('.pt-print:not(.sg-only) .sg-question .pt-paper').count(),1);
+  assert(await highlighted.evaluate(el=>{
+   const css=getComputedStyle(el),check=getComputedStyle(el,'::before');
+   const ratio=el.clientWidth/el.previousElementSibling.clientWidth;
+   return css.backgroundColor==='rgb(227, 255, 222)'&&css.borderColor==='rgb(58, 145, 63)'&&
+    check.content!=='none'&&parseFloat(check.bottom)>el.clientHeight&&
+    Math.abs(parseFloat(check.left)-el.clientWidth/2)<1&&ratio>1.28&&ratio<1.35
+  }));
   await first.locator('[data-score="3"]').click();
   assert.equal(await first.locator(':checked').count(),3);
   await first.locator('[data-criterion="1"]').uncheck();
   assert.equal(await first.locator('[aria-pressed=true]').innerText(),'2');
+  assert.equal(await highlighted.innerText(),'2');
+  assert.equal(await first.locator('.sg-description strong').innerText(),'two');
   await guide.locator('[data-part=d]').click();
   assert(await guide.locator('[data-guide-part=d] h3').evaluate(el=>document.activeElement===el));
   await guide.locator('[data-guide-part=d] [data-score="0"]').click();
@@ -404,15 +435,20 @@ async function check(browser,width,height,lang,url){
   assert.equal(await first.locator(':checked').count(),2);
   assert.equal(await first.locator('[data-criterion="1"]').isChecked(),false);
   assert.equal(await guide.locator('[data-guide-part=d] [aria-pressed=true]').innerText(),'0');
+  assert.equal(await guide.locator('[data-guide-part=d] .sg-highlight').innerText(),'0');
+  assert.deepEqual(await by('.pt-print .sg-highlight').allTextContents(),['3','2','2','1']);
   assert.equal(await by('[data-act=pass]').count(),1);
   await first.locator('[data-score="2"]').click();
   assert.equal(await first.locator('[aria-pressed=true],:checked').count(),0);
+  assert.equal(await highlighted.innerText(),'3');
+  assert.equal(await first.locator('.sg-description strong').innerText(),'all');
   await first.locator('[data-score="3"]').click();
   await shot('frq-guide');
   await by('.sg-original summary').click();
   await by('.sg-original img').evaluate(img=>img.decode());
   await by('[data-act=pass]').click();
   assert.equal(await first.locator(':checked').count(),3);
+  await checkActions(2);
   await page.goto(url+'?lang='+lang+'#practice/auto');
   await tool.click();
   await by('.pt-reference summary').first().click();

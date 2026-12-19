@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:12 · Scoring guide layout and FRQ review spacing
+
+- All 44 guides now open with the full-credit cell in light green, a centered check above it and empty criterion boxes. The preview leaves the student's score untouched. Selecting or clearing a score updates the highlight and criteria description.
+- Matched the sample's spacing, scoring instructions, indented criteria and notes. Added AND and OR bullets for compound criteria, repeating print headers and a choice of printing the guide alone or with the question. Both printouts show a clean practice rubric.
+- Gave the four response review buttons a consistent 16 px gap and a minimum height of 46 px, including after self-assessment.
+- Verified the full build, JavaScript syntax, Node suites and offline ZIP. Chrome checks passed in English on desktop, Chinese on mobile and Chinese offline. Printed both versions of all 44 guides and checked 243 pages for text bounds, headers, footers, green cells, checkmarks and split rows. Reviewed the WFP-5 layouts against the supplied PDF.
+
 ## 2026-12-19 20:58 · Individual FRQ scoring guides
 
 - Added unofficial, workbook-based practice rubrics for all 44 FRQs. The 155 parts include 282 one-point criteria, worked examples, scoring notes, a momentum table and 23 vector diagrams. The original solution remains available below each guide. WFP-5 now explains the correct velocity components in the collision.

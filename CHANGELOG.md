@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:55 · 教材练习题独立预览线上复验
+
+- 独立 Vercel 预览 `wlsa-ap1-qyi9ynzkk-ujones582-3895.vercel.app` 已就绪并可直接访问。中文手机 P.1 例题显示分区卡片和浅蓝色解答，页面无横向溢出；英文 Review 的 10 题解答默认收起并能逐题展开。
+- 练习题卡 WebP 返回 200；原站 `wlsa-ap1.vercel.app` 的版本号仍是 `3a66c114aa4e5096`，未被替换。检查了该分支提交的 GitHub Actions 运行列表，未触发工作流。
+
 ## 2026-12-19 22:51 · 教材例题与练习题沿用原站视觉约定
 
 - 参照 `physics-kinematics-textbook` 原站，将 103 个 Worked Example 显示为上边框强调的分层卡片：浅色例题标题、独立问题区和浅蓝色 Model Answer 区。题干、解答、公式与插图保持教材原文。

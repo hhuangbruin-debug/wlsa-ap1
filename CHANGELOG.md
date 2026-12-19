@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:04 · Browse individual practice questions
+
+- Added an expandable list of every matching question in the selected unit, source and format. Students can open MCQs and FRQs individually while the existing short topic rounds remain available. The page now explains the five-MCQ diagnostic and two-FRQ rounds.
+- Added a direct workbook FRQ shortcut. It switches from any other source to Practice Book, selects FRQ and opens the individual question list.
+- Verified against main `9730030`: the full build with local Pandoc 2.19.2, all Node suites, generated JavaScript syntax and offline ZIP integrity passed. Checked English and Chinese entry routes, source switching, the FRQ list and response editor, a two-FRQ round and the mobile layout in the local browser. CI's Pandoc 3.1.11.1 was unavailable locally. The offline archive extracted and passed integrity checks; browser policy blocked opening its `file:` page, so that page was not visually checked.
+
 ## 2026-12-19 21:57 · Revert the page-wide FRQ monochrome theme
 
 - Reverted the 21:51 page-wide theme at the user's request and restored the preceding release. Retained the monochrome FRQ score summary, light-green scoring highlights, side-by-side review and automatic points.

@@ -80,6 +80,13 @@ for(const lang of ['zh','en']){
  assert.doesNotMatch(visit('practice'),/\p{Script=Han}/u,'English practice overview');
  assert.doesNotMatch(visit('practice/wrong'),/\p{Script=Han}/u,'English review queue');
  assert(visit('practice/topic/t43').includes('data-question="BP-06"'));
+ const directory=visit('practice');
+ assert.match(directory,/Browse individual questions · \d+ questions/);
+ assert((directory.match(/class="pt-item"/g)||[]).length>5,'the unit should expose more than one short round');
+ const frqDirectory=visit('practice/frq');
+ assert.match(frqDirectory,/<option value="wb" selected>/);
+ const frqList=frqDirectory.split('<details class="pt-question-directory" open>')[1]?.split('</details>')[0];
+ assert(frqList&&frqList.includes('FRQ ·')&&!frqList.includes('MCQ ·'),'FRQ shortcut opens workbook responses');
  visit('levels/t1/2');assert(location.target.endsWith('#levels/t1/2'));
  console.log(lang,'V3 public routes passed')
 }

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import shutil
 from tools.practice_figures import build_figures
+from tools.frq_guides import compile_guides
 from tools.practice_extra import add_questions, compile_extras
 from tools.practice_text import read_transcripts, compile_transcripts
 from tools.study.book import (
@@ -198,6 +199,7 @@ workbook_math = eq | {key: center_vector_accents(value) for key, value in unit_m
 extra_ids = {row['id'] for row in extra}
 extra_art = {key: artwork.pop(key) for key in list(artwork) if key.split(':')[0] in extra_ids}
 compiled = compile_transcripts(transcripts, workbook_math, artwork)
+guides = compile_guides(practice)
 compile_extras(extra, compiled, workbook_math, extra_art, notes)
 (P / "data.js").write_text(
     Path("materials/language.js").read_text()
@@ -218,6 +220,8 @@ compile_extras(extra, compiled, workbook_math, extra_art, notes)
     + packed(practice)
     + ", PRACTICE_TEXT="
     + packed(compiled)
+    + ", FRQ_GUIDES="
+    + packed(guides)
     + ", PRACTICE_REFERENCE="
     + packed(reference)
     + ", TOPIC_NAMES="
@@ -264,6 +268,7 @@ html = html.replace(
     + Path("materials/practice-tools.css").read_text()
     + Path("materials/practice-navigation.css").read_text()
     + Path("materials/frq-editor.css").read_text()
+    + Path("materials/frq-guides.css").read_text()
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
     + "</style></head>",
@@ -280,7 +285,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "practice-annotations", "practice", "v3/trials", "v3/lessons", "ai-study")
+            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "ai-study")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)

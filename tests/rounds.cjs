@@ -103,6 +103,21 @@ for(const lang of ['zh','en']){
   const review=env.question(a);
   assert.doesNotMatch(review,/\p{Script=Han}|<merror|katex-error/u,q.id+' review');
   assert.match(review,q.kind==='MCQ'?/Correct answer/:/Your response/,q.id);
+  if(q.kind==='FRQ'){
+   const [screen,print]=review.split('<div class="pt-print">');
+   const parts=Object.keys(q.positions||{single:true});
+   for(const output of [screen,print]){
+    assert.deepEqual([...output.matchAll(/data-guide-part="(\w+)"/g)].map(m=>m[1]),parts,q.id);
+    assert.equal((output.match(/<h4>Example Response<\/h4>/g)||[]).length,parts.length,q.id);
+    assert.match(output,/Unofficial practice rubric/);
+    assert.doesNotMatch(output,/undefined|\$\$|<merror/);
+   }
+   const max=(screen.match(/data-criterion=/g)||[]).length;
+   assert(max>=parts.length&&screen.includes('>'+max+' points</output>'),q.id);
+   assert.equal((screen.match(/data-score=/g)||[]).length,max+parts.length,q.id);
+   assert.match(screen,/<details class="sg-original">/);
+   assert.doesNotMatch(print,/data-criterion|data-score|local-practice\/slices/);
+  }
   assert(!review.includes('contenteditable="true"'),q.id+' unlocked review')
  }
  console.log(lang,'delayed release, navigation, resume, select-two, FRQ, grading and revocation passed');

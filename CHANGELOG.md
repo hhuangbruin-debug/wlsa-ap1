@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 20:58 · Individual FRQ scoring guides
+
+- Added unofficial, workbook-based practice rubrics for all 44 FRQs. The 155 parts include 282 one-point criteria, worked examples, scoring notes, a momentum table and 23 vector diagrams. The original solution remains available below each guide. WFP-5 now explains the correct velocity components in the collision.
+- After submission, students can jump to any part, select points or check criteria, and print the individual guide. Selections stay with the local attempt. The existing self-check verdict and accuracy calculations are unchanged.
+- Verified with Pandoc 3.1.11.1, the full build, JavaScript syntax checks, all Node suites, ZIP integrity, English desktop, Chinese mobile and extracted offline Chrome tests. Opened and printed all 44 guides in Chrome and checked coverage, narrow layouts and printed text bounds. Reviewed the worked diagrams and sample print layouts.
+
 ## 2026-12-18 21:43 · Formal Style Revision Notes
 
 - Add the APStudy-derived revision text as eight unit Markdown files and a README index in [Formal Style Revision Notes](./Formal%20Style%20Revision%20Notes/README.md). Equations use LaTeX; figures are represented by descriptions and captions.

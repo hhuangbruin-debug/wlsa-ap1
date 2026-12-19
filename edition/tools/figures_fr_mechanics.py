@@ -84,7 +84,7 @@ class Drawing:
         self.path(f"M{start} {y}h6" + coil * turns + "h6", 2.1)
 
 
-def sprinter():
+def sprinter(solution=False):
     d = Drawing(538, 434)
     # One square per second horizontally and per ten meters vertically.
     for second in range(13):
@@ -103,6 +103,10 @@ def sprinter():
     d.arrow(75, 382, 75, 5, 2.1, 12)
     d.text(285, 424, "Time (seconds)")
     d.text(20, 207, "Displacement (meters)", angle=-90)
+    if solution:
+        d.path("M75 382Q110 382 145 347L460 32", 3)
+        d.circle(145, 347, 4)
+        d.circle(460, 32, 4)
     return d.svg()
 
 

@@ -165,6 +165,17 @@ const study = (()=>{
   if(!e||a.revoked||typeof e.ok==='boolean'||known.get(key)?.kind!=='FRQ')return false;
   e.ok=ok;post(a,e);revision++;saveLog();return true
  }
+ // Rubric selections belong to a submitted response. They do not post a
+ // mastery event or change the separate Understood / Needs review verdict.
+ function saveRubric(uid,id,key,mark){
+  sync();
+  const a=attempt(uid),e=a?.items.find(s=>s.id===id);
+  if(!e||a.revoked||!FRQ_GUIDES[id]?.[key])return false;
+  e.rubric??={};
+  if(mark)e.rubric[key]=mark;
+  else delete e.rubric[key];
+  saveLog();return true
+ }
  function revoke(uid){
   sync();
   const a=attempt(uid);
@@ -173,7 +184,7 @@ const study = (()=>{
   log.events=log.events.filter(e=>e.attempt!==uid);
   revision++;saveLog()
  }
- return {title,dashboard,record,attempt,submit,assess,revoke,history:()=>log.attempts.slice().reverse(),links,topicIndex,mistakes,stats,events:()=>log.events.filter(counted),revision:()=>revision,isTemporary:()=>volatile}
+ return {title,dashboard,record,attempt,submit,assess,saveRubric,revoke,history:()=>log.attempts.slice().reverse(),links,topicIndex,mistakes,stats,events:()=>log.events.filter(counted),revision:()=>revision,isTemporary:()=>volatile}
 })();
 
 nav.dashboard=study.title;

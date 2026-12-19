@@ -377,6 +377,42 @@ async function check(browser,width,height,lang,url){
   if(width>960)await by('#ptDraft').press('End');
   await by('[data-act=closeRef]').click();
   assert.match(await by('#ptDraft').innerText(),/A written response/);
+  // Practice rubrics are unlocked on submission, score independently of
+  // the verdict, and stay with this attempt after a full reload.
+  await page.goto(url+'?lang='+lang+'#practice/item/WFP-5');
+  await by('[data-question="WFP-5"] #ptDraft').fill('Momentum is conserved.');
+  assert.equal(await by('.sg-guide').count(),0);
+  for(const act of ['forward','requestSubmit','submit','responses','solution']){
+   await by('[data-act='+act+']').click()
+  }
+  const guide=by('#ptSolution .sg-guide'),first=guide.locator('[data-guide-part=a]');
+  assert.equal(await guide.locator('output').innerText(),'8 points');
+  assert.equal(await guide.locator('[data-guide-part]').count(),4);
+  assert.equal(await guide.locator('table tbody tr').count(),2);
+  assert.equal(await guide.locator('[data-score][aria-pressed=true]').count(),0);
+  await first.locator('[data-score="3"]').click();
+  assert.equal(await first.locator(':checked').count(),3);
+  await first.locator('[data-criterion="1"]').uncheck();
+  assert.equal(await first.locator('[aria-pressed=true]').innerText(),'2');
+  await guide.locator('[data-part=d]').click();
+  assert(await guide.locator('[data-guide-part=d] h3').evaluate(el=>document.activeElement===el));
+  await guide.locator('[data-guide-part=d] [data-score="0"]').click();
+  assert.match(await guide.locator('output').innerText(),/2 \/ 8 points · 2 of 4 scored/);
+  await page.reload();
+  await by('[data-act=responses]').click();
+  await by('[data-act=solution]').click();
+  assert.equal(await first.locator(':checked').count(),2);
+  assert.equal(await first.locator('[data-criterion="1"]').isChecked(),false);
+  assert.equal(await guide.locator('[data-guide-part=d] [aria-pressed=true]').innerText(),'0');
+  assert.equal(await by('[data-act=pass]').count(),1);
+  await first.locator('[data-score="2"]').click();
+  assert.equal(await first.locator('[aria-pressed=true],:checked').count(),0);
+  await first.locator('[data-score="3"]').click();
+  await shot('frq-guide');
+  await by('.sg-original summary').click();
+  await by('.sg-original img').evaluate(img=>img.decode());
+  await by('[data-act=pass]').click();
+  assert.equal(await first.locator(':checked').count(),3);
   await page.goto(url+'?lang='+lang+'#practice/auto');
   await tool.click();
   await by('.pt-reference summary').first().click();

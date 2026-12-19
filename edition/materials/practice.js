@@ -506,9 +506,9 @@ const practiceUI=(()=>{
    const [first,last]=label.split('–');
    return Object.keys(q.positions).filter(k=>k>=first&&k<=(last||first))
   }));
-  if(!focus&&q[answer?'a':'q'].length===1)return '';
-  const title=answer?t('Scoring','评分定位'):focus?t('Focus on','重点做'):t('Jump to part','小问定位');
-  const parts=Object.keys(q.positions).filter(k=>!focus||highlighted.has(k));
+  if(!answer&&!focus&&q.q.length===1)return '';
+  const title=answer?t('Jump to part','小问定位'):focus?t('Focus on','重点做'):t('Jump to part','小问定位');
+  const parts=Object.keys(q.positions).filter(k=>answer||!focus||highlighted.has(k));
   return `<div class="pt-focus-part"><strong>${title}</strong>
    ${parts.map(k=>`<button type="button" data-part="${k}" aria-pressed="${selected===k}" data-side="${answer?'a':'q'}">${answer?'('+k+')':'Part '+k.toUpperCase()}</button>`).join('')}
    ${focus&&!answer?`<span>${t('Click to jump to the selected part.','点击小问，跳到对应位置')}</span>`:''}
@@ -533,18 +533,10 @@ const practiceUI=(()=>{
    target.scrollIntoView({block:'start',behavior:'instant'});
    return
   }
-  const image=pos&&$$(side+' .pt-slices img')[pos[0]];
-  if(!image)return jumpTo(side);
-  const target=image.getBoundingClientRect();
-  const y=target.top+target.height*pos[1];
-  const sheet=$(side+' .pt-slices');
-  $$('.pt-target').forEach(n=>n.remove());
-  const marker=document.createElement('span');
-  marker.className='pt-target';
-  marker.setAttribute('aria-hidden','true');
-  marker.style.top=(y-sheet.getBoundingClientRect().top)+'px';
-  sheet.append(marker);
-  marker.scrollIntoView({block:'start',behavior:'instant'})
+  const target=key&&pos&&$(side+' [data-guide-part="'+letter+'"] h3');
+  if(!target)return jumpTo(side);
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:'instant'})
  }
  // Preserve the original workbook corrections in the enlarged scan view.
  const relabelled=new Set(['WK-45','WE-3','WG-18']);
@@ -614,7 +606,7 @@ const practiceUI=(()=>{
    for(const block of [...row.context,...row.stem,...Object.values(row.choices).flat()]){
     if(block.file)urls.add(pictureUrl(block.file))
    }
-   if(a.finished)for(const [key] of byId.get(id).a)urls.add('local-practice/slices/'+key+'.webp')
+   if(a.finished&&!FRQ_GUIDES[id])for(const [key] of byId.get(id).a)urls.add('local-practice/slices/'+key+'.webp')
   }
   preloadQueue=[...upcoming].filter(url=>!visible.has(url)&&!warmed.has(url));
   warmNext()
@@ -727,6 +719,10 @@ const practiceUI=(()=>{
   return 'Adapted from © British Physics Olympiad, '+link+' (<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Wording and options revised. Data and figures may differ.'
  }
  function explanation(q,step,print=false){
+  if(FRQ_GUIDES[q.id]){
+   const guide=frqGuides.render(q,step,current()?.revoked,print,print?'':partControls(q,step,true));
+   return print?guide:guide+`<details class="sg-original"><summary>Original workbook solution · p. ${q.answerPage}</summary>${region(q,true)}</details>`
+  }
   const note=LOCAL_EXPLANATIONS[q.id]?.en;
   if(!note)return region(q,true);
   if(q.src!=='wb')return '<div class="pt-derivation"><div class="pt-reading" lang="en">'+note+'</div><p class="pt-credit">'+credit(q)+'</p></div>';
@@ -738,10 +734,10 @@ const practiceUI=(()=>{
   </div>`
  }
  function solution(q,step){
+  if(FRQ_GUIDES[q.id])return `<section class="pt-solution" id="ptSolution">${explanation(q,step)}</section>`;
   return `<section class="pt-solution" id="ptSolution">
    <div class="pt-sheet-heading"><h2>${q.kind==='MCQ'?t('Explanation','答案解析'):t('Scoring guide','评分参考')}</h2>
     ${q.src!=='wb'?citation(q):`<span class="pt-origin" title="${esc(q.guidePdf)}">${badge(q)}<span>${!q.a.length?t('Answer key','答案出处'):t('Scoring guide','评分参考')} · p. ${q.answerPage}</span></span>`}</div>
-    ${partControls(q,step,true)}
     ${explanation(q,step)}
    </section>`
  }
@@ -1647,6 +1643,7 @@ const practiceUI=(()=>{
   }
  });
  document.addEventListener('change',e=>{
+  if(e.target.dataset.criterion!==undefined)return frqGuides.update(current(),e.target);
   const f=e.target.dataset.filter;
   if(f==='src')return switchBank(e.target.value);
   if(f==='level'||f==='focus'){browse[f]=e.target.value;updateList(true);$('[data-filter="'+f+'"]')?.focus({preventScroll:true})}
@@ -1673,6 +1670,7 @@ const practiceUI=(()=>{
   if(d.act==='allSources')return switchBank('');
   if(d.choose&&id(d.choose))return start(d.mode,{...(page==='practice'?inputs():{}),ref:id(d.choose).ref});
   if(page!=='practice')return;
+  if(d.score!==undefined)return frqGuides.update(current(),button);
   if(d.scale!==undefined)return changeScale(button);
   if(d.utility)return utility(d.utility);
   if(d.tool)return openTool(d.tool);
@@ -1700,6 +1698,7 @@ const practiceUI=(()=>{
     $('.pt-clock [role=timer]').textContent=timerText();
     button.textContent=clockHidden?t('Show','显示'):t('Hide','隐藏');break;
    case 'printQuestion':dlg.close();window.print();break;
+   case 'printGuide':frqGuides.printGuide();break;
    case 'highlight':startHighlight();break
    case 'closeNav':closeNav(true);break;
    case 'applyHighlight':annotations.highlightSelection();break;

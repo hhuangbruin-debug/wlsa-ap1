@@ -1,0 +1,1301 @@
+{
+  "WFK-1": {
+    "source": "a886244554c990017a",
+    "parts": {
+      "a": {
+        "criteria": [
+          "relating displacement to elapsed time for constant acceleration from rest",
+          "calculating the acceleration"
+        ],
+        "example": "From $x=\\frac12 at^2$, $a=2(10)/2^2=5\\,\\mathrm{m/s^2}$."
+      },
+      "b": {
+        "criteria": [
+          "determining the velocity at the end of the acceleration interval"
+        ],
+        "example": "$v=at=(5)(2)=10\\,\\mathrm{m/s}$ forward."
+      },
+      "c": {
+        "criteria": [
+          "using the final speed for the remaining 90 meters",
+          "including the first two seconds in the total"
+        ],
+        "example": "The last segment takes $90/10=9\\,\\mathrm{s}$. The total time is $2+9=11\\,\\mathrm{s}$."
+      },
+      "d": {
+        "criteria": [
+          "drawing an increasing, concave-up curve from rest through $(2,10)$",
+          "continuing with a tangent straight line to $(11,100)$"
+        ],
+        "example": "With time in seconds and displacement in meters, plot $x=2.5t^2$ up to $t=2$. Continue with $x=10+10(t-2)$ to $t=11$."
+      }
+    }
+  },
+  "WFD-1": {
+    "source": "4f0eca4ce896961979",
+    "parts": {
+      "a": {
+        "criteria": [
+          "showing upward cable tension and downward gravitational force from Earth",
+          "showing downward friction from each guide rail"
+        ],
+        "example": "Draw $T$ up from the cable, $4000\\,\\mathrm{N}$ down from Earth, and two $100\\,\\mathrm{N}$ friction forces down from the rails. The horizontal rail forces balance."
+      },
+      "b": {
+        "criteria": [
+          "including both friction forces in the upward force equation",
+          "determining the tension"
+        ],
+        "example": "$T-4000-2(100)=400(2)$, so $T=5000\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "applying Newton’s second law to the descending counterweight",
+          "calculating the required mass"
+        ],
+        "example": "Take down as positive. From $Mg-T=Ma$, $M=\\frac{5000}{10-2}=625\\,\\mathrm{kg}$."
+      }
+    }
+  },
+  "WFD-2": {
+    "source": "a02e9b48e5e70e7597",
+    "parts": {
+      "a": {
+        "criteria": [
+          "calculating the sliding friction",
+          "using the net horizontal force to determine acceleration"
+        ],
+        "example": "$f_k=0.2(10)(10)=20\\,\\mathrm{N}$. The block accelerates toward the pulley at $(50-20)/10=3\\,\\mathrm{m/s^2}$."
+      },
+      "b": {
+        "criteria": [
+          "showing weight, normal force, tension and friction on the table block in the correct directions",
+          "showing only upward tension and downward weight on the hanging block"
+        ],
+        "example": "For the 10 kg block draw $N$ up, $10g$ down, $T$ right and $f_k$ left. For the 5 kg block draw $T$ up and $5g$ down."
+      },
+      "c": {
+        "criteria": [
+          "accounting for the inertia of both blocks and friction on the table",
+          "calculating the common acceleration"
+        ],
+        "example": "Adding $T-20=10a$ and $50-T=5a$ gives $a=30/15=2\\,\\mathrm{m/s^2}$.",
+        "note": "The hanging weight exceeds the tension because the mass accelerates downward."
+      }
+    }
+  },
+  "WFD-3": {
+    "source": "3fd0996329a52777a7",
+    "parts": {
+      "a": {
+        "criteria": [
+          "showing both tensions and the hook’s weight on the hook",
+          "showing only lower cable tension and weight on the load"
+        ],
+        "example": "On the hook draw $T_2$ upward, with $T_1$ and $m_2g$ downward. On the load draw $T_1$ upward and $m_1g$ downward."
+      },
+      "b": {
+        "criteria": [
+          "using the load’s mass to calculate the lower tension",
+          "accounting for both accelerating masses to calculate the upper tension"
+        ],
+        "example": "For the load, $T_1=m_1(g+a)$. Thus $T_1=500(12)=6000\\,\\mathrm{N}$.\nFor the entire system, $T_2=(m_1+m_2)(g+a)$. Thus $T_2=550(12)=6600\\,\\mathrm{N}$."
+      }
+    }
+  },
+  "WFE-11": {
+    "source": "b1c4bc224bafa6f3ed",
+    "parts": {
+      "a": {
+        "criteria": [
+          "equating the tension to the hanging box’s weight"
+        ],
+        "example": "The hanging box is at rest, so $T=mg=100\\,\\mathrm{N}$."
+      },
+      "b": {
+        "criteria": [
+          "drawing weight vertically downward and the normal force perpendicular to the plane",
+          "drawing tension up the slope and static friction down the slope"
+        ],
+        "example": "Label the four arrows $mg$ down, $N$ outward normal to the slope, $T$ uphill, and $f_s$ downhill. The string would otherwise pull the box uphill."
+      },
+      "c": {
+        "criteria": [
+          "balancing forces along the incline",
+          "calculating the static friction required for equilibrium"
+        ],
+        "example": "Along the slope $f_s=T-mg\\sin60^\\circ$, so $f_s=100-87=13\\,\\mathrm{N}$.",
+        "note": "The value $\\mu_s N=15\\,\\mathrm{N}$ is the maximum available static friction."
+      },
+      "d": {
+        "criteria": [
+          "calculating the kinetic friction after the cut",
+          "multiplying friction by the sliding distance"
+        ],
+        "example": "$N=mg\\cos60^\\circ=50\\,\\mathrm{N}$ and $f_k=0.15N=7.5\\,\\mathrm{N}$. The thermal energy gain is $(7.5)(2)=15\\,\\mathrm{J}$."
+      },
+      "e": {
+        "criteria": [
+          "using the vertical drop to find the gravitational energy released",
+          "subtracting the thermal energy gain"
+        ],
+        "example": "$K_f=mgd\\sin60^\\circ-15\\,\\mathrm{J}$. Using the given sine gives $174-15=159\\,\\mathrm{J}$.",
+        "note": "Using the unrounded sine gives approximately $158\\,\\mathrm{J}$."
+      }
+    }
+  },
+  "WFD-5": {
+    "source": "f36c24e1f9289fb814",
+    "parts": {
+      "a": {
+        "criteria": [
+          "using the difference in hanging weights and all three masses",
+          "finding the downward acceleration of the 4 kg block"
+        ],
+        "example": "$(4-2-1)g=(4+2+1)a$, so $a=g/7=1.4\\,\\mathrm{m/s^2}$ downward for $g=9.8\\,\\mathrm{m/s^2}$."
+      },
+      "b": {
+        "criteria": [
+          "determining the upper tension from the descending block’s motion"
+        ],
+        "example": "$4g-T=4a$, so $T=4(9.8-1.4)=33.6\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "determining the lower tension from the rising 1 kg block’s motion"
+        ],
+        "example": "$T_1-1g=1a$, so $T_1=9.8+1.4=11.2\\,\\mathrm{N}$."
+      }
+    }
+  },
+  "WFD-6": {
+    "source": "a415f06bec91e1cace",
+    "parts": {
+      "a": {
+        "criteria": [
+          "labeling weight and the normal force vertically",
+          "labeling opposing horizontal forces of tension and friction"
+        ],
+        "example": "Draw $M_1g$ down, $N$ up, $T$ toward the pulley and friction away from it."
+      },
+      "b": {
+        "criteria": [
+          "equating the hanging weight to limiting static friction",
+          "solving for the minimum coefficient"
+        ],
+        "example": "At the threshold, $M_2g=\\mu_s M_1g$. Thus $\\mu_{s,\\min}=M_2/M_1$."
+      },
+      "c": {
+        "criteria": [
+          "subtracting kinetic friction from the hanging weight",
+          "dividing by the combined mass to give the acceleration magnitude"
+        ],
+        "example": "Take downward as positive for $M_2$. The driving force is $M_2g-\\mu_k M_1g$ and the moving mass is $M_1+M_2$. Thus $|a|=\\frac{g|M_2-\\mu_k M_1|}{M_1+M_2}$.",
+        "note": "The workbook assumes $M_2$ accelerates downward. If friction exceeds the hanging weight, the blocks slow down."
+      },
+      "d": {
+        "criteria": [
+          "relating tension to the acceleration of either block",
+          "substituting to obtain tension in the given quantities"
+        ],
+        "example": "Taking downward as positive for $M_2$, $T=M_2(g-a)$. Substitution gives $T=\\frac{M_1M_2g(1+\\mu_k)}{M_1+M_2}$."
+      }
+    }
+  },
+  "WFD-7": {
+    "source": "e8b6a682f989cb9365",
+    "parts": {
+      "a": {
+        "criteria": [
+          "drawing only the upward tension and downward weight with labels"
+        ],
+        "example": "Draw a longer upward arrow labeled $T$ and a shorter downward arrow labeled $mg$."
+      },
+      "b": {
+        "criteria": [
+          "applying the upward net force equation",
+          "calculating the tension"
+        ],
+        "example": "$T-mg=ma$, so $T=70(9.8+5.2)=1050\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "accounting for the shared initial velocity and different accelerations",
+          "including the initial rope length in the final separation"
+        ],
+        "example": "The initial relative speed is zero. The separation grows by $\\frac12(5.2+9.8)(2)^2=30\\,\\mathrm{m}$. Adding the original $5\\,\\mathrm{m}$ gives $35\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFD-11": {
+    "source": "b09a118bf9b190ddcc",
+    "parts": {
+      "a": {
+        "criteria": [
+          "drawing only weight vertically downward and tension along the string toward the support"
+        ],
+        "example": "Draw $mg$ down and $T$ up and to the right at angle $\\theta$ from vertical."
+      },
+      "b": {
+        "criteria": [
+          "using constant acceleration from rest to find the average speed or displacement",
+          "obtaining the minimum runway length"
+        ],
+        "example": "The average speed is $65/2=32.5\\,\\mathrm{m/s}$. Thus $x=32.5(30)=975\\,\\mathrm{m}$."
+      },
+      "c": {
+        "criteria": [
+          "relating the horizontal and vertical tension components to acceleration and weight",
+          "calculating the angle from vertical"
+        ],
+        "example": "$T\\sin\\theta=ma$ and $T\\cos\\theta=mg$. Dividing gives $\\tan\\theta=\\frac{65}{30(9.8)}$, so $\\theta\\approx12.5^\\circ$."
+      }
+    }
+  },
+  "WFS-4": {
+    "source": "dcdaf1a15df52ee04e",
+    "parts": {
+      "a": {
+        "criteria": [
+          "(i) identifying suitable equipment for a spring measurement",
+          "(ii) specifying the measurements needed to determine the extension or period",
+          "(iii) relating the measurements to the spring constant"
+        ],
+        "example": "(i) Use a ruler and known masses. (ii) Measure the unloaded length and the equilibrium length with each mass. (iii) Plot $mg$ against the change in length $\\Delta x$. The slope is $k$ because $mg=k\\Delta x$.",
+        "note": "A timed oscillation with known mass also works if the response uses $k=4\\pi^2m/T^2$."
+      },
+      "b": {
+        "criteria": [
+          "relating frequency to mass and spring constant",
+          "determining frequency in cycles per second"
+        ],
+        "example": "The period is $T=2\\pi\\sqrt{2/500}\\approx0.40\\,\\mathrm{s}$. Thus $f=1/T\\approx2.5\\,\\mathrm{Hz}$."
+      },
+      "c": {
+        "criteria": [
+          "(i) diagramming a workable arrangement that limits the scale force",
+          "(ii) explaining how measurements give the weight while keeping the reading within range"
+        ],
+        "example": "(i) Sketch a balanced beam with a central pivot, the object hanging a short distance $r$ to the left and the scale pulling down a longer distance $R$ to the right.\n(ii) Start with the load supported near the pivot. Transfer the load gradually, reducing $r$ if the reading approaches $25\\,\\mathrm{N}$. At balance $Wr=FR$, so $W=FR/r$.",
+        "note": "Other setups are valid if they protect the scale and determine the full weight."
+      }
+    }
+  },
+  "WFE-13": {
+    "source": "5a2a71a94c83a0f40b",
+    "parts": {
+      "a": {
+        "criteria": [
+          "drawing weight vertically downward",
+          "drawing the two tensions along their respective vines without extra components"
+        ],
+        "example": "Draw $mg$ down, $T_A$ up to the left at $30^\\circ$ and $T_B$ up to the right at $60^\\circ$ above horizontal."
+      },
+      "b": {
+        "criteria": [
+          "balancing horizontal and vertical components",
+          "solving for the tension in vine B"
+        ],
+        "example": "$T_A\\cos30^\\circ=T_B\\cos60^\\circ$ and $T_A\\sin30^\\circ+T_B\\sin60^\\circ=mg$. Thus $T_B=mg\\sin60^\\circ\\approx42\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "determining the vertical drop on vine B",
+          "converting the loss in gravitational energy to speed"
+        ],
+        "example": "The vertical drop is $10(1-\\sin60^\\circ)$, about $1.34\\,\\mathrm{m}$. From $mgh=\\frac12mv^2$, $v=\\sqrt{2gh}\\approx5.1\\,\\mathrm{m/s}$.",
+        "note": "Rounding the constants as in the workbook can give $5.2\\,\\mathrm{m/s}$."
+      },
+      "d": {
+        "criteria": [
+          "using the difference between tension and weight as the inward force",
+          "calculating the bottom tension"
+        ],
+        "example": "$T_B-mg=mv^2/L$. Substitution gives $T_B=5(9.8+5.1^2/10)$, approximately $62\\,\\mathrm{N}$."
+      }
+    }
+  },
+  "WFC-1": {
+    "source": "0110e645af74c01294",
+    "parts": {
+      "a": {
+        "criteria": [
+          "showing weight and normal force in opposite vertical directions",
+          "identifying static friction directed toward the center"
+        ],
+        "example": "Draw $Mg$ down, $N$ up and $f_s$ horizontally inward. Friction provides the radial force."
+      },
+      "b": {
+        "criteria": [
+          "comparing the required radial force with the maximum static friction",
+          "stating the lower bound on the coefficient"
+        ],
+        "example": "$Mv^2/R=f_s\\leq\\mu Mg$ requires $\\mu\\geq v^2/(Rg)$."
+      },
+      "c": {
+        "criteria": [
+          "showing only weight and the normal force perpendicular to the bank"
+        ],
+        "example": "Draw $Mg$ vertically downward and $N$ upward and inward, perpendicular to the tilted truck bed."
+      },
+      "d": {
+        "criteria": [
+          "identifying the normal force as larger"
+        ],
+        "example": "Only the vertical component balances weight. Since $N\\cos\\theta=Mg$, $N>Mg$."
+      }
+    }
+  },
+  "WFC-2": {
+    "source": "8babd9d1587f3eaf81",
+    "parts": {
+      "a": {
+        "criteria": [
+          "adding the co-directed forces at the top",
+          "identifying the direction toward the center"
+        ],
+        "example": "Tension and gravity both act downward, so $F_{\\rm net}=2Mg+Mg=3Mg$ downward."
+      },
+      "b": {
+        "criteria": [
+          "relating the net force to radial acceleration",
+          "solving for the top speed"
+        ],
+        "example": "$Mv_0^2/L=3Mg$ gives $v_0=\\sqrt{3gL}$."
+      },
+      "c": {
+        "criteria": [
+          "using a drop of two radii with zero initial vertical velocity",
+          "solving for the fall time"
+        ],
+        "example": "The ball leaves horizontally, so $2L=\\frac12gt^2$ and $t=2\\sqrt{L/g}$."
+      },
+      "d": {
+        "criteria": [
+          "combining constant horizontal speed and flight time to obtain the distance"
+        ],
+        "example": "The horizontal speed stays $\\sqrt{3gL}$. Multiplying by $2\\sqrt{L/g}$ gives $x=2\\sqrt{3}L$."
+      }
+    }
+  },
+  "WFC-3": {
+    "source": "22f0a60df461e8b947",
+    "parts": {
+      "a": {
+        "criteria": [
+          "(i) deriving flight time from a horizontal launch",
+          "(ii) multiplying horizontal speed by flight time",
+          "(iii) obtaining impact speed from the two velocity components or energy"
+        ],
+        "example": "(i) $h=gt^2/2$, so $t=\\sqrt{2h/g}$.\n(ii) $x=v_0\\sqrt{2h/g}$.\n(iii) $v_y^2=2gh$, so $v=\\sqrt{v_0^2+2gh}$."
+      },
+      "b": {
+        "criteria": [
+          "showing only gravity and tension in the correct directions"
+        ],
+        "example": "Draw $Mg$ vertically down and $T$ along the string toward the hand."
+      },
+      "c": {
+        "criteria": [
+          "identifying the vertical and radial components of tension",
+          "combining perpendicular components to find tension"
+        ],
+        "example": "The vertical component is $Mg$ and the radial component is $Mv_0^2/R$. Combining them gives $T=M\\sqrt{g^2+v_0^4/R^2}$.",
+        "note": "This uses the workbook’s instantaneous radial and vertical force model."
+      }
+    }
+  },
+  "WFC-4": {
+    "source": "5bfcac5a18e6f30820",
+    "parts": {
+      "a": {
+        "criteria": [
+          "timing a known number of complete revolutions",
+          "using the distance traveled in that time to obtain speed"
+        ],
+        "example": "Time $n$ revolutions. The ball covers $2\\pi rn$ in the measured time $\\Delta t$, so $v=2\\pi rn/\\Delta t$."
+      },
+      "b": {
+        "criteria": [
+          "calculating the radial force under the horizontal-cord assumption"
+        ],
+        "example": "$T=mv^2/r$. Substituting gives $T=\\frac{0.200(3.7)^2}{0.500}\\approx5.5\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "computing the relative difference using a stated comparison value"
+        ],
+        "example": "Relative to the measured tension, $100(5.5-5.8)/5.8\\approx-5.2$. The prediction is about 5.2% low.",
+        "note": "Using the mean of the two rounded tensions as the denominator gives a percent difference of about 5.3%."
+      },
+      "d": {
+        "criteria": [
+          "(i) showing tension inward and upward and weight downward",
+          "(ii) explaining the need for vertical force balance",
+          "(iii) calculating the angle from horizontal"
+        ],
+        "example": "(i) Draw $T$ along the cord toward the guide and $mg$ down. (ii) At constant height the upward component of tension balances gravity. A horizontal cord supplies none. (iii) $\\sin\\theta=mg/T=1.96/5.8$, so $\\theta\\approx20^\\circ$.",
+        "note": "Using the rounded horizontal force with $T\\cos\\theta=5.5\\,\\mathrm{N}$ gives about $19^\\circ$. Allow for rounding of the measured inputs."
+      }
+    }
+  },
+  "WFT-1": {
+    "source": "9ad293808ebc683269",
+    "parts": {
+      "a": {
+        "criteria": [
+          "drawing and labeling the normal force and weight",
+          "showing the applied force to the right and sliding friction to the left"
+        ],
+        "example": "Draw $100\\,\\mathrm{N}$ down through the center, $N$ upward at the base, $F$ right at the rope and $f_k$ left at the base."
+      },
+      "b": {
+        "criteria": [
+          "equating the pull to kinetic friction at constant speed and evaluating it"
+        ],
+        "example": "The forces balance, so $F=f_k=\\mu_k N$. Thus $F=0.4(100)=40\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "balancing moments about the lower right corner using the correct lever arms",
+          "calculating the threshold force"
+        ],
+        "example": "At the tipping point, $F'(5/3)=100(0.5)$. Therefore $F'=30\\,\\mathrm{N}$."
+      }
+    }
+  },
+  "WFE-1": {
+    "source": "584dbc7f236e9a7254",
+    "parts": {
+      "a": {
+        "criteria": [
+          "drawing only weight vertically down and tension along the string toward the pivot"
+        ],
+        "example": "Draw $mg$ straight down and $T$ up and to the right along the string."
+      },
+      "b": {
+        "criteria": [
+          "identifying the drop from horizontal as $L\\sin\\theta$",
+          "using energy conservation to obtain speed"
+        ],
+        "example": "$mgL\\sin\\theta=\\frac12mv^2$, so $v=\\sqrt{2gL\\sin\\theta}$."
+      },
+      "c": {
+        "criteria": [
+          "subtracting the outward radial component of weight from tension",
+          "substituting the speed to determine tension"
+        ],
+        "example": "$T-mg\\sin\\theta=mv^2/L$. Using $v^2=2gL\\sin\\theta$ gives $T=3mg\\sin\\theta$."
+      }
+    }
+  },
+  "WFE-2": {
+    "source": "96b7fdf72ba18051eb",
+    "parts": {
+      "single": {
+        "criteria": [
+          "using the vertical rise to determine the energy gain per rider",
+          "converting the rider rate to useful power",
+          "accounting for the 40% useful fraction to determine motor power"
+        ],
+        "example": "Each rider rises $600\\sin30^\\circ=300\\,\\mathrm{m}$. The gain per rider is $70(9.8)(300)=205800\\,\\mathrm{J}$. One rider every 10 seconds requires $20580\\,\\mathrm{W}$ of useful power. Only 40% of the motor output raises the riders, so $P=\\frac{20580}{0.40}=51450\\,\\mathrm{W}$."
+      }
+    }
+  },
+  "WFE-3": {
+    "source": "c015ff5e94a0361fc1",
+    "parts": {
+      "a": {
+        "criteria": [
+          "calculating the acceleration magnitude from the friction force"
+        ],
+        "example": "$|a|=f/m=8/2=4\\,\\mathrm{m/s^2}$."
+      },
+      "b": {
+        "criteria": [
+          "using the stopping distance with constant deceleration",
+          "obtaining the duration of the horizontal slide"
+        ],
+        "example": "$0=v_i^2-2(4)(8)$ gives $v_i=8\\,\\mathrm{m/s}$. From $0=8-4t$, $t=2\\,\\mathrm{s}$."
+      },
+      "c": {
+        "criteria": [
+          "equating the initial gravitational energy to the energy lost to friction",
+          "solving for the radius"
+        ],
+        "example": "The drop is $R$. Since $mgR=fd$, $R=8(8)/(2\\cdot10)=3.2\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFS-1": {
+    "source": "b0d274d99a9eaa333e",
+    "parts": {
+      "a": {
+        "criteria": [
+          "labeling the weight and tension along the inclined cord",
+          "including tension from the horizontal string"
+        ],
+        "example": "Draw $mg$ down, cord tension up and left toward the pivot, and string tension to the right."
+      },
+      "b": {
+        "criteria": [
+          "balancing the vertical component of cord tension with the weight to determine tension"
+        ],
+        "example": "$T\\cos60^\\circ=mg$ gives $T=2mg$."
+      },
+      "c": {
+        "criteria": [
+          "using the drop of $L/2$ to determine the bottom speed",
+          "applying the radial force equation at the bottom",
+          "comparing the resulting tension with the original tension"
+        ],
+        "example": "Energy conservation gives $mgL/2=mv^2/2$, so $v^2=gL$. At the bottom $T-mg=mv^2/L=mg$. The cord already supported this same tension, $2mg$."
+      },
+      "d": {
+        "criteria": [
+          "identifying the motion as periodic but not simple harmonic",
+          "explaining the nonlinear dependence of the restoring force on displacement"
+        ],
+        "example": "No. The tangential force is $-mg\\sin\\theta$, which is not proportional to the arc displacement $L\\theta$ over a swing as large as $60^\\circ$."
+      }
+    }
+  },
+  "WFE-5": {
+    "source": "2a70111f8f42ad49c9",
+    "parts": {
+      "a": {
+        "criteria": [
+          "calculating the signed change in kinetic energy as the work on the block"
+        ],
+        "example": "The initial energy is $\\frac12(4)(6)^2=72\\,\\mathrm{J}$. Hence $W=K_f-K_i=-72\\,\\mathrm{J}$."
+      },
+      "b": {
+        "criteria": [
+          "finding the acceleration opposite the velocity",
+          "writing a speed function during the slide"
+        ],
+        "example": "$a=-8/4=-2\\,\\mathrm{m/s^2}$. With $t$ in seconds, $v=6-2t$ in meters per second until $t=3\\,\\mathrm{s}$. The block then stays at rest."
+      },
+      "c": {
+        "criteria": [
+          "relating the work of friction to stopping distance and solving for it"
+        ],
+        "example": "$-8x=-72$, so $x=9\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFE-6": {
+    "source": "642fa09965258eb12c",
+    "parts": {
+      "a": {
+        "criteria": [
+          "drawing and labeling both tension and weight downward at P"
+        ],
+        "example": "Draw two downward arrows, one for $T=20\\,\\mathrm{N}$ and one for $mg=5\\,\\mathrm{N}$."
+      },
+      "b": {
+        "criteria": [
+          "adding tension and weight in the radial equation at P",
+          "calculating the speed"
+        ],
+        "example": "$20+5=0.5v_P^2/2$, so $v_P=10\\,\\mathrm{m/s}$."
+      },
+      "c": {
+        "criteria": [
+          "equating the kinetic energy increase to the gravitational energy lost over a diameter"
+        ],
+        "example": "The object falls $2R=4\\,\\mathrm{m}$. Its kinetic energy increases by $0.5(10)(4)=20\\,\\mathrm{J}$."
+      },
+      "d": {
+        "criteria": [
+          "determining the bottom speed or kinetic energy",
+          "using the inward net force at Q to calculate tension"
+        ],
+        "example": "$K_Q=25+20=45\\,\\mathrm{J}$, giving $v_Q^2=180\\,\\mathrm{m^2/s^2}$. At Q, $T-mg=mv_Q^2/R$, so $T=5+45=50\\,\\mathrm{N}$."
+      }
+    }
+  },
+  "WFE-7": {
+    "source": "4fb0b93ea73ccdb43a",
+    "parts": {
+      "a": {
+        "criteria": [
+          "calculating the initial gravitational potential energy",
+          "calculating the launch kinetic energy",
+          "obtaining the total mechanical energy"
+        ],
+        "example": "$U=0.4(10)(80)=320\\,\\mathrm{J}$.\n$K=\\frac12(0.4)(30)^2=180\\,\\mathrm{J}$.\n$E=U+K=500\\,\\mathrm{J}$."
+      },
+      "b": {
+        "criteria": [
+          "plotting a linear decrease in potential energy from 320 J to zero",
+          "plotting a linear increase in kinetic energy from 180 J to 500 J",
+          "showing a constant total of 500 J"
+        ],
+        "example": "For distance fallen $d$ from 0 to 80 meters, draw and label three straight lines. In joules, $U=320-4d$, $K=180+4d$ and $E=500$."
+      },
+      "c": {
+        "criteria": [
+          "ending both curves at the impact time of 4 s",
+          "drawing a concave-down potential energy curve to zero",
+          "drawing a concave-up kinetic energy curve to 500 J"
+        ],
+        "example": "The fall distance is $d=5t^2$, reaching 80 m at $t=4\\,\\mathrm{s}$. Plot $U=320-20t^2$ and $K=180+20t^2$ in joules. Both begin with zero slope."
+      }
+    }
+  },
+  "WFE-8": {
+    "source": "da45d6ea28803e3e72",
+    "parts": {
+      "a": {
+        "criteria": [
+          "balancing sliding friction with the applied force at constant velocity"
+        ],
+        "example": "The push balances friction, so $F=\\mu_k mg$. Thus $F=0.2(10)(10)=20\\,\\mathrm{N}$."
+      },
+      "b": {
+        "criteria": [
+          "obtaining net force from work and distance",
+          "including the force needed to overcome friction"
+        ],
+        "example": "$(F'-20)(4)=60$, so $F'=15+20=35\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "calculating acceleration from the net force"
+        ],
+        "example": "$a=\\frac{35-20}{10}=1.5\\,\\mathrm{m/s^2}$ to the right."
+      }
+    }
+  },
+  "WFP-3": {
+    "source": "e54bec6099efd32403",
+    "parts": {
+      "a": {
+        "criteria": [
+          "relating the minimum compression work to the spring’s stored energy",
+          "calculating it from the outgoing kinetic energy"
+        ],
+        "example": "All stored energy goes to the moving mass. $W_{\\min}=\\frac12(3)(10)^2=150\\,\\mathrm{J}$."
+      },
+      "b": {
+        "criteria": [
+          "relating the opposite velocities by conservation of momentum",
+          "using the same stored energy for both moving masses",
+          "giving both final velocities with directions"
+        ],
+        "example": "Take right as positive. Momentum gives $v_1+3v_3=0$. Substituting into $\\frac12v_1^2+\\frac32v_3^2=150$ gives $6v_3^2=150$. The 3 kg mass moves right at $5\\,\\mathrm{m/s}$ and the 1 kg mass left at $15\\,\\mathrm{m/s}$."
+      }
+    }
+  },
+  "WFE-10": {
+    "source": "8eed991ebcf95b0b06",
+    "parts": {
+      "a": {
+        "criteria": [
+          "expressing the drop in terms of rope length and initial angle",
+          "using energy conservation to derive the bottom speed"
+        ],
+        "example": "$MgR(1-\\cos\\theta_0)=\\frac12Mv^2$. Therefore $v=\\sqrt{2gR(1-\\cos\\theta_0)}$."
+      },
+      "b": {
+        "criteria": [
+          "using the excess of tension over weight as the radial force",
+          "combining the two expressions for squared speed to solve for the cosine"
+        ],
+        "example": "$1.5Mg-Mg=Mv^2/R$. Thus $0.5=2(1-\\cos\\theta_0)$ and $\\cos\\theta_0=3/4$."
+      }
+    }
+  },
+  "WFE-12": {
+    "source": "253dbbfd4b0b44a191",
+    "parts": {
+      "a": {
+        "criteria": [
+          "determining the fall time using zero initial vertical speed"
+        ],
+        "example": "$h=gt^2/2$, so $t=\\sqrt{2h/g}$."
+      },
+      "b": {
+        "criteria": [
+          "using constant horizontal velocity throughout the flight to evaluate it"
+        ],
+        "example": "$v_x=D/t=D\\sqrt{g/(2h)}$ toward the landing point."
+      },
+      "c": {
+        "criteria": [
+          "relating spring work to kinetic energy at the table edge",
+          "substituting the horizontal velocity to express work in the given quantities"
+        ],
+        "example": "$W=\\frac12Mv_x^2=MD^2g/(4h)$. Gravity adds kinetic energy only after launch."
+      },
+      "d": {
+        "criteria": [
+          "relating stored spring energy to the launch kinetic energy",
+          "solving for the spring constant"
+        ],
+        "example": "From $\\frac12kX^2=W$, $k=MD^2g/(2hX^2)$.",
+        "note": "The last expression in the workbook gives $k$ despite its velocity label."
+      }
+    }
+  },
+  "WFE-14": {
+    "source": "9184ec11982f452111",
+    "parts": {
+      "a": {
+        "criteria": [
+          "using the top height above the floor",
+          "adding gravitational and kinetic energy"
+        ],
+        "example": "The top is $0.20+2(0.80)=1.80\\,\\mathrm{m}$ above the floor. The kinetic energy is $\\frac12(0.10)(6)^2=1.8\\,\\mathrm{J}$ and the potential energy is $0.10(9.8)(1.8)=1.764\\,\\mathrm{J}$. Together they give about $3.6\\,\\mathrm{J}$."
+      },
+      "b": {
+        "criteria": [
+          "conserving energy over the drop of two radii",
+          "calculating the speed at P"
+        ],
+        "example": "The drop is $1.60\\,\\mathrm{m}$. Conservation of energy gives $v_P^2=6^2+2(9.8)(1.60)$, so $v_P\\approx8.2\\,\\mathrm{m/s}$."
+      },
+      "c": {
+        "criteria": [
+          "(i) calculating the top tension with weight directed inward",
+          "(ii) calculating the bottom tension with weight directed outward"
+        ],
+        "example": "(i) $T_{\\rm top}=m(6^2/R-g)\\approx3.5\\,\\mathrm{N}$.\n(ii) $T_P=m(v_P^2/R+g)\\approx9.4\\,\\mathrm{N}$.",
+        "note": "Rounding the total energy before substitution can give $9.5\\,\\mathrm{N}$ at the bottom."
+      },
+      "d": {
+        "criteria": [
+          "finding flight time for a horizontal launch at P",
+          "calculating horizontal range"
+        ],
+        "example": "$t=\\sqrt{2(0.20)/9.8}\\approx0.20\\,\\mathrm{s}$. Thus $x=v_Pt\\approx1.66\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFP-12": {
+    "source": "bec36ebe54ad77b930",
+    "parts": {
+      "a": {
+        "criteria": [
+          "reading the net force at 6 m and applying Newton’s second law"
+        ],
+        "example": "$a=4/0.20=20\\,\\mathrm{m/s^2}$."
+      },
+      "b": {
+        "criteria": [
+          "calculating the time for constant acceleration from rest over 12 m"
+        ],
+        "example": "$12=\\frac12(20)t^2$ gives $t\\approx1.1\\,\\mathrm{s}$."
+      },
+      "c": {
+        "criteria": [
+          "evaluating the rectangular area under the force curve"
+        ],
+        "example": "$W=(4)(12)=48\\,\\mathrm{J}$."
+      },
+      "d": {
+        "criteria": [
+          "obtaining the speed from the work or constant acceleration over the first 12 m"
+        ],
+        "example": "$\\frac12(0.20)v_{12}^2=48$, so $v_{12}=\\sqrt{480}\\approx21.9\\,\\mathrm{m/s}$."
+      },
+      "e": {
+        "criteria": [
+          "including the triangular area for the last 8 m",
+          "determining speed from the total work"
+        ],
+        "example": "$W=48+\\frac12(8)(4)=64\\,\\mathrm{J}$. Thus $v_{20}=\\sqrt{2(64)/0.20}\\approx25.3\\,\\mathrm{m/s}$."
+      },
+      "f": {
+        "criteria": [
+          "calculating the momentum increase over the specified interval"
+        ],
+        "example": "The velocity increases by $25.3-21.9=3.4\\,\\mathrm{m/s}$. Thus $\\Delta p=m\\Delta v\\approx0.68\\,\\mathrm{kg\\cdot m/s}$ along positive $x$."
+      }
+    }
+  },
+  "WFE-18": {
+    "source": "735dff16fc76e9fffa",
+    "parts": {
+      "a": {
+        "criteria": [
+          "reading the potential energy at positive 4 cm from the curve"
+        ],
+        "example": "At $x=4\\,\\mathrm{cm}$ the curve is a little above $0.05\\,\\mathrm{J}$, approximately $0.06\\,\\mathrm{J}$.",
+        "note": "The workbook estimates $0.05\\,\\mathrm{J}$. Allow reasonable readings of the plotted curve."
+      },
+      "b": {
+        "criteria": [
+          "explaining that kinetic energy vanishes at the turning point",
+          "identifying the positive intersection with the total energy level"
+        ],
+        "example": "At the turning point $K=0$, so $U=E=0.40\\,\\mathrm{J}$. The positive intersection is $x=10\\,\\mathrm{cm}$."
+      },
+      "c": {
+        "criteria": [
+          "reading the potential energy at negative 7 cm",
+          "subtracting this from the total to determine kinetic energy"
+        ],
+        "example": "The graph gives $U\\approx0.20\\,\\mathrm{J}$. Thus $K=0.40-U\\approx0.20\\,\\mathrm{J}$.",
+        "note": "A reading of $0.18\\,\\mathrm{J}$ gives $0.22\\,\\mathrm{J}$ as in the workbook."
+      },
+      "d": {
+        "criteria": [
+          "converting the total energy at equilibrium into speed"
+        ],
+        "example": "At equilibrium $U=0$, so $v=\\sqrt{2E/m}$. With $E=0.40\\,\\mathrm{J}$ and $m=3.0\\,\\mathrm{kg}$, $v\\approx0.52\\,\\mathrm{m/s}$."
+      },
+      "e": {
+        "criteria": [
+          "using a horizontal launch from 0.5 m to determine flight time",
+          "multiplying the bottom speed by the flight time"
+        ],
+        "example": "$t=\\sqrt{2(0.5)/9.8}\\approx0.32\\,\\mathrm{s}$. Thus $d=vt\\approx0.165\\,\\mathrm{m}$.",
+        "note": "The workbook rounds both factors first and gets $0.15\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFE-25": {
+    "source": "5c0b639eea384b695d",
+    "parts": {
+      "a": {
+        "criteria": [
+          "applying constant-acceleration kinematics to the braking interval",
+          "giving the magnitude of the acceleration"
+        ],
+        "example": "$55=25(3)+\\frac12a(3)^2$. The acceleration is negative, with magnitude $4.4\\,\\mathrm{m/s^2}$."
+      },
+      "b": {
+        "criteria": [
+          "showing the upward normal force and downward weight",
+          "identifying friction to the left as the only horizontal force on the crate"
+        ],
+        "example": "Draw $N$ up, $mg$ down and $f_s$ to the left, opposite the truck’s velocity."
+      },
+      "c": {
+        "criteria": [
+          "(i) equating limiting friction to the braking force on the crate and calculating the minimum coefficient",
+          "(ii) identifying the friction as static"
+        ],
+        "example": "(i) $\\mu_s mg=m|a|$ gives $\\mu_{s,\\min}=|a|/g\\approx0.45$. (ii) The crate stays at rest relative to the bed, so the friction is static."
+      },
+      "d": {
+        "criteria": [
+          "using the new acceleration and crate mass to find the spring force",
+          "determining the spring extension"
+        ],
+        "example": "$a=25/10=2.5\\,\\mathrm{m/s^2}$. Since $kx=ma$, $x=\\frac{900(2.5)}{9200}\\approx0.24\\,\\mathrm{m}$."
+      },
+      "e": {
+        "criteria": [
+          "selecting less",
+          "relating equilibrium to a zero spring force"
+        ],
+        "example": "Less. At constant velocity the net force vanishes. The spring supplies the only horizontal force, so $kx=0$ and the spring is relaxed."
+      }
+    }
+  },
+  "WFP-1": {
+    "source": "6f97e98decd9d1883d",
+    "parts": {
+      "a": {
+        "criteria": [
+          "conserving momentum across the penetration",
+          "solving for the block’s speed"
+        ],
+        "example": "$mv_0=mv_0/3+4mV$ gives $V=v_0/6$."
+      },
+      "b": {
+        "criteria": [
+          "subtracting the bullet’s final kinetic energy from its initial kinetic energy",
+          "evaluating the energy loss"
+        ],
+        "example": "The energy lost is $\\frac12m[v_0^2-(v_0/3)^2]=\\frac49mv_0^2$."
+      },
+      "c": {
+        "criteria": [
+          "using the block’s final speed and mass to obtain its energy gain"
+        ],
+        "example": "The block starts at rest. Its gain is $\\frac12(4m)(v_0/6)^2$, or $mv_0^2/18$."
+      }
+    }
+  },
+  "WFP-2": {
+    "source": "89db421f0a72b85164",
+    "parts": {
+      "a": {
+        "criteria": [
+          "determining flight time from vertical motion",
+          "relating the horizontal travel to that time"
+        ],
+        "example": "$H=gt^2/2$ gives $t=\\sqrt{2H/g}$. The horizontal distance is $D=v_0\\sqrt{2H/g}$."
+      },
+      "b": {
+        "criteria": [
+          "conserving horizontal momentum during the collision",
+          "solving for the shared velocity and direction"
+        ],
+        "example": "$M_1v_0=(M_1+M_2)v_f$. Both move to the left at $M_1v_0/(M_1+M_2)$.",
+        "note": "The ground exerts a vertical impulse on the system."
+      }
+    }
+  },
+  "WFS-2": {
+    "source": "d518da78a66124c27a",
+    "parts": {
+      "a": {
+        "criteria": [
+          "applying momentum conservation to the sticking collision",
+          "solving for the common speed"
+        ],
+        "example": "$2Mv_0=3Mv$ gives $v=2v_0/3$."
+      },
+      "b": {
+        "criteria": [
+          "using the kinetic energy immediately after impact as the maximum spring energy",
+          "solving for maximum compression"
+        ],
+        "example": "$\\frac12(3M)(2v_0/3)^2=\\frac12kx^2$ gives $x=v_0\\sqrt{4M/(3k)}$.",
+        "note": "Some kinetic energy is lost when the blocks stick. Energy is conserved during the subsequent compression."
+      },
+      "c": {
+        "criteria": [
+          "using the combined oscillating mass to determine the period"
+        ],
+        "example": "The spring moves both blocks together, so $T=2\\pi\\sqrt{3M/k}$."
+      }
+    }
+  },
+  "WFP-5": {
+    "source": "89ebe50059efa355d6",
+    "parts": {
+      "a": {
+        "criteria": [
+          "giving both initial momentum vectors, including the zero components",
+          "giving the final momentum of $M_1$ in the negative $y$ direction",
+          "resolving the final momentum of $M_2$ into two positive components"
+        ],
+        "example": "The components of $M_2$’s final velocity are $5\\cos37^\\circ=4$ and $5\\sin37^\\circ=3$ in meters per second. Multiplying each velocity component by its mass gives the following momenta in $\\mathrm{kg\\cdot m/s}$.\n|Time|$p_{1x}$|$p_{1y}$|$p_{2x}$|$p_{2y}$|\n|Before|16|0|0|0|\n|After|0|$-12$|16|12|",
+        "note": "Use the trigonometric values in the question. The workbook table is correct, but the velocity components in its explanation contain arithmetic errors."
+      },
+      "b": {
+        "criteria": [
+          "showing that the total $x$ momentum is unchanged",
+          "showing that the final $y$ momenta cancel, matching the initial total"
+        ],
+        "example": "In $\\mathrm{kg\\cdot m/s}$, the $x$ totals are $16+0=0+16$ and the $y$ totals are $0+0=-12+12$. Both components of the system’s momentum are conserved."
+      },
+      "c": {
+        "criteria": [
+          "calculating the initial kinetic energy of the moving object",
+          "summing both objects’ final kinetic energies"
+        ],
+        "example": "$K_i=\\frac12(1)(16)^2=128\\,\\mathrm{J}$.\n$K_f=\\frac12(1)(12)^2+\\frac12(4)(5)^2$\n$=72\\,\\mathrm{J}+50\\,\\mathrm{J}=122\\,\\mathrm{J}$."
+      },
+      "d": {
+        "criteria": [
+          "indicating that kinetic energy is not conserved"
+        ],
+        "example": "No. The kinetic energy decreases by $128\\,\\mathrm{J}-122\\,\\mathrm{J}=6\\,\\mathrm{J}$."
+      }
+    }
+  },
+  "WFP-6": {
+    "source": "099ca23cc235071cda",
+    "parts": {
+      "a": {
+        "criteria": [
+          "conserving horizontal momentum during impact",
+          "determining the speed of the combined mass"
+        ],
+        "example": "$(0.003)(1000)=(2.003)v$ gives $v\\approx1.50\\,\\mathrm{m/s}$."
+      },
+      "b": {
+        "criteria": [
+          "forming the ratio of the initial bullet energy to the final combined energy",
+          "calculating the ratio in the requested order"
+        ],
+        "example": "The moving body has the same momentum before and after impact. Using $K=p^2/(2m)$, the ratio is $\\frac{K_i}{K_f}=\\frac{2.003}{0.003}\\approx668$.",
+        "note": "A ratio near 667 results from rounding the speed or combined mass."
+      },
+      "c": {
+        "criteria": [
+          "converting the combined kinetic energy into gravitational energy",
+          "solving for the maximum rise"
+        ],
+        "example": "During the swing, $v^2/2=gh$. Thus $h=1.50^2/(2\\cdot9.8)\\approx0.11\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFP-7": {
+    "source": "93fae3d1a5d35d6b81",
+    "parts": {
+      "a": {
+        "criteria": [
+          "conserving horizontal momentum using the combined mass",
+          "finding the speed at the table edge"
+        ],
+        "example": "$mv_0=101mV$. With no friction, the speed stays $V=v_0/101$ until launch."
+      },
+      "b": {
+        "criteria": [
+          "subtracting the initial kinetic energy from the combined final energy",
+          "obtaining the negative change in kinetic energy"
+        ],
+        "example": "Initially $K_i=mv_0^2/2$. After impact $K_f=\\frac12(101m)(v_0/101)^2$, or $mv_0^2/202$. Subtracting gives $\\Delta K=-\\frac{50}{101}mv_0^2$."
+      },
+      "c": {
+        "criteria": [
+          "calculating the time to fall from the table",
+          "using the launch speed to determine horizontal distance"
+        ],
+        "example": "From $h=gt^2/2$, $t=\\sqrt{2h/g}$. Thus $x=\\frac{v_0}{101}\\sqrt{2h/g}$."
+      },
+      "d": {
+        "criteria": [
+          "stating that flight time is unchanged",
+          "justifying the claim using independent vertical motion"
+        ],
+        "example": "The time is the same. The block still starts with zero vertical velocity, falls the same height and has the same downward acceleration."
+      },
+      "e": {
+        "criteria": [
+          "predicting a smaller distance",
+          "connecting reduced momentum transfer to a smaller horizontal speed over the same flight time"
+        ],
+        "example": "Less. The exiting bullet moves ahead of the block and retains more momentum than when embedded. The slower block travels a shorter distance during the same fall."
+      }
+    }
+  },
+  "WFP-8": {
+    "source": "3bc007a124f0b9d0e1",
+    "parts": {
+      "a": {
+        "criteria": [
+          "conserving horizontal momentum as the child lands",
+          "calculating the shared speed"
+        ],
+        "example": "$30(4)=80v$, so $v=1.5\\,\\mathrm{m/s}$."
+      },
+      "b": {
+        "criteria": [
+          "using the combined moving mass to calculate kinetic energy"
+        ],
+        "example": "$K=\\frac12(80)(1.5)^2=90\\,\\mathrm{J}$."
+      },
+      "c": {
+        "criteria": [
+          "assigning the full system momentum to the sled after separation",
+          "calculating the new sled speed"
+        ],
+        "example": "The child stops relative to the ice. Thus $80(1.5)=50v_s$ and $v_s=2.4\\,\\mathrm{m/s}$."
+      },
+      "d": {
+        "criteria": [
+          "finding the kinetic energy with the child at rest"
+        ],
+        "example": "Only the sled is moving, so $K=\\frac12(50)(2.4)^2=144\\,\\mathrm{J}$."
+      },
+      "e": {
+        "criteria": [
+          "identifying an increase in kinetic energy",
+          "tracing the extra energy to the child’s push"
+        ],
+        "example": "The increase is $144-90=54\\,\\mathrm{J}$. The child’s muscles convert stored chemical energy into kinetic energy during the push."
+      }
+    }
+  },
+  "WFP-9": {
+    "source": "c5ca14fbec9b25899e",
+    "parts": {
+      "a": {
+        "criteria": [
+          "using conservation of mechanical energy over a vertical drop of one radius to find speed"
+        ],
+        "example": "$MgR=\\frac12Mv_A^2$, so $v_A=\\sqrt{2gR}$."
+      },
+      "b": {
+        "criteria": [
+          "conserving momentum during the brief collision",
+          "deriving the speed of the combined mass"
+        ],
+        "example": "$Mv_A=2Mv_f$, so $v_f=\\sqrt{2gR}/2$."
+      },
+      "c": {
+        "criteria": [
+          "comparing the kinetic energies immediately before and after impact",
+          "giving the internal energy gain with the correct sign"
+        ],
+        "example": "$K_i=MgR$ and $K_f=\\frac12(2M)v_f^2=MgR/2$. The blocks gain $K_i-K_f=MgR/2$ in internal energy."
+      },
+      "d": {
+        "criteria": [
+          "using the normal force for both blocks",
+          "determining thermal energy generated along the rough section"
+        ],
+        "example": "Friction on the pair is $\\mu(2Mg)$. Sliding through $L$ produces thermal energy $2\\mu MgL$."
+      }
+    }
+  },
+  "WFP-11": {
+    "source": "d5a5f03dd0d0823144",
+    "parts": {
+      "a": {
+        "criteria": [
+          "adding both initial momenta with a consistent direction"
+        ],
+        "example": "$p=M(3v_0)+Mv_0=4Mv_0$ to the right."
+      },
+      "b": {
+        "criteria": [
+          "(i) deriving the shared speed if the objects stick",
+          "(ii) identifying the direction after sticking"
+        ],
+        "example": "(i) $4Mv_0=2Mv_f$ gives $v_f=2v_0$. (ii) The motion is to the right, along the total momentum."
+      },
+      "c": {
+        "criteria": [
+          "(i) using B’s measured final speed to calculate A’s speed",
+          "(ii) determining A’s direction from its signed velocity"
+        ],
+        "example": "(i) Taking right as positive, $4Mv_0=Mv_A+2.5Mv_0$. Thus $v_A=1.5v_0$. (ii) The positive sign indicates motion to the right."
+      },
+      "d": {
+        "criteria": [
+          "calculating total kinetic energy before and after the actual collision",
+          "determining the amount dissipated"
+        ],
+        "example": "$K_i=\\frac12M(9+1)v_0^2=5Mv_0^2$.\n$K_f=\\frac12M(1.5^2+2.5^2)v_0^2$, or $4.25Mv_0^2$.\nThe energy dissipated is $K_i-K_f=0.75Mv_0^2$."
+      }
+    }
+  },
+  "WFP-14": {
+    "source": "50ab9d307fdcf14d9e",
+    "parts": {
+      "a": {
+        "criteria": [
+          "(i) showing upward thrust and downward weight during firing",
+          "(ii) showing weight during upward coasting with the engine off",
+          "(iii) showing upward parachute force and downward weight on descent"
+        ],
+        "example": "Draw $mg$ down in each diagram. Add thrust up during the burn, no other force during the coast, and the parachute’s pull up during descent.",
+        "note": "The workbook neglects air resistance before deployment."
+      },
+      "b": {
+        "criteria": [
+          "dividing engine impulse by burn time for average thrust",
+          "accounting for weight when determining average acceleration"
+        ],
+        "example": "$F_{\\rm avg}=20/2=10\\,\\mathrm{N}$. Subtracting weight leaves $7.55\\,\\mathrm{N}$ upward, so $a=\\frac{7.55}{0.250}=30.2\\,\\mathrm{m/s^2}$."
+      },
+      "c": {
+        "criteria": [
+          "determining the height and speed at burnout",
+          "evaluating the additional rise to zero speed",
+          "adding the powered and coasting heights"
+        ],
+        "example": "Assuming constant thrust, $v=30.2(2)=60.4\\,\\mathrm{m/s}$ and $h_1=\\frac12(30.2)(2)^2=60.4\\,\\mathrm{m}$. The coast adds $h_2=v^2/(2g)\\approx186\\,\\mathrm{m}$. The total height is about $247\\,\\mathrm{m}$.",
+        "note": "The workbook rounds acceleration to $30\\,\\mathrm{m/s^2}$ and obtains $244\\,\\mathrm{m}$. Impulse alone does not determine the powered distance if thrust varies."
+      },
+      "d": {
+        "criteria": [
+          "determining the coasting time until vertical speed is zero",
+          "including the firing time"
+        ],
+        "example": "$t=2+60.4/9.8\\approx8.16\\,\\mathrm{s}$ after ignition, or about $8.1\\,\\mathrm{s}$ with the workbook’s rounded speed."
+      }
+    }
+  },
+  "WFP-17": {
+    "source": "b20efe36635bfa73b4",
+    "parts": {
+      "a": {
+        "criteria": [
+          "setting the total momentum after the push equal to zero",
+          "determining the son’s speed"
+        ],
+        "example": "Take the son’s motion as positive. $35v-70(0.55)=0$ gives $v=1.1\\,\\mathrm{m/s}$."
+      },
+      "b": {
+        "criteria": [
+          "relating average force to the son’s change in momentum",
+          "calculating the force magnitude"
+        ],
+        "example": "The impulse is $35(1.1)=38.5\\,\\mathrm{N\\cdot s}$. Hence $F_{\\rm avg}=\\frac{38.5}{0.60}\\approx64\\,\\mathrm{N}$."
+      },
+      "c": {
+        "criteria": [
+          "indicating equal magnitudes and opposite directions",
+          "justifying the comparison by Newton’s third law"
+        ],
+        "example": "Each skater exerts an equal and opposite force on the other at every instant. Averaging over the same push interval preserves this relationship."
+      },
+      "d": {
+        "criteria": [
+          "establishing that stopping distance scales with speed squared for equal coefficients",
+          "calculating the son’s distance"
+        ],
+        "example": "$\\mu mgd=mv^2/2$, so $d=v^2/(2\\mu g)$. With twice the speed he glides four times as far, $4(7.0)=28\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFT-2": {
+    "source": "eec5e0f37eadcbde47",
+    "parts": {
+      "a": {
+        "criteria": [
+          "equating the sum of the reactions to the combined weight"
+        ],
+        "example": "The total mass is $90\\,\\mathrm{kg}$. Thus $N_1+N_2=90g=882\\,\\mathrm{N}$."
+      },
+      "b": {
+        "criteria": [
+          "balancing moments about the right support with the left reaction zero",
+          "converting the lever arm to distance from X"
+        ],
+        "example": "For a uniform beam, $40g(5)=50gr$, so the person stands $4\\,\\mathrm{m}$ beyond the right support. The distance from X is $5-4=1\\,\\mathrm{m}$."
+      }
+    }
+  },
+  "WFS-8": {
+    "source": "2cd9153bd695d1eddb",
+    "parts": {
+      "a": {
+        "criteria": [
+          "labeling weight and normal force vertically",
+          "showing opposing spring force and cord tension horizontally"
+        ],
+        "example": "Draw $Mg$ down, $N$ up, spring force left and $F_T$ right. Each opposing pair balances."
+      },
+      "b": {
+        "criteria": [
+          "using horizontal equilibrium and Hooke’s law to determine the extension"
+        ],
+        "example": "$kx_0=F_T$, so $x_0=F_T/k$."
+      },
+      "c": {
+        "criteria": [
+          "accounting for the remaining spring energy at half extension",
+          "substituting the initial extension to find speed"
+        ],
+        "example": "$Mv^2=k[x_0^2-(x_0/2)^2]$. Substitution gives $v=\\frac{F_T}{2}\\sqrt{3/(kM)}$."
+      },
+      "d": {
+        "criteria": [
+          "identifying the trip between extremes as half a period",
+          "expressing the time in terms of the mass and spring constant"
+        ],
+        "example": "The first left turning point occurs at $t=T/2=\\pi\\sqrt{M/k}$."
+      },
+      "e": {
+        "criteria": [
+          "subtracting kinetic friction from the initial spring force",
+          "specifying acceleration and direction"
+        ],
+        "example": "Taking left as positive and using the same initial stretch, $Ma=F_T-\\mu_k Mg$. Hence $a=F_T/M-\\mu_k g$ to the left.",
+        "note": "$F_T$ specifies the original spring load. The broken cord exerts no force."
+      }
+    }
+  }
+}

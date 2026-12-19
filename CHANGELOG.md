@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:57 · Revert the page-wide FRQ monochrome theme
+
+- Reverted the 21:51 page-wide theme at the user's request and restored the preceding release. Retained the monochrome FRQ score summary, light-green scoring highlights, side-by-side review and automatic points.
+- Built and verified the revert in an isolated worktree to preserve unrelated local question-browser edits. The restored application source and release identifier match the edition before the page-wide theme. Passed the full build, JavaScript syntax checks, Node suites, offline ZIP and English desktop, Chinese mobile and Chinese offline checks for the restored theme and saved 5/8 scores.
+- Rolled Vercel production back to the preceding ready deployment.
+
 ## 2026-12-19 21:51 · Monochrome FRQ self-check workspace
 
 - Extended the document style across the FRQ self-check header, footer, response, buttons, part controls and question navigator. The page uses serif text, white surfaces, thin rules and square black-and-gray controls, including hover, focus and disabled states.

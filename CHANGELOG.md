@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:08 · Vercel 版教材原文笔记连续阅读预览
+
+- 新预览分支以 `wlsa-ap1.vercel.app` 的 `3a66c114aa4e5096` 线上构建为冻结基线，保留 1,286 道单元题库题目、模拟卷与现有训练界面；用站内侧栏入口打开教材原文笔记。线上构建的作者源码仓库当前不可访问，因此基线记录为静态快照；题库卡片经 Vercel 重写继续从原站读取。
+- 第 10 版教材的 10 章、376 页文字和 432 处图像引用保留在仓库中。读者现在按**节**显示连续内容，例如 6.2 的三个原始页面可以从上到下一直滚动；侧栏、搜索与前后节导航不再按页切换。原站交互演示不显示。
+- 将 71 处 “Examiner Tips and Tricks” 原文及其相邻说明包成醒目的暖色提示框。保留此前针对扭矩做功公式 `W=τΔθ` 的显示更正，原始教材数据不改动。
+- 验证：`python3 build.py` 和现有 Node 测试通过；快照叠加构建、JavaScript 语法、离线 ZIP 与逐页文字及图像引用检查通过。Chrome 抽查英文桌面、中文手机、解压后的离线页面、6.2 连续滚动、提示框、节导航和线上 Vercel 题库的 1,286 条元数据。
+
 ## 2026-12-19 21:51 · Monochrome FRQ self-check workspace
 
 - Extended the document style across the FRQ self-check header, footer, response, buttons, part controls and question navigator. The page uses serif text, white surfaces, thin rules and square black-and-gray controls, including hover, focus and disabled states.

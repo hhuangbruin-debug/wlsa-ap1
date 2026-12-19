@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/local-exam-library/cards/:path*",
+      "destination": "https://wlsa-ap1.vercel.app/local-exam-library/cards/:path*"
+    }
+  ]
+}

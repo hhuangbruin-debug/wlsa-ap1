@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:34 · 公开预览线上复验
+
+- 独立 Vercel 预览 `wlsa-ap1-o8i0qit99-ujones582-3895.vercel.app` 已就绪且可直接访问；`wlsa-ap1.vercel.app` 的正式版本仍为 `3a66c114aa4e5096`。
+- 在线 Chrome 验证英文 6.2 连续显示三个原始页、一个含灯泡图标的考官提示、五张均能解码的图片且无演示；中文手机的目录可折叠，切到 6.3 后仍保持收起且无横向溢出。练习题卡 WebP 请求返回 200。该分支没有触发 GitHub Actions 工作流，已检查提交对应的运行列表。
+
 ## 2026-12-19 22:31 · 强调考官提示并可折叠章节目录
 
 - 将 “Examiner Tips and Tricks” 改为更醒目的金色提示框，加入小灯泡 SVG 图标、独立标题栏、加粗边框和适度放大的正文；教材原文内容不变。

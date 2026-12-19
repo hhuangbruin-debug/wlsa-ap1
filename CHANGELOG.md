@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:11 · Diagram time and velocity subscripts
+
+- Replaced font-dependent Unicode subscripts with positioned, upright SVG digits in the three-car time diagram (WK-44–46) and the time/velocity compass diagram (WK-14). Raised the three-car labels to clear the arrows and explicitly kept the existing WK-11/12 velocity zero upright.
+- Verified on the latest main `a720859`: `python3 build.py` passed with Pandoc 3.1.11.1, generated JavaScript passed `node --check`, the public-route and physics Node suites passed, and the offline ZIP passed integrity checks (1,032 entries). In Chrome, English and Chinese online pages and the English offline page loaded WK-44, WK-14 and WK-11; all expected numeric subscripts were present, lowered and upright, and the three-car zoom control worked at 125%. Visually checked the rendered diagrams.
+
 ## 2026-12-19 22:04 · Browse individual practice questions
 
 - Added an expandable list of every matching question in the selected unit, source and format. Students can open MCQs and FRQs individually while the existing short topic rounds remain available. The page now explains the five-MCQ diagnostic and two-FRQ rounds.

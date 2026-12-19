@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:18 · 合并最新 main 并复验独立预览
+
+- 将 `f434f99` 的练习图时间与速度下标修正合入预览分支，保留协作者的原有改动与日志。预览站的练习内容仍以 `wlsa-ap1.vercel.app` 的冻结构建为基线；原仓库最新修正保留在源码中，等待取得 Vercel 原作者工程后再应用到该基线。
+- 重新运行 `python3 build.py`、全部现有 Node 测试、`python3 build_vercel_preview.py`、教材 376 页及 432 处图像引用检查、生成的 JavaScript 语法和离线 ZIP 完整性检查，均通过。线上预览返回教材数据与正常的 WebP 练习卡片；待独立公开预览部署后再检查访问。
+
 ## 2026-12-19 22:11 · Diagram time and velocity subscripts
 
 - Replaced font-dependent Unicode subscripts with positioned, upright SVG digits in the three-car time diagram (WK-44–46) and the time/velocity compass diagram (WK-14). Raised the three-car labels to clear the arrows and explicitly kept the existing WK-11/12 velocity zero upright.

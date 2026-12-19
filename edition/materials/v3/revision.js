@@ -21,6 +21,13 @@ const revisionUI=(()=>{
   // Its explanatory text, equations, figures, questions, and solutions remain.
   template.content.querySelectorAll('.lab,[data-lab],.frq-photo-entry,button,input,select,textarea').forEach(x=>x.remove());
   template.content.querySelectorAll('a.ced-image-zoom').forEach(a=>a.replaceWith(...a.childNodes));
+  // The source's torque-work equation has r where its own definition says τ.
+  // Keep the archived source intact and correct this one displayed equation.
+  template.content.querySelectorAll('.formula .katex-display').forEach(formula=>{
+   if(formula.querySelector('annotation')?.textContent==='W=\\,\\,r\\Delta\\,\\theta'){
+    formula.innerHTML='<math display="block" aria-label="W equals torque times angular displacement"><mi>W</mi><mo>=</mo><mi>τ</mi><mi>Δ</mi><mi>θ</mi></math>';
+   }
+  });
   return template.innerHTML;
  }
  function view(){

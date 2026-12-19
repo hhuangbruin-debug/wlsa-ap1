@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:38 · 教材公式显示修复
+
+- 将教材公式框的蓝、绿、红样式限制在内置笔记内，避免 AP1 的全局蓝色按钮样式把公式框变成深蓝底色。修复第 6 章扭矩做功公式：原始教材数据写成 `W=rΔθ`，页面显示更正为 `W=τΔθ`；归档的原始数据保持不变。
+- 验证：完整构建、全部 Node 测试、dist JavaScript 语法检查和离线 ZIP 检查通过；Chrome 在英文桌面、中文手机和解压后的离线页面确认浅色公式框、正确的 MathML 公式、无横向溢出，并抽查绿、红公式框。其余笔记正文和图像仍由原始数据生成。
+
 ## 2026-12-19 21:28 · Separate MCQ and FRQ results with automatic self-assessment points
 
 - Replaced the completion card with separate MCQ and FRQ earned/maximum scores, progress summaries and a response list. Each FRQ shows its own full mark, grading state and link to the submitted work. Empty sections, pending self-checks, retired questions and revoked attempts are distinguished.

@@ -14,6 +14,11 @@
 .rev-body h3 {font-size:1.35rem;line-height:1.35;margin:26px 0 11px;color:#163b56}.rev-body h4,.rev-body h5 {font-size:1.1rem;line-height:1.4;margin:23px 0 8px;color:#164368}
 .rev-body p,.rev-body ul,.rev-body ol {margin:10px 0}.rev-body ul,.rev-body ol {padding-left:1.5em}.rev-body li {margin:.4em 0}.rev-body li>ul,.rev-body li>ol {margin:5px 0}
 .rev-body figure {margin:22px auto;text-align:center;max-width:100%}.rev-body figure img,.rev-body figure svg {display:block;max-width:100%;height:auto;margin:auto}.rev-body figure img {cursor:zoom-in}.rev-body figcaption {font:400 .94rem/1.5 Inter,sans-serif;color:#425d73;margin-top:8px}
+.rev-body .formula {padding:13px 17px;margin:18px 0;color:#18314d;line-height:1.6;border-top:0;box-shadow:none;break-inside:avoid}
+.rev-body .formula.blue {background:#edf3f8;border-left:3px solid #7299ad;color:#18314d;box-shadow:none}
+.rev-body .formula.green {background:#edf5ee;border-left:3px solid #63917b}
+.rev-body .formula.red {background:#fbefed;border-left:3px solid #ba7a70}
+.rev-body .formula math {font-size:1.12em;margin:auto}
 .rev-body .katex-display {overflow-x:auto;overflow-y:hidden;padding:7px 0}.rev-body .katex {font-size:1.05em}.rev-body table {border-collapse:collapse;width:100%;display:block;overflow-x:auto;font:400 .95rem/1.45 Inter,sans-serif}.rev-body td,.rev-body th {border:1px solid #d6e1ed;padding:9px 12px}.rev-body th {background:#eef4fa}
 .rev-body details {border-left:3px solid #b4cce5;margin:16px 0;padding:9px 15px;background:#f7faff}.rev-body summary {cursor:pointer;color:#214d78}
 .rev-body .formula-box,.rev-body .equation-box {background:#eff5fb;padding:12px;border-radius:7px}

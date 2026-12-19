@@ -7,3 +7,10 @@
 - 涉及网站的改动需运行 python3 build.py，检查 dist 下的 JavaScript 语法及离线包，验证中英文相关页面和受影响的交互。发布后检查 GitHub Actions 与线上结果。如测试受阻，记录尚未验证的范围。
 - 记录更新时保留之前的日志条目。上述约定不改变学生的直接写入权限。
 
+## Deployment preference
+
+- Deploy future website updates to https://wlsa-ap1-olive.vercel.app/ using the existing ujones582-3895/wlsa-ap1 Vercel project.
+- Do not publish to GitHub Pages.
+- The original production site is owned by Victor-dwh1220. Olive is the staging target.
+- Publishing or promoting a release to https://wlsa-ap1.vercel.app/ requires the user's explicit approval for that release. Do not configure automatic original-domain releases.
+- Preserve the original site's features and students' existing saved attempts when integrating approved updates. Keep the original origin and existing storage identifiers.

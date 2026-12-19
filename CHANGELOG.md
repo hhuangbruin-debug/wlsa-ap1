@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:43 · Olive staging policy and production compatibility audit
+
+- Recorded olive as the default deployment target in persistent local memory and repository agent instructions. Future original-domain releases require the user's approval. The current requested integration is already authorized.
+- Removed GitHub Pages deployment and artifact-publication steps while retaining build, syntax, ZIP and regression validation in the renamed check workflow.
+- Audited the original public build and documented its 1,286-item unit library, six forms, full timed mock-exam engine and storage identifiers in docs/deployment.md. All 366 core practice question IDs also exist in the current source.
+- Verified the full build, JavaScript syntax, Node suites and offline ZIP. No production site was replaced. The feature-preserving production merge remains pending access to Victor's owning Vercel project and the source/assets needed to retain its exam implementation.
+
 ## 2026-12-19 22:35 · Practice answer feedback and time spent
 
 - Matched the practice review options to the APStudy reference: the selected wrong option is pale red, each correct option is pale green, and short labels identify the student's choice and the correct answer. Kept the existing inline “Your answer · Correct answer” summary and “View explanation” button, adding “Time spent” beside the answers.

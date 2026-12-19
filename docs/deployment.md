@@ -1,0 +1,44 @@
+# Deployment workflow
+
+Olive is the development and staging site at https://wlsa-ap1-olive.vercel.app/. Use the existing Vercel project `ujones582-3895/wlsa-ap1` for routine releases.
+
+The student-facing production site is https://wlsa-ap1.vercel.app/, managed by Victor-dwh1220. Publishing an approved release there requires access to its owning Vercel project. Repository access alone does not provide that access.
+
+GitHub remains the shared source repository and runs build validation. The workflow does not publish to GitHub Pages. Each future production promotion requires the user's approval. The integration requested on 2026-12-19 already has that approval.
+
+## Original-site compatibility audit
+
+The original public build inspected on 2026-12-19 identifies itself as release `3a66c114aa4e5096`.
+
+| Existing production capability | Requirement for the merged release |
+| --- | --- |
+| Unit question library | Retain all 1,286 library items, including 1,111 MCQs and 175 FRQs, with their question IDs and image assets |
+| Library forms | Retain the six forms in the original library index |
+| Timed mock exam | Retain the timer, section transitions, breaks, question selection, grading and previous results |
+| Practice and dashboard | Retain attempts, responses, elapsed time, bookmarks and review records |
+| Legacy FRQ self-checks | Retain previous verdicts and responses without inventing criterion-level points |
+| FRQ attachments | Retain the existing IndexedDB database and stored images |
+| New olive FRQ workflow | Add interactive criteria, earned and maximum points, response/guide comparison and green scoring highlights |
+
+The current shared source contains a placeholder at the mock-exam route. The original production build contains a full `mockExam` implementation and loads `local-exam-library/questions.js`. Directly replacing production with the current olive bundle would remove those capabilities.
+
+## Saved student work
+
+Update the original site in place at its existing HTTPS origin. Redirecting to olive would put students on a separate browser-storage origin.
+
+Preserve these identifiers and the existing data formats when integrating the original implementation.
+
+| Identifier | Stored work |
+| --- | --- |
+| `hh-physics-27-v2` | Course progress and saved topics |
+| `wlsa-ap1-language` | Language preference |
+| `wlsa-ap1-sources-log-v1` | Practice attempts, dashboard history and elapsed time |
+| `wlsa-ap1-practice-v1-*` | Practice drafts, source preferences and bookmarks |
+| `wlsa-ap1-frq-images` | IndexedDB FRQ response images |
+| `wlsa-ap1-exam-notes` | Exam annotations |
+| `wlsa-physics.mock.active.v1` | Active mock-exam sitting |
+| `wlsa-physics.mock.results.v1` | Mock-exam results |
+
+Use synthetic fixtures to verify existing attempts, unfinished drafts, images and mock results before production promotion. Preserve unrecognized records rather than deleting them during a storage migration. Keep the preceding production deployment available for rollback.
+
+The original implementation, library assets and owning Vercel project must be accessible before a feature-preserving production merge can be completed.

@@ -2,10 +2,21 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 23:04 · Olive 下标复核与展示版本恢复
+
+- 发布前后发现远端 `main` 新增 `8032d34`，记录用户已选择 FRQ 展示版作为 Olive。审查确认它只修改日志与部署文档；将 Olive 域名恢复到该展示版 `dpl_E6rkECUCCDpSqsctkhK2tQkTV3zS`，教材笔记的修图版保留为独立部署。
+- Chrome 线上复验 Olive `b708129d88cc3d0d`：中英文 WK-11、WK-14、WK-44 的 v₀、t₁/t₂、V₁/V₂、t₀–t₅ 图均引用已修正 SVG，图片加载完成且页面无脚本错误；英文三车图在 125% 缩放下复核。Vercel 确认 Olive 域名指向所选 FRQ 部署。教材笔记构建的同一修复已通过本地和离线包验证。
+
 ## 2026-12-19 22:57 · 修复 Olive 练习图中的时间与速度下标
 
 - Olive 的教材笔记构建会用旧版题库快照覆盖已修复的 SVG。现保留教材笔记与原题库，只把三车时间图、方向图的时间/速度标注和速度图的 v₀ 换成仓库中已修正的定位下标；线上与离线题目引用同步更新，并生成新的缓存版本号。
 - 验证：`python3 build.py` 后五套常规 Node 测试通过；叠加构建、教材 376 页及 432 处图片引用检查、生成的 JavaScript 语法和离线 ZIP 完整性检查通过。Chrome 本地检查中英文的 WK-11、WK-14、WK-44 图像均加载，无页面脚本错误；英文三车图在 125% 缩放下复核。Olive 线上复验待部署后进行。
+
+## 2026-12-19 22:55 · Approved FRQ presentation build on the shared olive address
+
+- Following the user's explicit choice, promoted the tested FRQ candidate to the shared olive address over the concurrent revision-notes release. The revision-notes deployment remains separate.
+- Vercel reported the promotion complete. Chrome confirmed the shared address serves release b708129d88cc3d0d with the updated practice page and its 44-FRQ directory entry.
+- The original site, its extra exam library and student records remain unchanged. Original-site integration remains deferred pending a later decision.
 
 ## 2026-12-19 22:55 · 教材练习题独立预览线上复验
 

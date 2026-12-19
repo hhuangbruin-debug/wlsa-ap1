@@ -42,3 +42,9 @@ Preserve these identifiers and the existing data formats when integrating the or
 Use synthetic fixtures to verify existing attempts, unfinished drafts, images and mock results before production promotion. Preserve unrecognized records rather than deleting them during a storage migration. Keep the preceding production deployment available for rollback.
 
 The original implementation, library assets and owning Vercel project must be accessible before a feature-preserving production merge can be completed.
+
+## Current presentation release
+
+The user selected the tested FRQ build for the shared olive address after a concurrent revision-notes promotion. Olive now serves release `b708129d88cc3d0d` from deployment `dpl_E6rkECUCCDpSqsctkhK2tQkTV3zS`. The revision-notes deployment remains available separately. The original production site is unchanged.
+
+Verify the actual olive alias after uploading a candidate. Explicitly promote the intended tested deployment when needed, and check for concurrent releases before replacing the shared alias.

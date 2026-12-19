@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 23:14 · Discontinue the old notes preview
+
+- Marked `wlsa-ap1-qyi9ynzkk-ujones582-3895.vercel.app` as discontinued in repository instructions and deployment documentation. Olive remains the release target for the integrated revision notes and FRQ edition.
+- Rebuilt latest shared `main` (`3b81bae`) with Pandoc 3.1.11.1. All Node suites, generated JavaScript syntax and offline ZIP integrity passed. The preceding commit's browser regression checks cover both languages and the notes reader. GitHub and Vercel connections briefly returned TLS reset errors; the olive upload resumed after connectivity returned. Online and GitHub Actions checks remain pending until deployment completes.
+
 ## 2026-12-19 23:09 · Combine textbook revision notes with the FRQ edition on olive
 
 - Integrated the revision reader and assets from `codex/vercel-revision-notes` into the current FRQ source. Retained chapter/section navigation, search, collapsible contents, examiner tips, diagram zoom and offline reading without restoring the old site snapshot.

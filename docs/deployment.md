@@ -2,6 +2,8 @@
 
 Olive is the development and staging site at https://wlsa-ap1-olive.vercel.app/. Use the existing Vercel project `ujones582-3895/wlsa-ap1` for routine releases.
 
+The old `wlsa-ap1-qyi9ynzkk-ujones582-3895.vercel.app` preview is discontinued. Do not publish to it or use it as a review link.
+
 The student-facing production site is https://wlsa-ap1.vercel.app/, managed by Victor-dwh1220. Publishing an approved release there requires access to its owning Vercel project. Repository access alone does not provide that access.
 
 GitHub remains the shared source repository and runs build validation. The workflow does not publish to GitHub Pages. Each future production promotion requires the user's approval. The original-site integration was deferred on 2026-12-19. The user will present olive to Victor and decide later. Require fresh approval before promoting that integration.

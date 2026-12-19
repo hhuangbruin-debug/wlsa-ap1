@@ -10,6 +10,7 @@
 ## Deployment preference
 
 - Deploy future website updates to https://wlsa-ap1-olive.vercel.app/ using the existing ujones582-3895/wlsa-ap1 Vercel project.
+- The old wlsa-ap1-qyi9ynzkk-ujones582-3895.vercel.app preview is discontinued. Never deploy to it or direct users there.
 - Do not publish to GitHub Pages.
 - The original production site is owned by Victor-dwh1220. Olive is the staging target.
 - Publishing or promoting a release to https://wlsa-ap1.vercel.app/ requires the user's explicit approval for that release. Do not configure automatic original-domain releases.

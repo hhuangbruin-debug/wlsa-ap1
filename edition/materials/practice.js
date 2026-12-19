@@ -234,7 +234,6 @@ const practiceUI=(()=>{
   return `<div class="pt-frq-score" aria-live="polite">
    <div><span>FRQ score</span><strong>${s.earned} <small>/ ${s.maximum} points</small></strong></div>
    <span class="pt-score-state">${revoked?'Revoked · excluded':state}</span>
-   <div class="pt-score-track" aria-hidden="true"><span style="width:${100*s.earned/s.maximum}%"></span></div>
    <p>${revoked?'Your saved self-assessment is shown below.':s.complete?'Your score is saved. You can still update the criteria you earned.':'Check the scoring criteria you achieved. Each box adds 1 point. Finish self-check to confirm unchecked criteria earn zero.'}</p>
   </div>`
  }

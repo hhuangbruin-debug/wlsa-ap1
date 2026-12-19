@@ -819,18 +819,18 @@ math mo.pt-vector{font-size:.72em}
 .pt-result-open{display:flex;align-items:center;justify-content:flex-end;align-self:center;gap:4px;font-size:12px;font-weight:500;color:var(--exam-blue)}
 .pt-results-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:24px}
 .pt-results .pt-result-notice{padding:14px 18px;background:#e9edf5;border-radius:8px;margin-bottom:20px;font-size:14px;color:#46536a}
-.pt-frq-score{margin-top:24px;padding:20px;background:#f5f7fc;border:1px solid #dce3f1;border-radius:8px}
+.pt-frq-score{margin-top:24px;padding:12px 0;background:#fff;color:#161616;border:0;border-top:1px solid #222;border-bottom:1px solid #aaa;border-radius:0;font:400 15px/1.35 "Times New Roman","Practice Serif",serif}
 .pt-frq-score>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.pt-frq-score>div:first-child>span{font-size:14px;font-weight:500}
-.pt-frq-score strong{display:inline-flex;align-items:baseline;gap:6px;font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}
+.pt-frq-score>div:first-child>span{font-size:15px;font-weight:700}
+.pt-frq-score strong{display:inline-flex;align-items:baseline;gap:6px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .pt-frq-score strong small{display:inline}
-.pt-frq-score strong small{font-size:15px;font-weight:400;color:#505d78}
+.pt-frq-score strong small{font-size:15px;font-weight:400;color:#161616}
 .pt-self-check-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .pt-self-check-heading h2{font-size:20px;font-weight:500}
 .pt-self-check-heading>span{font-size:13px;color:#53617b}
-.pt-self-check .pt-frq-score{margin:16px 0 22px;padding:16px}
+.pt-self-check .pt-frq-score{margin:16px 0 22px;padding:12px 0}
 .pt-self-check .pt-frq-score p{display:none}
-.pt-self-check .pt-frq-score .pt-score-state{margin:4px 0 10px}
+.pt-self-check .pt-frq-score .pt-score-state{margin:4px 0 0}
 .pt-self-check .pt-response{padding:0 0 20px;border:0}
 .pt-self-check .pt-past-draft{margin:0;font:400 16px/1.65 "Practice Serif","Times New Roman",serif}
 .pt-self-check .pt-self-check-question{border-top:1px solid #dce1eb;padding:14px 0}
@@ -849,11 +849,11 @@ math mo.pt-vector{font-size:.72em}
  .pt-self-check-grid>.pt-doc:has(.pt-solution)>.pt-solution{padding:0;margin:0;width:auto}
  .pt-self-check-heading h2{font-size:17px}
  .pt-self-check-heading>span{font-size:12px}
- .pt-self-check .pt-frq-score{margin:12px 0 16px;padding:12px}
- .pt-self-check .pt-frq-score strong{font-size:22px}
+ .pt-self-check .pt-frq-score{margin:12px 0 16px;padding:10px 0}
+ .pt-self-check .pt-frq-score strong{font-size:18px}
 }
-.pt-score-state{display:block;font-size:12px;color:#53617b;margin:8px 0 14px}
-.pt-frq-score p{font-size:13px;color:#505d78;line-height:1.6;margin:12px 0 0}
+.pt-score-state{display:block;font-size:13px;color:#444;margin:4px 0 0}
+.pt-frq-score p{font-size:13px;color:#444;line-height:1.6;margin:12px 0 0}
 .bb-review-grid .bb-square.is-partial{background:#8b4d10;border-color:#8b4d10;color:#fff}
 @media(max-width:800px){
  .pt-results-heading{align-items:flex-start;flex-direction:column;gap:20px}

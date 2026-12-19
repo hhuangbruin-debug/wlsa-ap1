@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:41 · Monochrome FRQ score summary
+
+- Restyled the FRQ self-check score as a white, square-edged summary with thin black and gray rules, serif typography and a smaller points total. Removed the tinted background and colored progress bar from this panel.
+- Verified the full build, generated JavaScript syntax, Node suites and offline ZIP. Checked the monochrome 5/8 self-checked state, criterion selection and saved scores after reload in English desktop, Chinese mobile and Chinese offline Chrome.
+
 ## 2026-12-19 21:35 · Direct FRQ response and scoring guide comparison
 
 - Self-check FRQs and individual FRQ review now open the submitted response beside the scoring guide immediately. The original question is available in an expandable section below the response.

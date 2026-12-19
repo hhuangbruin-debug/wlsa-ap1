@@ -825,6 +825,33 @@ math mo.pt-vector{font-size:.72em}
 .pt-frq-score strong{display:inline-flex;align-items:baseline;gap:6px;font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}
 .pt-frq-score strong small{display:inline}
 .pt-frq-score strong small{font-size:15px;font-weight:400;color:#505d78}
+.pt-self-check-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pt-self-check-heading h2{font-size:20px;font-weight:500}
+.pt-self-check-heading>span{font-size:13px;color:#53617b}
+.pt-self-check .pt-frq-score{margin:16px 0 22px;padding:16px}
+.pt-self-check .pt-frq-score p{display:none}
+.pt-self-check .pt-frq-score .pt-score-state{margin:4px 0 10px}
+.pt-self-check .pt-response{padding:0 0 20px;border:0}
+.pt-self-check .pt-past-draft{margin:0;font:400 16px/1.65 "Practice Serif","Times New Roman",serif}
+.pt-self-check .pt-self-check-question{border-top:1px solid #dce1eb;padding:14px 0}
+.pt-self-check-question>summary{font-size:14px;font-weight:500;color:var(--exam-blue);cursor:pointer}
+.pt-self-check-question>.pt-paper{margin-top:20px}
+.pt-self-check .pt-solution{margin-top:0;border-top:0;padding:0}
+.pt-self-check-grid>.pt-controls{grid-column:1;grid-row:1}
+.pt-self-check-grid>.pt-separator{grid-column:2;grid-row:1}
+.pt-self-check-grid>.pt-doc{grid-column:3;grid-row:1}
+@media(max-width:720px){
+ .pt-self-check .pt-self-check-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(140px,.4fr) minmax(0,.6fr);overflow:hidden}
+ .pt-self-check-grid>.pt-controls,.pt-self-check-grid>.pt-doc{display:block;min-height:0;overflow:auto;padding:14px 18px 20px}
+ .pt-self-check-grid>.pt-controls{grid-column:1;grid-row:1}
+ .pt-self-check-grid>.pt-doc{grid-column:1;grid-row:2;border-top:2px solid #aeb6c6}
+ .pt-self-check-grid>.pt-doc:has(.pt-solution){display:block}
+ .pt-self-check-grid>.pt-doc:has(.pt-solution)>.pt-solution{padding:0;margin:0;width:auto}
+ .pt-self-check-heading h2{font-size:17px}
+ .pt-self-check-heading>span{font-size:12px}
+ .pt-self-check .pt-frq-score{margin:12px 0 16px;padding:12px}
+ .pt-self-check .pt-frq-score strong{font-size:22px}
+}
 .pt-score-state{display:block;font-size:12px;color:#53617b;margin:8px 0 14px}
 .pt-frq-score p{font-size:13px;color:#505d78;line-height:1.6;margin:12px 0 0}
 .bb-review-grid .bb-square.is-partial{background:#8b4d10;border-color:#8b4d10;color:#fff}

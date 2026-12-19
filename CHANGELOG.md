@@ -7,6 +7,12 @@
 - 将教材公式框的蓝、绿、红样式限制在内置笔记内，避免 AP1 的全局蓝色按钮样式把公式框变成深蓝底色。修复第 6 章扭矩做功公式：原始教材数据写成 `W=rΔθ`，页面显示更正为 `W=τΔθ`；归档的原始数据保持不变。
 - 验证：完整构建、全部 Node 测试、dist JavaScript 语法检查和离线 ZIP 检查通过；Chrome 在英文桌面、中文手机和解压后的离线页面确认浅色公式框、正确的 MathML 公式、无横向溢出，并抽查绿、红公式框。其余笔记正文和图像仍由原始数据生成。
 
+## 2026-12-19 21:35 · Direct FRQ response and scoring guide comparison
+
+- Self-check FRQs and individual FRQ review now open the submitted response beside the scoring guide immediately. The original question is available in an expandable section below the response.
+- Desktop panes scroll independently and keep the existing adjustable divider. On phones, a vertical split keeps both panes on screen. Checking marking criteria updates and saves the score without leaving the comparison.
+- Verified the full build, generated JavaScript syntax, Node suites, offline ZIP and English desktop, Chinese mobile and Chinese offline Chrome flows. Checked all 44 submitted FRQ layouts, direct entry, live 2/8 scoring, independent scroll positions, question expansion and saved selections after reload. Printed a clean guide and confirmed that the student's response is excluded.
+
 ## 2026-12-19 21:28 · Separate MCQ and FRQ results with automatic self-assessment points
 
 - Replaced the completion card with separate MCQ and FRQ earned/maximum scores, progress summaries and a response list. Each FRQ shows its own full mark, grading state and link to the submitted work. Empty sections, pending self-checks, retired questions and revoked attempts are distinguished.

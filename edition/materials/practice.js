@@ -1611,6 +1611,7 @@ const practiceUI=(()=>{
    }
    preloadRound(a)
   });
+  if(review&&!mc&&!step.unscored&&FRQ_GUIDES[q.id])return frqFeedback(a,q);
   const guide=review&&hasSolution(q)?solution(q,step):'';
   const regraded=step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
   const mark=review?`<span class="pt-outcome">${status(step)} · ${duration(step.ms||0)}</span>`:reviewMark(q,x.ref);
@@ -1649,6 +1650,35 @@ const practiceUI=(()=>{
    </div>
    ${bottom(a)}
    <div class="pt-print">${guide&&FRQ_GUIDES[q.id]?frqGuides.question(q,prompt):prompt}${guide?explanation(q,step,true):''}</div>
+  </div>`
+ }
+ function frqFeedback(a,q){
+  const step=a.current,s=frqGuides.score(step),prompt=paper(q);
+  return `<div class="pt-work pt-self-check" lang="en" data-question="${q.id}" data-kind="FRQ">
+   ${chrome(a,section(q))}
+   <div class="pt-grid pt-frq pt-self-check-grid">
+    <div class="pt-controls" tabindex="0" role="region" aria-label="Submitted response">
+     <div class="pt-pane">
+      <div class="pt-self-check-heading"><h2>Your response</h2><span>${q.id} · ${q.label}</span></div>
+      ${frqScoreCard(step,a.revoked)}
+      <div class="pt-response">
+       <div class="pt-past-draft" role="region" aria-label="Your submitted work">${frqEditor.format(step.draft)}</div>
+       <div class="pt-response-actions">
+        ${a.revoked?'':`<button type="button" class="btn blue" data-act="finishRubric" ${s.complete?'disabled':''}>${s.complete?'Self-check saved':'Finish self-check'}</button>`}
+        <button type="button" class="btn quiet" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button>
+       </div>
+       ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}
+      </div>
+      <details class="pt-self-check-question"><summary>View original question</summary>${prompt}</details>
+     </div>
+    </div>
+    <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize response panel"><span></span></div>
+    <div class="pt-doc" tabindex="0" role="region" aria-label="Scoring guide">
+     ${solution(q,step)}
+    </div>
+   </div>
+   ${bottom(a)}
+   <div class="pt-print">${frqGuides.question(q,prompt)}${explanation(q,step,true)}</div>
   </div>`
  }
  function view(){

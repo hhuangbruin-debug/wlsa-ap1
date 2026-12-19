@@ -120,6 +120,10 @@ for(const lang of ['zh','en']){
    assert.equal((screen.match(/data-view-score=/g)||[]).length,max+parts.length,q.id);
    assert.equal((print.match(/class="sg-box"/g)||[]).length,max,q.id);
    assert.match(screen,/<details class="sg-original">/);
+   assert.match(screen,/class="pt-work pt-self-check"/,q.id);
+   assert.match(screen,/aria-label="Submitted response"/,q.id);
+   assert.match(screen,/aria-label="Scoring guide"/,q.id);
+   assert(screen.indexOf('aria-label="Your submitted work"')<screen.indexOf('id="ptSolution"'),q.id);
    assert.doesNotMatch(print,/data-criterion|data-view-score|local-practice\/slices/);
   }
   assert(!review.includes('contenteditable="true"'),q.id+' unlocked review')

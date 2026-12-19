@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:55 · Approved FRQ presentation build on the shared olive address
+
+- Following the user's explicit choice, promoted the tested FRQ candidate to the shared olive address over the concurrent revision-notes release. The revision-notes deployment remains separate.
+- Vercel reported the promotion complete. Chrome confirmed the shared address serves release b708129d88cc3d0d with the updated practice page and its 44-FRQ directory entry.
+- The original site, its extra exam library and student records remain unchanged. Original-site integration remains deferred pending a later decision.
+
 ## 2026-12-19 22:45 · Olive presentation release and deferred production merge
 
 - Updated the saved deployment preference and integration documentation following the user's clarification. Deploy this presentation to olive only. The user and Victor will decide on the original-site merge later, with fresh approval required.

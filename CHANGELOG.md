@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:51 · Monochrome FRQ self-check workspace
+
+- Extended the document style across the FRQ self-check header, footer, response, buttons, part controls and question navigator. The page uses serif text, white surfaces, thin rules and square black-and-gray controls, including hover, focus and disabled states.
+- Preserved the light-green scoring cells and marking checkboxes, automatic points, saved selections, adjustable desktop split and mobile panes. The theme is scoped to FRQ self-checking.
+- Verified the full build, generated JavaScript syntax, Node suites and offline ZIP. Chrome checks passed in English desktop, Chinese mobile and Chinese offline, including color checks, navigator states, disabled controls, divider keyboard controls and saved 5/8 scores after reload. Confirmed all four light-green cells in the sample printed guide and checked that the submitted response is excluded.
+
 ## 2026-12-19 21:41 · Monochrome FRQ score summary
 
 - Restyled the FRQ self-check score as a white, square-edged summary with thin black and gray rules, serif typography and a smaller points total. Removed the tinted background and colored progress bar from this panel.

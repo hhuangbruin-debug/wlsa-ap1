@@ -350,5 +350,6 @@
   "蓝线表示保持接触的轨迹。右图比较标记点的重力和支持力。脱轨时支持力为零。": "Blue marks contact. Compare weight and normal force at the marked point on the right-hand diagram. The normal force vanishes at separation.",
   "参考圆轨道半径为 r₀，参考周期 4 秒仅用于演示。右图以卫星为中心。红色引力始终指向圆心，绿色速度沿切线，两者各用固定比例尺。两轨道的总能量都为负。": "The reference orbit has radius r₀ and a 4 s demonstration period. The right panel centers on the satellite. Gravity (red) points inward and velocity (green) is tangent. Each uses its own fixed scale. Both orbital energies are negative.",
   "秒的位移。弹力指向平衡点，经过平衡点时为零。": "s. The spring force points toward equilibrium and vanishes there.",
-  "把重物向梁端移，绳张力和铰链水平分力增大，竖直分力减小。梁重和载荷不变，五支力箭头共用比例尺。": "Moving the load outward increases tension and the horizontal hinge force, while the vertical hinge force decreases. The weights stay constant. All five arrows share one scale."
+  "把重物向梁端移，绳张力和铰链水平分力增大，竖直分力减小。梁重和载荷不变，五支力箭头共用比例尺。": "Moving the load outward increases tension and the horizontal hinge force, while the vertical hinge force decreases. The weights stay constant. All five arrows share one scale.",
+  "教材原文笔记": "Full textbook notes"
 }

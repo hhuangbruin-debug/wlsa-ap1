@@ -45,6 +45,8 @@ The original implementation, library assets and owning Vercel project must be ac
 
 ## Current presentation release
 
-The user selected the tested FRQ build for the shared olive address after a concurrent revision-notes promotion. Olive now serves release `b708129d88cc3d0d` from deployment `dpl_E6rkECUCCDpSqsctkhK2tQkTV3zS`. The revision-notes deployment remains available separately. The original production site is unchanged.
+The presentation is being updated to combine the FRQ edition with the revision reader from `codex/vercel-revision-notes` (reviewed through `b5704a1`). Revision assets are compiled by the ordinary `python3 build.py` pipeline and included in its release digest and offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this combined edition.
+
+The previous FRQ-only olive release was `b708129d88cc3d0d`, deployment `dpl_E6rkECUCCDpSqsctkhK2tQkTV3zS`, and remains available for rollback. The original production site is unchanged.
 
 Verify the actual olive alias after uploading a candidate. Explicitly promote the intended tested deployment when needed, and check for concurrent releases before replacing the shared alias.

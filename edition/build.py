@@ -271,6 +271,7 @@ html = html.replace(
     + Path("materials/frq-guides.css").read_text()
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
+    + Path("materials/v3/revision.css").read_text()
     + "</style></head>",
 )
 # Stamp all linked code, question data, and the ZIP together. Use one digest per release.
@@ -285,7 +286,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "ai-study")
+            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision", "ai-study")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
@@ -300,6 +301,7 @@ bilingual("refresh.js", ["updates"])
 files = ["edition.css", "icons.js", "data.js", "runtime.js", "refresh.js"]
 version = hashlib.sha256(
     html.encode() + b"".join((P / name).read_bytes() for name in files)
+    + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
 ).hexdigest()[:16]
 online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
 online = online.replace("</body>", '<script src="refresh.js"></script></body>')
@@ -349,6 +351,9 @@ with zipfile.ZipFile(
             z.writestr("classic/"+name,original.read(name))
     for figure in sorted((dest / "figures").iterdir()):
         z.write(figure, figure.relative_to(P))
+    for asset in sorted((P / "revision-notes").rglob("*")):
+        if asset.is_file():
+            z.write(asset, asset.relative_to(P))
     for src in slices:
         z.write(P / src, src, compress_type=zipfile.ZIP_STORED)
 (P / "AP_Physics_1_2027.zip.tmp").replace(P / "AP_Physics_1_2027.zip")

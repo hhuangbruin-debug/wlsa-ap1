@@ -148,5 +148,15 @@ for name in [*files,'index.html','release.json','AP_Physics_1_2027.zip','AP_Phys
  shutil.copyfile(P/name,classic/name)
 old=classic/'index.html'
 old.write_text(old.read_text().replace('<main class="shell"', '<div class="shell" style="padding-top:12px"><a href="../" class="btn quiet">← AP Physics 1 · V3.0</a></div><main class="shell"'))
+# Integrate reading content with the current practice edition, without replacing
+# its entry points, question IDs or student-storage implementation.
+reader=Path('revision-notes')
+source=(reader/'book-data.js').read_text()
+assert source.startswith('export const chapters = ')
+pages=source.split(';\nexport const pages = ',1)[0].replace('export const chapters = ','window.REVISION_CHAPTERS = ',1)
+pages=pages.replace('revision-figures/','revision-notes/revision-figures/').replace('assets/','revision-notes/assets/')
+if (P/'revision-notes').exists(): shutil.rmtree(P/'revision-notes')
+shutil.copytree(reader,P/'revision-notes',ignore=lambda folder,names:{'book-data.js'} if Path(folder)==reader else set())
+(P/'revision-notes/data.js').write_text(pages+';\n')
 subprocess.run([sys.executable,'build.py'],cwd='edition',check=True)
 

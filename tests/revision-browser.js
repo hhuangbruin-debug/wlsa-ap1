@@ -1,0 +1,72 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+// Optional prior-release artifacts exercise an upgrade on the same browser origin.
+const prior=process.env.REVISION_PRIOR_DIST;
+const site=process.env.PRACTICE_URL||'http://127.0.0.1:8723/';
+const offline=process.env.PRACTICE_OFFLINE;
+(async()=>{
+const browser=await chromium.launch({channel:'chrome'});
+try {
+for(const [lang,width] of [['en',1440],['zh',390]]){
+ const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage();
+ p.setDefaultTimeout(15000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ let old=Boolean(prior);
+ await context.route(site+'**',async route=>{
+  if(!old)return route.continue();
+  const f=path.join(prior,decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\/$/,'/index.html'));
+  if(fs.existsSync(f)&&fs.statSync(f).isFile())await route.fulfill({path:f});else await route.continue();
+ });
+ const l=s=>p.locator(s),act=async s=>l('[data-act="'+s+'"]').first().click();
+ await p.goto(site+'?lang='+lang+'#practice/item/WFP-5');
+ await l('#ptDraft').fill('Prior-build momentum response preserved.');
+ for(const s of ['forward','requestSubmit','submit'])await act(s);
+ await l('.pt-results-actions [data-goto]').click();
+ await l('[data-guide-part=a] [data-criterion="0"]').check();
+ await act('finishRubric');await act('record');
+ const recordURL=p.url();
+ await p.goto(site+'?lang='+lang+'#practice/item/WFK-1');
+ await l('#ptDraft').fill('Unfinished response from the previous release.');
+ await p.evaluate(()=>{location.hash='#home'});await l('nav a[href="#concepts"]').waitFor({state:'attached'});
+ const before=await p.evaluate(async()=>{
+  localStorage.setItem('student-future-record','preserve unknown data');
+  const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('wlsa-ap1-frq-images',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+  await new Promise((resolve,reject)=>{const t=db.transaction('images','readwrite');t.objectStore('images').put('data:image/png;base64,cHJlc2VydmVk','existing-photo');t.oncomplete=resolve;t.onerror=()=>reject(t.error)});db.close();
+  return {...localStorage};
+ });
+ old=false;
+ await p.goto(site+'?lang='+lang+'#revision');await p.reload();
+ await l('.rev-paper').waitFor();
+ assert.deepEqual(await p.evaluate(()=>({...localStorage})),before,'Reading notes must not modify old saved data');
+ assert.equal(await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('wlsa-ap1-frq-images',1);q.onsuccess=()=>r(q.result)});return new Promise(r=>{const q=db.transaction('images').objectStore('images').get('existing-photo');q.onsuccess=()=>{db.close();r(q.result)}})}),'data:image/png;base64,cHJlc2VydmVk');
+ assert.equal(await l('#revisionChapter option').count(),10);
+ const next=l('.rev-tools a').last();const previous=p.url();await next.click();assert.notEqual(p.url(),previous);await l('.rev-paper').waitFor();
+ await l('.rev-contents-panel summary').click();await l('.rev-layout.is-folded').waitFor();
+ await l('#revisionSearch').fill('momentum');await l('#revisionSearchResults a').first().waitFor();
+ await l('#revisionSearchResults a').first().click();await l('.rev-paper').waitFor();
+ await l('.rev-layout.is-folded').waitFor();
+ // Read a section with a raster diagram and exercise the retained zoom control.
+ const imageRoute=await p.evaluate(()=>{for(const c of window.REVISION_CHAPTERS){const item=c.pages.find(p=>/<figure[\s>][\s\S]*?<img/.test(p.html));if(item)return '#revision/'+c.id+'/'+encodeURIComponent(item.section)}});
+ await p.evaluate(hash=>{location.hash=hash},imageRoute);
+ await l('.rev-body figure img').first().waitFor();await l('.rev-body figure img').first().click();
+ await l('.rev-zoom').waitFor();await l('.rev-zoom button').click();await l('.rev-zoom').waitFor({state:'detached'});
+ const chapter=await l('#revisionChapter option').last().getAttribute('value');await l('#revisionChapter').selectOption(chapter);await l('.rev-paper').waitFor();
+ await p.evaluate(()=>document.fonts.ready);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Reader must fit viewport');
+ assert.equal(await l('nav a[href="#practice"]').count(),1);
+ await p.goto(site+'?lang='+lang+'#practice/item/WFK-1');
+ assert.match(await l('#ptDraft').innerText(),/Unfinished response from the previous release/);
+ await p.goto(recordURL);await act('responses');await l('.pt-self-check').waitFor();
+ assert.match(await l('[aria-label="Submitted response"]').innerText(),/Prior-build momentum response preserved/);
+ assert.equal(await l('[data-guide-part=a] [data-criterion="0"]').isChecked(),true);
+ assert.match(await l('.pt-frq-score').innerText(),/1\s*\/ 8 points/);
+ assert.equal(await l('#ptSolution [data-guide-part=a] .sg-highlight').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(227, 255, 222)');
+ await p.reload();await act('responses');assert.equal(await l('[data-guide-part=a] [data-criterion="0"]').isChecked(),true);
+ assert.deepEqual(errors,[]);await context.close();console.log(lang,'prior-release attempts, draft, photo, green scoring, notes navigation/search and reload preserved');
+}
+for(const lang of offline?['en','zh']:[]){
+ const p=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(require('node:url').pathToFileURL(offline).href+'?lang='+lang+'#revision');
+ await p.locator('.rev-paper').waitFor();await p.locator('#revisionSearch').fill('force');await p.locator('#revisionSearchResults a').first().waitFor();
+ assert.equal(await p.locator('#revisionChapter option').count(),10);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
+}
+} finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

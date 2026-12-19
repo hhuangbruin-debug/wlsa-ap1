@@ -2,6 +2,14 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 23:09 · Combine textbook revision notes with the FRQ edition on olive
+
+- Integrated the revision reader and assets from `codex/vercel-revision-notes` into the current FRQ source. Retained chapter/section navigation, search, collapsible contents, examiner tips, diagram zoom and offline reading without restoring the old site snapshot.
+- Preserved the current 366 practice IDs, scoring-guide checkboxes, light-green highlights, automatic FRQ marks, separate MCQ/FRQ totals, editor and storage implementations. The existing practice data and scoring/storage/editor files match the tested FRQ baseline byte for byte. No storage migration or clearing was added.
+- Fixed header overflow caused by the extra navigation link. All existing destinations and search remain accessible through the compact header or menu. Notes contents no longer inherit mobile header navigation positioning.
+- Validation: `python3 build.py`, generated JavaScript syntax, all Node regression suites and offline ZIP integrity passed. All 376 textbook pages and 432 image placements are retained; every hosted note asset matches its ZIP copy. Chrome checks passed in both locales for prior-release scored attempts, drafts, IndexedDB photo data, unknown storage records, green scoring, reload, reader/search/zoom, and offline reading. Header/menu/search fit 10 widths from 320 to 1920 pixels. The existing full practice Chrome suite also passed in both locales on desktop, tablet, mobile and offline.
+- Deployment target remains olive only. Victor's original domain and its data remain unchanged; original-site integration still requires fresh approval. Online promotion and GitHub Actions will be recorded after release.
+
 ## 2026-12-19 22:55 · Approved FRQ presentation build on the shared olive address
 
 - Following the user's explicit choice, promoted the tested FRQ candidate to the shared olive address over the concurrent revision-notes release. The revision-notes deployment remains separate.

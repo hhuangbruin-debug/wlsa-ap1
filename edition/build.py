@@ -368,4 +368,16 @@ with zipfile.ZipFile(
     for src in slices:
         z.write(P / src, src, compress_type=zipfile.ZIP_STORED)
 (P / "AP_Physics_1_2027.zip.tmp").replace(P / "AP_Physics_1_2027.zip")
+archive = P / "AP_Physics_1_2027.zip"
+for old in P.glob("offline-part-*.bin"):
+    old.unlink()
+parts = []
+with archive.open("rb") as source:
+    while chunk := source.read(8 * 1024 * 1024):
+        name = f"offline-part-{len(parts):02d}.bin"
+        (P / name).write_bytes(chunk)
+        parts.append(name)
+assert sum((P / part).stat().st_size for part in parts) == archive.stat().st_size
+(P / "offline-parts.json").write_text(json.dumps({"release": version, "parts": parts, "bytes": archive.stat().st_size}))
+(P / ".vercelignore").write_text("AP_Physics_1_2027.zip\n")
 print("Offline practice ready.", len(slices), "page regions.")

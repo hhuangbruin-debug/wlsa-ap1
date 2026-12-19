@@ -10,7 +10,35 @@ const groups={MR:['数学推导','Mathematical Routines','从物理定律出发�
 const nav={home:'复习总览',concepts:'核心概念',revision:'教材原文笔记',models:'重点模型',practice:'专项练习',mock:'Mock Exam',formulas:'公式速查'},kind={t:'考点',m:'模型',u:'单元'};
 const DB=[...U,...T,...M],id=k=>DB.find(t=>t.id===k),unit=x=>U[+(x.n||x.ref[0])-1],topic=x=>T.find(t=>t.ref===x.ref),name=x=>x.name||topic(x).name+' · '+x.type;
 const wm='Henry Huang · WLSA Shanghai Academy',students=`<span class="studentByline" lang="en">Student Collaborators: <span>Kenneth Yao</span>, <span>Silas Hao</span>, <span>Victor Dong</span></span>`,stamp=`<span class="wm">${wm}${students}</span>`,official='https://apcentral.collegeboard.org/courses/ap-physics-1',pdf='https://apcentral.collegeboard.org/media/pdf/ap-physics-1-';
-const img=s=>typeof embedded==='undefined'?'art/'+s:embedded['art/'+s],download=typeof embedded==='undefined'?`<a download="AP_Physics_1_2027.zip" href="AP_Physics_1_2027.zip?v=${release||'2'}">下载离线版</a>`:'';
+const img=s=>typeof embedded==='undefined'?'art/'+s:embedded['art/'+s],download=typeof embedded==='undefined'?`<a href="offline-parts.json?v=${release||'2'}" data-do="download">下载离线版</a>`:'';
+let downloading=false;
+async function downloadOffline(link){
+ if(downloading)return;
+ downloading=true;
+ const label=link.textContent;
+ link.setAttribute('aria-busy','true');
+ try{
+  const response=await fetch(link.href);
+  if(!response.ok)throw Error('manifest');
+  const manifest=await response.json();
+  if(manifest.release!==release||!Array.isArray(manifest.parts)||!manifest.parts.length)throw Error('release');
+  let complete=0;
+  const pieces=await Promise.all(manifest.parts.map(async part=>{
+   if(!/^offline-part-\d{2}\.bin$/.test(part))throw Error('part');
+   const file=await fetch(part+'?v='+release);
+   if(!file.ok)throw Error('file');
+   const bytes=await file.arrayBuffer();
+   link.textContent=label+' '+(++complete)+'/'+manifest.parts.length;
+   return bytes
+  }));
+  const zip=new Blob(pieces,{type:'application/zip'});
+  if(zip.size!==manifest.bytes)throw Error('size');
+  const url=URL.createObjectURL(zip),a=document.createElement('a');
+  a.href=url;a.download='AP_Physics_1_2027.zip';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+ }catch{flash('离线版下载失败，请重试。')}
+ finally{link.textContent=label;link.removeAttribute('aria-busy');downloading=false}
+}
 const ic=(s,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[s]}</svg>`;
 const btn=(h,label,icon='',c='blue')=>`<a class="btn ${c}" href="#${h}">${icon?ic(icon):''}${label}</a>`;
 const print=`<button class="btn quiet print" data-do="print">${ic('Printer')}打印</button>`;
@@ -121,6 +149,7 @@ function openSearch(){
 document.addEventListener('click',e=>{
  if(e.target===dlg){dlg.close();return}
  let b=e.target.closest('a,button');if(!b)return;
+ if(b.dataset.do==='download'){e.preventDefault();downloadOffline(b);return}
  if(b.tagName==='A'){if(dlg.open)dlg.close();if(b.hash&&b.hash===location.hash){e.preventDefault();render()}return}
  let d=b.dataset;
  if(d.do==='menu')campus.menu();

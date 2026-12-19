@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 03:54 · Deliver the updated offline archive in smaller files
+
+- Split the built 52 MB offline ZIP into seven static download pieces for OLIVE. The site assembles the same ZIP after a student clicks Download offline edition; the build retains and checks the complete ZIP locally. The deploy folder excludes that complete copy to avoid a stalled single-file Vercel upload.
+- Validation: `python3 build.py`, all Node suites, generated JavaScript syntax, and ZIP integrity passed. The seven pieces match the complete ZIP byte for byte. Chrome downloaded the assembled ZIP from the local site; its SHA-256 matched the built archive and its compressed entries passed integrity checking. Online deployment and download verification remain pending.
+
 ## 2026-12-20 03:16 · Review every question in a selected topic
 
 - Topic buttons now build a review containing every matching question, including previously attempted items. With All selected, topic 3.4 includes its 15 MCQs and 13 FRQs; MCQ, FRQ, source and difficulty filters still narrow the set. Direct topic links use the same full selection.

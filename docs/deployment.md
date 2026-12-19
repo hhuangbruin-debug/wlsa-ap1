@@ -4,6 +4,8 @@ Olive is the development and staging site at https://wlsa-ap1-olive.vercel.app/.
 
 The `codex/olive-original-parity` release restores the original release's sidebar, home, mock exam and six library forms in OLIVE while retaining the current FRQ scoring and local revision notes. `python3 build.py` copies the unit-bank index into `dist/local-exam-library/questions.js` and writes `dist/vercel.json` to serve card images through a rewrite to the original public asset host. Keep that rewrite with the OLIVE deployment. The offline archive includes the two core mock forms, but not the 8,757 library card images.
 
+The build also writes the complete offline ZIP locally and splits it into `offline-part-*.bin` files with `offline-parts.json`. The OLIVE download link fetches those pieces and assembles the identical ZIP in the browser. `dist/.vercelignore` excludes the complete ZIP from Vercel upload; deploy from `dist` or copy the output with that exclusion, retaining the manifest and every part. Verify the downloaded ZIP against the local build before promotion.
+
 The student-facing production site is https://wlsa-ap1.vercel.app/, managed by Victor-dwh1220. Publishing an approved release there requires access to its owning Vercel project. Repository access alone does not provide that access.
 
 GitHub remains the shared source repository and runs build validation. The workflow does not publish to GitHub Pages. Each future production promotion requires the user's approval. The original-site integration was deferred on 2026-12-19. The user will present olive to Victor and decide later. Require fresh approval before promoting that integration.

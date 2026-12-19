@@ -8,6 +8,13 @@
 - 将全部笔记和图像加入离线 ZIP，保留现有核心概念、模型、训练及协作者功能。英文和中文界面均可进入笔记，教材正文保持原文英文。
 - 验证：`python3 build.py`、全部 Node 测试、dist JavaScript 语法检查与 ZIP 完整性检查通过；逐页数据比较确认 376 页正文和 432 处图像引用与原始数据一致。Chrome 抽查第 1、6、8 章，桌面、中文手机和解压后的离线页面均能显示图像且不显示演示控件。
 
+## 2026-12-19 21:12 · Scoring guide layout and FRQ review spacing
+
+- All 44 guides now open with the full-credit cell in light green, a centered check above it and empty criterion boxes. The preview leaves the student's score untouched. Selecting or clearing a score updates the highlight and criteria description.
+- Matched the sample's spacing, scoring instructions, indented criteria and notes. Added AND and OR bullets for compound criteria, repeating print headers and a choice of printing the guide alone or with the question. Both printouts show a clean practice rubric.
+- Gave the four response review buttons a consistent 16 px gap and a minimum height of 46 px, including after self-assessment.
+- Verified the full build, JavaScript syntax, Node suites and offline ZIP. Chrome checks passed in English on desktop, Chinese on mobile and Chinese offline. Printed both versions of all 44 guides and checked 243 pages for text bounds, headers, footers, green cells, checkmarks and split rows. Reviewed the WFP-5 layouts against the supplied PDF.
+
 ## 2026-12-19 20:58 · Individual FRQ scoring guides
 
 - Added unofficial, workbook-based practice rubrics for all 44 FRQs. The 155 parts include 282 one-point criteria, worked examples, scoring notes, a momentum table and 23 vector diagrams. The original solution remains available below each guide. WFP-5 now explains the correct velocity components in the collision.

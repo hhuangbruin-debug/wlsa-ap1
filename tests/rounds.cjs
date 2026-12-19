@@ -109,12 +109,16 @@ for(const lang of ['zh','en']){
    for(const output of [screen,print]){
     assert.deepEqual([...output.matchAll(/data-guide-part="(\w+)"/g)].map(m=>m[1]),parts,q.id);
     assert.equal((output.match(/<h4>Example Response<\/h4>/g)||[]).length,parts.length,q.id);
+    assert.equal((output.match(/class="sg-instruction"/g)||[]).length,parts.length,q.id);
+    assert.equal((output.match(/class="sg-description"/g)||[]).length,parts.length,q.id);
+    assert.equal((output.match(/class="sg-highlight"/g)||[]).length,parts.length,q.id);
     assert.match(output,/Unofficial practice rubric/);
     assert.doesNotMatch(output,/undefined|\$\$|<merror/);
    }
    const max=(screen.match(/data-criterion=/g)||[]).length;
    assert(max>=parts.length&&screen.includes('>'+max+' points</output>'),q.id);
    assert.equal((screen.match(/data-score=/g)||[]).length,max+parts.length,q.id);
+   assert.equal((print.match(/class="sg-box"/g)||[]).length,max,q.id);
    assert.match(screen,/<details class="sg-original">/);
    assert.doesNotMatch(print,/data-criterion|data-score|local-practice\/slices/);
   }

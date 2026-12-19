@@ -1,52 +1,114 @@
-/* Submitted workbook responses share the same scoring sheet on screen and paper. */
-.sg-guide {
- color:#161616;
- font:400 15px/1.5 "Times New Roman","Practice Serif",serif;
+/* The practice controls sit outside the document. The sheet uses the same
+   proportions on screen and on US Letter paper (540pt of usable width). */
+.sg-guide,.sg-question {
+ --sg-green:#3a913f;
+ --sg-box-start:7.41%;
+ --sg-text-start:13.76%;
+ color:#000;
+ font:400 15px/1.32 "Times New Roman","Practice Serif",serif;
  letter-spacing:normal;
  overflow-wrap:anywhere;
  user-select:text;
 }
-.sg-heading,.sg-title,.sg-part h3 {
- display:flex;
- flex-wrap:wrap;
- justify-content:space-between;
- align-items:baseline;
- gap:4px 12px;
-}
-.sg-heading {padding-top:12px;font-size:13px}
-.sg-heading span:first-child {text-transform:uppercase;letter-spacing:.06em}
-.sg-title {margin:16px 0 3px}
-.sg-guide .sg-title h2,.sg-guide output {font:700 19px/1.3 "Times New Roman","Practice Serif",serif}
-.sg-guide output {font-size:16px;font-variant-numeric:tabular-nums}
-.sg-source,.sg-guide .pt-focus-part,.sg-original summary {font:400 13px/1.5 "Practice Roboto",Arial,sans-serif;color:#505967}
-.sg-tools {display:flex;align-items:center;flex-wrap:wrap;margin-top:14px;gap:6px 12px}
-.sg-tools>button {font:500 14px/1.4 "Practice Roboto",Arial,sans-serif;color:var(--exam-blue);text-decoration:underline;text-underline-offset:3px;min-height:32px}
-.sg-guide .pt-focus-part {margin:0 auto 0 0;padding:0;background:transparent;gap:6px}
+.sg-tools,.sg-original summary {font:400 13px/1.5 "Practice Roboto",Arial,sans-serif;color:#505967}
+.sg-tools {display:flex;align-items:center;flex-wrap:wrap;padding:10px 0 12px;gap:6px 14px;border-bottom:1px solid #d9d9d9}
+.sg-tools>button {font-weight:500;color:var(--exam-blue);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.sg-tools p {width:100%}
+.sg-tools output {font-weight:600;font-variant-numeric:tabular-nums;color:#161616}
+.sg-guide .pt-focus-part {margin:0 auto 0 0;padding:0;background:transparent;gap:6px;font:inherit;color:inherit}
 .sg-guide .pt-focus-part strong {margin-right:5px;font-weight:500}
 .sg-guide .pt-focus-part button {min-height:32px;min-width:38px;padding:2px 8px;border-radius:3px;font:500 14px/1 "Practice Roboto",Arial,sans-serif}
-.sg-help {margin:14px 0 0}
-.sg-part {padding:22px 0}
-.sg-part+.sg-part {border-top:1px solid #bcc2c9}
+.sg-heading,.sg-title {display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.sg-heading {align-items:flex-end;padding-top:1.8em;font-size:.76em}
+.sg-brand {display:inline-flex;align-items:center;gap:.6em;padding-right:.65em;height:2em;background:black;color:white;border:1px solid black;font-weight:bold}
+.sg-brand b {display:grid;align-items:center;background:white;color:black;height:100%;padding:0 .35em}
+.sg-title {flex-wrap:wrap;padding:1.55em 0 2.1em}
+.pt-work .sg-title h2 {font:inherit;font-size:1.09em;font-weight:bold;letter-spacing:normal}
+.sg-source {font-size:.82em}
 .sg-guide h3,.sg-guide h4 {font:inherit;font-weight:bold;letter-spacing:normal;margin:0}
-.sg-guide h3 {font-size:17px;scroll-margin-top:16px}
+.sg-guide h3 {scroll-margin-top:16px}
 .sg-guide h3:focus-visible {outline:2px solid var(--exam-blue);outline-offset:3px}
-.sg-guide h3 span {font-size:15px}
-.sg-scores {display:flex;margin:12px 0 14px;border:1px solid #bfc6ca}
-.sg-scores button {position:relative;flex:1;min-width:0;min-height:44px;font:inherit;font-size:16px;color:inherit}
-.sg-scores button+button {border-left:1px solid #bfc6ca}
-.sg-scores button:hover:enabled {background:#f2f7fc}
-.sg-scores button[aria-pressed=true] {background:#e3fbe1;color:#125620;box-shadow:0 0 0 1px #288430;z-index:1;font-weight:bold}
-.sg-scores button[aria-pressed=true]::after {content:"";position:absolute;width:6px;height:11px;border:solid #167824;border-width:0 2px 2px 0;transform:rotate(45deg);right:12%;top:calc(50% - 7px)}
+.sg-part {padding-bottom:1.15em}
+.sg-instruction {margin:1.1em 0 0}
+.sg-scores {
+ display:flex;
+ margin:3.42em 0 1.03em;
+ -webkit-print-color-adjust:exact;
+ print-color-adjust:exact;
+}
+.sg-scores>* {
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex:1 1 0;
+ min-width:0;
+ height:3.35em;
+ padding:.82em 0 0;
+ border:1px solid #d9d9d9;
+ border-radius:0;
+ color:black;
+ font:inherit;
+ background:white;
+ transition:none;
+}
+.sg-scores>*+* {margin-left:-1px}
+.sg-scores button:enabled:not(.sg-highlight):hover {background:#f5f5f5}
+.sg-scores .sg-highlight {z-index:1;flex-grow:1.32;background:#e3ffde;border-color:var(--sg-green)}
+/* Keep the check in the white space above the point value, even in print. */
+.sg-scores .sg-highlight::before {
+ content:"";
+ position:absolute;
+ bottom:calc(100% + 1.77em);
+ left:50%;
+ width:.95em;
+ height:.44em;
+ border:solid var(--sg-green);
+ border-width:0 0 .14em .14em;
+ transform:translateX(-50%) rotate(-45deg);
+}
 .sg-scores button:focus-visible {z-index:2}
-.sg-criteria {margin-left:clamp(0px,3%,28px)}
-.sg-criteria label {display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;padding:5px 0;cursor:pointer}
-.sg-criteria input,.sg-box {width:16px;height:16px;margin:3px 0 0;accent-color:#187332;cursor:inherit}
+.sg-description {margin:0 0 1.21em}
+.sg-criteria label {
+ display:grid;
+ grid-template-columns:var(--sg-box-start) calc(var(--sg-text-start) - var(--sg-box-start)) minmax(0,1fr);
+ align-items:start;
+ cursor:pointer;
+ padding:.24em 0;
+ break-inside:avoid;
+}
+.sg-criteria input,.sg-box {
+ appearance:none;
+ position:relative;
+ width:1.14em;
+ height:1.14em;
+ grid-column:2;
+ margin:0;
+ border:1px solid #ccc;
+ border-radius:.29em;
+ background:white;
+ cursor:inherit;
+}
+.sg-criteria input:checked {border-color:var(--sg-green);background:#e3ffde}
+.sg-criteria input:checked::before {
+ content:"";
+ position:absolute;
+ top:17%;
+ left:16%;
+ width:56%;
+ height:27%;
+ border:solid #226d29;
+ border-width:0 0 2px 2px;
+ transform:rotate(-45deg);
+}
 .sg-criteria input:focus-visible {outline:2px solid var(--exam-blue);outline-offset:3px}
 .sg-scores button:disabled,.sg-criteria label:has(:disabled) {cursor:default}
-.sg-note {margin:6px 0 0 calc(3% + 30px)}
-.sg-note strong {margin-right:4px}
-.sg-example {margin-top:18px}
-.sg-example .pt-line {display:block;font-style:italic;margin-top:7px}
+.sg-note {margin:0 0 0 var(--sg-text-start)}
+.sg-condition {display:list-item;list-style:circle;margin:1.1em 0 1.1em min(3.64em,12%)}
+.sg-condition:last-child {margin-bottom:0}
+.sg-condition::marker {font-size:.75em}
+.sg-example {margin-top:1.92em}
+.sg-example .pt-line {display:block;font-style:italic;margin-top:1.12em}
 .sg-figure svg {display:block;margin:12px auto 0;max-width:100%;height:auto;max-height:270px}
 .sg-guide .pt-line {max-width:100%;overflow-x:auto}
 .sg-guide math {font:normal 1.13em/1 LM,"Latin Modern Math","Cambria Math",math;vertical-align:baseline;white-space:nowrap}
@@ -57,44 +119,38 @@
 .sg-guide :is(th,td):first-child {text-align:left;padding-left:10px}
 .sg-original {border-top:1px solid #bcc2c9}
 .sg-original summary {color:var(--exam-blue);font-size:14px;padding:14px 0}
-.pt-frq .pt-response>.btn {margin-top:10px}
-@media (max-width:720px) {
- .sg-criteria,.sg-note {margin-left:0}
- .sg-criteria label {gap:8px}
-}
 @media screen {
  .sg-body {container-type:inline-size}
+ @container (max-width:410px) {
+  .sg-part {--sg-box-start:0px;--sg-text-start:28px}
+  .sg-criteria label {padding-block:.4em}
+ }
  @container (max-width:260px) {
   .sg-guide math {font-size:1em}
-  .sg-scores button[aria-pressed=true]::after {right:7%}
  }
 }
 @page scoring {
  size:letter;
- margin:.55in .5in .55in;
- @top-left {content:"AP PHYSICS 1";font:8pt "Times New Roman",serif}
- @top-right {content:"Scoring Guide";font:8pt "Times New Roman",serif}
- @bottom-left {content:"Henry Huang · WLSA Shanghai Academy · Kenneth Yao, Silas Hao, Victor Dong";font:8pt "Times New Roman",serif}
- @bottom-right {content:"Page " counter(page) " of " counter(pages);font:9pt "Times New Roman",serif}
+ margin:19.6pt 36pt 34pt;
+ @bottom-left {content:"Henry Huang · WLSA Shanghai Academy · Kenneth Yao, Silas Hao, Victor Dong";font:7.5pt "Times New Roman",serif;border-top:1px solid}
+ @bottom-right {content:"AP Physics 1\2003\2003\2003 Page " counter(page) " of " counter(pages);font:9pt "Times New Roman",serif;border-top:1px solid}
 }
 @media print {
  body:has(.pt-print .sg-guide) {page:scoring}
  body:has(.pt-print .sg-guide) #print {display:none}
  .pt-print.sg-only>:not(.sg-guide) {display:none}
  .pt-print:not(.sg-only) .sg-guide {break-before:page}
- .sg-guide {font-size:11pt;line-height:1.18;color:black;border-top:1px solid}
- .sg-heading {display:none}
- .sg-guide .sg-title {margin-top:4pt}
- .sg-source {font-size:9pt;color:black}
- .sg-part {break-inside:avoid;padding:6pt 0}
- .sg-box {border:1px solid #777;border-radius:2px;width:9pt;height:9pt;margin:1pt 0}
- .sg-criteria label {padding:1pt 0}
- .sg-scores {margin:3pt 0 4pt}
- .sg-scores span {flex:1;text-align:center;padding:2pt 0}
- .sg-scores span+span {border-left:1px solid #bfc6ca}
- .sg-example {margin-top:5pt}
- .sg-example .pt-line {margin-top:3pt;overflow:visible}
- .sg-guide .pt-data-table {overflow:visible;margin-top:5pt}
+ .sg-guide,.sg-question {display:table;table-layout:fixed;width:100%;font-size:11pt;line-height:1.14}
+ .sg-header {display:table-header-group;break-inside:avoid}
+ .sg-heading {padding-top:0;font-size:7.5pt}
+ .sg-title {padding:17.5pt 0 23.5pt}
+ .sg-question .pt-paper,.sg-question .pt-reading {font:inherit;color:inherit}
+ .sg-question .pt-paper {padding-left:30pt}
+ .sg-question .pt-reading .pt-data-table {overflow:visible}
+ .sg-question .pt-captioned {break-inside:avoid}
+ .sg-directions {display:grid;grid-template-columns:30pt 1fr;break-after:avoid;margin:8pt 0 20pt}
+ .sg-rubric,.sg-scores,.sg-example {break-inside:avoid}
+ .sg-example .pt-line,.sg-guide .pt-data-table {overflow:visible}
  .sg-guide :is(th,td) {padding:2pt}
- .sg-figure svg {max-height:112pt;margin-top:5pt}
+ .sg-figure svg {max-height:135pt}
 }

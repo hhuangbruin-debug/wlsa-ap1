@@ -245,7 +245,10 @@
       },
       "c": {
         "criteria": [
-          "relating the horizontal and vertical tension components to acceleration and weight",
+          {"and": [
+            "equating the horizontal component of tension to the product of mass and horizontal acceleration",
+            "equating the vertical component of tension to the weight"
+          ]},
           "calculating the angle from vertical"
         ],
         "example": "$T\\sin\\theta=ma$ and $T\\cos\\theta=mg$. Dividing gives $\\tan\\theta=\\frac{65}{30(9.8)}$, so $\\theta\\approx12.5^\\circ$."
@@ -608,7 +611,10 @@
       },
       "d": {
         "criteria": [
-          "determining the bottom speed or kinetic energy",
+          {"or": [
+            "determining the speed at the bottom of the circle",
+            "determining the kinetic energy at the bottom of the circle"
+          ]},
           "using the inward net force at Q to calculate tension"
         ],
         "example": "$K_Q=25+20=45\\,\\mathrm{J}$, giving $v_Q^2=180\\,\\mathrm{m^2/s^2}$. At Q, $T-mg=mv_Q^2/R$, so $T=5+45=50\\,\\mathrm{N}$."
@@ -778,7 +784,10 @@
     "parts": {
       "a": {
         "criteria": [
-          "reading the net force at 6 m and applying Newton’s second law"
+          {"and": [
+            "reading the net force at $x=6\\,\\mathrm{m}$ from the graph",
+            "applying Newton’s second law to determine the acceleration"
+          ]}
         ],
         "example": "$a=4/0.20=20\\,\\mathrm{m/s^2}$."
       },
@@ -796,7 +805,10 @@
       },
       "d": {
         "criteria": [
-          "obtaining the speed from the work or constant acceleration over the first 12 m"
+          {"or": [
+            "using the net work over the first $12\\,\\mathrm{m}$ to determine the speed",
+            "using the constant acceleration over the first $12\\,\\mathrm{m}$ to determine the speed"
+          ]}
         ],
         "example": "$\\frac12(0.20)v_{12}^2=48$, so $v_{12}=\\sqrt{480}\\approx21.9\\,\\mathrm{m/s}$."
       },
@@ -974,7 +986,10 @@
         "criteria": [
           "giving both initial momentum vectors, including the zero components",
           "giving the final momentum of $M_1$ in the negative $y$ direction",
-          "resolving the final momentum of $M_2$ into two positive components"
+          {"and": [
+            "determining the positive $x$ component of the final momentum of $M_2$",
+            "determining the positive $y$ component of the final momentum of $M_2$"
+          ]}
         ],
         "example": "The components of $M_2$’s final velocity are $5\\cos37^\\circ=4$ and $5\\sin37^\\circ=3$ in meters per second. Multiplying each velocity component by its mass gives the following momenta in $\\mathrm{kg\\cdot m/s}$.\n|Time|$p_{1x}$|$p_{1y}$|$p_{2x}$|$p_{2y}$|\n|Before|16|0|0|0|\n|After|0|$-12$|16|12|",
         "note": "Use the trigonometric values in the question. The workbook table is correct, but the velocity components in its explanation contain arithmetic errors."
@@ -1191,7 +1206,10 @@
       },
       "c": {
         "criteria": [
-          "determining the height and speed at burnout",
+          {"and": [
+            "determining the height of the rocket at burnout",
+            "determining the speed of the rocket at burnout"
+          ]},
           "evaluating the additional rise to zero speed",
           "adding the powered and coasting heights"
         ],
@@ -1226,7 +1244,10 @@
       },
       "c": {
         "criteria": [
-          "indicating equal magnitudes and opposite directions",
+          {"and": [
+            "indicating that the two forces have equal magnitudes",
+            "indicating that the two forces act in opposite directions"
+          ]},
           "justifying the comparison by Newton’s third law"
         ],
         "example": "Each skater exerts an equal and opposite force on the other at every instant. Averaging over the same push interval preserves this relationship."

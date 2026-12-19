@@ -7,6 +7,28 @@ from tools import frq_figures
 from tools.practice_text import EQUATION, blocks, inline_text
 
 
+def conditions(criterion):
+    """One point may require two actions or allow alternative methods."""
+    if isinstance(criterion, str):
+        return [criterion]
+    assert list(criterion) in (["and"], ["or"]), criterion
+    items = next(iter(criterion.values()))
+    assert isinstance(items, list) and len(items) >= 2 and len(set(items)) == len(items), criterion
+    return items
+
+
+def criterion_html(criterion, math):
+    if isinstance(criterion, str):
+        return inline_text(criterion, math) + "."
+    joiner = next(iter(criterion)).upper()
+    items = conditions(criterion)
+    return f" {joiner} ".join(
+        '<span class="sg-condition">' + inline_text(item, math) +
+        ("." if i == len(items) - 1 else ",") + "</span>"
+        for i, item in enumerate(items)
+    )
+
+
 def compile_guides(questions):
     guides = json.loads(Path("materials/frq-guides.json").read_text())
     bank = {q["id"]: q for q in questions if q["kind"] == "FRQ"}
@@ -19,9 +41,11 @@ def compile_guides(questions):
         assert list(parts) == list(q.get("positions") or ["single"]), name
         for key, part in parts.items():
             criteria = part["criteria"]
-            assert isinstance(criteria, list) and criteria and len(set(criteria)) == len(criteria), (name, key)
+            assert isinstance(criteria, list) and criteria, (name, key)
+            assert len({json.dumps(c) for c in criteria}) == len(criteria), (name, key)
             assert set(part) <= {"criteria", "example", "note"}, (name, key)
-            fields = [*criteria, part["example"]]
+            fields = [item for criterion in criteria for item in conditions(criterion)]
+            fields.append(part["example"])
             if "note" in part:
                 fields.append(part["note"])
             for text in fields:
@@ -35,7 +59,7 @@ def compile_guides(questions):
     ).stdout)
     for guide in guides.values():
         for part in guide["parts"].values():
-            part["criteria"] = [inline_text(text, math) for text in part["criteria"]]
+            part["criteria"] = [criterion_html(c, math) for c in part["criteria"]]
             part["example"] = "".join(blocks(part["example"].splitlines(), math, None))
             if "note" in part:
                 part["note"] = inline_text(part["note"], math)

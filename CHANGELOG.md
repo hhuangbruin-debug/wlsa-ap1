@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:28 · Separate MCQ and FRQ results with automatic self-assessment points
+
+- Replaced the completion card with separate MCQ and FRQ earned/maximum scores, progress summaries and a response list. Each FRQ shows its own full mark, grading state and link to the submitted work. Empty sections, pending self-checks, retired questions and revoked attempts are distinguished.
+- Students earn FRQ marks by checking the criteria they achieved. The score updates and saves automatically in the response and scoring guide, then appears in results, attempt history, dashboard history and CSV exports. Numbered score cells preview the reference guide without awarding points.
+- Finish self-check confirms that unchecked criteria earn zero. Completed self-checks remain editable, including zero-credit responses. Each completed FRQ has one assessment event per attempt, and FRQ marks remain separate from MCQ accuracy.
+- Verified the full build, generated JavaScript syntax, Node suites, offline ZIP and English desktop, Chinese mobile and Chinese offline Chrome flows. Added checks for all 44 maximum scores, 6/7 partial credit, invalid selections, saved edits, zero credit, separate attempts and revocation. Reviewed desktop/mobile results and a mixed five-question attempt. Both print options retain clean reference guides.
+
 ## 2026-12-19 21:21 · 教材第 10 版原文笔记预览
 
 - 用 AP1 内置的“教材原文笔记”替换先前仅涵盖两节的摘要试点。复制第 10 版教材的 10 章、376 页原文、公式、图注和图像；仅调整资源相对路径。章节目录、全文搜索、前后翻页及图片放大均在 AP1 页面内完成。原站的交互演示和上传控件不显示。

@@ -377,29 +377,31 @@ async function check(browser,width,height,lang,url){
   if(width>960)await by('#ptDraft').press('End');
   await by('[data-act=closeRef]').click();
   assert.match(await by('#ptDraft').innerText(),/A written response/);
-  // Practice rubrics are unlocked on submission, score independently of
-  // the verdict, and stay with this attempt after a full reload.
+// Earned FRQ marks come from criterion boxes, independently of MCQ accuracy.
   await page.goto(url+'?lang='+lang+'#practice/item/WFP-5');
   await by('[data-question="WFP-5"] #ptDraft').fill('Momentum is conserved.');
   assert.equal(await by('.sg-guide').count(),0);
-  for(const act of ['forward','requestSubmit','submit','responses','solution']){
-   await by('[data-act='+act+']').click()
-  }
+  for(const act of ['forward','requestSubmit','submit'])await by('[data-act='+act+']').click();
+  assert.match(await by('[data-result-kind=MCQ]').innerText(),/No MCQs/);
+  assert.match(await by('[data-result-kind=FRQ]').innerText(),/0 of 1 FRQs self-checked/);
+  assert.match(await by('[data-result-kind=FRQ] .pt-result-total').innerText(),/—\s*\/ 8/);
+  await shot('frq-results-pending');
+  await by('.pt-results-actions [data-goto]').click();
+  await by('[data-act=solution]').click();
   const guide=by('#ptSolution .sg-guide'),first=guide.locator('[data-guide-part=a]');
   const actions=by('.pt-response-actions .btn');
-  const checkActions=async count=>{
+  const checkActions=async()=>{
    const boxes=await actions.evaluateAll(buttons=>buttons.map(b=>b.getBoundingClientRect().toJSON()));
-   assert.equal(boxes.length,count);
+   assert.equal(boxes.length,3);
    boxes.forEach((box,i)=>{
     assert(box.height>=44);
     if(i)assert(box.top-boxes[i-1].bottom>=16,'Review buttons must be separated');
    })
   };
-  await checkActions(4);
-  assert.equal(await guide.locator('output').innerText(),'8 points');
+  await checkActions();
+  assert.match(await guide.locator('output').first().innerText(),/0 \/ 8 points · Not self-checked/);
   assert.equal(await guide.locator('[data-guide-part]').count(),4);
   assert.equal(await guide.locator('table tbody tr').count(),2);
-  assert.equal(await guide.locator('[data-score][aria-pressed=true]').count(),0);
   const highlighted=first.locator('.sg-highlight');
   assert.equal(await guide.locator(':checked').count(),0);
   assert.deepEqual(await guide.locator('.sg-highlight').allTextContents(),['3','2','2','1']);
@@ -419,36 +421,39 @@ async function check(browser,width,height,lang,url){
     check.content!=='none'&&parseFloat(check.bottom)>el.clientHeight&&
     Math.abs(parseFloat(check.left)-el.clientWidth/2)<1&&ratio>1.28&&ratio<1.35
   }));
-  await first.locator('[data-score="3"]').click();
-  assert.equal(await first.locator(':checked').count(),3);
-  await first.locator('[data-criterion="1"]').uncheck();
-  assert.equal(await first.locator('[aria-pressed=true]').innerText(),'2');
+  await first.locator('[data-view-score="3"]').click();
+  assert.equal(await first.locator(':checked').count(),0,'A score preview cannot award credit');
+  assert.match(await by('.pt-frq-score').innerText(),/0\s*\/ 8 points/);
+  await first.locator('[data-criterion="0"]').check();
+  await first.locator('[data-criterion="2"]').check();
   assert.equal(await highlighted.innerText(),'2');
   assert.equal(await first.locator('.sg-description strong').innerText(),'two');
-  await guide.locator('[data-part=d]').click();
-  assert(await guide.locator('[data-guide-part=d] h3').evaluate(el=>document.activeElement===el));
-  await guide.locator('[data-guide-part=d] [data-score="0"]').click();
-  assert.match(await guide.locator('output').innerText(),/2 \/ 8 points · 2 of 4 scored/);
+  assert.match(await by('.pt-frq-score').innerText(),/2\s*\/ 8 points/);
+  await by('.pt-response-actions [data-act=finishRubric]').click();
+  assert.match(await by('.pt-frq-score').innerText(),/Self-checked/);
+  await by('[data-act=record]').first().click();
+  assert.match(await by('[data-result-kind=FRQ] .pt-result-total').innerText(),/2\s*\/ 8/);
+  assert.match(await by('[data-result-kind=FRQ]').innerText(),/1 of 1 FRQs self-checked/);
   await page.reload();
-  await by('[data-act=responses]').click();
+  await by('[data-act=responses]').first().click();
   await by('[data-act=solution]').click();
   assert.equal(await first.locator(':checked').count(),2);
   assert.equal(await first.locator('[data-criterion="1"]').isChecked(),false);
-  assert.equal(await guide.locator('[data-guide-part=d] [aria-pressed=true]').innerText(),'0');
   assert.equal(await guide.locator('[data-guide-part=d] .sg-highlight').innerText(),'0');
   assert.deepEqual(await by('.pt-print .sg-highlight').allTextContents(),['3','2','2','1']);
-  assert.equal(await by('[data-act=pass]').count(),1);
-  await first.locator('[data-score="2"]').click();
-  assert.equal(await first.locator('[aria-pressed=true],:checked').count(),0);
-  assert.equal(await highlighted.innerText(),'3');
-  assert.equal(await first.locator('.sg-description strong').innerText(),'all');
-  await first.locator('[data-score="3"]').click();
+  for(const selector of ['[data-guide-part=b] [data-criterion="0"]','[data-guide-part=b] [data-criterion="1"]',
+   '[data-guide-part=c] [data-criterion="0"]','[data-guide-part=d] [data-criterion="0"]'])await guide.locator(selector).check();
+  assert.match(await by('.pt-frq-score').innerText(),/6\s*\/ 8 points/);
+  await guide.locator('[data-part=d]').click();
+  assert(await guide.locator('[data-guide-part=d] h3').evaluate(el=>document.activeElement===el));
   await shot('frq-guide');
   await by('.sg-original summary').click();
   await by('.sg-original img').evaluate(img=>img.decode());
-  await by('[data-act=pass]').click();
-  assert.equal(await first.locator(':checked').count(),3);
-  await checkActions(2);
+  await checkActions();
+  await by('[data-act=record]').first().click();
+  assert.match(await by('[data-result-kind=FRQ] .pt-result-total').innerText(),/6\s*\/ 8/);
+  assert.match(await by('.pt-result-question').innerText(),/Self-checked/);
+  await shot('frq-results-scored');
   await page.goto(url+'?lang='+lang+'#practice/auto');
   await tool.click();
   await by('.pt-reference summary').first().click();

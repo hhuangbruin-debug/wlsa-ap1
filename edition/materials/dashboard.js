@@ -101,7 +101,9 @@ const study = (()=>{
   const poly=r=>U.map((u,j)=>point(j,r(u))).join(' ');
   return `<svg role="img" aria-label="${t('Unit mastery','单元掌握度')}" viewBox="0 0 260 230">${[20,40,60,80].map(r=>`<polygon fill="none" stroke="#ccd9ef" points="${poly(()=>r)}"/>`).join('')}${U.map((u,j)=>`<path stroke="#d9e4f6" d="M130 115L${point(j,80)}"/><text text-anchor="middle" x="${point(j,100)[0]}" y="${point(j,100)[1]+4}" font-size="12" fill="#274276">U${j+1}</text>`).join('')}<polygon stroke-width="2.5" stroke="#205ce0" fill="#3976ff40" points="${poly(u=>80*practiceUI.masteredCount(u)/Math.max(1,practiceUI.capacity(u)))}"/></svg>`
  }
- const resultText=e=>e.unscored?t('Not scored (retired question)','旧版题目不计分'):e.k===1&&e.ok?t('Checked','已自查'):e.ok?t('Correct','正确'):t('Review','需复习');
+ const resultText=e=>e.unscored?t('Not scored (retired question)','旧版题目不计分'):
+  e.k===1&&Number.isInteger(e.earned)?`${e.earned} / ${e.maximum} · ${t('Self-assessed','自评')}`:
+  e.k===1&&e.ok?t('Checked','已自查'):e.ok?t('Correct','正确'):t('Review','需复习');
  function dashboard(){
   tick();
   const s=stats(),all=log.events,graded=all.filter(auto),queue=mistakes(),due=queue.filter(e=>e.due<=Date.now());
@@ -136,7 +138,7 @@ const study = (()=>{
   let b=e.target.closest('[data-day]');if(b)$('#daily').textContent=b.title.replace(' · '+b.title.split(' · ')[1]+' · ',' · '+b.title.split(' · ')[1]+t(' attempts',' 次作答')+' · ')
  });
  function report(){
-  const rows=[['WLSA AP Physics 1',today()],['Topic','Name','Attempts','Accuracy','Mastered'],...stats().map(z=>[z.x.ref,z.x.name,z.a.length,percent(z.score),practiceUI.mastered(z.x)]),[],['Date','Active seconds'],...Object.entries(log.seconds),[],['Local time','Topic','Type','Item','Response','Result','Active seconds','Bank','Question PDF','Question page','Guide PDF','Guide page'],...log.events.map(e=>[e.at?new Date(e.at).toLocaleString():'Imported',T[e.i].ref,kinds[e.k],e.key,e.answer??'',resultText(e),e.seconds??'',practiceUI.sourceName(known.get(e.key)),known.get(e.key).questionPdf,known.get(e.key).page,known.get(e.key).guidePdf,known.get(e.key).answerPage])];
+  const rows=[['WLSA AP Physics 1',today()],['Topic','Name','Attempts','Accuracy','Mastered'],...stats().map(z=>[z.x.ref,z.x.name,z.a.length,percent(z.score),practiceUI.mastered(z.x)]),[],['Date','Active seconds'],...Object.entries(log.seconds),[],['Local time','Topic','Type','Item','Response','Result','Active seconds','Bank','Question PDF','Question page','Guide PDF','Guide page','Earned points','Maximum points'],...log.events.map(e=>[e.at?new Date(e.at).toLocaleString():'Imported',T[e.i].ref,kinds[e.k],e.key,e.answer??'',resultText(e),e.seconds??'',practiceUI.sourceName(known.get(e.key)),known.get(e.key).questionPdf,known.get(e.key).page,known.get(e.key).guidePdf,known.get(e.key).answerPage,e.k===0?Number(e.ok):e.earned??'',e.k===0?1:e.maximum??''])];
   const csv=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='AP1-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
  }
@@ -165,16 +167,39 @@ const study = (()=>{
   if(!e||a.revoked||typeof e.ok==='boolean'||known.get(key)?.kind!=='FRQ')return false;
   e.ok=ok;post(a,e);revision++;saveLog();return true
  }
- // Rubric selections belong to a submitted response. They do not post a
- // mastery event or change the separate Understood / Needs review verdict.
+ function postRubric(a,e){
+  const s=frqGuides.score(e);
+  if(!s.complete)return;
+  e.selfCheckedAt??=Date.now();
+  e.ok=s.earned===s.maximum;
+  let event=log.events.find(v=>v.attempt===a.uid&&v.key===e.id);
+  if(!event){post(a,e);event=log.events.at(-1)}
+  Object.assign(event,{ok:e.ok,earned:s.earned,maximum:s.maximum,assessment:'self'})
+ }
+ // A completed FRQ has one editable self-assessment event per attempt.
+ // Its points remain separate from MCQ accuracy.
  function saveRubric(uid,id,key,mark){
   sync();
   const a=attempt(uid),e=a?.items.find(s=>s.id===id);
-  if(!e||a.revoked||!FRQ_GUIDES[id]?.[key])return false;
+  if(!e||!a.finished||a.revoked||e.unscored||!FRQ_GUIDES[id]?.[key])return false;
+  const max=FRQ_GUIDES[id][key].criteria.length;
+  const checked=mark&&frqGuides.selection(max,mark.score,mark.checks);
+  if(mark&&!checked)return false;
   e.rubric??={};
-  if(mark)e.rubric[key]=mark;
+  if(checked)e.rubric[key]=checked;
   else delete e.rubric[key];
-  saveLog();return true
+  postRubric(a,e);
+  revision++;saveLog();return true
+ }
+ function finishRubric(uid,id){
+  sync();
+  const a=attempt(uid),e=a?.items.find(s=>s.id===id),parts=FRQ_GUIDES[id];
+  if(!e||!a.finished||a.revoked||e.unscored||!parts)return false;
+  e.rubric=Object.fromEntries(Object.entries(parts).map(([key,part])=>
+   [key,frqGuides.selection(part.criteria.length,e.rubric?.[key]?.score,e.rubric?.[key]?.checks)||{score:0,checks:[]}]));
+  e.selfCheckedAt=Date.now();
+  postRubric(a,e);
+  revision++;saveLog();return true
  }
  function revoke(uid){
   sync();
@@ -184,7 +209,7 @@ const study = (()=>{
   log.events=log.events.filter(e=>e.attempt!==uid);
   revision++;saveLog()
  }
- return {title,dashboard,record,attempt,submit,assess,saveRubric,revoke,history:()=>log.attempts.slice().reverse(),links,topicIndex,mistakes,stats,events:()=>log.events.filter(counted),revision:()=>revision,isTemporary:()=>volatile}
+ return {title,dashboard,record,attempt,submit,assess,saveRubric,finishRubric,revoke,history:()=>log.attempts.slice().reverse(),links,topicIndex,mistakes,stats,events:()=>log.events.filter(counted),revision:()=>revision,isTemporary:()=>volatile}
 })();
 
 nav.dashboard=study.title;

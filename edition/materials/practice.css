@@ -17,8 +17,10 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-next h2{color:#102957;font-size:1.55rem;line-height:1.42;letter-spacing:-.025em}
 .pt-next p,.pt-explain{font-size:1.04rem;margin:7px 0 0;color:#425979}
 .pt-next .btn{padding:0 21px;height:49px;border-radius:12px;min-width:148px;font-size:1.06rem;flex-shrink:0}
-.pt-by-topic{margin:30px 0 14px;justify-content:flex-start;gap:15px}
+.pt-by-topic{margin:30px 0 14px;justify-content:flex-start;gap:15px;flex-wrap:wrap}
 .pt-by-topic h2{font-size:1.35rem}
+.pt-by-topic a{margin-left:auto;color:#1954d1;font-size:.98rem;font-weight:620;text-decoration:underline;text-underline-offset:3px}
+.pt-directory-note{margin:0 0 14px;color:#52647e;font-size:.96rem;line-height:1.55}
 .pt-by-topic span,.pt-title span,.pt-topic-title span,.pt-origin,.pt-item a>span+span,.pt-sheet-heading>span{color:var(--pt-muted);font-size:.96rem;font-weight:450}
 .pt-toolbar{display:flex;align-items:center;gap:14px}
 .pt-search,.pt-toggle,.pt-kinds,.pt-options,.pt-options label{display:flex;align-items:center}
@@ -49,6 +51,13 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-title{padding:18px 25px;border-bottom:var(--pt-border)}
 .pt-title h2{font-size:1.2rem}
 .pt-topics .pt-list,.pt-topics .pt-none{border:0;border-radius:0}
+.pt-question-directory{border-top:var(--pt-border)}
+.pt-question-directory>summary{cursor:pointer;list-style:none;padding:17px 25px;color:#1954d1;font-size:1.04rem;font-weight:650}
+.pt-question-directory>summary::-webkit-details-marker{display:none}
+.pt-question-directory>summary:after{content:'+';float:right;font-size:1.25rem;line-height:1}
+.pt-question-directory[open]>summary:after{content:'−'}
+.pt-question-directory>p{margin:0;padding:0 25px 14px;color:var(--pt-muted);font-size:.94rem}
+.pt-question-directory .pt-list{max-height:620px;overflow-y:auto;border-top:var(--pt-border)}
 .pt-topic,.pt-item{display:flex;align-items:center;gap:20px}
 .pt-topic{width:100%;padding:16px 25px;min-height:87px;text-align:left;justify-content:start}
 .pt-topic+.pt-topic,.pt-item+.pt-item{border-top:1px solid #e6ebf3}
@@ -228,6 +237,9 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
  .pt-by-topic{justify-content:space-between;gap:4px;margin:21px 0 11px}
  .pt-by-topic h2{font-size:1.17rem;white-space:nowrap}
  .pt-by-topic span{font-size:.92rem;text-align:right}
+ .pt-by-topic a{flex-basis:100%;margin:6px 0 0}
+ .pt-question-directory>summary{padding:15px}
+ .pt-question-directory>p{padding:0 15px 12px}
  .pt-toolbar{gap:9px}
  .pt-kinds,.pt-toggle{height:44px}
  .pt-kinds button{min-width:0;padding:0 10px;font-size:.94rem}

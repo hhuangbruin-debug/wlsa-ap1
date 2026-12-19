@@ -40,7 +40,7 @@ const practiceUI=(()=>{
  const banks={'':'All practice',wb:'Practice Book',apb:'AP Physics B style',bowl:'PhysicsBowl style',bpho:'BPhO adaptations',graphs:'Graph practice'};
  const sources=Object.keys(banks);
  const sourceName=q=>banks[practiceSource(q)];
- const fresh=()=>({unit:1,term:'',kind:'',level:'',src:load('source',''),focus:'',advanced:false});
+ const fresh=()=>({unit:1,term:'',kind:'',level:'',src:load('source',''),focus:'',advanced:false,questionsOpen:false});
  let browse={...fresh(),...load('browse',{},'sessionStorage')};
  if(!U[browse.unit-1]||typeof browse.term!=='string')browse=fresh();
  if(!sources.includes(browse.src))browse.src='';
@@ -416,6 +416,9 @@ const practiceUI=(()=>{
   const p=plan(),term=browse.term.trim(),u=U[browse.unit-1],filters=inputs();
   const candidates=searchTopics(term);
   const matches=candidates.map(x=>topicRow(x,p,filters)).filter(Boolean);
+  const listed=new Set();
+  const questions=candidates.flatMap(x=>byTopic.get(x.ref).filter(q=>p.matches(q,{...filters,ref:x.ref})).map(q=>({q,ref:x.ref})))
+   .filter(({q})=>{if(listed.has(q.id))return false;listed.add(q.id);return true});
   const elsewhere=!matches.length&&browse.src&&candidates.some(x=>byTopic.get(x.ref).some(q=>p.matches(q,{...filters,src:''})));
   const other=!term&&!matches.length&&U.find(unit=>unit.topics.some(x=>byTopic.get(x.ref).some(q=>p.matches(q,filters))));
   return `<div class="pt-browse">
@@ -429,6 +432,9 @@ const practiceUI=(()=>{
      other?`<div class="pt-none"><strong>${t('No matches in this unit','本单元没有匹配题目')}</strong><p>${t('Try another unit or adjust the filters.','可切换单元或调整筛选条件。')}</p>
        <button type="button" class="btn blue" data-switch="${other.n}">${other.n} · ${titles[other.n-1]} ${ic('ChevronRight',17)}</button></div>`:
      `<div class="pt-none"><strong>${t('No topics match those filters','没有符合条件的题目')}</strong><p>${t('Try another keyword, source or difficulty.','试试更短的关键词，或放宽难度和来源限制。')}</p>${cta('clear',t('Reset filters','重置筛选'),'quiet')}</div>`}
+   ${questions.length?`<details class="pt-question-directory" ${browse.questionsOpen?'open':''}><summary>${t('Browse individual questions','逐题浏览')} · ${amount(questions.length)}</summary>
+    <p>${t('Open any question directly. Starting a topic above creates a short round instead.','可直接打开任意题目；点上方考点则开始短轮练习。')}</p>
+    <div class="pt-list">${questions.map(({q,ref})=>itemRow(q,'',ref)).join('')}</div></details>`:''}
    </section></div>`
  }
  const select=(key,title,items)=>`<label>${title}<select data-filter="${key}">${items.map(([val,txt])=>`<option value="${val}" ${key==='level'&&val&&browse.kind&&!levelsByKind[browse.kind]?.has(val)?'disabled':''} ${String(browse[key])===val?'selected':''}>${txt}</option>`).join('')}</select></label>`;
@@ -459,7 +465,9 @@ const practiceUI=(()=>{
   return `<div class="pt-hub"><div class="pt-heading">
    <h1>AP Physics 1 Practice</h1>${bankPicker()}<a href="#practice/wrong">${ic('History',20)}${t('Review','错题本')}${due?`<b>${due}</b>`:''}</a>
    </div>${recommendation(p)}${attemptHistory()}${resumeSingles()}
-   <div class="pt-by-topic"><h2>${t('Choose a topic','按考点练习')}</h2><span id="ptTotals" aria-live="polite">${totals()}</span></div>
+   <div class="pt-by-topic"><h2>${t('Choose a topic','按考点练习')}</h2><span id="ptTotals" aria-live="polite">${totals()}</span>
+    <a href="#practice/frq">${t('Browse 44 FRQs by unit','按单元浏览 44 道 FRQ')}</a></div>
+   <p class="pt-directory-note">${t('Start check selects five MCQs. Topic rounds contain up to five questions, or up to two when FRQ is selected. FRQs are in Practice Book; choose a unit below and expand Browse individual questions to open any item.','诊断练习选 5 道选择题。考点短轮最多 5 题，选 FRQ 时最多 2 题。自由回答题收录于 Practice Book；选单元后展开逐题浏览即可打开任意题目。')}</p>
    <div id="ptFilter">${filtersBar()}</div>
    <div id="ptBody">${listBody()}</div>
    ${levelHelp()}</div>`
@@ -1730,8 +1738,12 @@ const practiceUI=(()=>{
    browse={...fresh(),src:browse.src};
    if(tab[0]==='u')browse.unit=+tab[1];
    else browse.kind=tab.toUpperCase();
-   if(tab==='frq'&&Object.hasOwn(groups,k)){browse.focus=k;browse.advanced=true}
+   if(tab==='frq'){
+    setSource('wb');browse.questionsOpen=true;
+    if(Object.hasOwn(groups,k)){browse.focus=k;browse.advanced=true}
+   }
    saveBrowse();history.replaceState(null,'','#practice');route=['practice'];
+   if(tab==='frq')requestAnimationFrame(()=>jumpTo('.pt-question-directory'));
   }
   return directory()
  }
@@ -1762,6 +1774,9 @@ const practiceUI=(()=>{
   if(f==='src')return switchBank(e.target.value);
   if(f==='level'||f==='focus'){browse[f]=e.target.value;updateList(true);$('[data-filter="'+f+'"]')?.focus({preventScroll:true})}
  });
+ document.addEventListener('toggle',e=>{
+  if(e.target.matches?.('.pt-question-directory')){browse.questionsOpen=e.target.open;saveBrowse()}
+ },true);
  document.addEventListener('click',e=>{
   const button=e.target.closest('button');if(!button||button.disabled)return;
   const d=button.dataset;
@@ -1833,7 +1848,9 @@ const practiceUI=(()=>{
    }
    case 'filters':browse.advanced=!browse.advanced;updateList(true);break;
    case 'clear':browse={...fresh(),src:browse.src,unit:browse.unit};updateList(true);break;
-   case 'frqs':browse={...fresh(),src:browse.src,kind:'FRQ'};updateList(true);jumpTo('.pt-by-topic');break;
+   case 'frqs':
+    setSource('wb');browse={...fresh(),src:'wb',kind:'FRQ',questionsOpen:true};
+    updateList(true);jumpTo('.pt-question-directory');break;
    case 'graphs':start('repeat',{kind:'MCQ'});break;
    case 'auto':start('smart');break;
    case 'review':start('review');break;

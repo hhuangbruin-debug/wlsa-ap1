@@ -9,6 +9,18 @@
 - 将 71 处 “Examiner Tips and Tricks” 原文及其相邻说明包成醒目的暖色提示框。保留此前针对扭矩做功公式 `W=τΔθ` 的显示更正，原始教材数据不改动。
 - 验证：`python3 build.py` 和现有 Node 测试通过；快照叠加构建、JavaScript 语法、离线 ZIP 与逐页文字及图像引用检查通过。Chrome 抽查英文桌面、中文手机、解压后的离线页面、6.2 连续滚动、提示框、节导航和线上 Vercel 题库的 1,286 条元数据。
 
+## 2026-12-19 22:04 · Browse individual practice questions
+
+- Added an expandable list of every matching question in the selected unit, source and format. Students can open MCQs and FRQs individually while the existing short topic rounds remain available. The page now explains the five-MCQ diagnostic and two-FRQ rounds.
+- Added a direct workbook FRQ shortcut. It switches from any other source to Practice Book, selects FRQ and opens the individual question list.
+- Verified against main `9730030`: the full build with local Pandoc 2.19.2, all Node suites, generated JavaScript syntax and offline ZIP integrity passed. Checked English and Chinese entry routes, source switching, the FRQ list and response editor, a two-FRQ round and the mobile layout in the local browser. CI's Pandoc 3.1.11.1 was unavailable locally. The offline archive extracted and passed integrity checks; browser policy blocked opening its `file:` page, so that page was not visually checked.
+
+## 2026-12-19 21:57 · Revert the page-wide FRQ monochrome theme
+
+- Reverted the 21:51 page-wide theme at the user's request and restored the preceding release. Retained the monochrome FRQ score summary, light-green scoring highlights, side-by-side review and automatic points.
+- Built and verified the revert in an isolated worktree to preserve unrelated local question-browser edits. The restored application source and release identifier match the edition before the page-wide theme. Passed the full build, JavaScript syntax checks, Node suites, offline ZIP and English desktop, Chinese mobile and Chinese offline checks for the restored theme and saved 5/8 scores.
+- Rolled Vercel production back to the preceding ready deployment.
+
 ## 2026-12-19 21:51 · Monochrome FRQ self-check workspace
 
 - Extended the document style across the FRQ self-check header, footer, response, buttons, part controls and question navigator. The page uses serif text, white surfaces, thin rules and square black-and-gray controls, including hover, focus and disabled states.

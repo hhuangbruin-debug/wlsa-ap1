@@ -2,11 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
-## 2026-12-19 21:00 · Bilingual revision notes pilot
+## 2026-12-19 21:21 · 教材第 10 版原文笔记预览
 
-- Added optional [revision notes for 1.1 and 6.2](./prototypes/revision-notes/README.md). Students can compare velocity arrows or derive rotational work from arc length, then check their reasoning. The notes open at `#t1/notes` and `#t31/notes`. Standard topic links keep them folded.
-- Added two original diagrams and bilingual checks for the note content and equations. Opening a note preserves the existing lesson response and leaves mastery and scores unchanged.
-- Verified on top of the 44 FRQ scoring guides update. The Pandoc build, all Node suites, JavaScript syntax, ZIP integrity and the Chrome practice suite passed. Checked both lessons in English and Chinese at 320, 390 and 1300 px in the local site and the extracted offline guide. Branch preview only.
+- 用 AP1 内置的“教材原文笔记”替换先前仅涵盖两节的摘要试点。复制第 10 版教材的 10 章、376 页原文、公式、图注和图像；仅调整资源相对路径。章节目录、全文搜索、前后翻页及图片放大均在 AP1 页面内完成。原站的交互演示和上传控件不显示。
+- 将全部笔记和图像加入离线 ZIP，保留现有核心概念、模型、训练及协作者功能。英文和中文界面均可进入笔记，教材正文保持原文英文。
+- 验证：`python3 build.py`、全部 Node 测试、dist JavaScript 语法检查与 ZIP 完整性检查通过；逐页数据比较确认 376 页正文和 432 处图像引用与原始数据一致。Chrome 抽查第 1、6、8 章，桌面、中文手机和解压后的离线页面均能显示图像且不显示演示控件。
 
 ## 2026-12-19 20:58 · Individual FRQ scoring guides
 

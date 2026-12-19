@@ -20,20 +20,6 @@ for(const lang of ['zh','en']){
  function visit(hash){location.hash='#'+hash;render();assert(root.innerHTML.length>50,hash);return root.innerHTML}
  for(const hash of ['practice','dashboard','concepts','models','saved','guide','formulas','practice/wrong','mock']) visit(hash);
  for(const [key,n] of [['u',8],['t',43],['m',28]])for(let i=1;i<=n;i++)visit(key+i);
- for(const topic of ['t1','t31']){
-   const quick=visit(topic),expanded=visit(topic+'/notes');
-   assert(quick.includes('<details class="book-note">'));
-   assert.equal(expanded,quick.replace('<details class="book-note">','<details class="book-note" open>'));
-   const note=expanded.split('class="book-note" open>')[1].split('class="book-panel"')[0];
-   assert(note.includes(lang==='en'?'Revision notes':'复习笔记'));
-   assert(note.includes('data-illustration="1"') && note.includes('data:image/svg+xml;base64,'));
-   assert(note.includes('class="book-note-law"><math') && !note.includes('$'));
-   assert(note.includes(lang==='en'?'Check your reasoning':'核对思路'));
-   if(topic==='t31')assert(note.includes('τ') && note.includes('θ'));
-   assert(expanded.includes('data-check-option="0"') && expanded.includes('data-illustration="0"'));
- }
- assert(!visit('t2').includes('class="book-note"'));
- assert(!visit('m28').includes('class="book-note"'));
  for(const q of questions){
   const html=visit('practice/item/'+q.id);
   assert.doesNotMatch(html,/\p{Script=Han}/u,q.id+' localized reader text under '+lang);

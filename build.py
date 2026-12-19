@@ -150,3 +150,17 @@ old=classic/'index.html'
 old.write_text(old.read_text().replace('<main class="shell"', '<div class="shell" style="padding-top:12px"><a href="../" class="btn quiet">← AP Physics 1 · V3.0</a></div><main class="shell"'))
 subprocess.run([sys.executable,'build.py'],cwd='edition',check=True)
 
+# Compile the edition-10 page text and diagrams into AP1's own revision view.
+reader=Path('revision-notes')
+source=(reader/'book-data.js').read_text()
+assert source.startswith('export const chapters = ')
+pages=source.split(';\nexport const pages = ',1)[0].replace('export const chapters = ','window.REVISION_CHAPTERS = ',1)
+pages=pages.replace('revision-figures/','revision-notes/revision-figures/').replace('assets/','revision-notes/assets/')
+if (P/'revision-notes').exists(): shutil.rmtree(P/'revision-notes')
+shutil.copytree(reader,P/'revision-notes',ignore=lambda folder,names:{'book-data.js'} if Path(folder)==reader else set())
+(P/'revision-notes/data.js').write_text(pages+';\n')
+with zipfile.ZipFile(P/'AP_Physics_1_2027.zip','a',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
+ for asset in sorted((P/'revision-notes').rglob('*')):
+  if asset.is_file(): z.write(asset,asset.relative_to(P))
+print('Complete textbook notes ready.',sum(p.is_file() for p in (P/'revision-notes').rglob('*')),'files.')
+

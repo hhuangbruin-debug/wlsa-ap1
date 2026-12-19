@@ -271,6 +271,7 @@ html = html.replace(
     + Path("materials/frq-guides.css").read_text()
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
+    + Path("materials/v3/revision.css").read_text()
     + "</style></head>",
 )
 # Stamp all linked code, question data, and the ZIP together. Use one digest per release.
@@ -285,7 +286,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "ai-study")
+            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision", "ai-study")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)

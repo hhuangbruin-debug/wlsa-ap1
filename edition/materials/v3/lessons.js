@@ -9,8 +9,6 @@ const lessons = (() => {
  function keywords(x){
    const linked=isModel(x)?modelTopics.get(x.id):x.ref?[x]:[];
    const tags=linked.map(t=>`${t.ref} ${t.name} ${t.ref} ${TOPIC_NAMES[t.ref]}`);
-   const note=LESSONS[x.id]?.note;
-   if(note)tags.push(note.title,note.intro);
    if(x.id==='m25')tags.push('铰链 墙 斜绳 横梁 拉力 torque cable beam hinge tension equilibrium');
    return tags.join(' ');
  }
@@ -79,22 +77,16 @@ const lessons = (() => {
      </div>
    </div>`;
  }
- function illustration(x,i){
-    const l=LESSONS[x.id];
-    if(!i)return {title:x.name,alt:plain(l.alt)};
-    if(l.note)return {title:l.note.title,alt:plain(l.note.alt)};
-    return {title:l.caption,alt:plain(l.analysis)};
- }
  const figure=(x,i)=>{
-    const {alt}=illustration(x,i);
+    const l=LESSONS[x.id],alt=plain(i?l.analysis:l.alt);
     return `<button type="button" class="book-figure" data-illustration="${i}" aria-label="${tr('Enlarge diagram','放大图示')} · ${alt}">
       <img src="${picture(x,i)}" alt="${alt}" width="520" height="300"><span>${magnify}</span>
      </button>`;
  };
  function enlarge(x,i){
-   const {title,alt}=illustration(x,i);
+   const l=LESSONS[x.id],title=i?l.caption:x.name;
    dlg.innerHTML=`<div class="book-zoom"><div><b>${title}</b><button data-do="close" aria-label="${tr('Close','关闭')}">${ic('X',22)}</button></div>
-    <div class="book-zoom-image"><img src="${picture(x,i)}" alt="${alt}"></div></div>`;
+    <div class="book-zoom-image"><img src="${picture(x,i)}" alt="${plain(i?l.analysis:l.alt)}"></div></div>`;
    dlg.setAttribute('aria-label',plain(title));
    dlg.addEventListener('close',()=>dlg.setAttribute('aria-label',tr('Site search','全站搜索')),{once:true});
    dlg.showModal();
@@ -113,34 +105,6 @@ const lessons = (() => {
     `<li><h3><span aria-hidden="true">${i+1}</span>${title}</h3><p>${why}</p>${equations(math)}
       ${result?`<p class="book-result">${result}</p>`:''}</li>`).join('')}</ol>`;
  }
- function revisionNote(x){
-    const n=LESSONS[x.id].note;
-    if(!n)return '';
-    return `<details class="book-note"${route[1]==='notes'?' open':''}>
-      <summary>${ic('BookOpen',21)}<span><span>${tr('Revision notes','复习笔记')}</span>${n.title}</span></summary>
-      <div class="book-note-body">
-        <p>${n.intro}</p>
-        ${figure(x,1)}
-        <div class="book-note-law">${n.equation}</div>
-        <p>${n.why}</p>
-        <div class="book-note-prompt">
-          <b>${tr('Try it','想一想')}</b>
-          <p>${n.ask}</p>
-          <details><summary>${tr('Check your reasoning','核对思路')}</summary><p>${n.answer}</p></details>
-        </div>
-      </div>
-    </details>`;
- }
- // Keep a shareable link without re-rendering the lesson or clearing an answer.
- document.addEventListener('toggle',e=>{
-    const note=e.target;
-    if(!note.matches?.('.book-note')||!note.isConnected||window.matchMedia('print').matches)return;
-    const hash='#'+page+(note.open?'/notes':'');
-    if(note.open && (location.hash===hash || note.getBoundingClientRect().top>innerHeight/2)){
-      note.scrollIntoView({block:'start'});
-    }
-    if(location.hash!==hash)history.replaceState(history.state,'',hash);
- },true);
  function question(x){
     const c=LESSONS[x.id].check;
     return `<div class="book-quiz" role="group" aria-labelledby="reviewTitle">
@@ -186,7 +150,7 @@ const lessons = (() => {
     const lead=`<div class="book-lead">
       <h1><span>${x.ref}</span>${x.name}</h1>
       <h2>${l.hook}</h2>
-      ${m?`<p>${l.example}</p>`:`<p>${l.idea}</p><p class="book-when">${l.when}</p>${revisionNote(x)}`}
+      ${m?`<p>${l.example}</p>`:`<p>${l.idea}</p><p class="book-when">${l.when}</p>`}
      </div>`;
     const body=m?`<div class="book-intro">${lead}${figure(x,0)}</div>
         <div class="book-walk">

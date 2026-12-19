@@ -1,0 +1,7 @@
+# Edition 10 textbook notes
+
+This directory is a frozen copy of the reading content from the Physics Kinematics Textbook site, edition 10, source commit `370b68da` (site version 50). `book-data.js` contains the original chapter titles, page titles, text, equations, captions, and diagram markup. The adjacent `revision-figures/` and `assets/` directories contain the referenced images, font files, and KaTeX stylesheet.
+
+`python3 build.py` turns the chapter data into `dist/revision-notes/data.js`, adjusts only relative asset paths, and copies the required files into the website and offline ZIP. The AP1 `#revision` view renders those pages inside the existing app. It removes the source site's demos and upload controls while retaining its reading content and diagrams.
+
+The source project is at `/Users/kennethyao/Documents/ChatGPT/Innovation Center/physics-kinematics-textbook/.sites-checkout` in the authoring workspace. To update this copy, compare the source edition and its assets first, then run the build and `node tests/revision.cjs` to check page text and image references.

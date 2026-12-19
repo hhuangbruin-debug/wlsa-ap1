@@ -20,14 +20,8 @@ def validate_lesson(card, model):
         fields.update(("name", "caption", "analysis", "system", "ask", "predict"))
     else:
         fields.update(("idea", "when", "trap", "check"))
-        if "note" in card:
-            fields.add("note")
-            note = card["note"]
-            assert set(note) == {"title", "intro", "alt", "equation", "why", "ask", "answer"}
-            assert all(isinstance(s, str) and s.strip() for s in note.values())
-            assert MATH.fullmatch(note["equation"])
     assert set(card) == fields, set(card) ^ fields
-    for k in fields - {"steps", "system", "check", "note"}:
+    for k in fields - {"steps", "system", "check"}:
         assert isinstance(card[k], str) and card[k].strip(), k
     assert 3 <= len(card["steps"]) <= 6
     for item in card["steps"]:
@@ -76,8 +70,6 @@ def raw_lessons(topics):
         k = t["id"]
         res[k] = definitions[t["ref"]]
         figures[k] = [(ROOT / "figures" / f"{k}.svg").read_text()]
-        if "note" in res[k]["en"]:
-            figures[k].append((ROOT / "figures" / f"{k}-note.svg").read_text())
     for k, model in models.items():
         assert model["ref"] in definitions
         if k in extensions:
@@ -93,13 +85,9 @@ def prepare(book, figures, eq):
     diagrams = {}
     for key, entry in book.items():
         is_model = key.startswith("m")
-        zh, en = entry["zh"], entry["en"]
-        has_note = "note" in en
-        assert has_note == ("note" in zh), key
-        if has_note:
-            assert zh["note"]["equation"] == en["note"]["equation"], key
-        assert len(figures[key]) == 1 + int(is_model or has_note)
+        assert len(figures[key]) == 1 + int(is_model)
         diagrams[key] = list(map(svg_uri, figures[key]))
+        zh, en = entry["zh"], entry["en"]
         assert not re.search("[一-龥]", json.dumps(en, ensure_ascii=False)), key
         assert len(zh["steps"]) == len(en["steps"]), key
         # Translations share all worked equations, including the sign convention.

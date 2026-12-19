@@ -31,7 +31,13 @@ const study = (()=>{
    events.push({...e,i:T.findIndex(x=>x.ref===ref),ref,k:q.kind==='MCQ'?0:1})
   }
   const attempts=Array.isArray(value?.attempts)?value.attempts.filter(a=>a?.finished&&/^[a-z0-9-]+$/.test(a.uid)&&Array.isArray(a.items)&&a.items.length&&a.items.every(e=>known.has(e?.id))):[];
-  for(const a of attempts)for(const e of a.items)reconcile(e,known.get(e.id),true);
+  for(const a of attempts)for(const e of a.items){
+   if(Number.isFinite(e.ms)){
+    e.seconds??=Math.round(e.ms/100)/10;
+    delete e.ms
+   }
+   reconcile(e,known.get(e.id),true)
+  }
   return {attempts,events,seconds:value?.seconds||{}}
  }
  log=clean(log);
@@ -151,7 +157,7 @@ const study = (()=>{
  function post(a,e){
   const q=known.get(e.id),ref=practiceRef(q,e.ref);
   log.events.push({i:T.findIndex(x=>x.ref===ref),ref,key:e.id,k:q.kind==='MCQ'?0:1,
-   ok:e.ok,answer:e.answer||'',promptVersion:e.promptVersion,at:Date.now(),seconds:Math.round((e.ms||0)/1000),attempt:a.uid})
+   ok:e.ok,answer:e.answer||'',promptVersion:e.promptVersion,at:Date.now(),seconds:Math.round(e.seconds||0),attempt:a.uid})
  }
  function submit(a){
   sync();

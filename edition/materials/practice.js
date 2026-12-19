@@ -62,6 +62,10 @@ const practiceUI=(()=>{
  const current=()=>recordView||(route[1]==='item'?solo:run);
  let solo=null,recordView=null,clockOwner=null,startedAt=0,clockId,clockHidden=false;
  function bind(a){
+  for(const e of a.items)if(Number.isFinite(e.ms)){
+   e.seconds??=Math.round(e.ms/100)/10;
+   delete e.ms
+  }
   // A choice made on the retired two-answer prompt cannot answer a new question.
   if(!a.finished)for(const e of a.items){
    const q=byId.get(e.id);
@@ -128,7 +132,9 @@ const practiceUI=(()=>{
  function saveClock(stop=false){
   if(!clockOwner)return;
   const a=clockOwner,now=Date.now(),ms=Math.max(0,now-startedAt);
-  a.elapsed+=ms;a.current.ms=(a.current.ms||0)+ms;startedAt=now;
+  a.elapsed+=ms;
+  if(a.stage==='answer')a.current.seconds=Math.round(((a.current.seconds||0)+ms/1000)*10)/10;
+  startedAt=now;
   if(!a.finished&&!study.attempt(a.uid)&&a.saved){
    const key=draftKey(a),saved=load(key,null);
    if(!saved?.uid||saved.uid===a.uid)saveLocal(key,a)
@@ -139,6 +145,7 @@ const practiceUI=(()=>{
   const seconds=Math.floor(ms/1000),pad=n=>String(n).padStart(2,'0');
   return (seconds>=3600?Math.floor(seconds/3600)+':':'')+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60)
  };
+ const timeSpent=step=>Number.isFinite(step.seconds)?Math.round(step.seconds)+' s':'Not recorded';
  function timerText(){
   return clockHidden?'—:——':duration(clockOwner?clockOwner.elapsed+Date.now()-startedAt:0)
  }
@@ -156,6 +163,12 @@ const practiceUI=(()=>{
  }
  window.addEventListener('pagehide',()=>saveClock(true));
  window.addEventListener('pageshow',()=>{if(inReader()&&$('.pt-clock'))startClock(current())});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)saveClock(true);
+  else if(inReader()&&$('.pt-clock'))startClock(current())
+ });
+ window.addEventListener('blur',()=>saveClock(true));
+ window.addEventListener('focus',()=>{if(inReader()&&$('.pt-clock'))startClock(current())});
  function filled(value){
   if(typeof value==='string')return !!value.replace(/[\s\u200B\uFEFF]/g,'');
   return Array.isArray(value)&&(value[0]==='img'||value.slice(1).some(filled))
@@ -248,7 +261,7 @@ const practiceUI=(()=>{
    button.disabled=s.complete;button.textContent=s.complete?'Self-check saved':'Finish self-check'
   }
   const outcome=$('.pt-outcome');
-  if(outcome)outcome.textContent=status(e)+' · '+duration(e.ms||0)
+  if(outcome)outcome.textContent=status(e)+' · '+timeSpent(e)
  }
  function retryAttempt(){
   const previous=recordView;
@@ -716,11 +729,14 @@ const practiceUI=(()=>{
   return `<div class="pt-picks">
    ${q.key.length===2?'<h2>'+title+'</h2>':''}
    <div class="pt-options-row" role="${q.key.length===1?'radiogroup':'group'}" aria-label="${title}">${[...q.choices].map(letter=>{
-    const chosen=step.answer?.includes(letter),css=step.graded?((step.key||q.key).includes(letter)?'right':chosen?'wrong':''):'';
+    const chosen=step.answer?.includes(letter),correct=(step.key||q.key).includes(letter);
+    const css=step.graded?(correct?'right':chosen?'wrong':''):'';
+    const result=!css?'':chosen&&correct?(q.key.length===1?'Your answer · Correct':'Your selection · Correct option'):
+     correct?'Correct answer':'Your answer · Incorrect';
     const removed=!step.graded&&step.removed?.includes(letter);
     return `<div class="pt-choice${removed?' pt-removed':''}">
      <button type="button" class="${css}" data-option="${letter}" role="${q.key.length===1?'radio':'checkbox'}" aria-checked="${!!chosen}" ${step.graded?'disabled':''}>
-      <span class="pt-letter">${letter}</span>${reading(q,letter)}${css?ic(css==='wrong'?'CircleX':'CircleCheck',20):''}
+      <span class="pt-letter">${letter}</span><div class="pt-choice-copy">${reading(q,letter)}${result?`<span class="pt-choice-result">${result}</span>`:''}</div>
      </button>
      ${step.elimination&&!step.graded?`<button type="button" data-strike="${letter}" aria-pressed="${!!removed}" aria-label="${removed?t('Restore option ','恢复 '):t('Eliminate option ','排除 ')}${letter}">${removed?t('Undo','撤销'):`<span>${letter}</span>`}</button>`:''}
     </div>`
@@ -1621,10 +1637,10 @@ const practiceUI=(()=>{
   if(review&&!mc&&!step.unscored&&FRQ_GUIDES[q.id])return frqFeedback(a,q);
   const guide=review&&hasSolution(q)?solution(q,step):'';
   const regraded=step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
-  const mark=review?`<span class="pt-outcome">${status(step)} · ${duration(step.ms||0)}</span>`:reviewMark(q,x.ref);
+  const mark=review?`<span class="pt-outcome">${status(step)} · ${timeSpent(step)}</span>`:reviewMark(q,x.ref);
   const hasRubric=!mc&&!step.unscored&&!!FRQ_GUIDES[q.id];
   const selfCheck=review&&!mc&&!hasRubric&&!step.unscored&&!a.revoked&&step.ok===undefined;
-  const feedback=!review?'':step.unscored?`<p>Your original answer <strong>${esc(step.answer)}</strong> · Not scored. Start a new attempt to answer the revised question.</p>`:mc?`<p>Your answer <strong>${esc(step.answer)}</strong> · Correct answer <strong>${esc(step.key)}</strong></p>`:
+  const feedback=!review?'':step.unscored?`<p>Your original answer <strong>${esc(step.answer)}</strong> · Not scored. Start a new attempt to answer the revised question.</p>`:mc?`<p>Your answer <strong>${esc(step.answer)}</strong> · Correct answer <strong>${esc(step.key)}</strong> · Time spent <strong>${timeSpent(step)}</strong></p>`:
    `<h2>Your response</h2><div class="pt-past-draft">${frqEditor.format(step.draft)}</div>
    ${hasRubric?frqScoreCard(step,a.revoked):selfCheck?'<p>Compare your work with the scoring guide.</p>':''}`;
   const responseActions=!review?'':`<div class="pt-response-actions">

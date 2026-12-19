@@ -48,7 +48,10 @@ for(const lang of ['zh','en']){
  }
  env.click('forward');assert.equal(a.stage,'check');draft();
  env.click('submit');assert.equal(env.study.events().length,5);assert.match(env.html(),/4 of 5 MCQs correct/);
+ assert(a.items.every(e=>Number.isFinite(e.seconds)&&!Object.hasOwn(e,'ms')));
+ assert(env.study.events().every(e=>Number.isInteger(e.seconds)));
  env.click('responses');assert.match(env.html(),/Correct answer/);assert.match(env.html(),/Incorrect/);
+ assert.match(env.html(),/Time spent <strong>\d+ s<\/strong>/);
  const final=env.current().current.answer;env.choose(first.key[0]);assert.equal(env.current().current.answer,final);
  env.submitRound();assert.equal(env.study.events().length,5);
  const sheet=env.referencePanel();
@@ -168,6 +171,10 @@ for(const lang of ['zh','en']){
    assert.match(review,/Original (scoring guide|workbook pages)/);
    assert.doesNotMatch(print,/local-practice\/slices/);
    assert(review.includes('Correct answer <strong>'+key+'</strong>'));
+   assert.match(review,/Time spent <strong>\d+ s<\/strong>/);
+   assert.match(review,letter===key?/Your answer · Correct/:/Your answer · Incorrect/);
+   if(letter!==key)assert.match(review,/<span class="pt-choice-result">Correct answer<\/span>/);
+   assert(Number.isFinite(item.seconds)&&!Object.hasOwn(item,'ms'));
   }
  }
  env=launch();assert.equal(env.study.events().length,12);
@@ -187,6 +194,7 @@ for(const lang of ['zh','en']){
  const logKey='wlsa-ap1-sources-log-v1';
  const items=[['WP-15','A','B'],['WE-35','C','D'],['WS-19','D','D']].map(([id,answer,key])=>
   ({id,answer,key,ok:answer===key,graded:true,ref:env.byId.get(id).ref}));
+ items[1].ms=12500;
  const old={uid:'prior',finished:true,mode:'topic',items,filters:{},elapsed:42,at:1000};
  const events=items.map(e=>({key:e.id,ok:e.ok,answer:e.answer,at:1000,attempt:'prior'}));
  events.push({key:'WS-19',answer:'A',ok:false,at:2000});
@@ -195,6 +203,8 @@ for(const lang of ['zh','en']){
  saved.set(draftKey,JSON.stringify({uid:'prior-draft',mode:'single',stage:'check',index:0,filters:{},elapsed:0,
   items:[{id:'WP-15',ref:'4.3',answer:'B',removed:['C'],note:'retain',flag:true}]}));
  location.hash='#practice';env=launch();
+ assert.equal(env.study.attempt('prior').items[1].seconds,12.5);
+ assert(!Object.hasOwn(env.study.attempt('prior').items[1],'ms'));
  assert.equal(env.study.events().length,3);
  assert.deepEqual(Array.from(env.study.events(),e=>e.ok),[true,false,true]);
  assert.equal(env.study.stats().flatMap(s=>s.a).length,3);

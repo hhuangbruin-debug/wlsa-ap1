@@ -1,4 +1,4 @@
-name: Check and publish AP Physics 1
+name: Check AP Physics 1
 on:
   push:
     branches: [main, codex/apstudy-practice-rounds]
@@ -45,21 +45,3 @@ jobs:
           name: practice-preview
           path: ${{ runner.temp }}/practice-preview
           retention-days: 7
-      - uses: actions/upload-pages-artifact@v4
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        with:
-          path: dist
-  publish:
-    needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency: pages
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment

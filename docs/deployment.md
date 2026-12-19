@@ -2,7 +2,7 @@
 
 Olive is the development and staging site at https://wlsa-ap1-olive.vercel.app/. Use the existing Vercel project `ujones582-3895/wlsa-ap1` for routine releases.
 
-The `codex/olive-original-parity` candidate restores the original release's sidebar, home, mock exam and six library forms in OLIVE while retaining the current FRQ scoring and local revision notes. `python3 build.py` copies the unit-bank index into `dist/local-exam-library/questions.js` and writes `dist/vercel.json` to serve card images through a rewrite to the original public asset host. Keep that rewrite with the OLIVE deployment. The offline archive includes the two core mock forms, but not the 8,757 library card images.
+The `codex/olive-original-parity` release restores the original release's sidebar, home, mock exam and six library forms in OLIVE while retaining the current FRQ scoring and local revision notes. `python3 build.py` copies the unit-bank index into `dist/local-exam-library/questions.js` and writes `dist/vercel.json` to serve card images through a rewrite to the original public asset host. Keep that rewrite with the OLIVE deployment. The offline archive includes the two core mock forms, but not the 8,757 library card images.
 
 The student-facing production site is https://wlsa-ap1.vercel.app/, managed by Victor-dwh1220. Publishing an approved release there requires access to its owning Vercel project. Repository access alone does not provide that access.
 
@@ -22,7 +22,7 @@ The original public build inspected on 2026-12-19 identifies itself as release `
 | FRQ attachments | Retain the existing IndexedDB database and stored images |
 | New olive FRQ workflow | Add interactive criteria, earned and maximum points, response/guide comparison and green scoring highlights |
 
-The current shared source contains a placeholder at the mock-exam route. The original production build contains a full `mockExam` implementation and loads `local-exam-library/questions.js`. Directly replacing production with the current olive bundle would remove those capabilities.
+The shared source formerly contained a placeholder at the mock-exam route. The OLIVE parity branch now includes the original public build's `mockExam` implementation and `local-exam-library/questions.js`. Keep its timed-session behavior and existing browser-storage formats when considering a future production merge.
 
 ## Saved student work
 
@@ -43,14 +43,14 @@ Preserve these identifiers and the existing data formats when integrating the or
 
 Use synthetic fixtures to verify existing attempts, unfinished drafts, images and mock results before production promotion. Preserve unrecognized records rather than deleting them during a storage migration. Keep the preceding production deployment available for rollback.
 
-The original implementation, library assets and owning Vercel project must be accessible before a feature-preserving production merge can be completed.
+The original production site's owning Vercel project is still inaccessible from the current account. Any future production merge needs its owner's participation and a fresh approval from the user.
 
 OLIVE and the original domain currently use separate localStorage and IndexedDB origins. Neither build exposes a shared sync endpoint. Matching storage keys preserve each site's own data, but do not synchronize between the two sites. Live cross-domain progress requires changes to both sites or a shared backend and approval to modify the original deployment. Do not claim that deploying the OLIVE branch transfers a student's existing work from the original domain.
 
 ## Current presentation release
 
-Olive now serves the combined FRQ edition and revision reader, release `b963bc4a02815ce7`, deployment `dpl_2q9HBTqnpKnqySdW1LWYBAJqEXo4`, from source commit `3b81bae`. The reader was integrated from `codex/vercel-revision-notes` (reviewed through `b5704a1`). Revision assets are compiled by the ordinary `python3 build.py` pipeline and included in its release digest and offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this combined edition.
+Olive now serves the original-interface parity edition, release `bd53a491bad21754`, deployment `dpl_94DvMczCKaY2QpDXASvEqDSpKK4Z`, from source commit `a41ab1d` on `codex/olive-original-parity`. The reader remains built into OLIVE; revision assets are compiled by the ordinary `python3 build.py` pipeline and included in its release digest and offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this edition.
 
-The previous FRQ-only olive release was `b708129d88cc3d0d`, deployment `dpl_E6rkECUCCDpSqsctkhK2tQkTV3zS`, and remains available for rollback. The original production site is unchanged.
+The previous combined FRQ and revision release was `b963bc4a02815ce7`, deployment `dpl_2q9HBTqnpKnqySdW1LWYBAJqEXo4`, and remains available for rollback. The original production site is unchanged.
 
 Verify the actual olive alias after uploading a candidate. Explicitly promote the intended tested deployment when needed, and check for concurrent releases before replacing the shared alias.

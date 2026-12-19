@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 00:07 · Original-interface parity released on OLIVE
+
+- Promoted tested deployment `dpl_94DvMczCKaY2QpDXASvEqDSpKK4Z`, release `bd53a491bad21754`, to `wlsa-ap1-olive.vercel.app` from branch `codex/olive-original-parity`. GitHub Actions [50508415898](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50508415898) passed for source commit `a41ab1d`.
+- Verified the live OLIVE alias in Chrome: English practice has the original sidebar and 366-question selector; the reader shows section 6.5 with three highlighted examiner tips and all six diagrams loading; Chinese home and sidebar render. The unit-bank mock started with its question-card images loading. The offline archive opened its two core mock forms and all six section 6.5 diagrams loaded after eager decoding.
+- Confirmed the original site still serves release `3a66c114aa4e5096`. The discontinued preview was not used. Cross-domain progress synchronization is still unavailable because the original site has no shared storage endpoint; this release preserves each domain's local records.
+
 ## 2026-12-19 23:59 · Bring the original course interface to OLIVE
 
 - Integrated the original public release's course sidebar, home interaction, timed mock exam, exam tools and six library forms into the current OLIVE source. Kept the current 366-question practice data, FRQ criteria workflow, and built-in revision notes, with their words and diagrams served from OLIVE.

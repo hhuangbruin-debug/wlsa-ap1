@@ -387,12 +387,26 @@ async function check(browser,width,height,lang,url){
   assert.match(await by('[data-result-kind=FRQ] .pt-result-total').innerText(),/—\s*\/ 8/);
   await shot('frq-results-pending');
   await by('.pt-results-actions [data-goto]').click();
-  await by('[data-act=solution]').click();
+  await by('.pt-self-check').waitFor();
+  const responsePane=by('.pt-self-check [aria-label="Submitted response"]');
+  const guidePane=by('.pt-self-check [aria-label="Scoring guide"]');
+  assert.match(await responsePane.innerText(),/Momentum is conserved/);
+  assert.equal(await by('.pt-self-check-question').getAttribute('open'),null);
+  assert.equal(await responsePane.evaluate(el=>el.scrollTop),0);
+  assert.equal(await guidePane.evaluate(el=>el.scrollTop),0);
+  const responseBox=await responsePane.boundingBox(),guideBox=await guidePane.boundingBox();
+  if(width>720){
+   assert(responseBox.x+responseBox.width<=guideBox.x);
+   assert(Math.abs(responseBox.y-guideBox.y)<2);
+  }else{
+   assert(responseBox.y+responseBox.height<=guideBox.y+2);
+   assert(guideBox.y<height-100,'Both panes must be on screen');
+  }
   const guide=by('#ptSolution .sg-guide'),first=guide.locator('[data-guide-part=a]');
   const actions=by('.pt-response-actions .btn');
   const checkActions=async()=>{
    const boxes=await actions.evaluateAll(buttons=>buttons.map(b=>b.getBoundingClientRect().toJSON()));
-   assert.equal(boxes.length,3);
+   assert.equal(boxes.length,2);
    boxes.forEach((box,i)=>{
     assert(box.height>=44);
     if(i)assert(box.top-boxes[i-1].bottom>=16,'Review buttons must be separated');
@@ -426,6 +440,8 @@ async function check(browser,width,height,lang,url){
   assert.match(await by('.pt-frq-score').innerText(),/0\s*\/ 8 points/);
   await first.locator('[data-criterion="0"]').check();
   await first.locator('[data-criterion="2"]').check();
+  assert.match(await responsePane.innerText(),/Momentum is conserved/);
+  assert.equal(await by('.pt-self-check').count(),1);
   assert.equal(await highlighted.innerText(),'2');
   assert.equal(await first.locator('.sg-description strong').innerText(),'two');
   assert.match(await by('.pt-frq-score').innerText(),/2\s*\/ 8 points/);
@@ -436,7 +452,7 @@ async function check(browser,width,height,lang,url){
   assert.match(await by('[data-result-kind=FRQ]').innerText(),/1 of 1 FRQs self-checked/);
   await page.reload();
   await by('[data-act=responses]').first().click();
-  await by('[data-act=solution]').click();
+  assert.equal(await by('.pt-self-check').count(),1);
   assert.equal(await first.locator(':checked').count(),2);
   assert.equal(await first.locator('[data-criterion="1"]').isChecked(),false);
   assert.equal(await guide.locator('[data-guide-part=d] .sg-highlight').innerText(),'0');

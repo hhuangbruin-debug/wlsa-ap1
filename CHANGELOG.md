@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 21:35 · Direct FRQ response and scoring guide comparison
+
+- Self-check FRQs and individual FRQ review now open the submitted response beside the scoring guide immediately. The original question is available in an expandable section below the response.
+- Desktop panes scroll independently and keep the existing adjustable divider. On phones, a vertical split keeps both panes on screen. Checking marking criteria updates and saves the score without leaving the comparison.
+- Verified the full build, generated JavaScript syntax, Node suites, offline ZIP and English desktop, Chinese mobile and Chinese offline Chrome flows. Checked all 44 submitted FRQ layouts, direct entry, live 2/8 scoring, independent scroll positions, question expansion and saved selections after reload. Printed a clean guide and confirmed that the student's response is excluded.
+
 ## 2026-12-19 21:28 · Separate MCQ and FRQ results with automatic self-assessment points
 
 - Replaced the completion card with separate MCQ and FRQ earned/maximum scores, progress summaries and a response list. Each FRQ shows its own full mark, grading state and link to the submitted work. Empty sections, pending self-checks, retired questions and revoked attempts are distinguished.

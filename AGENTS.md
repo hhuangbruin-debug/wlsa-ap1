@@ -17,3 +17,5 @@
 - Preserve the original site's features and students' existing saved attempts when integrating approved updates. Keep the original origin and existing storage identifiers.
 
 - The original-site merge is currently deferred. Deploy to olive for presentation to Victor and wait for a fresh decision before updating production.
+
+- Build the combined FRQ and revision-notes edition with the repository's ordinary `python3 build.py` pipeline. Keep the snapshot-based historical preview separate from olive releases.

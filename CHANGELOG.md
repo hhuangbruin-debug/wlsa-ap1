@@ -2,10 +2,17 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 23:34 · Combined FRQ and revision-notes release verified on olive
+
+- Promoted deployment `dpl_2q9HBTqnpKnqySdW1LWYBAJqEXo4`, release `b963bc4a02815ce7`, from source commit `3b81bae` to the shared olive address. Chrome verified the live alias, ten-chapter reader, textbook search and 366-question practice directory with its 44-FRQ entry.
+- GitHub Actions [50503101506](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50503101506) passed for the integrated source. The English/Chinese, offline, storage-upgrade and responsive checks are recorded in the preceding entry. Vercel accepted the complete tested file manifest and offline download.
+- Chrome confirmed Victor's original domain still serves release `3a66c114aa4e5096`. No original-domain promotion, storage migration or GitHub Pages publication occurred.
+- Updated the deployment record and remembered the combined edition as the default olive build. Continue using the ordinary repository build pipeline. The prior FRQ-only and separate notes deployments remain available for rollback.
+
 ## 2026-12-19 23:14 · Discontinue the old notes preview
 
 - Marked `wlsa-ap1-qyi9ynzkk-ujones582-3895.vercel.app` as discontinued in repository instructions and deployment documentation. Olive remains the release target for the integrated revision notes and FRQ edition.
-- Rebuilt latest shared `main` (`3b81bae`) with Pandoc 3.1.11.1. All Node suites, generated JavaScript syntax and offline ZIP integrity passed. The preceding commit's browser regression checks cover both languages and the notes reader. GitHub and Vercel connections briefly returned TLS reset errors; the olive upload resumed after connectivity returned. Online and GitHub Actions checks remain pending until deployment completes.
+- Rebuilt shared source commit `3b81bae` with Pandoc 3.1.11.1. All Node suites, generated JavaScript syntax and offline ZIP integrity passed. GitHub and Vercel connections briefly returned TLS reset errors; the later release check is recorded above.
 
 ## 2026-12-19 23:09 · Combine textbook revision notes with the FRQ edition on olive
 

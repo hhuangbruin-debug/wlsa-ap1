@@ -47,7 +47,7 @@ The original implementation, library assets and owning Vercel project must be ac
 
 ## Current presentation release
 
-The presentation is being updated to combine the FRQ edition with the revision reader from `codex/vercel-revision-notes` (reviewed through `b5704a1`). Revision assets are compiled by the ordinary `python3 build.py` pipeline and included in its release digest and offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this combined edition.
+Olive now serves the combined FRQ edition and revision reader, release `b963bc4a02815ce7`, deployment `dpl_2q9HBTqnpKnqySdW1LWYBAJqEXo4`, from source commit `3b81bae`. The reader was integrated from `codex/vercel-revision-notes` (reviewed through `b5704a1`). Revision assets are compiled by the ordinary `python3 build.py` pipeline and included in its release digest and offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this combined edition.
 
 The previous FRQ-only olive release was `b708129d88cc3d0d`, deployment `dpl_E6rkECUCCDpSqsctkhK2tQkTV3zS`, and remains available for rollback. The original production site is unchanged.
 

@@ -436,13 +436,17 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-choice{display:flex;gap:5px;align-items:center;min-width:0}
 .pt-choice button[data-option]{border:1px solid #505050;border-radius:9px;flex:1;gap:20px;min-height:48px;height:auto;justify-content:flex-start;text-align:left;padding:9px 10px;font:400 14px/24px "Practice Serif",Georgia,serif;color:#202124;background:white}
 .pt-choice .pt-letter{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;border:2px solid #555;font:700 14px/14px "Practice Roboto",Arial,sans-serif}
+.pt-choice-copy{flex:1;min-width:0}
+.pt-choice-result{display:block;margin-top:5px;font:700 13px/20px "Practice Roboto",Arial,sans-serif}
 .pt-choice button[data-option] svg{margin-left:auto}
 .pt-choice button[data-option][aria-checked=true]{background:white;border-color:#333;color:#202124;box-shadow:0 0 0 1px #333,inset 0 0 0 1px var(--exam-blue)}
 .pt-choice [data-option][aria-checked=true] .pt-letter{color:white;background:var(--exam-blue)}
-.pt-choice button[data-option].right{color:#106948;background:#ecf8ef;border-color:#168459;box-shadow:inset 0 0 0 1px currentColor}
-.pt-choice button[data-option].wrong{color:#a02018;background:#fff0ed;border-color:#b3261e;box-shadow:inset 0 0 0 1px currentColor}
-.pt-choice [data-option].right .pt-letter{background:#106948;border-color:#106948;color:white}
-.pt-choice [data-option].wrong .pt-letter{background:#a02018;border-color:#a02018;color:white}
+.pt-choice button[data-option].right{color:#202124;background:#f2f9f5;border-color:#176548;box-shadow:none}
+.pt-choice button[data-option].wrong{color:#202124;background:#fff6f7;border-color:#a51d39;box-shadow:none}
+.pt-choice [data-option].right .pt-letter{background:transparent;border-color:#176548;color:#176548}
+.pt-choice [data-option].wrong .pt-letter{background:transparent;border-color:#a51d39;color:#a51d39}
+.pt-choice .right .pt-choice-result{color:#176548}
+.pt-choice .wrong .pt-choice-result{color:#a51d39}
 .pt-choice button[data-strike]{display:grid;place-items:center;font-size:14px;color:#171717;flex:0 0 44px;height:44px;background:none;border:0;border-radius:0;box-shadow:none}
 .pt-choice button[data-strike] span{display:grid;place-items:center;position:relative;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-weight:700;line-height:1}
 .pt-choice button[data-strike] span:after,.pt-removed button[data-option]:after{content:"";position:absolute;height:1px;background:#1e1e1e;left:-5px;right:-5px;top:50%;pointer-events:none}

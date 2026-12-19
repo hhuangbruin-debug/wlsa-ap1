@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 22:35 · Practice answer feedback and time spent
+
+- Matched the practice review options to the APStudy reference: the selected wrong option is pale red, each correct option is pale green, and short labels identify the student's choice and the correct answer. Kept the existing inline “Your answer · Correct answer” summary and “View explanation” button, adding “Time spent” beside the answers.
+- Store each question's time in seconds and show whole seconds in review and the dashboard history. Time on the submission check page is excluded from the current question. Older saved millisecond values convert to seconds when read; records without timing show “Not recorded.”
+- Verified on main `f434f99` with Pandoc 3.1.11.1: the full build, all Node suites, generated JavaScript syntax and offline ZIP integrity passed. Chrome checks covered incorrect English mobile, correct Chinese desktop and incorrect English offline reviews, including a 12-second answer followed by 7 seconds on the check page, saved event seconds, reload persistence and the dashboard history. Added Node checks for review labels, saved seconds and legacy timing conversion.
+
 ## 2026-12-19 22:11 · Diagram time and velocity subscripts
 
 - Replaced font-dependent Unicode subscripts with positioned, upright SVG digits in the three-car time diagram (WK-44–46) and the time/velocity compass diagram (WK-14). Raised the three-car labels to clear the arrows and explicitly kept the existing WK-11/12 velocity zero upright.

@@ -154,3 +154,6 @@
  .sg-guide :is(th,td) {padding:2pt}
  .sg-figure svg {max-height:135pt}
 }
+.sg-finish{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 28px;padding-top:18px;border-top:1px solid #d9d9d9;font:400 13px/1.5 "Practice Roboto",Arial,sans-serif}
+@media(max-width:540px){.sg-finish{align-items:stretch;flex-direction:column}}
+@media print{.sg-tools,.sg-finish{display:none}}

@@ -220,6 +220,37 @@ const practiceUI=(()=>{
   if(!a?.finished||a.revoked||a.stage!=='feedback'||typeof e.ok==='boolean'||byId.get(e.id).kind!=='FRQ')return;
   if(study.assess(a.uid,e.id,ok)){e.ok=ok;render(true)}
  }
+ function finishRubric(){
+  const a=current(),e=a?.current;
+  if(!a?.finished||a.revoked||a.stage!=='feedback'||!FRQ_GUIDES[e.id])return;
+  if(study.finishRubric(a.uid,e.id)){
+   const saved=study.attempt(a.uid).items.find(s=>s.id===e.id);
+   e.rubric=saved.rubric;e.selfCheckedAt=saved.selfCheckedAt;
+   render(true)
+  }
+ }
+ function frqScoreCard(e,revoked){
+  const s=frqGuides.score(e),state=s.complete?'Self-checked':s.started?'In progress':'Not self-checked';
+  return `<div class="pt-frq-score" aria-live="polite">
+   <div><span>FRQ score</span><strong>${s.earned} <small>/ ${s.maximum} points</small></strong></div>
+   <span class="pt-score-state">${revoked?'Revoked · excluded':state}</span>
+   <div class="pt-score-track" aria-hidden="true"><span style="width:${100*s.earned/s.maximum}%"></span></div>
+   <p>${revoked?'Your saved self-assessment is shown below.':s.complete?'Your score is saved. You can still update the criteria you earned.':'Check the scoring criteria you achieved. Each box adds 1 point. Finish self-check to confirm unchecked criteria earn zero.'}</p>
+  </div>`
+ }
+ function refreshFRQScore(){
+  const a=current(),e=a?.current;
+  if(!e||!FRQ_GUIDES[e.id])return;
+  const s=frqGuides.score(e);
+  const card=$('.pt-frq-score');
+  if(card)card.outerHTML=frqScoreCard(e,a.revoked);
+  for(const output of $$('#ptSolution .sg-guide output'))output.textContent=frqGuides.total(e);
+  for(const button of $$('[data-act=finishRubric]')){
+   button.disabled=s.complete;button.textContent=s.complete?'Self-check saved':'Finish self-check'
+  }
+  const outcome=$('.pt-outcome');
+  if(outcome)outcome.textContent=status(e)+' · '+duration(e.ms||0)
+ }
  function retryAttempt(){
   const previous=recordView;
   if(!previous)return;
@@ -1377,8 +1408,14 @@ const practiceUI=(()=>{
  function status(e){
   if(e.unscored)return 'Not scored';
   if(!e.graded)return answered(e)?'Answered':e.answer?'Incomplete':'Unanswered';
-  if(byId.get(e.id).kind==='FRQ')return e.ok===undefined?'Self-check pending':e.ok?'Understood':'Needs review';
+  if(byId.get(e.id).kind==='FRQ')return frqGuides.total(e);
   return e.ok?'Correct':'Incorrect'
+ }
+ function resultState(e){
+  if(e.unscored)return 'unscored';
+  if(byId.get(e.id).kind==='MCQ')return e.ok?'correct':'incorrect';
+  const s=frqGuides.score(e);
+  return !s.complete?'pending':s.earned===s.maximum?'correct':s.earned===0?'incorrect':'partial'
  }
 
  // The footer owns the non-modal navigator. Both grids derive from the same
@@ -1388,8 +1425,9 @@ const practiceUI=(()=>{
   return new Set(a.items.map(e=>byId.get(e.id).kind)).size>1?'All questions':section(byId.get(a.items[0].id))+' Questions'
  }
  function legend(a,popup){
-  const states=a.finished?['correct','incorrect',...(a.items.some(e=>e.unscored)?['unscored']:[]),...(a.items.some(e=>!e.unscored&&e.ok===undefined)?['pending']:[])].map(s=>
-   `<span><i class="bb-legend-result is-${s}" aria-hidden="true"></i>${s==='unscored'?'Not scored':s==='pending'?'Self-check pending':s==='correct'?'Correct':'Incorrect'}</span>`).join(''):
+  const labels={unscored:'Not scored',pending:'Self-check pending',correct:'Full credit',incorrect:'No credit',partial:'Partial credit'};
+  const states=a.finished?[...new Set(a.items.map(resultState))].map(s=>
+   `<span><i class="bb-legend-result is-${s}" aria-hidden="true"></i>${labels[s]}</span>`).join(''):
    '<span><i class="bb-legend-unanswered" aria-hidden="true"></i>Unanswered</span><span><i class="bb-legend-flag" aria-hidden="true"></i>For Review</span>';
   return `<div class="bb-legend${a.finished?' bb-feedback-legend':''}">${popup?`<span>${pin(19)}Current</span>`:''}${states}</div>`
  }
@@ -1397,7 +1435,7 @@ const practiceUI=(()=>{
   const byKind=new Map();
   a.items.forEach((e,i)=>{
    const kind=byId.get(e.id).kind,here=popup&&i===a.index;
-   const result=a.finished?' is-'+(e.unscored?'unscored':e.ok===undefined?'pending':e.ok?'correct':'incorrect'):'';
+   const result=a.finished?' is-'+resultState(e):'';
    const cls=(here?' is-current':'')+(e.flag?' is-marked':'')+(answered(e)?' is-answered':' is-unanswered')+result;
    const tile=`<button type="button" data-goto="${i}" class="bb-square${cls}" ${here?'aria-current="step"':''}
     aria-label="Question ${i+1}, ${status(e).toLowerCase()}${e.flag?', marked for review':''}">${here?pin(18):''}<span class="bb-square-number${i>=99?' is-compact-label':''}">${i+1}</span>${e.flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
@@ -1494,10 +1532,11 @@ const practiceUI=(()=>{
  function summary(a){
   const scored=a.items.filter(e=>!e.unscored),excluded=a.items.length-scored.length;
   const mc=scored.filter(e=>byId.get(e.id).kind==='MCQ');
-  const pending=scored.filter(e=>e.ok===undefined).length;
-  const frq=scored.length-mc.length;
+  const frqs=scored.filter(e=>byId.get(e.id).kind==='FRQ'),grades=frqs.map(frqGuides.score);
+  const checked=grades.filter(s=>s.complete).length;
+  const earned=grades.reduce((n,s)=>n+s.earned,0),max=grades.reduce((n,s)=>n+s.maximum,0);
   return [mc.length?`${mc.filter(e=>e.ok).length} of ${mc.length} MCQs correct`:'',
-   frq?`${frq-pending} of ${frq} FRQs self-checked`:'',excluded?`${excluded} not scored`:'',duration(a.elapsed)].filter(Boolean).join(' · ')
+   frqs.length?`FRQ ${earned} / ${max} points · ${checked} of ${frqs.length} FRQs self-checked`:'',excluded?`${excluded} not scored`:'',duration(a.elapsed)].filter(Boolean).join(' · ')
  }
  const when=a=>new Date(a.at).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
  function attemptHistory(){
@@ -1506,18 +1545,54 @@ const practiceUI=(()=>{
     ${list.map(a=>`<a href="#practice/record/${a.uid}"><strong>${when(a)}</strong><span>${a.revoked?'Revoked':summary(a)}</span>${ic('ChevronRight',16)}</a>`).join('')}</details>`:''
  }
  function results(a){
-  const pending=a.items.findIndex(e=>!e.unscored&&e.ok===undefined);
+  const eligible=a.items.filter(e=>!e.unscored),mc=eligible.filter(e=>byId.get(e.id).kind==='MCQ');
+  const grades=eligible.filter(e=>byId.get(e.id).kind==='FRQ').map(frqGuides.score);
+  const mcEarned=mc.filter(e=>e.ok).length,frEarned=grades.reduce((n,s)=>n+s.earned,0);
+  const frMax=grades.reduce((n,s)=>n+s.maximum,0),checked=grades.filter(s=>s.complete).length;
+  const pending=a.items.findIndex(e=>!e.unscored&&byId.get(e.id).kind==='FRQ'&&!frqGuides.score(e).complete);
+  const rows=kind=>a.items.flatMap((e,i)=>{
+   const q=byId.get(e.id);if(q.kind!==kind)return [];
+   const s=kind==='FRQ'?frqGuides.score(e):null;
+   const value=e.unscored?'Not scored':s?`${s.started||s.complete?s.earned:'—'} / ${s.maximum}`:`${e.ok?1:0} / 1`;
+   const state=e.unscored?'Not scored':s?s.complete?'Self-checked':s.started?'In progress':'Not self-checked':e.ok?'Correct':'Incorrect';
+   return [`<button type="button" class="pt-result-question" data-goto="${i}" aria-label="Question ${i+1}, ${q.id}, ${state}, ${value} points">
+    <span class="pt-result-number">${i+1}</span><span class="pt-result-label"><strong>${q.id}${q.label?' · '+q.label:''}</strong><small>${esc(topicName(topics.get(refOf(e))))}</small></span>
+    <span class="pt-result-status is-${resultState(e)}">${state}</span><span class="pt-result-points">${value}<small>points</small></span>
+    <span class="pt-result-open" aria-hidden="true">${s&&!s.complete&&!a.revoked?'Self-check':'Review'} ${ic('ChevronRight',16)}</span>
+   </button>`]
+  }).join('');
   return `<div class="pt-work" lang="en"><div class="pt-top pt-review-bar"><h1>AP Physics 1</h1>${btn('practice','All practice','','quiet')}</div>
-   <div class="pt-overview"><h1>${a.revoked?'Attempt revoked':'Practice complete'}</h1>
-   <p>${when(a)} · ${duration(a.elapsed)} elapsed</p>
-   <div class="pt-review-card">
-    <h2>${a.revoked?'Excluded from your progress':summary(a)}</h2>
-    ${!a.revoked&&pending!==-1?'<p>Review your free responses against the scoring guides. Only multiple-choice answers count toward accuracy.</p>':''}
-    ${legend(a,false)}${tiles(a)}
-    <div class="pt-dialog-actions">${cta('retry','Start new attempt','quiet')}${cta('responses','Review responses')}</div>
+   <div class="pt-overview pt-results"><div class="pt-results-inner">
+   <div class="pt-results-heading"><div><p class="pt-eyebrow">Practice record</p><h1>${a.revoked?'Attempt revoked':'Practice complete'}</h1>
+    <p>${when(a)}<span aria-hidden="true"> · </span>${duration(a.elapsed)} elapsed</p></div>
+    <div class="pt-results-actions">${!a.revoked&&pending>=0?`<button type="button" class="btn blue" data-goto="${pending}">Self-check FRQs</button>`:cta('responses','Review responses')}
+     ${cta('retry','Start new attempt','quiet')}</div></div>
+   ${a.revoked?'<p class="pt-result-notice">This attempt is excluded from your progress. Your responses and self-assessments remain available.</p>':''}
+   ${eligible.length<a.items.length?`<p class="pt-result-notice">${a.items.length-eligible.length} retired question(s) excluded from the totals.</p>`:''}
+   <div class="pt-score-cards">
+    <section class="pt-score-card" data-result-kind="MCQ" aria-label="Multiple-choice score">
+     <div class="pt-score-card-label"><h2>Multiple choice</h2><span>MCQ</span></div>
+     <div class="pt-result-total"><strong>${mc.length?mcEarned:'—'}</strong><span>/ ${mc.length}<small>points</small></span></div>
+     <div class="pt-score-track" aria-hidden="true"><span style="width:${mc.length?100*mcEarned/mc.length:0}%"></span></div>
+     <p>${mc.length?`${mcEarned} of ${mc.length} MCQs correct · ${Math.round(100*mcEarned/mc.length)}% accuracy`:'No MCQs in this attempt'}</p>
+    </section>
+    <section class="pt-score-card" data-result-kind="FRQ" aria-label="Free-response score">
+     <div class="pt-score-card-label"><h2>Free response</h2><span>FRQ · Self-assessed</span></div>
+     <div class="pt-result-total"><strong>${grades.some(s=>s.started||s.complete)?frEarned:'—'}</strong><span>/ ${frMax}<small>points</small></span></div>
+     <div class="pt-score-track" aria-hidden="true"><span style="width:${frMax?100*frEarned/frMax:0}%"></span></div>
+     <p>${grades.length?`${checked} of ${grades.length} FRQs self-checked${checked<grades.length?' · '+(grades.length-checked)+' remaining':''}`:'No FRQs in this attempt'}</p>
+    </section>
    </div>
-   ${!a.revoked?'<button class="pt-link" data-tool="revoke">Revoke attempt</button>':''}
+   ${grades.length&&!a.revoked?`<p class="pt-result-help">${checked<grades.length?'Open a free response and check each scoring criterion you achieved. Your points add up automatically.':'FRQ points come from the scoring criteria you checked. You can review and update them below.'}</p>`:''}
+   <div class="pt-result-sections">${['MCQ','FRQ'].map(kind=>{
+    const content=rows(kind);
+    return content?`<section class="pt-result-section" aria-label="${kind} responses">
+     <div class="pt-result-section-heading"><h2>${kind==='MCQ'?'Multiple-choice responses':'Free-response self-checks'}</h2><span>${kind==='MCQ'?'1 point per question':'Check criteria to earn points'}</span></div>${content}</section>`:''
+   }).join('')}</div>
+   <div class="pt-results-foot">${cta('reviewAll','Review all responses','quiet')}
+   ${!a.revoked?'<button class="pt-link" data-tool="revoke">Revoke attempt</button>':''}</div>
    ${study.isTemporary()||temporary?'<p role="alert">Storage unavailable. Keep this tab open to retain your work.</p>':''}
+   </div>
    </div></div>`
  }
  function question(a){
@@ -1539,14 +1614,17 @@ const practiceUI=(()=>{
   const guide=review&&hasSolution(q)?solution(q,step):'';
   const regraded=step.originalOk!==undefined?'<p>The workbook answer key was corrected. Your score now reflects the corrected key.</p>':'';
   const mark=review?`<span class="pt-outcome">${status(step)} · ${duration(step.ms||0)}</span>`:reviewMark(q,x.ref);
-  const selfCheck=review&&!mc&&!step.unscored&&!a.revoked&&step.ok===undefined;
+  const hasRubric=!mc&&!step.unscored&&!!FRQ_GUIDES[q.id];
+  const selfCheck=review&&!mc&&!hasRubric&&!step.unscored&&!a.revoked&&step.ok===undefined;
   const feedback=!review?'':step.unscored?`<p>Your original answer <strong>${esc(step.answer)}</strong> · Not scored. Start a new attempt to answer the revised question.</p>`:mc?`<p>Your answer <strong>${esc(step.answer)}</strong> · Correct answer <strong>${esc(step.key)}</strong></p>`:
    `<h2>Your response</h2><div class="pt-past-draft">${frqEditor.format(step.draft)}</div>
-   ${selfCheck?'<p>Compare your work with the scoring guide.</p>':''}`;
+   ${hasRubric?frqScoreCard(step,a.revoked):selfCheck?'<p>Compare your work with the scoring guide.</p>':''}`;
   const responseActions=!review?'':`<div class="pt-response-actions">
+   ${hasRubric?cta('solution',frqGuides.score(step).complete?'Review scoring criteria':'Check scoring criteria'):''}
+   ${hasRubric&&!a.revoked?`<button type="button" class="btn quiet" data-act="finishRubric" ${frqGuides.score(step).complete?'disabled':''}>${frqGuides.score(step).complete?'Self-check saved':'Finish self-check'}</button>`:''}
    ${selfCheck?cta('miss','Needs review','quiet')+cta('pass','Understood'):''}
    ${!mc?`<button type="button" class="btn quiet" data-ai-grade data-ai-id="${esc(q.id)}">AI review of your work</button>`:''}
-   ${guide?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
+   ${guide&&!hasRubric?cta('solution',mc?'View explanation':'View scoring guide','quiet'):''}
   </div>`;
   const prompt=step.unscored?region(q):paper(q);
   if(!review)showBattery();
@@ -1677,7 +1755,7 @@ const practiceUI=(()=>{
   if(d.act==='allSources')return switchBank('');
   if(d.choose&&id(d.choose))return start(d.mode,{...(page==='practice'?inputs():{}),ref:id(d.choose).ref});
   if(page!=='practice')return;
-  if(d.score!==undefined)return frqGuides.update(current(),button);
+  if(d.viewScore!==undefined)return frqGuides.update(current(),button);
   if(d.scale!==undefined)return changeScale(button);
   if(d.utility)return utility(d.utility);
   if(d.tool)return openTool(d.tool);
@@ -1707,6 +1785,7 @@ const practiceUI=(()=>{
    case 'printQuestion':dlg.close();window.print();break;
    case 'printGuide':frqGuides.printGuide();break;
    case 'printWithQuestion':window.print();break;
+   case 'finishRubric':finishRubric();break;
    case 'highlight':startHighlight();break
    case 'closeNav':closeNav(true);break;
    case 'applyHighlight':annotations.highlightSelection();break;
@@ -1740,6 +1819,7 @@ const practiceUI=(()=>{
    case 'requestSubmit':confirmPractice();break;
    case 'submit':submitRound();break;
    case 'responses':navigate(0,'feedback');break;
+   case 'reviewAll':navigate(0,'feedback');break;
    case 'record':navigate(current().index,'score');break;
    case 'pass':markFRQ(true);break;
    case 'miss':markFRQ(false);break;
@@ -1797,6 +1877,6 @@ const practiceUI=(()=>{
   if(e.key===prefix+'starRefs')starRefs=load('starRefs',{});
   if(e.key===prefix+'stars')stars=new Set(load('stars',[]).filter(k=>byId.has(k)))
  });
- return {view,inReader,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
+ return {view,inReader,refreshFRQScore,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
   nextStep,focus,leave}
 })();

@@ -12,7 +12,7 @@ for(const lang of ['zh','en']){
   let test;
   const document={documentElement:{},querySelector:s=>s==='main'?root:s==='dialog'?dialog:s==='#lab'||s[0]==='.'||s[0]==='['?null:{setAttribute:noop},
    querySelectorAll:()=>[],addEventListener:(k,fn)=>(listeners[k]??=[]).push(fn),hasFocus:()=>true};
-  const runtime=source.replaceAll('return {view,inReader,',()=>`expose({current,render,study,saveDraft,choose,strike,start,answered,referencePanel,calcValue,submitRound,markFRQ,navigate,byId,saveCurrent,question});return {view,inReader,`);
+  const runtime=source.replaceAll('return {view,inReader,',()=>`expose({current,render,study,frqGuides,saveDraft,choose,strike,start,answered,referencePanel,calcValue,submitRound,markFRQ,navigate,byId,saveCurrent,question});return {view,inReader,`);
   vm.runInNewContext(runtime,{URL,console,location,document,window:{localStorage:store,sessionStorage:store,addEventListener:noop,scrollTo:noop,confirm:()=>true},
    localStorage:store,sessionStorage:store,history:{replaceState(a,b,c){location.hash=c}},requestAnimationFrame:noop,cancelAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,expose:x=>test=x});
   const visit=h=>{location.hash='#'+h;test.render();return root.innerHTML};
@@ -116,11 +116,11 @@ for(const lang of ['zh','en']){
     assert.doesNotMatch(output,/undefined|\$\$|<merror/);
    }
    const max=(screen.match(/data-criterion=/g)||[]).length;
-   assert(max>=parts.length&&screen.includes('>'+max+' points</output>'),q.id);
-   assert.equal((screen.match(/data-score=/g)||[]).length,max+parts.length,q.id);
+   assert(max>=parts.length&&screen.includes('0 / '+max+' points · Not self-checked</output>'),q.id);
+   assert.equal((screen.match(/data-view-score=/g)||[]).length,max+parts.length,q.id);
    assert.equal((print.match(/class="sg-box"/g)||[]).length,max,q.id);
    assert.match(screen,/<details class="sg-original">/);
-   assert.doesNotMatch(print,/data-criterion|data-score|local-practice\/slices/);
+   assert.doesNotMatch(print,/data-criterion|data-view-score|local-practice\/slices/);
   }
   assert(!review.includes('contenteditable="true"'),q.id+' unlocked review')
  }
@@ -196,7 +196,8 @@ for(const lang of ['zh','en']){
  assert.equal(env.study.stats().flatMap(s=>s.a).length,3);
  assert.deepEqual(Array.from(env.study.mistakes(),e=>e.key),['WS-19']);
  assert.match(env.visit('dashboard'),/Not scored|旧版题目不计分/);
- assert.match(env.visit('practice/record/prior'),/1 of 2 MCQs correct · 1 not scored/);
+ assert.match(env.visit('practice/record/prior'),/1 of 2 MCQs correct/);
+ assert.match(env.html(),/1 retired question\(s\) excluded from the totals/);
  env.click('responses');assert.match(env.html(),/Your original answer/);
  assert.doesNotMatch(env.html(),/Correct answer|class="(?:right|wrong)"/);
  env.click('forward');assert.match(env.html(),/Correct answer <strong>C/);assert.match(env.html(),/answer key was corrected/);
@@ -219,4 +220,63 @@ for(const lang of ['zh','en']){
  env.study.revoke('prior');env=launch();assert.equal(env.study.events().length,2);
  assert(env.study.attempt('withdrawn').revoked);
  console.log(lang,'workbook corrections, archived scores, drafts and all nine select-two items passed');
+// FRQ totals are derived from validated criteria and stay separate from MCQ accuracy.
+ saved.clear();location.hash='#practice';env=launch();
+ const guides=JSON.parse(fs.readFileSync('edition/materials/frq-guides.json','utf8'));
+ for(const [id,g] of Object.entries(guides)){
+  const maximum=Object.values(g.parts).reduce((n,p)=>n+p.criteria.length,0);
+  assert.equal(env.frqGuides.score({id}).maximum,maximum,id);
+  const rubric=Object.fromEntries(Object.entries(g.parts).map(([key,p])=>[key,{score:p.criteria.length,checks:p.criteria.map((_,i)=>i)}]));
+  const all=env.frqGuides.score({id,rubric});
+  assert.equal(all.earned,maximum,id);assert(all.complete,id);
+ }
+ env.visit('practice/item/WFK-1');env.saveDraft(env.byId.get('WFK-1'),'My worked solution');
+ env.click('forward');env.click('submit');
+ const uid=env.current().uid;
+ const selected=()=>env.study.attempt(uid).items[0];
+ assert.equal(env.frqGuides.score(selected()).maximum,7);
+ assert(!env.frqGuides.score(selected()).started);
+ for(const mark of [{score:1,checks:[2]},{score:2,checks:[0,0]},{score:-1,checks:[]},
+  {score:1.5,checks:[0]},{score:2,checks:[0]},{score:1,checks:[-1]},{score:1,checks:['0']}]){
+  assert.equal(env.study.saveRubric(uid,'WFK-1','a',mark),false);
+ }
+ assert.equal(env.study.saveRubric(uid,'WFK-1','wrong',{score:0,checks:[]}),false);
+ assert.equal(env.study.saveRubric('unknown','WFK-1','a',{score:0,checks:[]}),false);
+ for(const [key,checks] of [['a',[0,1]],['b',[0]],['c',[0,1]],['d',[0]]]){
+  assert(env.study.saveRubric(uid,'WFK-1',key,{score:checks.length,checks}));
+ }
+ assert.equal(env.frqGuides.score(selected()).earned,6);
+ assert(env.frqGuides.score(selected()).complete);
+ assert.equal(env.study.events().length,1);
+ assert.equal(env.study.events()[0].earned,6);
+ assert.equal(env.study.events()[0].maximum,7);
+ assert.equal(env.study.stats().flatMap(s=>s.a).length,0,'FRQs must not change MCQ accuracy');
+ env=launch();env.visit('practice/record/'+uid);
+ assert.match(env.html(),/1 of 1 FRQs self-checked/);
+ assert.match(env.html(),/class="pt-result-points">6 \/ 7/);
+ env.click('responses');assert.match(env.html(),/6 <small>\/ 7 points/);
+ assert(env.study.saveRubric(uid,'WFK-1','a',{score:1,checks:[0]}));
+ assert.equal(env.study.events().length,1,'Edits must update the existing event');
+ assert.equal(env.study.events()[0].earned,5);
+ assert.match(env.visit('dashboard'),/5 \/ 7/);
+ const legacy={id:'WFK-1',rubric:{a:{score:1,checks:[]}}};
+ assert.equal(env.frqGuides.score(legacy).earned,0,'An old score without matching criteria cannot award points');
+ env.visit('practice/record/'+uid);env.click('retry');
+ env.saveDraft(env.byId.get('WFK-1'),'A second attempt');env.click('forward');env.click('submit');
+ const nextUid=env.current().uid;
+ assert.notEqual(nextUid,uid);
+ assert(!env.frqGuides.score(env.study.attempt(nextUid).items[0]).started);
+ assert(env.study.finishRubric(nextUid,'WFK-1'));
+ const zero=env.frqGuides.score(env.study.attempt(nextUid).items[0]);
+ assert.equal(zero.earned,0);assert.equal(zero.maximum,7);assert(zero.complete);
+ assert.equal(env.study.events().length,2);
+ env.study.revoke(uid);
+ assert.equal(env.study.events().length,1);
+ assert.equal(env.study.saveRubric(uid,'WFK-1','a',{score:2,checks:[0,1]}),false);
+ assert.equal(env.study.finishRubric(uid,'WFK-1'),false);
+ env=launch();env.visit('practice/record/'+nextUid);
+ assert.match(env.html(),/class="pt-result-points">0 \/ 7/);
+ assert.match(env.html(),/1 of 1 FRQs self-checked/);
+ console.log(lang,'FRQ criteria, 6/7 partial credit, zero credit, saved edits, attempt isolation and revocation passed');
+
 }

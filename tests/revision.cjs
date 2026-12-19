@@ -34,4 +34,27 @@ assert(images>400);
 const root=fs.readFileSync('dist/index.html','utf8');
 assert(root.includes('revision-notes/assets/katex.min.css'));
 assert(fs.readFileSync('dist/runtime.js','utf8').includes('#revision/'));
+const release=JSON.parse(fs.readFileSync('dist/release.json','utf8')).release;
+assert.notEqual(release,'3a66c114aa4e5096');
+assert(root.includes(`data-release="${release}"`));
+assert(root.includes(`data.js?v=${release}`));
+const practiceData=fs.readFileSync('dist/data.js','utf8');
+const correctedFigures=[
+ ['2d3a83c58bfbf7a888aa.svg','b4d1300cfc4fe430555f.svg'],
+ ['f117997f90e921a32dac.svg','15c67399254d982cdac0.svg'],
+ ['faedd91f9f48f482f734.svg','78a6b522030b2eccc682.svg'],
+];
+for(const [oldName,newName] of correctedFigures){
+ assert(!practiceData.includes(oldName),oldName);
+ assert(practiceData.includes(newName),newName);
+ assert(!fs.existsSync(path.join('dist/local-practice/figures',oldName)),oldName);
+ assert(fs.statSync(path.join('dist/local-practice/figures',newName)).size>0,newName);
+}
+const threeCars=fs.readFileSync('dist/local-practice/figures/78a6b522030b2eccc682.svg','utf8');
+assert.equal((threeCars.match(/font-style="normal">[0-5]<\/tspan>/g)||[]).length,18);
+const directions=fs.readFileSync('dist/local-practice/figures/15c67399254d982cdac0.svg','utf8');
+assert(directions.includes('Time <tspan font-style="italic">t</tspan>'));
+assert(directions.includes('<tspan font-style="italic">V</tspan>'));
+const cars=fs.readFileSync('dist/local-practice/figures/b4d1300cfc4fe430555f.svg','utf8');
+assert(cars.includes('font-style="normal">0</tspan>'));
 console.log('Revision notes retain all',376,'pages and',images,'image placements.');

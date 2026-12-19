@@ -2,6 +2,8 @@
 
 Olive is the development and staging site at https://wlsa-ap1-olive.vercel.app/. Use the existing Vercel project `ujones582-3895/wlsa-ap1` for routine releases.
 
+The `codex/olive-original-parity` candidate restores the original release's sidebar, home, mock exam and six library forms in OLIVE while retaining the current FRQ scoring and local revision notes. `python3 build.py` copies the unit-bank index into `dist/local-exam-library/questions.js` and writes `dist/vercel.json` to serve card images through a rewrite to the original public asset host. Keep that rewrite with the OLIVE deployment. The offline archive includes the two core mock forms, but not the 8,757 library card images.
+
 The student-facing production site is https://wlsa-ap1.vercel.app/, managed by Victor-dwh1220. Publishing an approved release there requires access to its owning Vercel project. Repository access alone does not provide that access.
 
 GitHub remains the shared source repository and runs build validation. The workflow does not publish to GitHub Pages. Each future production promotion requires the user's approval. The original-site integration was deferred on 2026-12-19. The user will present olive to Victor and decide later. Require fresh approval before promoting that integration.
@@ -42,6 +44,8 @@ Preserve these identifiers and the existing data formats when integrating the or
 Use synthetic fixtures to verify existing attempts, unfinished drafts, images and mock results before production promotion. Preserve unrecognized records rather than deleting them during a storage migration. Keep the preceding production deployment available for rollback.
 
 The original implementation, library assets and owning Vercel project must be accessible before a feature-preserving production merge can be completed.
+
+OLIVE and the original domain currently use separate localStorage and IndexedDB origins. Neither build exposes a shared sync endpoint. Matching storage keys preserve each site's own data, but do not synchronize between the two sites. Live cross-domain progress requires changes to both sites or a shared backend and approval to modify the original deployment. Do not claim that deploying the OLIVE branch transfers a student's existing work from the original domain.
 
 ## Current presentation release
 

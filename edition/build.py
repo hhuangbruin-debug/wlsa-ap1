@@ -22,6 +22,13 @@ from tools.study.book import (
 )
 
 P = Path("../dist")
+bank_script = Path("materials/v3/unit-bank.js").read_text()
+assert bank_script.startswith("window.AP1_UNIT_BANK=")
+unit_bank = json.loads(bank_script.removeprefix("window.AP1_UNIT_BANK=").removesuffix(";\n"))
+assert len(unit_bank["items"]) == 1286 and len(unit_bank["forms"]) == 6
+(P / "local-exam-library").mkdir(parents=True, exist_ok=True)
+(P / "local-exam-library/questions.js").write_text(bank_script)
+(P / "vercel.json").write_text(json.dumps({"rewrites":[{"source":"/local-exam-library/cards/:path*","destination":"https://wlsa-ap1.vercel.app/local-exam-library/cards/:path*"}]}))
 shutil.copyfile("src/styles.css", P / "edition.css")
 
 
@@ -271,6 +278,7 @@ html = html.replace(
     + Path("materials/frq-guides.css").read_text()
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
+    + Path("materials/v3/original-parity.css").read_text()
     + Path("materials/v3/revision.css").read_text()
     + "</style></head>",
 )
@@ -286,7 +294,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision", "ai-study")
+            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision", "ai-study", "v3/original-parity")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
@@ -298,7 +306,7 @@ def bilingual(target, names):
 
 bilingual("runtime.js", ["lab", "app"])
 bilingual("refresh.js", ["updates"])
-files = ["edition.css", "icons.js", "data.js", "runtime.js", "refresh.js"]
+files = ["edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "runtime.js", "refresh.js", "vercel.json"]
 version = hashlib.sha256(
     html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
@@ -317,6 +325,8 @@ for name in files:
             "models": len(data["models"]),
             "mcq": mcq,
             "frq": len(practice) - mcq,
+            "unitBank": {"questions": len(unit_bank["items"]), "cards": bank_script.count('"cards/')},
+            "mockForms": len(unit_bank["forms"]) + 2,
         }
     )
 )
@@ -327,6 +337,7 @@ for k, v in assets.items():
     css = css.replace("url(" + k + ")", "url(" + v + ")")
     html = html.replace('href="' + k + '"', 'href="' + v + '"')
 html = html.replace('<link rel="stylesheet" href="edition.css">', "<style>" + css + "</style>")
+html = html.replace('<script src="local-exam-library/questions.js"></script>', '')
 html = html.replace(
     "<body>",
     "<body><script>const embedded="

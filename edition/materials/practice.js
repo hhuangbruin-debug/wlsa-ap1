@@ -1939,6 +1939,7 @@ const practiceUI=(()=>{
   if(e.key===prefix+'starRefs')starRefs=load('starRefs',{});
   if(e.key===prefix+'stars')stars=new Set(load('stars',[]).filter(k=>byId.has(k)))
  });
- return {view,inReader,refreshFRQScore,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
-  nextStep,focus,leave}
+ return {view,inReader,refreshFRQScore,calculatorTools,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
+  nextStep,focus,leave,
+  exam:{reading,workbookNote,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
 })();

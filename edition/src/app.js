@@ -24,10 +24,8 @@ function flash(msg){let e=$('#toast');e.textContent=msg;e.hidden=false;e.classNa
 function mark(x,full=false){let y=state.saved.includes(x.id);return `<button class="mark ${full?'btn quiet':''} ${y?'filled':''}" data-save="${x.id}" aria-pressed="${y}" aria-label="${y?'取消收藏':'收藏'}${name(x)}">${ic('Bookmark',19)}${full?(y?'已收藏':'收藏'):''}</button>`}
 const tag=u=>`<span class="tag c${u.n}">UNIT ${u.n}</span>`;
 function frame(){
- let active=({t:'concepts',u:'concepts',m:'models'})[id(page)?.id[0]]||page;
- $('header').innerHTML=`<div class="shell bar"><a class="brand" href="#home"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="104" height="45"><span>AP Physics 1</span></a>
- <nav aria-label="主导航">${Object.entries(nav).map(([k,t])=>`<a class="${k===active?'active':''}" href="#${k}">${t}</a>`).join('')}</nav>
- <div class="tools"><button class="find" data-do="search" aria-label="打开搜索">${ic('Search')}<span>搜索知识点</span><kbd>⌘ K</kbd></button><a href="#saved" class="favs" aria-label="我的收藏">${ic('Bookmark',20)}<span>我的收藏</span></a><button class="language" type="button" data-do="language" aria-label="${isEnglish?'Switch to Chinese':'切换至英文'}" title="${isEnglish?'Switch to Chinese':'切换至英文'}"><span aria-hidden="true">${isEnglish?'中文':'EN'}</span></button><button data-do="menu" class="burger" aria-label="展开导航" aria-expanded="false">${ic('Menu',23)}</button></div></div>`;
+ const active=({t:'concepts',u:'concepts',m:'models'})[id(page)?.id[0]]||page;
+ $('header').innerHTML=campus.navigation(active);
  $('footer').innerHTML=`<div><b>${wm} · V3.0</b>${students}<p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a><a href="#ai">AI study</a>${download}</div>`
 }
 function home(){
@@ -95,17 +93,17 @@ function render(stay=false){
  }
  if(page!=='practice')practiceUI.leave();
  let x=id(page),k=x?.id[0];
- let fn={mock:()=>'<section class="paper mockPlaceholder"><h1>incoming</h1></section>',dashboard:study.dashboard,home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
+ let fn={mock:mockExam.view,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
- if(page==='practice'){
-  $('header').innerHTML='<div class="shell bar"><a href="#home" class="brand">AP Physics 1</a><a href="#practice">Practice</a></div>';
-  $('footer').innerHTML='<span>Practice history and drafts are saved in this browser.</span><a href="#home">Return home</a>';
- }else frame();
+ mockExam.unmount();
+ frame();
  root.innerHTML=(typeof fn==='function'?fn:home)();
- const reader=practiceUI.inReader();
+ if(page==='mock')mockExam.mount();
+ campus.mount(stay);
+ const reader=practiceUI.inReader()||mockExam.testing();
  document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
  dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);
- document.title=(reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
+ document.title=(page==='mock'?'Mock Exam':reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
  if($('#lab'))createLab(unit(x).n,x.id);
  if(!stay){root.focus({preventScroll:true});if(page==='guide'&&route[1]==='sources')$('#sources').scrollIntoView();else window.scrollTo(0,0)}
 }
@@ -125,13 +123,13 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('a,button');if(!b)return;
  if(b.tagName==='A'){if(dlg.open)dlg.close();if(b.hash&&b.hash===location.hash){e.preventDefault();render()}return}
  let d=b.dataset;
- if(d.do==='menu'){let open=$('nav').classList.toggle('open');b.setAttribute('aria-expanded',open);b.innerHTML=ic(open?'X':'Menu',23)}
+ if(d.do==='menu')campus.menu();
  if(d.do==='search')openSearch();
  if(d.do==='print')window.print();
  if(d.do==='close')dlg.close();
  if(d.do==='language')switchLanguage();
  if(d.term){$('#term').value=d.term;search(d.term);$('#term').focus()}
- if(d.view){state.view=d.view;save();$('.units').className='units '+d.view;$$('[data-view]').forEach(a=>a.setAttribute('aria-pressed',a===b))}
+ if(d.view){state.view=d.view;save();campus.layout(d.view);$$('[data-view]').forEach(a=>a.setAttribute('aria-pressed',a===b))}
  if(d.save){
   let yes=toggle('saved',d.save);if(page==='saved')render(true);else b.outerHTML=mark(id(d.save),b.classList.contains('btn'));flash(yes?'已添加到我的收藏':'已取消收藏')
  }
@@ -139,9 +137,9 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='term')search(e.target.value)});
 document.addEventListener('keydown',e=>{
- if(!practiceUI.inReader()&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!dlg.open)openSearch();else $('#term')?.focus()}
+ if(!mockExam.testing()&&!$('.pt-work')&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!dlg.open)openSearch();else $('#term')?.focus()}
  if(dlg.open&&e.key==='Enter'&&e.target.id==='term'&&$('.result')){e.preventDefault();$('.result').click()}
- if(e.key==='Escape'&&$('nav.open'))$('.burger').click()
+ if(e.key==='Escape'&&$('.course-rail.open'))campus.menu()
 });
 let notOpen=[];
 window.addEventListener('beforeprint',()=>{notOpen=$$('details:not([open])');notOpen.forEach(t=>t.open=true)});

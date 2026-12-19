@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-19 23:59 · Bring the original course interface to OLIVE
+
+- Integrated the original public release's course sidebar, home interaction, timed mock exam, exam tools and six library forms into the current OLIVE source. Kept the current 366-question practice data, FRQ criteria workflow, and built-in revision notes, with their words and diagrams served from OLIVE.
+- Added the 1,286-item original unit-bank index to the OLIVE build. Vercel rewrites its card-image requests to the original public asset host; the offline ZIP retains the two self-contained core mock forms. The original production deployment is unchanged.
+- Local validation: `python3 build.py`, syntax checks for every generated JavaScript file, all Node regression suites, and offline ZIP integrity passed. Chrome checked English practice, a timed mock preview, FRQ response and guide, section 6.5 notes with three examiner boxes and six images, Chinese navigation, mobile menu and 390-pixel horizontal fit. Online promotion and GitHub Actions remain to be verified.
+- Original and OLIVE both save work locally on separate browser domains. The original build has no cross-domain sync service, so shared live progress needs an approved change to the original site; existing records on either site were not cleared or migrated.
+
 ## 2026-12-19 23:34 · Combined FRQ and revision-notes release verified on olive
 
 - Promoted deployment `dpl_2q9HBTqnpKnqySdW1LWYBAJqEXo4`, release `b963bc4a02815ce7`, from source commit `3b81bae` to the shared olive address. Chrome verified the live alias, ten-chapter reader, textbook search and 366-question practice directory with its 44-FRQ entry.

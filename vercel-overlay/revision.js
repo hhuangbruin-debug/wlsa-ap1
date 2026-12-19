@@ -2,6 +2,7 @@
 // when a student opens the revision section, including in the extracted ZIP.
 const revisionUI=(()=>{
  let loading=false;
+ let contentsOpen=true;
  const label=(en,zh)=>isEnglish?en:zh;
  const esc=s=>String(s).replace(/[&"<]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;'}[c]));
  function load(){
@@ -31,6 +32,7 @@ const revisionUI=(()=>{
   });
   // Keep the source wording while making examiner advice visually distinct.
   [...template.content.querySelectorAll('h3')].filter(h=>h.textContent.trim()==='Examiner Tips and Tricks').forEach(h=>{
+   h.insertAdjacentHTML('afterbegin','<svg class="rev-tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5.2 3h4.4M9.1 14.5C7.8 13.6 7 12.2 7 10.5a5 5 0 0 1 10 0c0 1.7-.8 3.1-2.1 4-.7.5-.9 1.2-.9 2H10c0-.8-.2-1.5-.9-2Z"/><path d="M12 1.8v1.5M3.8 10.5h1.5m13.4 0h1.5M5.9 4.4 7 5.5m10-1.1-1.1 1.1"/></svg>');
    const box=document.createElement('aside');box.className='rev-examiner-tip';box.setAttribute('aria-label','Examiner Tips and Tricks');h.before(box);
    let node=h;
    while(node){
@@ -68,7 +70,7 @@ const revisionUI=(()=>{
       <a href="${after}" aria-label="${label('Next section','下一节')}">${label('Next section','下一节')} ›</a>
     </div>
     <div id="revisionSearchResults" class="rev-results" hidden></div>
-    <div class="rev-layout"><nav class="rev-contents" aria-label="${label('Chapter contents','章节目录')}">${contents}</nav>
+    <div class="rev-layout${contentsOpen?'':' is-folded'}"><details class="rev-contents-panel" ${contentsOpen?'open':''}><summary>${label('Chapter contents','章节目录')}<span class="rev-contents-action rev-contents-hide">${label('Hide','收起')}</span><span class="rev-contents-action rev-contents-show">${label('Show','展开')}</span></summary><nav class="rev-contents" aria-label="${label('Chapter contents','章节目录')}">${contents}</nav></details>
       <article class="rev-paper" lang="en">
        <div class="rev-meta">${esc(chapter.title)} · ${label('Section','节')} ${esc(section.id)}</div>
        <h2>${esc(section.id)} · ${esc(section.title)}</h2>
@@ -84,6 +86,11 @@ const revisionUI=(()=>{
    if(chapter)location.hash=routeFor(chapter.id,firstSection(chapter).id);
   }
  });
+ document.addEventListener('toggle',e=>{
+  if(!e.target.classList?.contains('rev-contents-panel'))return;
+  contentsOpen=e.target.open;
+  e.target.closest('.rev-layout')?.classList.toggle('is-folded',!contentsOpen);
+ },true);
  document.addEventListener('input',e=>{
   if(e.target.id!=='revisionSearch')return;
   const box=document.querySelector('#revisionSearchResults'),q=e.target.value.trim().toLowerCase();

@@ -82,7 +82,13 @@ async function checkChapters(p){
    }
    const original=document.createElement('template');
    original.innerHTML=source.map(s=>s.html).join('');
-   const math=node=>[...node.querySelectorAll('annotation')].map(n=>n.textContent).sort();
+   // Compare the textbook and the added lab solution independently.
+   const math=(node,extra=false)=>[...node.querySelectorAll('annotation')]
+    .filter(n=>Boolean(n.closest('.rev-working'))===extra).map(n=>n.textContent).sort();
+   const added=source.flatMap(s=>Object.values(s.working||{}).flat()).flatMap(part=>
+    part.rows.flatMap(line=>typeof line==='string'?[]:line.map((tex,i)=>
+     '\\displaystyle '+tex+(i<line.length-1?',':'')))).sort();
+   if(JSON.stringify(math(root,true))!==JSON.stringify(added))throw Error('Changed supplemental formulas in '+c);
    return {count:cards.length,keys:keys.join(''),written:root.querySelectorAll('[data-kind=FRQ]').length,
     mathPreserved:JSON.stringify(math(original.content))===JSON.stringify(math(root))};
   },chapter);
@@ -129,7 +135,7 @@ async function checkFormulaLayout(p){
  await openFormula(jet);
  assert.match(await visibleMath(jet),/^v=.*239.*96.*258/);
  const working=p.locator('#example-1-7 details.solution > .rev-working:last-child');
- assert.equal(await working.locator(':scope > h4:first-child').textContent(),'5-line Working:');
+ assert.equal(await working.locator(':scope > h4:first-child').textContent(),'5-step working:');
  assert.equal(await working.locator(':scope > div').count(),5);
  assert.match(await working.locator(':scope > p:last-child').textContent(),/258\s+m\/s at 22° above the horizontal/);
  assert.match(await working.evaluate(e=>e.previousElementSibling.textContent),/horizontal/);

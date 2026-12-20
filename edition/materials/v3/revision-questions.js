@@ -15,27 +15,19 @@ function revisionQuestions(label,prepareQuiz){
   return details;
  }
  // Keep the concise working separate from the textbook's full explanation.
- const working={
-  'example-1-7':{
-   rows:[
-    [String.raw`\vec a=\frac{\Delta\vec v}{\Delta t}`],
-    [String.raw`a_x=\frac{v_x-v_{x0}}{t}`,String.raw`a_y=\frac{v_y-v_{y0}}{t}`],
-    [String.raw`v_x=v_{x0}+a_xt`,String.raw`v_y=v_{y0}+a_yt`],
-    [String.raw`v_x=64+25(7)=239\,\mathrm{m/s}`,String.raw`v_y=19+11(7)=96\,\mathrm{m/s}`],
-    [String.raw`v=\sqrt{239^2+96^2}\approx\boxed{258\,\mathrm{m/s}}`,String.raw`\theta=\tan^{-1}\!\left(\frac{96}{239}\right)\approx\boxed{22^\circ}`]
-   ],
-   answer:'The jet’s final velocity is 258\u00a0m/s at 22° above the horizontal.'
-  }
- };
- function compactWorking({rows,answer}){
+ function compactWorking({part,rows,answer}){
   const block=el('div','rev-working');
-  block.append(el('h4','','5-line Working:'));
-  for(const pair of rows){
+  block.append(el('h4','',(part?'Part '+part+' · ':'')+'5-step working:'));
+  for(const line of rows){
    const row=el('div');
-   for(const [i,tex] of pair.entries()){
-    const cell=el('span');
-    katex.render(String.raw`\displaystyle `+tex+(i<pair.length-1?',':''),cell);
-    row.append(cell);
+   if(typeof line==='string'){
+    row.textContent=line;
+   }else{
+    for(const [i,tex] of line.entries()){
+     const cell=el('span');
+     katex.render(String.raw`\displaystyle `+tex+(i<line.length-1?',':''),cell);
+     row.append(cell);
+    }
    }
    block.append(row);
   }
@@ -226,12 +218,14 @@ function revisionQuestions(label,prepareQuiz){
     const title=answer&&h.textContent.trim()||p.title;
     h.remove();
     example.querySelectorAll('.example-label').forEach(n=>n.remove());
+    // Both the disclosure and the quiz move these nodes into the hidden explanation.
+    const steps=p.working?.[example.id];
+    if(answer&&steps&&window.katex)answer.append(...steps.map(compactWorking));
     const quiz=answer&&!review&&workedQuiz(example,answer);
     const kind=review?'FRQ':quiz?'MCQ':answer?'Example':'Check';
     if(answer&&!quiz){
      const solution=disclosure('',...answer.childNodes);
      solution.className='solution';
-     if(working[example.id]&&window.katex)solution.append(compactWorking(working[example.id]));
      answer.replaceWith(solution);
     }
     example.className='rev-example';

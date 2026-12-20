@@ -1,0 +1,1572 @@
+{
+  "example-P-1": [
+    {
+      "rows": [
+        ["v=d/t"],
+        ["1\\,\\mathrm{km}=1000\\,\\mathrm m", "1\\,\\mathrm h=3600\\,\\mathrm s"],
+        ["v=\\frac{d_{\\rm km}\\times1000}{t_{\\rm h}\\times3600}\\,\\mathrm{m/s}"],
+        ["v=\\frac{18(1000)}{1(3600)}\\,\\mathrm{m/s}"],
+        ["v=\\boxed{5\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "The cyclist travels 5 m each second."
+    }
+  ],
+  "example-P-2": [
+    {
+      "rows": [
+        ["\\Delta x=\\bar v t"],
+        ["\\bar v=v_0+\\tfrac12at"],
+        ["x=x_0+v_0t+\\tfrac12 at^2"],
+        ["x=2-3(4)+\\tfrac12(2)(4^2)"],
+        ["x=2-12+16=\\boxed{6\\,\\mathrm m}"]
+      ],
+      "answer": "The final position is 6 m."
+    }
+  ],
+  "example-P-3": [
+    {
+      "rows": [
+        ["\\Delta v=\\bar a\\Delta t"],
+        ["\\bar a=\\frac{\\Delta v}{\\Delta t}"],
+        ["\\bar a=\\frac{1.2\\times10^{-2}}{3.0\\times10^{-3}}\\,\\mathrm{m/s^2}"],
+        ["\\bar a=\\frac{1.2}{3.0}10^{-2-(-3)}\\,\\mathrm{m/s^2}"],
+        ["\\bar a=0.4(10)\\,\\mathrm{m/s^2}=\\boxed{4.0\\,\\mathrm{m/s^2}}"]
+      ],
+      "answer": "The average acceleration is 4.0 m/s²."
+    }
+  ],
+  "example-P-4": [
+    {
+      "rows": [
+        ["\\Delta x=v\\Delta t"],
+        ["x-x_i=v(t-t_i)"],
+        ["x=vt+(x_i-vt_i)"],
+        ["x=(4\\,\\mathrm{m/s})t+[3-4(2)]\\,\\mathrm m"],
+        ["\\boxed{x=(4\\,\\mathrm{m/s})t-5\\,\\mathrm m}", "x(2\\,\\mathrm s)=(8-5)\\,\\mathrm m"]
+      ],
+      "answer": "The formula gives the correct starting position of 3 m and applies from 2 s onward."
+    }
+  ],
+  "example-P-5": [
+    {
+      "rows": [
+        ["a=\\Delta v/\\Delta t"],
+        ["v-v_0=a\\Delta t"],
+        ["\\Delta t=\\frac{v-v_0}{a}"],
+        ["\\Delta t=\\frac{10-(-2)}{3}\\,\\mathrm s"],
+        ["\\Delta t=\\boxed{4\\,\\mathrm s}"]
+      ],
+      "answer": "The change in velocity takes 4 s."
+    }
+  ],
+  "example-P-6": [
+    {
+      "rows": [
+        ["F_{\\rm net}=ma"],
+        ["2F_{\\rm net}=ma_1", "F_{\\rm net}=2ma_2"],
+        ["a_1=2a", "a_2=a/2"],
+        ["a_1=2(2.0)", "a_2=2.0/2"],
+        ["a_1=\\boxed{4.0\\,\\mathrm{m/s^2}}", "a_2=\\boxed{1.0\\,\\mathrm{m/s^2}}"]
+      ],
+      "answer": "Doubling the force doubles the acceleration. Doubling the mass halves it."
+    }
+  ],
+  "example-P-7": [
+    {
+      "rows": [
+        ["K=\\tfrac12mv^2"],
+        ["K_i=\\tfrac12mv_i^2", "K_f=\\tfrac12mv_f^2"],
+        ["\\frac{K_f}{K_i}=\\left(\\frac{v_f}{v_i}\\right)^2"],
+        ["\\frac{K_f}{K_i}=\\left(\\frac{6.0}{3.0}\\right)^2"],
+        ["\\boxed{K_f=4K_i}"]
+      ],
+      "answer": "The kinetic energy quadruples."
+    }
+  ],
+  "example-P-8": [
+    {
+      "rows": [
+        ["\\Delta x=vt"],
+        ["x-x_0=vt"],
+        ["x=x_0+vt"],
+        ["\\Delta x_1=3(2)=6\\,\\mathrm m", "\\Delta x_2=3(4)=12\\,\\mathrm m"],
+        ["x_1=(4+6)\\,\\mathrm m=\\boxed{10\\,\\mathrm m}", "x_2=(4+12)\\,\\mathrm m=\\boxed{16\\,\\mathrm m}"]
+      ],
+      "answer": "Displacement doubles from 6 m to 12 m. Position increases from 10 m to 16 m."
+    }
+  ],
+  "example-P-9": [
+    {
+      "rows": [
+        ["F=ma", "F'=m'a'"],
+        ["\\frac{F'}{F}=\\frac{m'a'}{ma}"],
+        ["\\frac{a'}{a}=\\frac{F'}{F}\\frac{m}{m'}"],
+        ["\\frac{a'}{a}=2\\left(\\frac13\\right)"],
+        ["\\boxed{a'=\\tfrac23a}"]
+      ],
+      "answer": "The acceleration falls to two-thirds of its original value."
+    }
+  ],
+  "example-P-10": [
+    {
+      "rows": [
+        ["v=\\Delta x/\\Delta t"],
+        ["x-x_0=vt"],
+        ["t=\\frac{x-x_0}{v}"],
+        ["t=\\frac{14-2}{3}\\,\\mathrm s"],
+        ["t=\\boxed{4\\,\\mathrm s}"]
+      ],
+      "answer": "The trolley reaches the marker after 4 s."
+    }
+  ],
+  "example-P-11": [
+    {
+      "rows": [
+        ["x_A=x_B"],
+        ["x_{A0}+v_At=x_{B0}+v_Bt"],
+        ["t=\\frac{x_{B0}-x_{A0}}{v_A-v_B}"],
+        ["t=\\frac{14-2}{4-2}=6\\,\\mathrm s", "x=2+4(6)"],
+        ["\\boxed{t=6\\,\\mathrm s}", "\\boxed{x=26\\,\\mathrm m}"]
+      ],
+      "answer": "Cart A catches cart B at 26 m after 6 s."
+    }
+  ],
+  "example-P-12": [
+    {
+      "rows": [
+        ["v^2-v_0^2=2a\\Delta x", "v-v_0=at"],
+        ["(v-v_0)(v+v_0)=2a\\Delta x"],
+        ["\\Delta x=\\frac{(v-v_0)(v+v_0)}{2a}", "a\\ne0"],
+        ["\\Delta x=\\frac{at(v+v_0)}{2a}"],
+        ["\\boxed{\\Delta x=\\tfrac12(v+v_0)t}"]
+      ],
+      "answer": "Division requires nonzero acceleration. For zero acceleration, v = v₀ and constant velocity gives the same displacement, v₀t."
+    }
+  ],
+  "example-P-13": [
+    {
+      "rows": [
+        ["(a-b)(a+b)=a^2-b^2"],
+        ["T=\\frac4{\\sqrt5-1}\\,\\mathrm s"],
+        ["T=\\frac{4(\\sqrt5+1)}{(\\sqrt5-1)(\\sqrt5+1)}\\,\\mathrm s"],
+        ["T=\\frac{4(\\sqrt5+1)}{5-1}\\,\\mathrm s"],
+        ["T=\\boxed{(\\sqrt5+1)\\,\\mathrm s}\\approx3.24\\,\\mathrm s"]
+      ],
+      "answer": "The time is approximately 3.24 s."
+    }
+  ],
+  "example-P-14": [
+    {
+      "rows": [
+        ["d=v_0t+\\tfrac12gt^2"],
+        ["d=\\tfrac12gt^2"],
+        ["t=\\sqrt{2d/g}", "t\\ge0"],
+        ["t=\\sqrt{2(20)/10}\\,\\mathrm s"],
+        ["t=\\boxed{2\\,\\mathrm s}"]
+      ],
+      "answer": "The ball reaches the ground 2 s after release."
+    }
+  ],
+  "example-P-15": [
+    {
+      "rows": [
+        ["aq^2+bq+c=0"],
+        ["a=2", "b=-3", "c=-2"],
+        ["q=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"],
+        ["q=\\frac{3\\pm\\sqrt{9-4(2)(-2)}}4"],
+        ["q=\\frac{3\\pm5}{4}=\\boxed{2,\\,-\\tfrac12}"]
+      ],
+      "answer": "Both 2 and −½ are real roots."
+    }
+  ],
+  "example-P-16": [
+    {
+      "rows": [
+        ["y=y_0+v_0t-\\tfrac12gt^2"],
+        ["y=0\\Rightarrow gt^2-2v_0t-2y_0=0"],
+        ["t=\\frac{v_0\\pm\\sqrt{v_0^2+2gy_0}}{g}"],
+        ["t=\\frac{10\\pm\\sqrt{100+2(10)(15)}}{10}\\,\\mathrm s"],
+        ["t=-1\\,\\mathrm s\\ \\text{or}\\ \\boxed{3\\,\\mathrm s}"]
+      ],
+      "answer": "The ball lands 3 s after launch. The negative root precedes launch."
+    }
+  ],
+  "example-P-17": [
+    {
+      "rows": [
+        ["x_A=x_B"],
+        ["v_At=x_{B0}+v_Bt"],
+        ["t=\\frac{x_{B0}}{v_A-v_B}", "x=v_At"],
+        ["t=\\frac{25}{3-(-2)}\\,\\mathrm s", "x=3(5)\\,\\mathrm m"],
+        ["\\boxed{t=5.0\\,\\mathrm s}", "\\boxed{x=15\\,\\mathrm m}"]
+      ],
+      "answer": "The cyclists meet 15 m from A’s starting point after 5.0 s."
+    }
+  ],
+  "example-P-18": [
+    {
+      "rows": [
+        ["\\sum F=ma"],
+        ["T-m_1g=m_1a", "m_2g-T=m_2a"],
+        ["a=\\frac{(m_2-m_1)g}{m_1+m_2}", "T=m_1(g+a)"],
+        ["a=\\frac{(3-2)10}{2+3}", "T=2(10+2)"],
+        ["\\boxed{a=2.0\\,\\mathrm{m/s^2}}", "\\boxed{T=24\\,\\mathrm N}"]
+      ],
+      "answer": "The 3.0 kg mass accelerates downward at 2.0 m/s². The tension is 24 N."
+    }
+  ],
+  "example-P-19": [
+    {
+      "rows": [
+        ["p_x=mv_x", "K=\\tfrac12mv_x^2"],
+        ["2K=p_xv_x"],
+        ["v_x=\\frac{2K}{p_x}", "m=\\frac{p_x}{v_x}"],
+        ["v_x=\\frac{2(24)}{-12}", "m=\\frac{-12}{-4}"],
+        ["\\boxed{v_x=-4.0\\,\\mathrm{m/s}}", "\\boxed{m=3.0\\,\\mathrm{kg}}"]
+      ],
+      "answer": "The 3.0 kg cart moves at 4.0 m/s in the negative x direction."
+    }
+  ],
+  "example-P-20": [
+    {
+      "rows": [
+        ["p_i=p_f", "K_i=K_f"],
+        ["m_1(u-v_1)=m_2v_2", "m_1(u^2-v_1^2)=m_2v_2^2"],
+        ["v_2=u+v_1", "v_1=\\frac{m_1-m_2}{m_1+m_2}u"],
+        ["v_1=\\frac{1-2}{1+2}(6)", "v_2=6-2"],
+        ["\\boxed{v_1=-2.0\\,\\mathrm{m/s}}", "\\boxed{v_2=4.0\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "The lighter cart rebounds to the left at 2.0 m/s. The heavier cart moves right at 4.0 m/s."
+    }
+  ],
+  "example-P-21": [
+    {
+      "rows": [
+        ["\\Delta x=A_{\\rm signed}"],
+        ["A=v_i t+\\tfrac12(v_f-v_i)t"],
+        ["\\Delta x=\\tfrac12(v_i+v_f)t"],
+        ["\\Delta x=\\tfrac12(2+6)(4)\\,\\mathrm m"],
+        ["\\Delta x=\\boxed{16\\,\\mathrm m}"]
+      ],
+      "answer": "The displacement is 16 m in the positive direction."
+    }
+  ],
+  "example-1-1": [
+    {
+      "part": "A",
+      "rows": [
+        ["\\vec v_0=v_{x0}\\hat x+v_{y0}\\hat y"],
+        ["\\cos\\theta=\\frac{v_{x0}}{v_0}", "\\sin\\theta=\\frac{v_{y0}}{v_0}"],
+        ["v_{x0}=v_0\\cos\\theta", "v_{y0}=v_0\\sin\\theta"],
+        ["\\vec v_0=v_0\\cos\\theta\\,\\hat x+v_0\\sin\\theta\\,\\hat y"],
+        ["\\boxed{(v_{x0},v_{y0})=v_0(\\cos\\theta,\\sin\\theta)}"]
+      ],
+      "answer": "The horizontal component uses cosine and the upward component uses sine because the angle is measured from the horizontal."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["v_0^2=v_{x0}^2+v_{y0}^2"],
+        ["\\frac{v_{y0}}{v_{x0}}=\\frac{v_0\\sin\\theta}{v_0\\cos\\theta}"],
+        ["\\tan\\theta=\\frac{v_{y0}}{v_{x0}}"],
+        ["\\boxed{v_0=\\sqrt{v_{x0}^2+v_{y0}^2}}"],
+        ["\\boxed{\\theta=\\tan^{-1}(v_{y0}/v_{x0})}"]
+      ],
+      "answer": "For forward motion, the positive root gives the speed and the angle is measured above the horizontal."
+    }
+  ],
+  "example-1-2": [
+    {
+      "rows": [
+        ["\\Delta x=x_f-x_i"],
+        "The intermediate turn does not change the displacement between the endpoints.",
+        ["d=\\lvert x_f-x_i\\rvert"],
+        ["d_1=\\lvert3-1\\rvert", "d_2=\\lvert7-4\\rvert", "d_3=\\lvert1-5\\rvert"],
+        ["4>3>2\\Rightarrow\\boxed{d_3>d_2>d_1}"]
+      ],
+      "answer": "D. Object 3 has the greatest displacement magnitude and object 1 the smallest."
+    }
+  ],
+  "example-1-3": [
+    {
+      "rows": [
+        ["\\bar s=d/t", "\\lvert\\bar{\\vec v}\\rvert=\\lvert\\Delta\\vec r\\rvert/t"],
+        ["d=N+E", "\\lvert\\Delta\\vec r\\rvert=\\sqrt{N^2+E^2}"],
+        ["R=\\frac{N+E}{\\sqrt{N^2+E^2}}"],
+        ["R=\\frac{1800+450}{\\sqrt{1800^2+450^2}}"],
+        ["R=1.213\\ldots\\approx\\boxed{1.2}"]
+      ],
+      "answer": "B. Average speed is about 1.2 times the magnitude of average velocity."
+    }
+  ],
+  "example-1-4": [
+    {
+      "rows": [
+        ["a_{\\rm avg}=\\Delta v/\\Delta t"],
+        ["v-v_0=a_{\\rm avg}\\Delta t"],
+        ["v=v_0+a_{\\rm avg}\\Delta t"],
+        ["v=[0+7.1(3.7)]\\,\\mathrm{m/s}"],
+        ["v=26.27\\,\\mathrm{m/s}\\approx\\boxed{26\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "A. The car reaches 26 m/s."
+    }
+  ],
+  "example-1-5": [
+    {
+      "rows": [
+        ["v_y^2-v_{y0}^2=2a_y\\Delta y"],
+        ["v_{y0}=0", "v_y^2=2gh"],
+        ["h=\\frac{v_y^2}{2g}"],
+        ["h=\\frac{18^2}{2(9.8)}\\,\\mathrm m"],
+        ["h\\approx\\boxed{16.5\\,\\mathrm m}"]
+      ],
+      "answer": "The bridge is about 16.5 m above the water."
+    }
+  ],
+  "example-1-6": [
+    {
+      "part": "A",
+      "rows": [
+        "Forward motion has a positive velocity.",
+        "The first plateau is above zero while the cab cruises.",
+        "The graph stays at zero during the stop.",
+        "The reverse plateau is below zero while the cab backs up.",
+        "A horizontal position graph would mean rest. A negative acceleration would change the velocity."
+      ],
+      "answer": "The graph shows velocity versus time."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["\\Delta x=A_++A_-"],
+        ["A_+=v_+(t_{\\rm flat}+\\tfrac12t_{\\rm ramps})"],
+        ["A_-=v_-(t'_{\\rm flat}+\\tfrac12t'_{\\rm ramps})"],
+        ["A_+=3(120+60)=540\\,\\mathrm m", "A_-=-2(240+60)=-600\\,\\mathrm m"],
+        ["\\Delta x=(540-600)\\,\\mathrm m=\\boxed{-60\\,\\mathrm m}"]
+      ],
+      "answer": "The cab ends 60 m behind its starting point."
+    },
+    {
+      "part": "C",
+      "rows": [
+        ["v=\\text{slope of }x(t)", "a=\\text{slope of }v(t)"],
+        "From 0 to 4 min, position curves upward, rises linearly, then levels off.",
+        "From 4 to 5 min, position is constant at 540 m above the start.",
+        "From 5 to 11 min, position curves down, falls linearly, then flattens at −60 m relative to the start.",
+        "Successive acceleration levels in m/s² are +0.05, 0, −0.05, 0, −1/30, 0 and +1/30."
+      ],
+      "answer": "The acceleration steps change at 1, 3, 4, 5, 6 and 10 min. The position graph has a horizontal tangent whenever the cab stops."
+    },
+    {
+      "part": "D",
+      "rows": [
+        ["\\Delta x=0"],
+        ["540-60-2\\Delta t=0"],
+        ["\\Delta t=\\frac{540-60}{2}\\,\\mathrm s"],
+        ["t=6\\,\\mathrm{min}+240\\,\\mathrm s"],
+        ["t=\\boxed{10\\,\\mathrm{min}}"]
+      ],
+      "answer": "The cab first returns to its starting point 10 min after it starts."
+    }
+  ],
+  "example-1-7": [
+    {
+      "rows": [
+        ["\\vec a=\\frac{\\Delta\\vec v}{\\Delta t}"],
+        ["a_x=\\frac{v_x-v_{x0}}{t}", "a_y=\\frac{v_y-v_{y0}}{t}"],
+        ["v_x=v_{x0}+a_xt", "v_y=v_{y0}+a_yt"],
+        ["v_x=64+25(7)=239\\,\\mathrm{m/s}", "v_y=19+11(7)=96\\,\\mathrm{m/s}"],
+        ["v=\\sqrt{239^2+96^2}\\approx\\boxed{258\\,\\mathrm{m/s}}", "\\theta=\\tan^{-1}\\!\\left(\\frac{96}{239}\\right)\\approx\\boxed{22^\\circ}"]
+      ],
+      "answer": "The jet’s final velocity is 258 m/s at 22° above the horizontal."
+    }
+  ],
+  "example-1-8": [
+    {
+      "part": "A",
+      "rows": [
+        ["\\Delta y=v_{y0}t-\\tfrac12gt^2"],
+        ["0=t(v_0\\sin\\theta-\\tfrac12gt)"],
+        ["t=\\frac{2v_0\\sin\\theta}{g}", "t>0"],
+        ["t=\\frac{2(12)\\sin35^\\circ}{9.8}\\,\\mathrm s"],
+        ["t\\approx\\boxed{1.40\\,\\mathrm s}"]
+      ],
+      "answer": "The ball is in flight for 1.40 s."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["v_y^2=v_{y0}^2-2gh"],
+        ["0=(v_0\\sin\\theta)^2-2gh"],
+        ["h=\\frac{v_0^2\\sin^2\\theta}{2g}"],
+        ["h=\\frac{(12\\sin35^\\circ)^2}{2(9.8)}\\,\\mathrm m"],
+        ["h\\approx\\boxed{2.42\\,\\mathrm m}"]
+      ],
+      "answer": "The ball rises 2.42 m above the ground."
+    },
+    {
+      "part": "C",
+      "rows": [
+        ["a_x=0", "R=v_{x0}t"],
+        ["v_{x0}=v_0\\cos\\theta"],
+        ["R=v_0\\cos\\theta\\frac{2v_0\\sin\\theta}{g}"],
+        ["R=\\frac{12^2\\sin70^\\circ}{9.8}\\,\\mathrm m"],
+        ["R\\approx\\boxed{13.8\\,\\mathrm m}"]
+      ],
+      "answer": "The ball lands 13.8 m from the kick."
+    }
+  ],
+  "example-2-1": [
+    {
+      "part": "A",
+      "rows": [
+        ["\\Delta E=W_{\\rm ext}"],
+        "Only the block is inside the system.",
+        "The stretched spring pulls upward as the block rises.",
+        "Gravity acts downward and does negative work.",
+        ["\\Delta K=W_s+W_g"]
+      ],
+      "answer": "The block is an open system. External work increases its kinetic energy."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["\\Delta E=W_{\\rm ext}"],
+        "The block and spring exchange energy internally.",
+        "The fixed support does no work.",
+        "Earth lies outside the system.",
+        ["\\Delta K+\\Delta U_s=-Mg\\Delta y<0"]
+      ],
+      "answer": "The block–spring system is open because gravity removes energy."
+    },
+    {
+      "part": "C",
+      "rows": [
+        ["\\Delta E=W_{\\rm ext}"],
+        "The system includes the block and Earth.",
+        "Gravitational potential energy is internal.",
+        "The spring is external and pulls in the direction of motion.",
+        ["\\Delta K+\\Delta U_g=W_s>0"]
+      ],
+      "answer": "The block–Earth system is open because the spring transfers energy into it."
+    },
+    {
+      "part": "D",
+      "rows": [
+        ["\\Delta E=W_{\\rm ext}"],
+        "Both the spring and Earth are inside the system.",
+        "The fixed support has zero displacement.",
+        ["W_{\\rm ext}=0"],
+        ["\\Delta K+\\Delta U_g+\\Delta U_s=0"]
+      ],
+      "answer": "The block–spring–Earth system is closed for energy when dissipation is negligible."
+    }
+  ],
+  "example-2-2": [
+    {
+      "part": "A",
+      "rows": [
+        ["\\sum\\vec F=m\\vec a"],
+        "The rope pulls uphill. The normal force points out of the slope.",
+        "The weight points vertically down.",
+        ["W_\\parallel=mg\\sin\\theta", "W_\\perp=mg\\cos\\theta"],
+        ["T-mg\\sin\\theta=ma", "N=mg\\cos\\theta"]
+      ],
+      "answer": "The diagram has three forces. The two weight components replace the weight only in the resolved diagram."
+    },
+    {
+      "part": "B",
+      "rows": [
+        "The system includes the boat and the person.",
+        "Their combined weight acts downward.",
+        "The water exerts an upward buoyant force.",
+        ["\\sum F_y=F_B-Mg=0"],
+        ["\\boxed{F_B=Mg}"]
+      ],
+      "answer": "The two vertical arrows have equal lengths and opposite directions."
+    },
+    {
+      "part": "C",
+      "rows": [
+        ["\\sum F_x=ma", "\\sum F_y=0"],
+        "The road exerts forward static friction on the driven tires.",
+        "Air resistance acts backward.",
+        ["N-mg=0", "f_s-F_D=ma"],
+        ["N=mg", "f_s>F_D"]
+      ],
+      "answer": "The vertical arrows balance. The forward arrow is longer than the drag arrow."
+    }
+  ],
+  "example-2-3": [
+    {
+      "rows": [
+        ["\\sum\\vec F=\\vec0"],
+        ["4+P_x=0", "-5+P_y=0"],
+        ["P_x=-4\\,\\mathrm N", "P_y=5\\,\\mathrm N"],
+        ["P=\\sqrt{4^2+5^2}\\,\\mathrm N", "\\tan\\theta=4/5"],
+        ["P=\\sqrt{41}\\,\\mathrm N", "\\theta\\approx38.7^\\circ"]
+      ],
+      "answer": "D. The third force points up and left, closing the force triangle."
+    }
+  ],
+  "example-2-4": [
+    {
+      "rows": [
+        "Both arrows act on the book.",
+        "The bench pushes up while Earth pulls down.",
+        ["N-mg=0\\Rightarrow a_y=0"],
+        "The reaction to the normal force acts on the bench.",
+        "The reaction to the weight acts on Earth."
+      ],
+      "answer": "Student B is correct. The book remains at rest because the forces on it balance."
+    }
+  ],
+  "example-2-5": [
+    {
+      "rows": [
+        ["\\sum F_x=ma_x"],
+        ["a_x=0"],
+        ["F_{\\rm drive}-f=0"],
+        ["f=F_{\\rm drive}=6\\,\\mathrm{kN}"],
+        ["\\boxed{f=6000\\,\\mathrm N}"]
+      ],
+      "answer": "C. The frictional force has magnitude 6 kN and opposes the drive."
+    }
+  ],
+  "example-2-6": [
+    {
+      "rows": [
+        ["F_{\\rm avg}\\Delta t=\\Delta p"],
+        "Compare stops from the same speed with equal braking forces.",
+        ["\\lvert\\Delta p\\rvert=mv_0"],
+        ["\\Delta t=\\frac{mv_0}{\\lvert F_{\\rm avg}\\rvert}"],
+        ["m_{\\rm truck}>m_{\\rm car}\\Rightarrow t_{\\rm truck}>t_{\\rm car}"]
+      ],
+      "answer": "With equal braking forces, the loaded truck takes longer to stop because it has more momentum to lose."
+    }
+  ],
+  "example-2-7": [
+    {
+      "rows": [
+        ["\\sum F_y=ma"],
+        ["T-W-D=ma"],
+        ["a=\\frac{T-W-D}{m}"],
+        ["a=\\frac{(15-8-0.5)10^6}{8\\times10^5}\\,\\mathrm{m/s^2}"],
+        ["a\\approx\\boxed{8.1\\,\\mathrm{m/s^2}}"]
+      ],
+      "answer": "C. The rocket accelerates upward at 8.1 m/s²."
+    }
+  ],
+  "example-2-8": [
+    {
+      "rows": [
+        ["\\sum F_\\parallel=ma"],
+        ["mg\\sin\\theta=ma"],
+        ["a=g\\sin\\theta"],
+        ["a=9.8\\sin30^\\circ\\,\\mathrm{m/s^2}"],
+        ["a=\\boxed{4.9\\,\\mathrm{m/s^2}}"]
+      ],
+      "answer": "D. The drop accelerates down the windshield at 4.9 m/s²."
+    }
+  ],
+  "example-2-9": [
+    {
+      "rows": [
+        ["\\sum F_y=0"],
+        ["2T\\sin\\theta-mg=0"],
+        ["T=\\frac{mg}{2\\sin\\theta}"],
+        ["T=\\frac{55(9.8)}{2\\sin4^\\circ}\\,\\mathrm N"],
+        ["T\\approx\\boxed{3.9\\times10^3\\,\\mathrm N}"]
+      ],
+      "answer": "C. Each side of the slack line carries about 3900 N of tension."
+    }
+  ],
+  "example-2-10": [
+    {
+      "rows": [
+        ["F=\\frac{GMm}{r^2}"],
+        ["r=R+h=(6400+2000)\\,\\mathrm{km}"],
+        ["M=\\frac{Fr^2}{Gm}"],
+        ["M=\\frac{37000(8.4\\times10^6)^2}{(6.67\\times10^{-11})(6500)}\\,\\mathrm{kg}"],
+        ["M\\approx\\boxed{6.02\\times10^{24}\\,\\mathrm{kg}}"]
+      ],
+      "answer": "D. Earth’s mass is approximately 6.02 × 10²⁴ kg."
+    }
+  ],
+  "example-2-11": [
+    {
+      "rows": [
+        ["\\sum F_x=ma"],
+        ["F-\\mu_kmg=ma"],
+        ["a=\\frac Fm-\\mu_kg"],
+        ["a=\\left[\\frac{70}{12}-0.450(9.8)\\right]\\mathrm{m/s^2}"],
+        ["a\\approx\\boxed{1.4\\,\\mathrm{m/s^2}}"]
+      ],
+      "answer": "A. The box accelerates at 1.4 m/s² in the direction of the pull."
+    }
+  ],
+  "example-2-12": [
+    {
+      "rows": [
+        ["N=mg", "f_{s,\\max}=\\mu_sN", "f_k=\\mu_kN"],
+        ["F_{\\rm threshold}=f_{s,\\max}", "F_{\\rm steady}=f_k"],
+        ["\\mu_s=\\frac{F_{\\rm threshold}}{mg}", "\\mu_k=\\frac{F_{\\rm steady}}{mg}"],
+        ["\\mu_s=\\frac{50}{20(9.8)}", "\\mu_k=\\frac{40}{20(9.8)}"],
+        ["\\boxed{\\mu_k\\approx0.20<0.26\\approx\\mu_s}"]
+      ],
+      "answer": "The kinetic coefficient is smaller because steady sliding requires less force at the same normal load."
+    }
+  ],
+  "example-2-13": [
+    {
+      "rows": [
+        ["\\sum F_y=0"],
+        ["k(h_i-h_f)=mg"],
+        ["k=\\frac{mg}{h_i-h_f}"],
+        ["k=\\frac{0.40(9.8)}{1.20-0.85}\\,\\mathrm{N/m}"],
+        ["k\\approx\\boxed{11\\,\\mathrm{N/m}}"]
+      ],
+      "answer": "D. The spring constant is 11 N/m."
+    }
+  ],
+  "example-2-14": [
+    {
+      "rows": [
+        ["v=d/T"],
+        ["d=2\\pi r"],
+        ["v=\\frac{2\\pi r}{T}"],
+        ["v=\\frac{2\\pi(67.5)}{30(60)}\\,\\mathrm{m/s}"],
+        ["v\\approx\\boxed{0.24\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "A. A passenger moves at about 0.24 m/s."
+    }
+  ],
+  "example-2-15": [
+    {
+      "rows": [
+        ["\\sum F_r=mv^2/r"],
+        ["mg+N=mv^2/r"],
+        ["N=0\\Rightarrow v_{\\min}=\\sqrt{gr}"],
+        ["v_{\\min}=\\sqrt{9.8(0.5)}\\,\\mathrm{m/s}"],
+        ["v_{\\min}\\approx\\boxed{2.21\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "A. At the top, gravity alone supplies the required inward force at 2.21 m/s."
+    }
+  ],
+  "example-2-16": [
+    {
+      "rows": [
+        ["\\sum F_r=mv^2/r", "\\sum F_y=0"],
+        ["N\\sin\\theta=mv^2/r", "N\\cos\\theta=mg"],
+        ["\\theta=\\tan^{-1}\\!\\left(\\frac{v^2}{rg}\\right)"],
+        ["\\theta=\\tan^{-1}\\!\\left(\\frac{40^2}{100(9.8)}\\right)"],
+        ["\\theta\\approx\\boxed{58.5^\\circ}"]
+      ],
+      "answer": "D. The road banks at 58.5° above the horizontal."
+    }
+  ],
+  "example-2-17": [
+    {
+      "rows": [
+        ["\\sum F_r=mv^2/r", "\\sum F_y=0"],
+        ["F_T\\sin\\theta=mv^2/r", "F_T\\cos\\theta=mg"],
+        ["\\frac{v^2}{rg}=\\tan\\theta=\\frac rh"],
+        ["v=r\\sqrt{g/h}", "T=\\frac{2\\pi r}{r\\sqrt{g/h}}"],
+        ["\\boxed{T=2\\pi\\sqrt{h/g}}"]
+      ],
+      "answer": "The period depends on the vertical height and gravity. The radius cancels."
+    }
+  ],
+  "example-2-18": [
+    {
+      "rows": [
+        ["\\frac{GMm}{r^2}=\\frac{mv^2}{r}"],
+        ["v=\\frac{2\\pi r}{T}\\Rightarrow T^2=\\frac{4\\pi^2r^3}{GM}"],
+        ["\\frac{T_A}{T_B}=\\left(\\frac{r_A}{r_B}\\right)^{3/2}"],
+        ["\\frac{T_A}{T_B}=\\left(\\frac r{6r}\\right)^{3/2}"],
+        ["\\boxed{\\frac{T_A}{T_B}=\\frac1{6\\sqrt6}}"]
+      ],
+      "answer": "D. Planet A takes about 6.8% as long as planet B to complete one orbit."
+    }
+  ],
+  "example-3-1": [
+    {
+      "rows": [
+        ["W=A_{\\rm signed}"],
+        ["A_{\\rm rect}=F_{\\min}d", "A_{\\rm tri}=\\tfrac12(F_{\\max}-F_{\\min})d"],
+        ["W=A_{\\rm rect}+A_{\\rm tri}"],
+        ["W=100(80)+\\tfrac12(250-100)(80)"],
+        ["W=8000+6000=\\boxed{1.4\\times10^4\\,\\mathrm J}"]
+      ],
+      "answer": "D. The positive area represents 14,000 J of work."
+    }
+  ],
+  "example-3-2": [
+    {
+      "rows": [
+        ["W_{\\rm net}=\\Delta K"],
+        ["-mgh=0-\\tfrac12mv_0^2"],
+        ["h=\\frac{v_0^2}{2g}"],
+        ["h=\\frac{18^2}{2(10)}\\,\\mathrm m"],
+        ["h=\\boxed{16.2\\,\\mathrm m}"]
+      ],
+      "answer": "D. The apple rises 16.2 m above its release point."
+    }
+  ],
+  "example-3-3": [
+    {
+      "rows": [
+        ["\\Delta(K+U_s)=W_f"],
+        ["0-\\tfrac12 kx^2=-\\mu_kmgd"],
+        ["d=\\frac{kx^2}{2\\mu_kmg}"],
+        ["d=\\frac{12(0.024)^2}{2(0.26)(0.015)(10)}\\,\\mathrm m"],
+        ["d\\approx0.089\\,\\mathrm m=\\boxed{8.9\\,\\mathrm{cm}}"]
+      ],
+      "answer": "The block travels 8.9 cm from release if friction acts throughout and the block leaves the spring."
+    }
+  ],
+  "example-3-4": [
+    {
+      "rows": [
+        ["\\Delta U_s=W_{\\rm compress}"],
+        ["F_{\\rm avg}=\\tfrac12kx"],
+        ["U_s=F_{\\rm avg}x=\\tfrac12kx^2"],
+        ["U_s=\\tfrac12(52000)(0.10)^2\\,\\mathrm J"],
+        ["U_s=\\boxed{260\\,\\mathrm J}"]
+      ],
+      "answer": "B. The compressed spring stores 260 J."
+    }
+  ],
+  "example-3-5": [
+    {
+      "rows": [
+        ["K_i+U_i=K_f+U_f"],
+        ["mg(h_1+h_2)=\\tfrac12mv^2"],
+        ["v=\\sqrt{2g(h_1+h_2)}"],
+        ["v=\\sqrt{2(10)(12+1.4)}\\,\\mathrm{m/s}"],
+        ["v\\approx\\boxed{16.4\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "D. The rock reaches the water at 16.4 m/s."
+    }
+  ],
+  "example-3-6": [
+    {
+      "rows": [
+        ["U=-GMm/r"],
+        ["U_{\\rm sys}=U_{\\rm rocket}+U_{\\rm satellite}"],
+        ["U_{\\rm sys}=-\\frac{GM(m_r+m_s)}{R+h}"],
+        ["GM=(6.67\\times10^{-11})(6\\times10^{24})", "U_{\\rm sys}=-\\frac{(4.002\\times10^{14})(12500)}{8.4\\times10^6}"],
+        ["U_{\\rm sys}\\approx\\boxed{-5.96\\times10^{11}\\,\\mathrm J}"]
+      ],
+      "answer": "The two Earth–object interactions contribute −5.96 × 10¹¹ J, neglecting mutual attraction between the spacecraft."
+    }
+  ],
+  "example-3-7": [
+    {
+      "part": "A",
+      "rows": [
+        "The system contains the moving block alone.",
+        ["v>0"],
+        ["K=\\tfrac12mv^2>0"],
+        "Earth lies outside the system, so the chart excludes gravitational energy.",
+        "The spring also lies outside the system."
+      ],
+      "answer": "Draw only a positive kinetic energy bar."
+    },
+    {
+      "part": "B",
+      "rows": [
+        "The system contains the block and spring.",
+        ["K=\\tfrac12mv^2>0"],
+        "The spring has relaxed by the time the block reaches the slope.",
+        ["U_s=\\tfrac12k(0)^2=0"],
+        "Earth lies outside the system."
+      ],
+      "answer": "Draw the same positive kinetic energy bar as in A. The spring bar is zero."
+    },
+    {
+      "part": "C",
+      "rows": [
+        "The system contains the relaxed spring and Earth.",
+        "The moving block carries its kinetic energy outside this system.",
+        "The block–Earth interaction also crosses the boundary.",
+        ["x_s=0"],
+        ["U_s=\\tfrac12kx_s^2=0"]
+      ],
+      "answer": "All three bars are zero when Earth’s recoil is neglected."
+    },
+    {
+      "part": "D",
+      "rows": [
+        "The system contains the block and Earth.",
+        "The block is moving above its starting height.",
+        ["K=\\tfrac12mv^2>0"],
+        ["U_g=mgh>0"],
+        "The spring is external."
+      ],
+      "answer": "Draw positive kinetic and gravitational energy bars. Their relative heights depend on the block’s position."
+    },
+    {
+      "part": "E",
+      "rows": [
+        "The system still contains the block and Earth.",
+        "The block is held at the same height as in D.",
+        ["U_{g,E}=U_{g,D}=mgh"],
+        ["v_E=0\\Rightarrow K_E=0"],
+        "The stopping agent removes the kinetic energy."
+      ],
+      "answer": "Keep the gravitational bar from D and set the kinetic bar to zero."
+    }
+  ],
+  "example-3-8": [
+    {
+      "rows": [
+        ["\\bar P=W/\\Delta t"],
+        ["W=mgh"],
+        ["\\bar P=\\frac{mgh}{\\Delta t}"],
+        ["\\bar P=\\frac{18(10)(1.4)}{3}\\,\\mathrm W"],
+        ["\\bar P=\\boxed{84\\,\\mathrm W}"]
+      ],
+      "answer": "C. The worker delivers an average of 84 W to the box."
+    }
+  ],
+  "example-3-9": [
+    {
+      "rows": [
+        ["P=\\vec F\\cdot\\vec v"],
+        ["F_\\parallel=F\\cos\\theta"],
+        ["P=Fv\\cos\\theta"],
+        ["P=158(0.23)\\cos45^\\circ\\,\\mathrm W"],
+        ["P\\approx\\boxed{26\\,\\mathrm W}"]
+      ],
+      "answer": "A. The horizontal component of the push delivers 26 W."
+    }
+  ],
+  "example-4-1": [
+    {
+      "rows": [
+        ["\\vec p=m\\vec v"],
+        ["p_t=m_tv_t", "p_b=m_bv_b"],
+        ["\\frac{m_b}{m_t}=\\frac{3}{0.060}=50"],
+        ["p_t=0.060(75)", "p_b=3(1.5)"],
+        ["\\boxed{p_t=p_b=4.5\\,\\mathrm{kg\\,m/s}}"]
+      ],
+      "answer": "Both have the same momentum. The brick has 50 times the inertia."
+    }
+  ],
+  "example-4-2": [
+    {
+      "rows": [
+        ["J=\\Delta p"],
+        ["\\bar F\\Delta t=m(v_f-v_i)"],
+        ["\\bar F=\\frac{m(v_f-v_i)}{\\Delta t}"],
+        ["\\bar F=\\frac{0.060(-40-34)}{0.005}\\,\\mathrm N"],
+        ["\\bar F=\\boxed{-888\\,\\mathrm N}"]
+      ],
+      "answer": "A. The average force is 888 N opposite the incoming velocity."
+    }
+  ],
+  "example-4-3": [
+    {
+      "rows": [
+        ["J_{\\rm net}=\\Delta p"],
+        "The gymnast arrives at the same speed and ends at rest in either case.",
+        ["\\lvert\\Delta p\\rvert=mv_i"],
+        ["\\bar F_{\\rm mat}=mg+\\frac{mv_i}{\\Delta t}"],
+        "The mat compresses, increasing the time available to stop."
+      ],
+      "answer": "D. A longer stopping time reduces the average upward force."
+    }
+  ],
+  "example-4-4": [
+    {
+      "rows": [
+        ["J=m(v_f-v_i)"],
+        ["J_r=m(-v-v)", "J_c=m(0-v)"],
+        ["\\frac{J_r}{J_c}=\\frac{-2mv}{-mv}"],
+        ["\\frac{J_r}{J_c}=\\frac{-2}{-1}"],
+        ["\\boxed{J_r/J_c=+2}"]
+      ],
+      "answer": "D. The rebound requires twice the impulse in the same direction."
+    }
+  ],
+  "example-4-5": [
+    {
+      "part": "A",
+      "rows": [
+        ["\\Delta p=p_f-p_i"],
+        "Both cars have the same mass and approach speed.",
+        ["p_{iX}=p_{iY}=mv"],
+        ["p_{fX}=p_{fY}=0"],
+        ["\\boxed{\\Delta p_X=\\Delta p_Y=-mv}"]
+      ],
+      "answer": "The momentum changes are equal because both cars stop."
+    },
+    {
+      "part": "B",
+      "rows": [
+        "Model each collapse distance as the stopping distance and take the deceleration as uniform.",
+        ["0=v^2-2ad", "F=ma"],
+        ["F=\\frac{mv^2}{2d}"],
+        ["\\frac{F_X}{F_Y}=\\frac{d_Y}{d_X}=\\frac{0.150}{1.40}"],
+        ["\\boxed{F_X/F_Y\\approx0.107}"]
+      ],
+      "answer": "Under this model, the average force on X is about 11% of that on Y."
+    },
+    {
+      "part": "C",
+      "rows": [
+        "For uniform deceleration, the average speed is half the approach speed.",
+        ["d=\\tfrac12vt"],
+        ["t=2d/v"],
+        ["\\frac{t_X}{t_Y}=\\frac{1.40}{0.150}"],
+        ["\\boxed{t_X/t_Y\\approx9.33}"]
+      ],
+      "answer": "Under the same assumption, X takes about 9.3 times as long to stop."
+    },
+    {
+      "part": "D",
+      "rows": [
+        "The crumple zone deforms over a greater distance.",
+        "Deformation transfers kinetic energy into internal energy.",
+        "If the restrained passenger slows with the car, the stopping time increases.",
+        ["\\lvert J\\rvert=m_{\\rm passenger}v"],
+        ["\\lvert\\bar F\\rvert=\\lvert J\\rvert/\\Delta t"]
+      ],
+      "answer": "A longer stop reduces the average force on the restrained passenger and can reduce injury risk."
+    }
+  ],
+  "example-4-6": [
+    {
+      "part": "A",
+      "rows": [
+        ["J=A_{\\rm signed}"],
+        ["J_{1,3}=J_{1,2}+J_{2,3}"],
+        ["J_{a,b}=\\tfrac12(F_a+F_b)(t_b-t_a)"],
+        ["J_{1,3}=\\tfrac12(0+3)(1)+\\tfrac12(3-1)(1)"],
+        ["J_{1,3}=\\boxed{+2.5\\,\\mathrm{N\\,s}}"]
+      ],
+      "answer": "The net impulse from 1 s to 3 s is +2.5 N·s."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["J=m(v_f-v_i)"],
+        ["J=0+2.5-1(1)=1.5\\,\\mathrm{N\\,s}"],
+        ["v_f=v_i+J/m"],
+        ["v_f=(2.5+1.5/2)\\,\\mathrm{m/s}"],
+        ["v_f=\\boxed{+3.25\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "At 4 s the object moves in the positive direction at about 3.3 m/s."
+    }
+  ],
+  "example-4-7": [
+    {
+      "part": "A",
+      "rows": [
+        ["J=\\bar F\\Delta t"],
+        ["\\Delta t=1\\,\\mathrm s"],
+        "For equal time intervals, the greatest mean force gives the greatest impulse.",
+        "Only the first second has a constant force of 3 N.",
+        ["J_{\\max}=3(1)=\\boxed{3\\,\\mathrm{N\\,s}}"]
+      ],
+      "answer": "The largest impulse occurs from 0 to 1 s."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["p(t)=p_0+A_{0,t}"],
+        ["p_0=0", "p(1)=3(1)=3\\,\\mathrm{kg\\,m/s}"],
+        "From 1 s to 6 s the force falls linearly, so the momentum graph bends downward.",
+        ["u=t-1", "p=3+3u-0.30u^2"],
+        ["p(6)=3+3(5)-0.30(5)^2=10.5"]
+      ],
+      "answer": "In SI units, draw a line from (0, 0) to (1, 3), then a rising curve that flattens at (6, 10.5)."
+    },
+    {
+      "part": "C",
+      "rows": [
+        ["J=m\\Delta v"],
+        ["J=F_0t_1+\\tfrac12F_0(t_2-t_1)"],
+        ["v_f=v_i+J/m"],
+        ["v_f=0+\\frac{3(1)+\\tfrac12(3)(5)}{5}"],
+        ["v_f=\\boxed{2.1\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "The box moves at 2.1 m/s in the direction of the applied force."
+    }
+  ],
+  "example-4-8": [
+    {
+      "rows": [
+        ["p_i=p_f"],
+        ["2m(3)+m(-3)=3mv_f"],
+        ["v_f=\\frac{6m-3m}{3m}=1\\,\\mathrm{m/s}"],
+        ["p_{1f}=2m(1)", "p_{2f}=m(1)"],
+        ["\\Delta p_1=-4m\\,\\mathrm{m/s}", "\\Delta p_2=+4m\\,\\mathrm{m/s}"]
+      ],
+      "answer": "B. Both final momenta are positive, in a 2 to 1 ratio, with equal and opposite changes."
+    }
+  ],
+  "example-4-9": [
+    {
+      "rows": [
+        ["p_i=p_f"],
+        ["(M+m)u=Mv+mv_b"],
+        ["v=\\frac{(M+m)u-mv_b}{M}"],
+        ["v=\\frac{75(2.0)-5(-5.0)}{70}\\,\\mathrm{m/s}"],
+        ["v=\\boxed{+2.5\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "With west positive, the rider and skateboard move west at 2.5 m/s."
+    }
+  ],
+  "example-4-10": [
+    {
+      "part": "A",
+      "rows": [
+        ["J=\\Delta p"],
+        ["F\\Delta t=m\\lvert v\\rvert"],
+        ["m=\\frac{F\\Delta t}{\\lvert v\\rvert}"],
+        ["m=\\frac{150(2.0)}{5.0}\\,\\mathrm{kg}"],
+        ["m=\\boxed{60\\,\\mathrm{kg}}"]
+      ],
+      "answer": "The 60 kg skater moves left at 5.0 m/s."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["p_i=p_f"],
+        ["0=m_1v_1+m_2v_2"],
+        ["v_2=-m_1v_1/m_2"],
+        ["v_2=-\\frac{60(-5.0)}{100}\\,\\mathrm{m/s}"],
+        ["v_2=\\boxed{+3.0\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "The 100 kg skater moves right at 3.0 m/s."
+    },
+    {
+      "part": "C",
+      "rows": [
+        "The skaters start at rest.",
+        "Their contact forces push them apart.",
+        "The lighter skater receives a leftward impulse.",
+        "The heavier skater receives a rightward impulse.",
+        "Each moves away from the other’s starting position."
+      ],
+      "answer": "The 60 kg skater was on the left and the 100 kg skater on the right."
+    }
+  ],
+  "example-4-11": [
+    {
+      "rows": [
+        ["\\Delta p_{\\rm sys}=J_{\\rm ext}=0"],
+        ["Mv_r+5Mv_s=6Mv"],
+        ["v_{\\rm cm}=\\frac{Mv_r+5Mv_s}{6M}"],
+        ["v_{\\rm cm}=\\frac{6Mv}{6M}"],
+        ["\\boxed{v_{\\rm cm}=v}"]
+      ],
+      "answer": "B. The center of mass continues right at its original speed."
+    }
+  ],
+  "example-4-12": [
+    {
+      "part": "A",
+      "rows": [
+        ["M\\vec r_{\\rm cm}=\\sum_i m_i\\vec r_i"],
+        ["M=(1+3+2)\\,\\mathrm{kg}=6\\,\\mathrm{kg}"],
+        ["x_{\\rm cm}=\\frac{\\sum m_i x_i}{M}", "y_{\\rm cm}=\\frac{\\sum m_i y_i}{M}"],
+        ["x_{\\rm cm}=\\frac{4+3(2)+2(4)}6", "y_{\\rm cm}=\\frac{4+3(2)+2(1)}6"],
+        ["\\boxed{\\vec r_{\\rm cm}=(3,2)\\,\\mathrm m}"]
+      ],
+      "answer": "The center of mass is 3 m right and 2 m above the origin."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["M\\vec v_{\\rm cm}=\\sum_i m_i\\vec v_i"],
+        ["\\hat u=(\\cos45^\\circ,\\sin45^\\circ)"],
+        ["\\vec v_{\\rm cm}=\\frac{(m_1v_1-m_2v_2)\\hat u+m_3v_3\\hat y}{M}"],
+        ["v_x=\\frac{(1-6)\\cos45^\\circ}{6}", "v_y=\\frac{(1-6)\\sin45^\\circ+6}{6}"],
+        ["\\boxed{\\vec v_{\\rm cm}\\approx(-0.589,0.411)\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "The center of mass moves at 0.72 m/s, about 145° counterclockwise from the positive x-axis."
+    }
+  ],
+  "example-4-13": [
+    {
+      "rows": [
+        ["\\Delta p_x=J_{{\\rm ext},x}"],
+        "During impact the strings are nearly vertical.",
+        "Gravity and tension supply negligible horizontal impulse.",
+        ["mu+0=(m+M)v"],
+        "During the swing, tension has a horizontal component."
+      ],
+      "answer": "A. Horizontal momentum is conserved during the brief impact. Horizontal momentum of the dart and block changes during the swing."
+    }
+  ],
+  "example-4-14": [
+    {
+      "rows": [
+        ["\\sum\\vec p_f=\\vec0"],
+        "The fragment pair and neutron pair move along two distinct lines. Each pair’s total momentum must vanish for their vector sum to be zero.",
+        ["m_1\\vec v_1+m_2\\vec v_2=\\vec0"],
+        ["\\frac{\\lvert v_1\\rvert}{\\lvert v_2\\rvert}=\\frac{m_2}{m_1}"],
+        ["m_1>m_2\\Rightarrow\\boxed{\\lvert v_1\\rvert<\\lvert v_2\\rvert}"]
+      ],
+      "answer": "B. The heavier fragment moves more slowly, opposite the lighter one."
+    }
+  ],
+  "example-4-15": [
+    {
+      "rows": [
+        ["p_{iy}=p_{fy}"],
+        ["0=p_{1y}+p_{2y}"],
+        ["p_{1y}=-p_{2y}"],
+        ["p_{2y}>0\\Rightarrow p_{1y}<0"],
+        "The first particle must leave with a downward component."
+      ],
+      "answer": "C. The vertical momenta cancel even when the scattering angles differ."
+    }
+  ],
+  "example-4-16": [
+    {
+      "part": "A",
+      "rows": [
+        ["p_i=p_f", "K_i=K_f"],
+        ["m_1(v-v_1)=m_2v_2", "m_1(v^2-v_1^2)=m_2v_2^2"],
+        ["v+v_1=v_2"],
+        ["m_1(v-v_1)=m_2(v+v_1)"],
+        ["\\boxed{v_1=\\frac{m_1-m_2}{m_1+m_2}v}", "\\boxed{v_2=\\frac{2m_1}{m_1+m_2}v}"]
+      ],
+      "answer": "The second mass moves forward. The sign of the first velocity depends on the mass difference."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["v>0", "v_2=\\frac{2m_1v}{m_1+m_2}>0"],
+        "For the same direction, the first velocity must also be positive.",
+        ["v_1=\\frac{(m_1-m_2)v}{m_1+m_2}>0"],
+        ["m_1-m_2>0"],
+        ["\\boxed{m_1>m_2}"]
+      ],
+      "answer": "Both move forward if the incoming mass is heavier."
+    },
+    {
+      "part": "C",
+      "rows": [
+        ["v>0", "v_2>0"],
+        "Opposite directions require the first mass to rebound.",
+        ["v_1=\\frac{(m_1-m_2)v}{m_1+m_2}<0"],
+        ["m_1-m_2<0"],
+        ["\\boxed{m_1<m_2}"]
+      ],
+      "answer": "The incoming mass rebounds if it is lighter. Equal masses leave it at rest."
+    }
+  ],
+  "example-4-17": [
+    {
+      "rows": [
+        ["p_i=p_f"],
+        ["mv_0=3mv_f\\Rightarrow v_f=v_0/3"],
+        ["f=1-\\frac{K_f}{K_i}"],
+        ["f=1-\\frac{3m(v_0/3)^2}{mv_0^2}"],
+        ["f=1-\\tfrac13=\\boxed{\\tfrac23}"]
+      ],
+      "answer": "D. Two-thirds of the initial kinetic energy is lost."
+    }
+  ],
+  "example-5-1": [
+    {
+      "rows": [
+        ["\\sum\\vec F=M\\vec a_{\\rm cm}"],
+        "Without solar gravity, there is no inward force in this model.",
+        ["\\vec a_{\\rm cm}=0\\Rightarrow\\vec v_{\\rm cm}=\\text{constant}"],
+        "The center moves along the tangent to the former orbit.",
+        ["\\tau_{\\rm cm}=0\\Rightarrow L_{\\rm spin}=\\text{constant}"]
+      ],
+      "answer": "B. Earth continues spinning about its axis but leaves its orbit."
+    }
+  ],
+  "example-5-2": [
+    {
+      "rows": [
+        ["\\omega=\\Delta\\theta/\\Delta t"],
+        ["\\Delta\\theta=2\\pi N"],
+        ["\\omega=\\frac{2\\pi N}{\\Delta t}"],
+        ["\\omega=\\frac{2\\pi(1200)}{60}\\,\\mathrm{rad/s}"],
+        ["\\omega=40\\pi\\,\\mathrm{rad/s}\\approx\\boxed{126\\,\\mathrm{rad/s}}"]
+      ],
+      "answer": "The flywheel’s angular speed is 126 rad/s."
+    }
+  ],
+  "example-5-3": [
+    {
+      "rows": [
+        ["\\bar\\alpha=\\Delta\\omega/\\Delta t"],
+        ["\\omega_i=2\\pi f", "\\omega_f=0"],
+        ["\\bar\\alpha=-2\\pi f/\\Delta t"],
+        ["\\bar\\alpha=-\\frac{2\\pi(12)}{50}\\,\\mathrm{rad/s^2}"],
+        ["\\bar\\alpha\\approx-1.5\\,\\mathrm{rad/s^2}"]
+      ],
+      "answer": "The magnitude of the average angular deceleration is 1.5 rad/s²."
+    }
+  ],
+  "example-5-4": [
+    {
+      "rows": [
+        ["\\omega_f^2=\\omega_i^2+2\\alpha\\Delta\\theta"],
+        ["0=\\omega_i^2+2\\alpha(2\\pi N)"],
+        ["N=-\\frac{\\omega_i^2}{4\\pi\\alpha}"],
+        ["N=-\\frac{[45(2\\pi)/60]^2}{4\\pi(-0.8)}"],
+        ["N\\approx\\boxed{2.2}"]
+      ],
+      "answer": "The turntable turns about 2.2 revolutions, including two full turns."
+    }
+  ],
+  "example-5-5": [
+    {
+      "rows": [
+        ["\\lvert\\tau\\rvert=rF\\sin\\theta"],
+        ["r=0.24\\,\\mathrm m", "F_\\perp=F\\sin\\theta"],
+        ["\\tau_A=0.24(400)\\sin0^\\circ=0", "\\tau_B=0.24(90)=21.6\\,\\mathrm{N\\,m}"],
+        ["\\tau_C=0.24(75)\\sin60^\\circ", "\\tau_D=0.24(150)\\sin30^\\circ"],
+        ["21.6>18.0>15.6>0"]
+      ],
+      "answer": "B. The greatest torque magnitude is 21.6 N·m."
+    }
+  ],
+  "example-5-6": [
+    {
+      "rows": [
+        "The rod is the system. Its weight acts at its center.",
+        "At the right end, the hanging block pulls vertically downward with force mg.",
+        "At that same end, the cord pulls up and left at 30° to the rod.",
+        ["TL\\sin30^\\circ=Mg(L/2)+mgL"],
+        ["H_x=T\\cos30^\\circ>0", "H_y=Mg/2>0"]
+      ],
+      "answer": "Draw four arrows, with the hinge force pointing up and right from the left end."
+    }
+  ],
+  "example-5-7": [
+    {
+      "part": "A",
+      "rows": [
+        ["I=\\sum_i m_ir_i^2"],
+        ["I=I_{\\rm upper}+I_{\\rm lower}"],
+        ["I_{\\rm upper}=2mr^2", "I_{\\rm lower}=2(2m)(2r)^2"],
+        ["I=2mr^2+16mr^2"],
+        ["\\boxed{I=18mr^2}"]
+      ],
+      "answer": "The four masses contribute 18mr² about the central post."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["I_{\\rm pair}=2md^2"],
+        ["I_u=2mr^2", "I_l=2(2m)(2r)^2"],
+        ["\\frac{I_u}{I_l}=\\frac{m}{2m}\\left(\\frac r{2r}\\right)^2"],
+        ["\\frac{I_u}{I_l}=\\tfrac12(\\tfrac12)^2"],
+        ["\\boxed{I_u=I_l/8}"]
+      ],
+      "answer": "The upper pair contributes one-eighth as much as the lower pair."
+    }
+  ],
+  "example-5-8": [
+    {
+      "rows": [
+        ["I=I_{\\rm cm}+Md^2"],
+        ["I_{\\rm cm}=ML^2/12", "d=L/2"],
+        ["I_{\\rm end}=\\frac{ML^2}{12}+M(L/2)^2"],
+        ["I_{\\rm end}=(\\tfrac1{12}+\\tfrac14)ML^2"],
+        ["\\boxed{I_{\\rm end}=\\tfrac13ML^2}"]
+      ],
+      "answer": "B. The rotational inertia about the end is one-third of ML²."
+    }
+  ],
+  "example-5-9": [
+    {
+      "part": "A",
+      "rows": [
+        ["I_{\\rm tot}=I_{\\rm rod}+2I_{\\rm sphere}"],
+        ["L=2(d-R)", "I_{\\rm rod}=mL^2/12"],
+        ["I_{\\rm sphere}=\\tfrac25MR^2+Md^2"],
+        ["I_{\\rm rod}=\\frac{0.150(0.36)^2}{12}", "I_{\\rm sphere}=0.750[0.4(0.04)^2+0.22^2]"],
+        ["I=0.00162+2(0.03678)", "I=\\boxed{0.07518\\,\\mathrm{kg\\,m^2}}"]
+      ],
+      "answer": "The dumbbell’s rotational inertia is about 0.0752 kg·m²."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["f=I_{\\rm rod}/I_{\\rm tot}"],
+        ["I_{\\rm rod}=mL^2/12"],
+        ["f=\\frac{mL^2}{12I_{\\rm tot}}"],
+        ["f=\\frac{0.150(0.36)^2}{12(0.07518)}"],
+        ["f\\approx0.02155\\approx\\boxed{2.2\\%}"]
+      ],
+      "answer": "The rod accounts for about 2.2% of the total rotational inertia."
+    }
+  ],
+  "example-5-10": [
+    {
+      "rows": [
+        ["\\sum\\tau=0"],
+        "The central force has no lever arm. Take counterclockwise as positive and distances in centimeters.",
+        ["\\tau_A=27(30)-10(50)=310", "\\tau_B=71(30)-50(50)=-370"],
+        ["\\tau_C=25(30)-15(50)=0", "\\tau_D=12(30)-43(50)=-1790"],
+        ["\\boxed{\\tau_C=0\\,\\mathrm{N\\,cm}}"]
+      ],
+      "answer": "C. Only beam C has equal clockwise and counterclockwise torques."
+    }
+  ],
+  "example-5-11": [
+    {
+      "rows": [
+        ["\\sum\\tau_{\\rm right}=0"],
+        "At the tipping point the left support no longer pushes on the plank.",
+        ["m_{\\rm child}gr=m_{\\rm plank}g d"],
+        ["r=\\frac{m_{\\rm plank}d}{m_{\\rm child}}=\\frac{30(1.5)}{50}\\,\\mathrm m"],
+        ["r=\\boxed{0.90\\,\\mathrm m}"]
+      ],
+      "answer": "The child can move 0.90 m beyond the right support before the plank tips."
+    }
+  ],
+  "example-5-12": [
+    {
+      "rows": [
+        ["\\tau=rF\\sin\\theta"],
+        "Take clockwise as positive. The two outer forces act clockwise.",
+        ["\\tau_{\\rm net}=R(F_1+F_2)-rF_3\\sin\\theta"],
+        ["\\tau_+=0.25(10+9)", "\\tau_-=0.10(12)\\sin30^\\circ"],
+        ["\\tau_{\\rm net}=4.75-0.60=\\boxed{4.15\\,\\mathrm{N\\,m}}"]
+      ],
+      "answer": "The net torque is 4.15 N·m clockwise, so the angular acceleration is clockwise."
+    }
+  ],
+  "example-5-13": [
+    {
+      "rows": [
+        ["\\sum F=ma", "\\sum\\tau=I\\alpha"],
+        ["mg-T=ma", "TR=I\\alpha"],
+        ["\\alpha=a/R", "T=Ia/R^2"],
+        ["mg=ma+\\frac{\\tfrac12MR^2}{R^2}a"],
+        ["\\boxed{a=\\frac{2m}{2m+M}g}"]
+      ],
+      "answer": "The block accelerates downward. The pulley’s inertia reduces the acceleration below g."
+    }
+  ],
+  "example-6-1": [
+    {
+      "rows": [
+        ["K=\\tfrac12I_1\\omega^2"],
+        ["I_1=\\tfrac12MR^2", "I_2=\\tfrac12(M/2)(R/2)^2=I_1/8"],
+        ["\\frac{K_f}{K}=\\frac{I_1+I_2}{I_1}\\left(\\frac{\\omega_f}{\\omega}\\right)^2"],
+        ["\\frac{K_f}{K}=\\frac98\\left(\\frac23\\right)^2"],
+        ["\\boxed{K_f=K/2}"]
+      ],
+      "answer": "A. At the stated final angular speed the disks have half the first disk’s original kinetic energy."
+    }
+  ],
+  "example-6-2": [
+    {
+      "rows": [
+        ["\\bar P_{\\rm wheel}=W_{\\rm net}/t"],
+        ["W_{\\rm net}=K_f-K_i"],
+        ["K_f=0", "K_i=\\tfrac12 I\\omega^2"],
+        ["\\bar P_{\\rm wheel}=\\frac{0-\\tfrac12 I\\omega^2}{t}"],
+        ["\\boxed{\\bar P_{\\rm dissipated}=\\frac{I\\omega^2}{2t}}"]
+      ],
+      "answer": "The dissipation rate is positive. The average power delivered to the wheel has the opposite sign."
+    }
+  ],
+  "example-6-3": [
+    {
+      "rows": [
+        ["W_{\\rm net}=\\Delta K_{\\rm rot}"],
+        ["W=10\\pi-5\\pi=5\\pi\\,\\mathrm J"],
+        ["W=\\tfrac14 MR^2\\omega^2\\Rightarrow\\omega=\\sqrt{\\frac{4W}{MR^2}}"],
+        ["\\omega=\\sqrt{\\frac{4(5\\pi)}{5.0(0.20)^2}}\\,\\mathrm{rad/s}"],
+        ["\\omega\\approx\\boxed{17.7\\,\\mathrm{rad/s}}"]
+      ],
+      "answer": "The cylinder is still rotating in the positive direction at 17.7 rad/s."
+    }
+  ],
+  "example-6-4": [
+    {
+      "rows": [
+        ["L=I_{\\rm tot}\\omega"],
+        ["I_{\\rm tot}=I_{\\rm bar}+I_1+I_2"],
+        ["I_1=3MR^2", "I_2=MR^2"],
+        ["L=(\\tfrac16+3+1)MR^2\\omega"],
+        ["\\boxed{L=\\tfrac{25}{6}MR^2\\omega}"]
+      ],
+      "answer": "C. Both particles and the bar contribute to the angular momentum about the pivot."
+    }
+  ],
+  "example-6-5": [
+    {
+      "rows": [
+        ["\\Delta L=A_{\\tau,t}"],
+        ["I(\\omega_f-\\omega_0)=A_++A_-"],
+        ["\\omega_f=\\omega_0+\\frac{A_++A_-}{I}"],
+        ["\\omega_f=-2.0+\\frac{\\tfrac12(3)(10)-2(5)}{5.0}"],
+        ["\\omega_f=\\boxed{-1.0\\,\\mathrm{rad/s}}"]
+      ],
+      "answer": "At 5 s the object rotates in the negative direction at 1.0 rad/s."
+    }
+  ],
+  "example-6-6": [
+    {
+      "rows": [
+        ["\\bar\\tau=\\Delta L/\\Delta t"],
+        ["\\Delta L_A=20-0", "\\Delta L_B=5-0"],
+        ["\\frac{\\bar\\tau_B}{\\bar\\tau_A}=\\frac{\\Delta L_B}{\\Delta L_A}"],
+        ["\\frac{\\bar\\tau_B}{\\bar\\tau_A}=\\frac{5/5}{20/5}"],
+        ["\\boxed{\\bar\\tau_B=\\tfrac14\\bar\\tau_A}"]
+      ],
+      "answer": "D. The magnitude of B’s average torque is one-quarter of A’s."
+    }
+  ],
+  "example-6-7": [
+    {
+      "rows": [
+        ["L_i=L_f"],
+        ["mvR\\sin\\theta=I_f\\omega"],
+        ["\\omega=\\frac{mvR\\sin\\theta}{I_f}"],
+        ["I_f=MR^2+mR^2"],
+        ["\\boxed{\\omega=\\frac{mv\\sin\\theta}{(M+m)R}}"]
+      ],
+      "answer": "The tire and dart rotate counterclockwise as viewed from above."
+    }
+  ],
+  "example-6-8": [
+    {
+      "rows": [
+        ["\\tau_{\\rm ext,cm}\\approx0\\Rightarrow L_i=L_f"],
+        ["I_i\\omega_i=I_f\\omega_f"],
+        ["\\frac{\\omega_f}{\\omega_i}=\\frac{I_i}{I_f}"],
+        "Tucking moves mass closer to the rotation axis, reducing rotational inertia.",
+        ["I_f<I_i\\Rightarrow\\lvert\\omega_f\\rvert>\\lvert\\omega_i\\rvert"]
+      ],
+      "answer": "B. The diver’s rotational inertia decreases and angular speed increases."
+    }
+  ],
+  "example-6-9": [
+    {
+      "part": "A",
+      "rows": [
+        ["K_i+U_i=K_f+U_f"],
+        ["Mgh=\\tfrac12 Mv^2+\\tfrac12 I\\omega^2"],
+        ["\\omega=v/R", "v^2=\\frac{2Mgh}{M+I/R^2}"],
+        ["v^2=\\frac{2Mgh}{M+\\tfrac25M}"],
+        ["\\boxed{v=\\sqrt{10gh/7}}"]
+      ],
+      "answer": "The sphere moves down the incline with a speed determined by its vertical drop."
+    },
+    {
+      "part": "B",
+      "rows": [
+        ["\\sum F_\\parallel=Ma", "\\sum\\tau_{\\rm cm}=I\\alpha"],
+        ["Mg\\sin\\theta-f_s=Ma", "f_sR=I\\alpha"],
+        ["f_s=Ia/R^2"],
+        ["Mg\\sin\\theta=(M+\\tfrac25M)a"],
+        ["\\boxed{a=\\tfrac57g\\sin\\theta}"]
+      ],
+      "answer": "The center of mass accelerates down the incline at five-sevenths of the downhill component of g."
+    }
+  ],
+  "example-6-10": [
+    {
+      "rows": [
+        ["\\tau_{\\rm about\\ planet}=0\\Rightarrow L_1=L_2"],
+        ["mr_1v_1\\sin\\phi_1=mr_2v_2\\sin\\phi_2"],
+        ["v_2=\\frac{r_1v_1\\sin\\phi_1}{r_2\\sin\\phi_2}"],
+        ["\\phi_1=\\phi_2=90^\\circ"],
+        ["\\boxed{v_2=\\frac{r_1}{r_2}v_1}"]
+      ],
+      "answer": "A. The satellite moves more slowly at its farthest point."
+    }
+  ],
+  "example-7-1": [
+    {
+      "rows": [
+        ["f_pT_p=1"],
+        ["T_p=2\\pi\\sqrt{\\ell/g}"],
+        ["f_p=1/T_p"],
+        ["f_p=\\frac{1}{2\\pi\\sqrt{\\ell/g}}"],
+        ["\\boxed{f_p=\\frac1{2\\pi}\\sqrt{g/\\ell}}"]
+      ],
+      "answer": "C. The small-angle frequency decreases as the pendulum gets longer."
+    }
+  ],
+  "example-7-2": [
+    {
+      "rows": [
+        ["a=-\\omega^2y"],
+        "The acceleration graph starts at its positive maximum.",
+        ["y_0=-a_0/\\omega^2"],
+        ["a_0=\\omega^2A"],
+        ["\\boxed{y_0=-A}"]
+      ],
+      "answer": "The object starts at rest one amplitude below equilibrium."
+    }
+  ],
+  "example-7-3": [
+    {
+      "rows": [
+        ["E_1=E_2"],
+        ["U_1+K_1=U_2+K_2"],
+        ["U_2=U_1+K_1-K_2"],
+        ["U_2=(350+0-230)\\,\\mathrm J"],
+        ["U_2=\\boxed{120\\,\\mathrm J}"]
+      ],
+      "answer": "The potential energy is 120 J. At maximum displacement all 350 J was potential energy."
+    }
+  ],
+  "example-7-4": [
+    {
+      "rows": [
+        ["E_i=E_f"],
+        ["\\tfrac12 kA^2=\\tfrac12 mv_{\\max}^2"],
+        ["v_{\\max}=A\\sqrt{k/m}"],
+        ["v_{\\max}=0.30\\sqrt{80/0.40}\\,\\mathrm{m/s}"],
+        ["v_{\\max}\\approx\\boxed{4.2\\,\\mathrm{m/s}}"]
+      ],
+      "answer": "The maximum speed is 4.2 m/s as the block passes equilibrium."
+    }
+  ],
+  "example-8-1": [
+    {
+      "rows": [
+        ["\\sum F_y=0", "F_B=\\rho gV_{\\rm sub}"],
+        ["T_0-T=\\tfrac12\\rho gL^3"],
+        ["L=\\sqrt[3]{\\frac{2(T_0-T)}{\\rho g}}"],
+        ["L=\\sqrt[3]{\\frac{2(16-12)}{700(10)}}\\,\\mathrm m"],
+        ["L\\approx0.105\\,\\mathrm m=\\boxed{10.5\\,\\mathrm{cm}}"]
+      ],
+      "answer": "C. Using g = 10 m/s², the cube is 10.5 cm wide."
+    }
+  ],
+  "example-8-2": [
+    {
+      "rows": [
+        ["P+\\rho gy+\\tfrac12\\rho v^2=B"],
+        ["B_1=B_2=4.5\\ \\text{divisions}"],
+        ["P_2=2(1.5)=3", "\\rho gy_2=1(6/12)=0.5"],
+        ["\\tfrac12\\rho v_2^2=4.5-3-0.5=1"],
+        ["\\boxed{(P_2,\\rho gy_2,\\tfrac12\\rho v_2^2)=(3,0.5,1)}"]
+      ],
+      "answer": "Draw the pressure bar to 3 divisions, the gravitational bar to half a division and the kinetic bar to 1 division."
+    }
+  ],
+  "example-9-1": [
+    {
+      "rows": [
+        "Record the scale reading in air. At each of several partial depths, average repeated readings after the scale settles to reduce scatter.",
+        "Measure depth from the liquid surface to the block’s bottom. Keep the block vertical and clear of the walls.",
+        ["F_B=T_0-T", "V_{\\rm sub}=Ah"],
+        ["T_0-T=\\rho gAh"],
+        ["S=\\frac{\\Delta(T_0-T)}{\\Delta h}=\\rho gA", "\\boxed{\\rho=\\frac{S}{gA}}"]
+      ],
+      "answer": "Plot the loss of tension (N) against depth (m). Divide the best-fit slope by gA to obtain the density."
+    }
+  ]
+}

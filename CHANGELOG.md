@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 20:59 · Five-step working for all numbered revision examples
+
+- Added 132 compact solutions for 103 examples, including 15 multipart problems, 41 choice questions and the experimental design drill. Each full explanation stays first. Each part has five rows under “5-step working:” and a final answer. Text and equations share the existing answer reveal and stay out of search results.
+- Preserved the source pages, diagrams, choices and keys. The new solutions clarify assumptions and give the correct acceleration in 5.13 and the signed power distinction in 6.2. The original source expressions remain for author review.
+- Verified release 15ac76d649ebb50d with python3 build.py, the Node suite, strict KaTeX compilation, syntax checks on all generated JavaScript, ZIP testing and byte-for-byte reassembly. English and Chinese reader checks passed locally and offline. Chrome opened all 103 examples at 1440 and 320 px locally and 390 px offline, with 132 working blocks, no early reveals and no oversized equations. Verified the original chapter review formulas independently of the new lab solution.
+
 ## 2026-12-20 20:42 · Example 1.7 heading and final answer
 
 - Added the requested “5-line Working:” heading above the five calculation rows. The final sentence gives the jet’s speed and direction together, including the horizontal reference.

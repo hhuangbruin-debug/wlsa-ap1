@@ -36,6 +36,39 @@ for(let ci=0;ci<source.length;ci++){
   assert.equal((after.html.match(/<svg\b/g)||[]).length,(before.html.match(/<svg\b/g)||[]).length);
  }
 }
+// Each numbered example has a supplement, including the lab in Chapter 9.
+const katex=require('../edition/node_modules/katex');
+const supplements=new Set();
+let solutions=0;
+for(const c of destination)for(const p of c.pages){
+ const ids=[...p.html.matchAll(/id="(example-[P0-9]+-\d+)"/g)].map(m=>m[1]);
+ assert.deepEqual(Object.keys(p.working||{}),ids);
+ for(const id of ids){
+  assert(!supplements.has(id),id);
+  supplements.add(id);
+  const parts=p.working[id];
+  assert(parts.length,id);
+  for(const [i,part] of parts.entries()){
+   solutions++;
+   assert.equal(part.part,parts.length>1?'ABCDE'[i]:undefined,id);
+   assert.equal(part.rows.length,5,id);
+   assert(part.answer.trim(),id);
+   for(const line of part.rows){
+    if(typeof line==='string'){assert(line.trim(),id);continue}
+    assert(line.length,id);
+    for(const [j,tex] of line.entries()){
+     assert(tex.trim(),id);
+     katex.renderToString('\\displaystyle '+tex+(j<line.length-1?',':''),{strict:'error'});
+    }
+   }
+   const key=p.html.split('id="'+id+'"')[1].split('class="worked"')[0].match(/The correct answer is\s*([A-D])/)?.[1];
+   if(key)assert(part.answer.startsWith(key+'.'),id);
+  }
+ }
+}
+assert.equal(supplements.size,103);
+assert.equal(solutions,132);
+console.log(solutions,'five-step solutions checked for',supplements.size,'numbered examples.');
 // Read the actual KaTeX output separately from the source comparison.
 const page=(chapter,number)=>destination[chapter].pages[number-1];
 for(const c of destination.slice(1,8))for(const p of c.pages){

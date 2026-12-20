@@ -14,16 +14,22 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
     const total=pages.reduce((n,p)=>n+(p.html.match(/class="(?:worked|understanding-check)"/g)||[]).length,0);
     return total?[{hash:'#revision/'+c.id+'/'+s.id,total,first:c.pages.indexOf(pages[0])+1}]:[];
    })));
-  let questions=0,choices=0;
+  let questions=0,choices=0,examples=0,parts=0;
   for(const section of sections){
    await page.evaluate(hash=>{location.hash=hash},section.hash);
    await page.waitForFunction(s=>document.querySelector('.rev-part')?.id==='rev-source-'+s.first&&
     document.querySelector('.rev-contents a[aria-current]')?.getAttribute('href')===s.hash,section);
    const counts=await page.evaluate(()=>{
     const cards=[...document.querySelectorAll('.rev-task')];
-    let mcqs=0;
+    let mcqs=0,examples=0,parts=0;
     for(const card of cards){
      if(!card.classList.contains('is-current'))card.querySelector('button').click();
+     const example=card.querySelector('.rev-example[id^="example-"]');
+     const blocks=[...card.querySelectorAll('.rev-working')];
+     if(example){
+      examples++;
+      if(!blocks.length||!blocks.every(b=>b.closest('details.solution:not([open]),.reason[hidden]')))throw Error('Reveal failed '+example.id);
+     }else if(blocks.length)throw Error('Unexpected working outside numbered example');
      const quiz=card.querySelector('.mcq');
      if(quiz){
       mcqs++;
@@ -36,14 +42,31 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
       card.querySelector('details.solution summary').click();
       if(!card.querySelector('details.solution[open]'))throw Error('Missing solution');
      }
+     for(const block of blocks){
+      parts++;
+      if(!block.offsetWidth||block.closest('details:not([open]),.reason[hidden]'))throw Error('Working not shown '+example.id);
+      if(block.querySelectorAll(':scope > div').length!==5||!block.lastElementChild.matches('p'))throw Error('Incomplete working '+example.id);
+      for(const math of block.querySelectorAll('.katex-html')){
+       if(math.getBoundingClientRect().width>block.clientWidth+1)throw Error('Wide formula '+example.id);
+      }
+     }
      if(document.documentElement.scrollWidth>innerWidth+2)throw Error('Overflow '+location.hash+' '+card.querySelector('h3').textContent);
     }
-    return {questions:cards.length,mcqs};
+    return {questions:cards.length,mcqs,examples,parts};
    });
    assert.equal(counts.questions,section.total,section.hash);
    questions+=counts.questions;
    choices+=counts.mcqs;
+   examples+=counts.examples;
+   parts+=counts.parts;
   }
+  await page.evaluate(()=>{location.hash='#revision/9/Review'});
+  const lab=page.locator('#example-9-1');
+  await lab.waitFor();
+  await lab.locator('details.solution > summary').click();
+  await lab.locator('.rev-working > p:last-child').waitFor();
+  assert.equal(examples+1,103);
+  assert.equal(parts+await lab.locator('.rev-working').count(),132);
   console.log({sections:sections.length,questions,choices,errors});
   assert.equal(questions,158);
   assert.equal(choices,41);

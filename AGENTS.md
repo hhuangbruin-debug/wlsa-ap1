@@ -9,12 +9,10 @@
 
 ## Deployment preference
 
-- Deploy future website updates to https://wlsa-ap1-olive.vercel.app/ using the existing ujones582-3895/wlsa-ap1 Vercel project.
-- Do not publish to GitHub Pages.
-- The original production site is owned by Victor-dwh1220. Olive is the staging target.
+- Publish future website releases only to Henry Huang’s GitHub Pages site at https://hhuangbruin-debug.github.io/wlsa-ap1/. After verifying main, run `gh workflow run check.yml --ref main -f pages_commit=<full-main-SHA>` and verify the deployment. Routine pushes remain checks only.
+- Leave Olive at https://wlsa-ap1-olive.vercel.app/ unchanged unless explicitly requested. Pages uses its existing private score endpoint and library images.
+- Victor-dwh1220 owns the original production site. The original-site merge remains deferred.
 - Publishing or promoting a release to https://wlsa-ap1.vercel.app/ requires the user's explicit approval for that release. Do not configure automatic original-domain releases.
 - Preserve the original site's features and students' existing saved attempts when integrating approved updates. Keep the original origin and existing storage identifiers.
 
-- The original-site merge is currently deferred. Deploy to olive for presentation to Victor and wait for a fresh decision before updating production.
-
-- Build the combined FRQ and revision-notes edition with the repository's ordinary `python3 build.py` pipeline. Keep the snapshot-based historical preview separate from olive releases.
+- Build the combined FRQ and revision-notes edition with the repository's ordinary `python3 build.py` pipeline. Keep the snapshot-based historical preview separate from Pages releases.

@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 16:08 · Formal bilingual instructions for the final exam on GitHub Pages
+
+- Replaced the introductory topic breakdown and individual FRQ descriptions with section totals. Clarified the 90-minute limit, automatic submission at 00:00, single attempt, independent work without AI, preparations and attaching images of handwritten responses. Recorded Henry’s GitHub Pages site as the sole default website release target. Both Vercel deployments remain unchanged.
+- Ran `python3 build.py`, Node suites, syntax checks across dist, ZIP integrity and offline archive reassembly checks. Compared the generated CSS and final paper byte for byte with the previous build. Inspected English desktop and Chinese mobile screens. Verified navigation, full sittings, grading, AI lock, timer, offline reader and simulated Pages submissions in both languages. Browser tests intercepted score writes.
+- Release `99f177725de7e769`. Deployment and verification runs are available in [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/workflows/check.yml).
+
 ## 2026-12-20 16:01 · Verified GitHub Pages and Olive release `c4b821a59d080139`
 
 - Merged `34e8c61` into Henry’s main branch by fast-forward. [Push checks](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50599145217) and [manual Pages deployment](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50599156775) succeeded. Confirmed [the live final](https://hhuangbruin-debug.github.io/wlsa-ap1/?lang=en#mock/final) and Olive preview alias `dpl_HFxUaXFZ4SMvgay1LqGwc7cT5mBM` serve the expected release. Victor’s domain was untouched.

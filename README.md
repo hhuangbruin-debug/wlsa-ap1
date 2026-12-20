@@ -36,7 +36,7 @@ git remote add origin https://github.com/hhuangbruin-debug/wlsa-ap1.git
 git push -u origin main
 ```
 
-在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。日常推送只执行检查。单次发布到 GitHub Pages 需要单独授权。在 Actions → Check AP Physics 1 → Run workflow 选择 main，在 pages_commit 输入已获授权的 main 完整提交 SHA。留空只运行检查。部署详情见 [部署说明](docs/deployment.md)。
+在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。网站默认仅发布到 GitHub Pages。日常推送只执行检查。在 Actions → Check AP Physics 1 → Run workflow 选择 main，在 pages_commit 输入已验证的 main 完整提交 SHA。留空只运行检查。部署详情见 [部署说明](docs/deployment.md)。
 
 ## 师生直接协作
 

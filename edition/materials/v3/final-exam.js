@@ -85,16 +85,17 @@ const finalExam=(()=>{
  function intro(){
   if(confirmation)return identify();
   return `<article class="fe-sheet">
-   <div class="fe-tag"><span>Specialty Limited</span> ${t('Can only attempt once','仅可作答一次')}</div>
+   <div class="fe-tag"><span>Specialty Limited</span> ${t('One attempt only','仅限一次作答')}</div>
    <h1 lang="en">${name}</h1>
-   <p>${t('Units 1–5, from kinematics to rotational dynamics. Eighteen of the 20 multiple-choice questions focus on energy, momentum or torque and rotation.','范围为第 1–5 单元，从运动学到转动动力学。20 道选择题中有 18 道重点考查能量、动量或力矩与转动。')}</p>
+   <p>${t('This exam consists of 20 multiple-choice questions and 4 free-response questions. You have 90 minutes to complete both sections. When the timer reaches 00:00, the exam will end and the system will automatically submit your saved responses.','本次考试共设 20 道选择题和 4 道简答题，两部分共计 90 分钟。倒计时归零（00:00）时，考试结束，系统将自动提交已保存的答案。')}</p>
    <div class="fe-list">
-    <div><b>20 MCQ</b><span>${t('Multiple choice · 2 points each','单选题 · 每题 2 分')}</span><b>40</b></div>
-    ${bank.frq.map((q,i)=>`<div><b>FRQ ${i+1}</b><span>${t(q.kind,['数学运算','定性与定量表征转换','实验设计与分析','综合数学推导 · 转动动力学'][i])}</span><b>15</b></div>`).join('')}
+    <div><b>${t('20 MCQs','20 题')}</b><span>${t('Multiple choice · 2 points each','选择题 · 每题 2 分')}</span><b>40</b></div>
+    <div><b>${t('4 FRQs','4 题')}</b><span>${t('Free response · 15 points each','简答题 · 每题 15 分')}</span><b>60</b></div>
     <div><b>${t('Total','总计')}</b><span>${t('Points','分值')}</span><b>100</b></div>
    </div>
-   <p>${t('You have 90 minutes for both sections. The timer keeps running if you leave. It turns red at 05:00 and submits your saved answers at 00:00. Each FRQ is worth 15 points. Have a calculator and paper ready.','两部分共 90 分钟。离开页面后继续计时，剩余 5 分钟时倒计时变红，归零时自动提交已保存的答案。每道简答题为 15 分。英文试题，请备好计算器和草稿纸。')}</p>
-   <aside>${t('Starting uses your only attempt in this browser. Your work saves here as you go. Return on the same device and browser to resume. Submission locks your answers and opens the MCQ results and FRQ self-scoring guides.','开始后将使用此浏览器唯一一次作答机会。进度自动保存在本机。请使用同一设备和浏览器继续。交卷后答案锁定，并开放选择题成绩与简答题自评指南。')}</aside>
+   <p>${t('To simulate exam conditions, we recommend that you work independently in a quiet setting without using AI tools or seeking outside assistance. Close unrelated tabs and applications, silence notifications, and set aside any devices you do not need for the exam.','为模拟正式考试环境，建议您在安静的场所独立作答，不使用人工智能工具，也不寻求他人协助。请关闭与考试无关的浏览器标签页和应用程序，关闭消息提醒，并将考试无需使用的电子设备放在一旁。')}</p>
+   <p>${t('Before you begin, prepare a calculator, scratch paper, pens or pencils, and an eraser. If you plan to submit handwritten work, have a camera or phone ready. Allow time to photograph your work and attach a clear image to each corresponding response before the exam ends.','考试开始前，请备好计算器、草稿纸、钢笔或铅笔及橡皮。如需提交手写答案，请备好相机或手机，并预留充足时间，在考试结束前将清晰的照片分别附在相应题目的答题区内。')}</p>
+   <aside>${t('You may attempt this exam only once. The timer continues to run if you leave this page. To resume, return using the same browser on the same device. You cannot change your responses after submission.','本次考试仅限一次作答。离开本页面后，系统仍将继续计时。如需继续作答，请使用原设备和原浏览器返回本页面。交卷后，您将无法修改答案。')}</aside>
    <div class="fe-actions">${button('start',t('Start exam','开始考试'),true)}</div>
   </article>`;
  }

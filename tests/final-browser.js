@@ -20,7 +20,12 @@ async function test(browser,lang,width){
  assert.equal(await l('#exam-form option').count(),9);
  await fit();
  await l('.fe-banner a').click();await l('.fe-list').waitFor();await fit();
- assert.deepEqual(await l('.fe-list b:last-child').allTextContents(),['40','15','15','15','15','100']);
+ assert.deepEqual(await l('.fe-list b:last-child').allTextContents(),['40','60','100']);
+ const intro=await l('.fe-sheet').innerText();
+ assert.match(intro,lang==='en'?/20 multiple-choice questions and 4 free-response questions/:/20 道选择题和 4 道简答题/);
+ assert.match(intro,/90.*00:00/);
+ assert.doesNotMatch(intro,/FRQ [1-4]|rotational dynamics|mathematical routines|experimental design|表征转换|转动动力学|实验设计/i);
+ await snap('instructions');
  await click('start');await click('cancel');assert.equal(await data(),null);
  await click('start');await click('begin');assert.equal(await data(),null);
  await l('#fe-nickname').fill('Alex');await click('begin');assert.equal(await data(),null);

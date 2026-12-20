@@ -148,6 +148,15 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-reader .bb-legend-unanswered{border-style:solid}
 .fe-reader .bb-nav-popover .bb-legend{border-color:#aaa}
 .fe-reader .bb-nav-popover .bb-legend-flag{width:13px;height:18px}
+/* Check Your Work uses the practice grid's 40px buttons. Cap the space
+   between columns at 32px and keep both sections on the same tracks. */
+.fe-reader .bb-section-review .bb-review-grid .bb-question-grid{
+ column-gap:0;justify-content:space-between;box-sizing:content-box;
+ max-width:calc(10 * 40px + 9 * 32px)
+}
+@container (max-width:550px){
+ .fe-reader .bb-section-review .bb-review-grid .bb-question-grid{max-width:calc(5 * 40px + 4 * 32px)}
+}
 .fe-reader .bb-nav-popover .bb-question-grid{column-gap:0}
 .fe-reader .bb-nav-popover .bb-square.is-unanswered{border-color:black;color:var(--exam-blue)}
 .fe-reader .bb-nav-popover .bb-current-pin{top:-18px}

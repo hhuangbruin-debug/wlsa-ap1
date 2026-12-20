@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 16:19 · Check Your Work question spacing on GitHub Pages
+
+- Matched the reference’s horizontal spacing on the final mock. Each 40 px square has a 32 px gap to its neighbor on desktop, up from 10 px. Both sections share columns and preserve the 24 px row gap. Narrower screens reduce the horizontal gap before wrapping. The selector only applies to the final exam’s Check Your Work screen.
+- Measured the original Pages layout, inspected the updated desktop and mobile screenshots and tested alignment, fit and FRQ navigation at 13 widths from 280 to 1440 px in both languages. Verified that the compact navigator retained its spacing. Added a regression test covering all 24 buttons.
+- Ran `python3 build.py`, Node suites, syntax checks for generated JavaScript, ZIP integrity and reassembly checks, offline reader and bilingual browser tests for timing, marking, submission, grading and the AI lock. The final paper matched the previous release byte for byte. [GitHub Pages deployment](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/workflows/check.yml) for release `fab9ac40ae168013`.
+
 ## 2026-12-20 16:15 · Exam panel and candidate instructions on GitHub Pages
 
 - Removed the unit range and emphasis from the mock exam panel in both languages. Retained the duration and question counts. Used a restrained navy heading, one-attempt notice, scoring table and four numbered instructions. The first step now says “Continue” and the name form identifies “Begin exam” as the timed start. The exam paper, scoring and attempt logic are unchanged.

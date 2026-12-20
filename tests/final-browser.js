@@ -122,6 +122,18 @@ async function test(browser,lang,width){
  await other.goto(url+'/final');await other.locator('#ptDraft').first().waitFor();
  await l('.pt-navigator').click();await click('check');await l('[data-fe=confirm]').waitFor();await fit();await snap('check');
  assert(await l('.bb-review-card .bb-square').first().isVisible());
+ const cells=await l('.bb-review-card .bb-square').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+ assert.equal(cells.length,24);
+ assert(cells.every(r=>r.width===40&&r.height===40&&r.left>=0&&r.right<=width));
+ const columns=cells.filter(r=>r.top===cells[0].top).length;
+ assert.equal(columns,width>=812?10:5);
+ const gap=cells[1].left-cells[0].right;
+ if(width>=812)assert.equal(gap,32);
+ else assert(gap>0&&gap<=32);
+ for(const [i,r] of cells.entries()){
+  const col=(i%20)%columns;
+  assert(Math.abs(r.left-cells[0].left-col*(40+gap))<0.1,'Review grid columns must align across sections');
+ }
  await l('.bb-review-card .bb-square').first().click();
  await l('[data-option][aria-checked=true]').waitFor();
  await l('.pt-navigator').click();await click('check');

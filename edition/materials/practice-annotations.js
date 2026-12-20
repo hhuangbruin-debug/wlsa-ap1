@@ -4,7 +4,7 @@ function annotationLine(line){
  const parts=[];
  let source='';
  function visit(node){
-  const math=node.localName==='math'||node.classList?.contains('math-root');
+  const math=node.localName==='math'||node.classList?.contains('math-root')||node.classList?.contains('pt-equation');
   if(node.nodeType===3||math){
    const start=source.length;
    source+=(node.classList?.contains('math-root')?node.querySelector('math'):node).textContent;

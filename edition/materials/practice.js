@@ -1546,7 +1546,7 @@ const practiceUI=(()=>{
   if(sheet?.uid!==a.uid||a.finished)sheet=null;
   if(sheet?.open)requestAnimationFrame(()=>mountReference(a));
   if(a.finished)return `<div class="pt-top pt-review-bar"><div class="pt-section-info"><h1>AP Physics 1</h1>Answer review</div>
-   <button class="btn quiet" data-act="record">Exit review</button></div>`;
+   ${examTools.reviewButton()}<button class="btn quiet" data-act="record">Exit review</button></div>`;
   return `<div class="pt-top" role="region" aria-label="Practice tools">
    <div class="pt-section-info"><h1>${title}</h1><button type="button" class="csa-directions-trigger" data-tool="directions" aria-expanded="false" aria-haspopup="dialog">Directions${caret}</button></div>
    <div class="pt-clock"><span role="timer" aria-label="${clockHidden?'Stopwatch hidden':'Elapsed practice time'}">${timerText()}</span>
@@ -1653,7 +1653,7 @@ const practiceUI=(()=>{
   const review=a.finished;
   requestAnimationFrame(()=>{
    if($('.pt-work')?.dataset.question!==q.id)return;
-   restoreTextMarks(q.id);
+   if(!review)restoreTextMarks(q.id);
    if(!mc){
     if(review)frqEditor.restoreImages($('.pt-grid'));
     else frqEditor.mount($('.pt-frq'))
@@ -1700,6 +1700,16 @@ const practiceUI=(()=>{
      ${guide}
     </div>
    </div>`
+ }
+ function mountReview(){
+  if(!recordView?.finished||recordView.stage!=='feedback')return;
+  const step=recordView.current;
+  // Translate practice text offsets once. Never write review notes into the graded record.
+  const initial={note:step.note||'',marks:(step.marks||[]).filter(h=>h.ranges).map(h=>({
+   ranges:h.ranges.map(r=>({i:r.line,a:r.start,b:r.end,text:r.text})),
+   color:annotationToolbar.colorOf(h),line:annotationToolbar.lineOf(h),note:h.note||''
+  }))};
+  examTools.mountReview($('.pt-grid'),'practice-'+recordView.uid,step.id,initial)
  }
  function frqFeedback(a,q){
   const step=a.current,s=frqGuides.score(step),prompt=paper(q);
@@ -1955,7 +1965,7 @@ const practiceUI=(()=>{
   if(e.key===prefix+'starRefs')starRefs=load('starRefs',{});
   if(e.key===prefix+'stars')stars=new Set(load('stars',[]).filter(k=>byId.has(k)))
  });
- return {view,inReader,refreshFRQScore,calculatorTools,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
+ return {view,inReader,mountReview,refreshFRQScore,calculatorTools,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
   nextStep,focus,leave,
   exam:{studentName:()=>load('studentName','')||'Student',questionGrid,selfCheckGrid,zoom,reviewMark,navButton,toggleNav,closeNav,reading,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
 })();

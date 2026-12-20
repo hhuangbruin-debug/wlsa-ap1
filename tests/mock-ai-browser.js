@@ -62,7 +62,7 @@ async function check(browser,lang,width){
  await l('.fe-guide .sg-example img').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('.fe-guide .sg-example img')?.naturalWidth>0);
  await shot('solution');
- await click('.pt-self-check-question summary');await select('.fe-prompts .pt-line',1);
+ await click('.pt-self-check-question summary');await select('.fe-prompts .pt-line',0);
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));s.paperVersion=2;
   s.answers[22]={draft:'My second lab'};s.grades={'22-0':4,'22-1':3,'22-2':5,'22-3':3};

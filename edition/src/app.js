@@ -123,11 +123,13 @@ function render(stay=false){
  let x=id(page),k=x?.id[0];
  let fn={mock:mockExam.view,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
+ examTools.unmount();
  finalExam.unmount();
  mockExam.unmount();
  frame();
  root.innerHTML=(typeof fn==='function'?fn:home)();
  if(page==='mock')mockExam.mount();
+ if(page==='practice')practiceUI.mountReview();
  campus.mount(stay||(page==='mock'&&route[1]==='final'));
  finalExam.mount();
  aiStudy.sync();

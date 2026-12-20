@@ -1485,6 +1485,20 @@ const examTools=(()=>{
  const cache=new Map();
  let context,session,portal,active='',line,palette,selection,highlightMode=false,panels={},guideY=0;
  const isOpen=name=>!!context&&(name==='line'?!!line:active===name);
+ function reviewButton(){
+  return '<button type="button" data-review-notes aria-keyshortcuts="Control+H" aria-expanded="false" aria-label="Highlights & Notes" title="Highlights & Notes">'+practiceUI.exam.icons.notes+'<span>Highlights & Notes</span></button>'
+ }
+ function mountReview(content,id,question,initial){
+  const host=$('[data-review-notes]');
+  if(!content?.querySelector||!host?.append)return;
+  const key=id+'-'+question;
+  const onChange=()=>host.setAttribute('aria-expanded',String(isOpen('notes')));
+  // Seed review from the submitted annotations, then keep edits in a separate namespace.
+  mount({session:'review-'+id,key:'review-'+key,review:true,content,host,onChange,
+   initial:()=>initial||cache.get(key)||JSON.parse(localStorage.getItem('wlsa-ap1-exam-notes:'+key))});
+  host.addEventListener('click',()=>toggle('notes'),{signal:context.signal});
+  content.setAttribute('data-annotation-review','')
+ }
  function mount(params){
   unmount();
   if(!params.content?.querySelector||!params.host?.append)return;
@@ -1505,6 +1519,7 @@ const examTools=(()=>{
   context.storageKey='wlsa-ap1-exam-notes:'+key;
   let saved=cache.get(key);
   if(!saved)try{saved=JSON.parse(localStorage.getItem(context.storageKey))}catch{}
+  if(!saved&&params.initial)try{saved=structuredClone(params.initial())}catch{}
   context.notes=Array.isArray(saved?.marks)?saved:{marks:[],note:''};
   cache.set(key,context.notes);
   setupAnnotations();
@@ -1539,6 +1554,7 @@ const examTools=(()=>{
   if(e.defaultPrevented||e.isComposing||e.repeat||document.querySelector('dialog[open],.mx-pop,[aria-modal="true"]:not([hidden])'))return;
   const k=e.key.toLowerCase();
   const cmd=e.ctrlKey&&!e.shiftKey&&!e.metaKey?(e.altKey?{c:'calculator',r:'reference'}:{h:'notes',l:'line'})[k]:null;
+  if(context.review&&cmd&&cmd!=='notes')return;
   if(cmd){
    e.preventDefault();e.stopImmediatePropagation();
    if(cmd==='notes'&&selection){focus(palette?.querySelector('button'));return}
@@ -1566,7 +1582,7 @@ const examTools=(()=>{
   if(!active)return;
   const name=active;
   panels[name].hidden=true;active='';
-  focus(document.querySelector('[data-exam-tool="'+name+'"]'));
+  focus(context.review?context.host:document.querySelector('[data-exam-tool="'+name+'"]'));
   context.onChange?.();
  }
  function openPanel(name,autoFocus=true){
@@ -1744,8 +1760,21 @@ const examTools=(()=>{
  // resizing a pane never invalidate a saved highlight. Keep MathML intact.
  const lineSelector='.pt-reading .pt-line,.pt-reading td,.pt-reading th,[data-exam-text]';
  const pictureSelector='.pt-scan,.et-annotatable';
- const lines=()=>[...context.content.querySelectorAll(lineSelector)].filter(x=>!x.querySelector(lineSelector));
- const pictures=()=>[...context.content.querySelectorAll(pictureSelector)];
+ // Keep question offsets stable across submission, even when a solution precedes the stem.
+ const reviewSelector='.pt-past-draft,.pt-response>p,.sg-criteria label>span,.sg-example,.sg-note,.pt-derivation>p,.pt-derivation>.pt-reading,.mx-guidance>p';
+ function lines(){
+  const question=[...context.content.querySelectorAll(lineSelector)].filter(x=>!x.querySelector(lineSelector));
+  if(!context.review)return question;
+  const extra=[...context.content.querySelectorAll(reviewSelector)];
+  return question.filter(x=>!x.closest(reviewSelector)).concat(extra)
+ }
+ function pictures(){
+  const images=[...context.content.querySelectorAll(pictureSelector)];
+  if(!context.review)return images;
+  // A solution image may appear before the original prompt in a two-pane review.
+  const solution='.pt-solution,.mx-guidance';
+  return images.filter(x=>!x.closest(solution)).concat(images.filter(x=>x.closest(solution)))
+ }
  function save(){
   try{localStorage.setItem(context.storageKey,JSON.stringify(context.notes))}
   catch{
@@ -1870,7 +1899,7 @@ const examTools=(()=>{
   const h=marks[index];if(!h)return dismissSelection();
   if(color)h.color=color;
   if(line!==undefined)h.line=line==='none'?false:line;
-  const discard=remove||!edit&&h.color==='none'&&!h.line&&!h.note;
+  const discard=remove||!edit&&h.color==='none'&&annotationToolbar.lineOf(h)==='none'&&!h.note;
   if(discard)marks.splice(index,1);
   // Keep keyboard focus in the same toolbar and anchor it to the restored mark.
   if(discard||edit)dismissSelection();
@@ -1980,7 +2009,7 @@ const examTools=(()=>{
   document.addEventListener('selectionchange',check,{signal});
   document.addEventListener('pointerdown',e=>{
    annotationGesture=false;
-   if(palette?.contains(e.target)||e.target.closest('[data-exam-tool=notes]'))return;
+   if(palette?.contains(e.target)||e.target.closest('[data-exam-tool=notes],[data-review-notes]'))return;
    dismissSelection();held=content.contains(e.target);
    const figure=e.target.closest(pictureSelector);
    if(held&&highlightMode&&figure&&e.button===0){
@@ -1999,6 +2028,7 @@ const examTools=(()=>{
    const option=e.target.closest('[data-option]');
    // Keyboard activation and restoring an earlier answer do not select text.
    if(!e.detail&&!highlightMode&&e.target.matches('[data-option],[data-strike]'))return;
+   if(context.review&&e.target.closest('input,select,button:not([data-option]),summary,a'))return;
    // A drag can generate a click on the answer button after pointer capture
    // ends and drawing mode closes. Never turn that gesture into an answer.
    const target=e.target.closest('[data-et-mark]');
@@ -2021,7 +2051,7 @@ const examTools=(()=>{
   },{capture:true,signal});
   document.addEventListener('scroll',positionPalette,{capture:true,signal,passive:true})
  }
- return {mount,unmount,isOpen,toggle}
+ return {mount,unmount,mountReview,reviewButton,isOpen,toggle}
 })();
 
 // Timed, hybrid AP Physics 1 simulation. A section's deadline, not a ticking
@@ -2335,7 +2365,7 @@ const mockExam=(()=>{
   const e=s[sections[i]][j],q=bank.get(e.id);
   const link=n=>'#mock/review/'+s.uid+'/'+i+'/'+n;
   return `<div class="mx-review" lang="en">
-   <div class="mx-crumb"><a href="#mock/results/${s.uid}">← Results</a> / ${labels[i]} / Question ${j+1}</div>
+   <div class="mx-crumb"><a href="#mock/results/${s.uid}">← Results</a> / ${labels[i]} / Question ${j+1}${examTools.reviewButton()}</div>
    <div class="mx-reading">
     <article class="pt-sheet">${contextOf(q)}${stem(q)}${i?'':choices(q,e,true)}</article>
     <section class="mx-guidance">
@@ -2367,6 +2397,11 @@ const mockExam=(()=>{
   $$('[data-exam-tool]').forEach(node=>node.setAttribute('aria-expanded',String(examTools.isOpen(node.dataset.examTool))))
  }
  function mount(){
+  if(review){
+   const {s,i,j}=review;
+   examTools.mountReview($('.mx-reading'),s.uid,i+'-'+j);
+   return
+  }
   if(!document.body||!a||!ready(a))return;
   if(inTest&&$('.mx-work')){
    const host=$('#exam-tool-host');
@@ -2381,7 +2416,7 @@ const mockExam=(()=>{
  }
  function unmount(){
   if(interval){window.clearInterval(interval);interval=null}
-  if(mounted){examTools.unmount();mounted=false}
+  mounted=false;
   if(a?.preview&&(page!=='mock'||route[1]!=='preview')){a=stored;stored=null}
   inTest=false;review=null;navOpen=false
  }

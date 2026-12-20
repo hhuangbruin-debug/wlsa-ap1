@@ -508,6 +508,12 @@ dialog.exam-modal:has(.scan-view){width:min(100vw - 12px,1060px);padding:13px}
 
 
 /* Fixed exam windows sit above the question but below confirmation dialogs. */
+[data-review-notes]{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-inline-start:auto;padding:6px 10px;min-height:36px;flex:none;background:transparent;color:inherit;border:0;border-radius:6px;font:500 14px/1.2 "Practice Roboto",Arial,sans-serif;cursor:pointer}
+[data-review-notes]:is(:hover,[aria-expanded=true]){background:#0001}
+.pt-review-bar [data-review-notes]{margin-inline-end:10px}
+.mx-crumb [data-review-notes]{float:right}
+[data-annotation-review] .sg-criteria label>span{user-select:text;-webkit-user-select:text;cursor:text}
+@media(max-width:740px){[data-review-notes] span{display:none}[data-review-notes]{padding-inline:5px}.pt-review-bar [data-review-notes]{margin-inline-end:4px}}
 .et-portal{--exam-blue:#334bc8;--exam-pale:#e7eef8;--et-ink:#1e1e1e;font:400 15px/1.45 "Practice Roboto",Arial,sans-serif;color:var(--et-ink)}
 .et-portal [hidden],.et-portal[hidden]{display:none!important}
 body:has(.mx-work .mx-pop) .et-portal{visibility:hidden}

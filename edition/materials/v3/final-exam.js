@@ -274,7 +274,7 @@ const finalExam=(()=>{
   return P.selfCheckGrid(response,guide);
  }
  function header(s,i){
-  if(s.submitted)return `<div class="pt-top pt-review-bar">${results(s)}<a href="#mock" class="btn quiet">Exit review</a></div>`;
+  if(s.submitted)return `<div class="pt-top pt-review-bar">${results(s)}${examTools.reviewButton()}<a href="#mock" class="btn quiet">Exit review</a></div>`;
   const tool=(name,label)=>`<button type="button" data-exam-tool="${name}" aria-expanded="false" aria-label="${label}">${P.icons[name]}<span>${label}</span></button>`;
   return `<div class="pt-top" role="region" aria-label="Final exam tools">
    <div class="pt-section-info"><h1>${i===24?'Final Exam':i<20?'Section I':'Section II'}</h1>
@@ -651,11 +651,13 @@ const finalExam=(()=>{
   const reader=active()&&$('.fe-reader');
   if(reader){
    const grid=reader.querySelector('.pt-grid');
-   if(state.submitted)frqEditor.restoreImages(grid);
-   else{
+   const session='final-'+state.started;
+   if(state.submitted){
+    frqEditor.restoreImages(grid);
+    examTools.mountReview(grid,session,position??0)
+   }else{
     P.showBattery();
     if(grid?.classList.contains('pt-frq'))frqEditor.mount(grid);
-    const session='final-'+state.started;
     examTools.mount({session,key:session+'-'+state.at,content:grid||$('.bb-section-review'),host:$('#exam-tool-host'),onChange:toolStatus});
     mounted=true;toolStatus();
    }
@@ -684,7 +686,7 @@ const finalExam=(()=>{
  function unmount(){
   if(!mounted)return;
   for(const modal of $$('dialog.pt-equation-dialog[open],dialog.pt-symbols[open]'))modal.close();
-  examTools.unmount();mounted=false;
+  mounted=false;
  }
  const blocksAI=()=>!!state&&!state.submitted&&!!state.deadline;
  return {panel,view,mount,unmount,blocksAI};

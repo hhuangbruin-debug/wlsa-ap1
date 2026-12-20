@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 20:11 · Highlights and notes in answer review
+
+- Added the shared annotation toolbar to submitted MCQs and FRQs in practice, standard mocks and the final. It works on selectable question text, responses, written explanations, scoring criteria and examples. The Ask AI selection shortcut stays out of the review panes. The separate AI grading action in practice is unchanged.
+- Review starts with a copy of the question’s saved highlights. Changes are stored by attempt and question, separately from the submitted answers and scores. Leaving review removes the toolbar listeners.
+- Ran python3 build.py, all Node suites, syntax checks on dist JavaScript, ZIP integrity and offline reassembly. Chrome tests passed for regular practice including offline, timed exams, AI lock, full submission and review. Verified one toolbar in English at 1440 px and Chinese at 390 px, saved marks after submission, note changes after reload, unchanged submissions and rubric text selection without changing scores.
+- GitHub Pages release `be870394382a9213`.
+
 ## 2026-12-20 20:03 · Checked the shared selection toolbar across practice and mock exams
 
 - Expanded the Chrome regression test to drag across question text in regular practice MCQs and FRQs, the final mock and a standard mock. It checks for one toolbar with the three swatches, underline, delete and note controls. It also checks that notes remain attached to the correct question and that highlighting leaves answers and practice drafts intact.

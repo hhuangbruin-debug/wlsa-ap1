@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:06 · Verified Concept Review on Olive
+
+- Olive serves release `0080632cdffb6101` from `d9dbf1a` on `codex/revision-answer-feedback`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573629665) passed. The original domain was untouched.
+- Live Chrome checks passed for all eight questions in both locales, including answer reveal, grading and retry. The feedback fit 320, 390 and 1440 px layouts. The live runtime and download manifest match the build, and all seven preview download parts reproduced the tested offline ZIP.
+
 ## 2026-12-20 11:04 · Restore revision quiz answers and feedback
 
 - The textbook reader removed quiz controls along with the source site's demo and upload controls. Restored all eight Chapter 1 Concept Review questions with separate A–D rows, independent radio groups, Check answer and Show answer. Each question displays the key and original explanation. Changing the choice clears stale feedback. No change to practice scores or storage.

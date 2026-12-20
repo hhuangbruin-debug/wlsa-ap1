@@ -20,11 +20,15 @@ ITALIC = {c: 0x1D434 + i for i, c in enumerate(ascii_letters[26:] + ascii_letter
 ITALIC.update(h=0x210E, θ=0x1D703, μ=0x1D707, ϕ=0x1D719, ℓ=0x2113)
 
 
+# Keep additional glyphs separate so existing figure hashes remain stable.
+GREEK_ITALIC = {"ω": 0x1D714}
+
+
 def save(source, name, characters, italic=False):
     font = TTFont(SOURCE / source, recalcTimestamp=False)
     cmap = font.getBestCmap()
     if italic:
-        mapping = {ord(ch): cmap[code] for ch, code in ITALIC.items()}
+        mapping = {ord(ch): cmap[code] for ch, code in {**ITALIC, **GREEK_ITALIC}.items()}
         for table in font["cmap"].tables:
             if table.isUnicode():
                 table.cmap.update(mapping)
@@ -59,3 +63,4 @@ if __name__ == "__main__":
     save("NotoSerif-Regular.woff2", "Serif", TEXT)
     save("latinmodern-math.otf", "Roman", MATH)
     save("latinmodern-math.otf", "Italic", "".join(ITALIC), italic=True)
+    save("latinmodern-math.otf", "GreekItalic", "".join(GREEK_ITALIC), italic=True)

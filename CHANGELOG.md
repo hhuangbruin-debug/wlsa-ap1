@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 16:37 · Physics reasoning and visual choices in the semester final
+
+- Reworked the 20 MCQs for new sittings after reviewing the structure of the supplied question bank. The new items emphasize physical predictions, evidence, comparison, proportional reasoning and quantitative analysis. Thirteen presentations include monochrome diagrams or graphs, two use data tables and five use text alone. Two questions offer graphical alternatives. The original reference PDFs are excluded from the repository.
+- New sittings use paper version 5. Earlier attempts keep their original questions, choices, review and score key. Preserved the FRQs and the existing time and score limits. Embedded the Latin Modern Math italic omega in the graph choices and checked that its outline matches the original font. Added a build check for duplicate figure names.
+- Ran `python3 build.py`, Node suites, JavaScript syntax checks, ZIP integrity and reassembly, offline reading, bilingual full-exam, AI lock, timer, previous-version scoring and intercepted Pages submission tests. Compared the compiled FRQs and archived MCQs with the previous build. Inspected all 20 question layouts at 1280 × 800 and 390 × 844, the diagram set and enlarged graph choices.
+- Release `d5cb793150883766` for [GitHub Pages](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/workflows/check.yml). Vercel deployments unchanged.
+
 ## 2026-12-20 16:19 · Check Your Work question spacing on GitHub Pages
 
 - Matched the reference’s horizontal spacing on the final mock. Each 40 px square has a 32 px gap to its neighbor on desktop, up from 10 px. Both sections share columns and preserve the 24 px row gap. Narrower screens reduce the horizontal gap before wrapping. The selector only applies to the final exam’s Check Your Work screen.

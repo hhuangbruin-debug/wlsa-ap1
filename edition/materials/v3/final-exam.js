@@ -121,7 +121,11 @@ const finalExam=(()=>{
  }
  // Preserve historical results until that question is scored against the new guide.
  const previousMax=[15,12,13,20];
+ // A sitting keeps the prompts, choices and answer key it began with.
+ const mcqFor=s=>s.paperVersion<5?bank.previousMCQ:bank.mcq;
+ const correctCount=s=>mcqFor(s).filter((q,i)=>s.answers[i]===q.key).length;
  function question(s,i){
+  if(i<20)return mcqFor(s)[i];
   if(i===22&&s.previousLab)return bank.previousLab;
   if(i===22&&s.horizontalLab)return bank.horizontalLab;
   if(i===23&&s.previousRotation)return bank.previousRotation;
@@ -157,7 +161,7 @@ const finalExam=(()=>{
   sending=true;
   try{
    const body=JSON.stringify({...s.student,revision,timedOut:!!s.timedOut,
-    correct:bank.mcq.filter((q,i)=>s.answers[i]===q.key).length,
+    correct:correctCount(s),
     frq:bank.frq.map((_,j)=>graded(s,j+20)?earned(s,j+20):null)});
    const res=await fetch((pages?olive:'')+'/api/final-score',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},
     body,keepalive:true,signal:AbortSignal.timeout(20000)});
@@ -174,7 +178,7 @@ const finalExam=(()=>{
  window.addEventListener('online',sendScore);
 
  function results(s){
-  const correct=bank.mcq.filter((q,i)=>s.answers[i]===q.key).length;
+  const correct=correctCount(s);
   const fr=sum(bank.frq.map((_,j)=>earned(s,j+20)));
   const count=bank.frq.filter((_,j)=>graded(s,j+20)).length;
   return `<div class="fe-results"><strong>${t('Submitted','已交卷')} · MCQ ${correct*2}/40</strong>
@@ -194,7 +198,7 @@ const finalExam=(()=>{
     data-fe="go" data-index="${k}" aria-label="${label(k)}, ${status}${flag?', marked for review':''}" ${here?'aria-current="step"':''}>
     ${here?P.pin(18):''}<span class="bb-square-number">${k%20+1}</span>${flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
   };
-  const sections=[bank.mcq,bank.frq].map((items,j)=>{
+  const sections=[mcqFor(s),bank.frq].map((items,j)=>{
    const heading=s.submitted?(j?'Section II - FRQ':'Section I - MCQ'):
     (j?'Section II: Free Response':'Section I: Multiple Choice');
    const grid=`<div class="bb-question-grid">${items.map((q,k)=>tile(q,20*j+k)).join('')}</div>`;
@@ -307,7 +311,7 @@ const finalExam=(()=>{
    ${header(s,i)}
    ${selfCheck?feedback(q,i,s):P.questionGrid({q,mc,single,step,review,number:i%20+1,mark,body})}
    <div class="pt-bottom">${save}
-    ${P.navButton({index:i%20,items:mc?bank.mcq:bank.frq},kind)}
+    ${P.navButton({index:i%20,items:mc?mcqFor(s):bank.frq},kind)}
     <div class="pt-actions">${i?'<button class="btn quiet" data-fe="prev">Back</button>':''}
      ${review&&i===23?'<a class="btn blue" href="#mock">Done</a>':'<button class="btn blue" data-fe="next">Next</button>'}</div></div>${host}</div>`;
  }
@@ -537,7 +541,7 @@ const finalExam=(()=>{
    $('.fe-reader .pt-eliminate')?.setAttribute('aria-pressed',String(step.elimination));
    const picks=$('.fe-reader .pt-picks');
    if(picks){
-    picks.outerHTML=P.choices(questions[i],step);
+    picks.outerHTML=P.choices(question(state,i),step);
     if(letter)$('.fe-reader [data-'+(d.option?'option':'strike')+'="'+letter+'"]')?.focus({preventScroll:true});
    }
   });
@@ -578,7 +582,7 @@ const finalExam=(()=>{
    if(state)return change(s=>s.student?s:{...s,student});
    return change(()=>{
     const started=Date.now();
-    return {student,paperVersion:4,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
+    return {student,paperVersion:5,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
    },{start:true});
   }
   if(!state)return;

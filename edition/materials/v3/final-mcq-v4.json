@@ -1,0 +1,262 @@
+[
+  {
+    "unit": 3,
+    "ask": "A cart moves to the right along a horizontal track. The graph shows the net horizontal force on the cart. Its kinetic energy at $x=0$ is 5 J. What is its kinetic energy at $x=6$ m?",
+    "options": [
+      "3 J",
+      "5 J",
+      "7 J",
+      "11 J"
+    ],
+    "key": "C",
+    "solution": "The positive triangle gives 6 J and the negative rectangle gives −4 J. The signed work adds 2 J to the initial 5 J.",
+    "figure": "work"
+  },
+  {
+    "unit": 4,
+    "ask": "A 0.20 kg ball moving east at 12 m/s hits a wall and rebounds west at 8.0 m/s. What is the horizontal impulse on the ball?",
+    "options": [
+      "0.80 N·s east",
+      "0.80 N·s west",
+      "4.0 N·s east",
+      "4.0 N·s west"
+    ],
+    "key": "D",
+    "solution": "With east positive, the momentum change is $0.20(-8-12)=-4.0$ N·s. The reversal makes the two speed magnitudes add.",
+    "figure": null
+  },
+  {
+    "unit": 5,
+    "ask": "A horizontal beam pivots at its left end. An upward force of magnitude $F$ acts at distance $L$ from the pivot. A second force of magnitude $F$ acts at distance $3L$ and points down and to the right at 30° below the beam. What is the net torque from these two forces?",
+    "options": [
+      "$\\frac12 FL$ counterclockwise",
+      "$\\frac12 FL$ clockwise",
+      "$2FL$ clockwise",
+      "$2FL$ counterclockwise"
+    ],
+    "key": "B",
+    "solution": "The upward force gives $FL$ counterclockwise. The downward component gives $3LF\\sin30^\\circ$ clockwise, leaving $\\frac12 FL$ clockwise.",
+    "figure": "beam"
+  },
+  {
+    "unit": 1,
+    "ask": "A package slides horizontally off a roof. A second package leaves the same point at twice the horizontal speed. Air resistance is negligible. Compared with the first package, how long is the second in flight, and how far from the base does it land?",
+    "options": [
+      "Same time, twice as far",
+      "Half the time, equally far",
+      "Twice the time, twice as far",
+      "Same time, four times as far"
+    ],
+    "key": "A",
+    "solution": "Both have the same vertical drop, initial vertical velocity and vertical acceleration. Doubling horizontal speed therefore doubles the range.",
+    "figure": null
+  },
+  {
+    "unit": 3,
+    "ask": "A sled slides down a rough hill at constant speed. For the system of the sled, hill and Earth, which energy change occurs? Neglect transfer to the air.",
+    "options": [
+      "Kinetic energy increases as gravitational potential energy decreases.",
+      "Thermal energy decreases as kinetic energy increases.",
+      "Both thermal and gravitational potential energies stay constant.",
+      "Thermal energy increases as gravitational potential energy decreases."
+    ],
+    "key": "D",
+    "solution": "Speed stays constant. Friction at the sliding surfaces converts the decrease in gravitational potential energy into thermal energy within the system.",
+    "figure": null
+  },
+  {
+    "unit": 4,
+    "ask": "Carts of masses $m$ and $3m$ are initially at rest on a level track. A compressed spring between them is released. External horizontal forces are negligible. What fraction of the final total kinetic energy of the carts belongs to the lighter cart?",
+    "options": [
+      "$\\frac34$",
+      "$\\frac12$",
+      "$\\frac14$",
+      "$\\frac1{10}$"
+    ],
+    "key": "A",
+    "solution": "The carts have equal momentum magnitudes. Since $K=p^2/(2m)$, the lighter cart has three times the energy of the heavier one, or three quarters of the total.",
+    "figure": null
+  },
+  {
+    "unit": 5,
+    "ask": "Two beads, each of mass $m$, are fixed to a light rod at distances $r$ and $3r$ from a fixed axis perpendicular to the rod. Both are moved to distance $2r$. Under the same nonzero net torque, what is the ratio of the new angular acceleration to the original?",
+    "options": [
+      "$\\frac45$",
+      "$\\frac54$",
+      "$\\frac32$",
+      "$1$"
+    ],
+    "key": "B",
+    "solution": "The rotational inertia changes from $10mr^2$ to $8mr^2$. For fixed torque, $\\alpha$ changes by the inverse factor $10/8$.",
+    "figure": null
+  },
+  {
+    "unit": 3,
+    "ask": "A motor lifts a crate vertically. At instant P the crate moves up at speed $v$ with upward acceleration $g/2$. At instant Q it moves up at constant speed $2v$. What is the ratio of the mechanical power delivered to the crate at P to that at Q?",
+    "options": [
+      "$\\frac12$",
+      "$\\frac34$",
+      "$\\frac43$",
+      "$\\frac32$"
+    ],
+    "key": "B",
+    "solution": "The lifting forces are $3mg/2$ and $mg$. Comparing force times speed gives $(3mg/2)v/(2mgv)=3/4$.",
+    "figure": null
+  },
+  {
+    "unit": 4,
+    "ask": "Identical carts moving at the same speed hit different bumpers. A stops without bouncing in time $T$. B rebounds at half its incident speed in time $2T$. How does the magnitude of the average net force on B compare with that on A?",
+    "options": [
+      "$\\frac12$ as large",
+      "$\\frac34$ as large",
+      "$\\frac32$ as large",
+      "$3$ times as large"
+    ],
+    "key": "B",
+    "solution": "B undergoes $1.5$ times the momentum change in twice the time. Its average force magnitude is $1.5/2=0.75$ times A’s.",
+    "figure": null
+  },
+  {
+    "unit": 5,
+    "ask": "A wheel starts at rest and turns through 2.0 revolutions during its first 3.0 s with constant angular acceleration. How many additional revolutions does it complete during the next 3.0 s?",
+    "options": [
+      "6.0",
+      "4.0",
+      "8.0",
+      "2.0"
+    ],
+    "key": "A",
+    "solution": "From rest, $\\Delta\\theta=\\frac12\\alpha t^2$. In twice the time the total is 8 revolutions. Subtracting the first 2 leaves 6.",
+    "figure": null
+  },
+  {
+    "unit": 2,
+    "ask": "A block rests on the bed of a truck. The truck travels around a level, circular turn at constant speed and the block does not slip. Which horizontal force acts on the block?",
+    "options": [
+      "Kinetic friction toward the center",
+      "Static friction away from the center",
+      "Static friction tangent to the circle",
+      "Static friction toward the center"
+    ],
+    "key": "D",
+    "solution": "The block needs an inward acceleration. Since the surfaces do not slip, static friction supplies the inward force.",
+    "figure": null
+  },
+  {
+    "unit": 3,
+    "ask": "A particle moves along the $x$ axis under a single conservative force. The graph shows its potential energy. At which labeled position is the force in the positive direction with the greatest magnitude?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "key": "D",
+    "solution": "Where potential energy decreases, the force points right. The drop per meter is larger at S than at P. At Q the slope is zero, and at R the force points left.",
+    "figure": "potential"
+  },
+  {
+    "unit": 4,
+    "ask": "A 2.0 kg puck moving east at 3.0 m/s sticks to a 1.0 kg puck moving north at 8.0 m/s on frictionless ice. What is the speed of the joined pucks?",
+    "options": [
+      "2.0 m/s",
+      "2.7 m/s",
+      "4.7 m/s",
+      "3.3 m/s"
+    ],
+    "key": "D",
+    "solution": "The two perpendicular momentum components are 6 and 8 kg·m/s. The magnitude is $\\sqrt{6^2+8^2}=10$ kg·m/s. Divide by 3.0 kg.",
+    "figure": null
+  },
+  {
+    "unit": 5,
+    "ask": "A uniform horizontal plank of length $L$ and weight $W$ rests on supports at its ends. A student of weight $2W$ stands a distance $L/4$ from the left end. What upward force does the left support exert?",
+    "options": [
+      "$2W$",
+      "$W$",
+      "$\\frac32 W$",
+      "$\\frac52 W$"
+    ],
+    "key": "A",
+    "solution": "Taking torques about the right support gives $F_L L=W(L/2)+2W(3L/4)$. Thus $F_L=2W$.",
+    "figure": null
+  },
+  {
+    "unit": 3,
+    "ask": "Cart A of mass $m$ and cart B of mass $4m$ have equal nonzero kinetic energies. Each is stopped by an identical constant opposing force. How do their stopping distances and stopping times compare?",
+    "options": [
+      "B goes twice as far in the same time.",
+      "B goes four times as far in twice the time.",
+      "B goes just as far in twice the time.",
+      "B goes just as far in half the time."
+    ],
+    "key": "C",
+    "solution": "Equal work at equal force means equal distance. At fixed energy, $p=\\sqrt{2mK}$, so B has twice the momentum and needs twice the stopping time.",
+    "figure": null
+  },
+  {
+    "unit": 4,
+    "ask": "Cart X of mass $m$ moves right at speed $3v$ toward stationary cart Y of mass $2m$. After the collision X moves left at speed $v$. The horizontal external impulse is negligible. Which statement describes Y and the collision?",
+    "options": [
+      "$v$ to the right, elastic",
+      "$v$ to the right, inelastic",
+      "$2v$ to the right, elastic",
+      "$2v$ to the right, inelastic"
+    ],
+    "key": "C",
+    "solution": "Conservation gives $3mv=-mv+2mv_Y$, so $v_Y=2v$. The final kinetic energy is $\\frac12 mv^2+4mv^2$, equal to the initial $\\frac92 mv^2$.",
+    "figure": null
+  },
+  {
+    "unit": 5,
+    "ask": "A disk of mass $M$ and radius $R$ has rotational inertia $MR^2/2$ about its central axis. A parallel axle is placed at the rim. What net torque about this new axle produces angular acceleration of magnitude $a/R$, where $a$ is an acceleration?",
+    "options": [
+      "$\\frac12 MaR$",
+      "$MaR$",
+      "$\\frac32 MaR$",
+      "$2MaR$"
+    ],
+    "key": "C",
+    "solution": "The parallel-axis theorem gives $I=MR^2/2+MR^2$. Multiply by $a/R$ to get the required net torque.",
+    "figure": null
+  },
+  {
+    "unit": 3,
+    "ask": "A block moving at speed $v$ compresses a horizontal spring by a maximum distance $x$ on a frictionless surface. In a second trial, the initial speed is doubled and the spring constant is tripled. What is the new maximum compression?",
+    "options": [
+      "$\\frac23 x$",
+      "$\\frac{2}{\\sqrt3}x$",
+      "$\\frac43 x$",
+      "$2\\sqrt3 x$"
+    ],
+    "key": "B",
+    "solution": "At maximum compression $\\frac12 mv^2=\\frac12 kx^2$. Compression is proportional to speed and inversely proportional to the square root of stiffness.",
+    "figure": null
+  },
+  {
+    "unit": 4,
+    "ask": "Two carts on a level track collide. During contact, a fan on cart A exerts a constant 2.0 N force to the right for 0.30 s. Other external horizontal forces are negligible. Cart B gains 1.4 kg·m/s of rightward momentum during contact. What is the change in cart A’s momentum?",
+    "options": [
+      "0.80 kg·m/s left",
+      "1.4 kg·m/s left",
+      "2.0 kg·m/s left",
+      "0.60 kg·m/s right"
+    ],
+    "key": "A",
+    "solution": "The fan gives the pair an impulse of $+0.60$ N·s. Thus $\\Delta p_A=0.60-1.4=-0.80$ kg·m/s.",
+    "figure": null
+  },
+  {
+    "unit": 5,
+    "ask": "A light string unwinds without slipping from a wheel of radius $R$ on a fixed axle. A hanging mass $m$ accelerates downward at $g/3$. Axle friction is negligible. What is the wheel’s rotational inertia?",
+    "options": [
+      "$\\frac13 mR^2$",
+      "$\\frac23 mR^2$",
+      "$2mR^2$",
+      "$3mR^2$"
+    ],
+    "key": "C",
+    "solution": "The tension is $mg-mg/3=2mg/3$. The torque is $TR$ and $\\alpha=g/(3R)$. Their ratio gives $I=2mR^2$.",
+    "figure": null
+  }
+]

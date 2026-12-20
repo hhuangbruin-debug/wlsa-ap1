@@ -16,7 +16,7 @@ SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 SCRIPTS = re.compile(f"([{SUBS}]+|[{SUPS}]+)")
 UNITS = re.compile(r"(\((?:kg|cm|km|m|m/s²?|min|s|N|J)\))")
 # Account for the larger x-height of Noto Serif relative to Latin Modern.
-SIZE = {"Serif": .90, "Roman": 1, "Italic": 1}
+SIZE = {"Serif": .90, "Roman": 1, "Italic": 1, "GreekItalic": 1}
 
 
 @lru_cache(maxsize=None)
@@ -57,8 +57,9 @@ def runs(label):
                     yield "".join(str(table.index(c)) for c in part), "Roman", 1 if table == SUBS else -1
                 elif style == "italic":
                     # Operators and coefficients stay upright even in x = −A.
-                    for segment in re.findall(r"[A-Za-zθμϕℓ]+|[^A-Za-zθμϕℓ]+", part):
-                        yield segment, "Italic" if segment[0].isalpha() else "Roman", shift
+                    for segment in re.findall(r"ω|[A-Za-zθμϕℓ]+|[^A-Za-zθμϕℓω]+", part):
+                        family = "Italic" if segment[0].isalpha() else "Roman"
+                        yield segment, "GreekItalic" if segment=="ω" else family, shift
                 else:
                     yield part, "Serif" if words else "Roman", shift
 

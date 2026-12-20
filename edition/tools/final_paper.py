@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from .figure_type import typeset
+from .final_mcq_figures import mcq_drawings
 from .figures_graphs import plot, trace
 from .figures_kinematics import Drawing
 from .practice_text import blocks, inline_text, task_blocks
@@ -35,6 +36,7 @@ def dimension(d, a, b, label, vertical=False):
 
 
 def drawings(trials):
+    # Append new drawings below so stored annotations retain their slice IDs.
     d = Drawing(448, 294)
     d.arrow(62, 272, 62, 33)
     d.arrow(46, 168, 389, 168)
@@ -233,10 +235,13 @@ def drawings(trials):
         else:
             yield "grid",d,"Blank grid. The vertical axis is reciprocal range squared in inverse square meters, from 0 to 3.5 in increments of 0.5. The horizontal axis has five major intervals."
 
+    yield from mcq_drawings()
+
 
 def compile_paper(destination):
     paper = json.loads(Path("materials/v3/final-paper.json").read_text())
     mcq,frq = paper["mcq"],paper["frq"]
+    previous = paper["previousMCQ"] = json.loads(Path("materials/v3/final-mcq-v4.json").read_text())
     # Preserve answers from the briefly available horizontal-launch version.
     horizontal = paper["horizontalLab"]
     horizontal["parts"] += [dict(frq[2]["parts"][2],setup=horizontal.pop("setup")),frq[2]["parts"][3].copy()]
@@ -244,10 +249,13 @@ def compile_paper(destination):
     assert Counter(q["unit"] for q in mcq)=={1:1,2:1,3:6,4:6,5:6}
     assert Counter(q["key"] for q in mcq)==dict.fromkeys("ABCD",5)
     assert all(len(q["options"])==len(set(q["options"]))==4 and q["solution"] for q in mcq)
+    assert len(previous)==len(mcq)==20
+    assert sum(bool(q["figure"]) for q in mcq)==13
     assert all(sum(len(p["points"]) for p in q["parts"])==15 for q in written)
     figures = {}
     trials = [(n,float(dist)) for n,dist in list(zip(*frq[2]["parts"][2]["table"]))[1:]]
     for name,d,alt in drawings(trials):
+        assert name not in figures, f"Duplicate final exam figure: {name}"
         svg = ET.fromstring(d.svg())
         for el in svg.iter():
             for attr in ("fill","stroke"):
@@ -268,57 +276,61 @@ def compile_paper(destination):
 
     keys = sorted(set(math_keys(paper)))
     eq = equations(json.loads(subprocess.check_output(["node","tools/practice_math.cjs"],input=json.dumps(keys),text=True)))
-    for i,q in enumerate(mcq+written):
-        q["id"] = f"FINAL-{i+1}"
+    for i,q in enumerate(mcq+previous):
+        q["id"] = f"FINAL-{i%20+1}"
         context = [figures[q["figure"]]] if q["figure"] else []
+        ask = q["ask"]
+        if "setup" in q:
+            context.extend(blocks(q.pop("setup").splitlines(),eq,None))
+        elif context:
+            setup,ask = ask.rsplit(". ",1)
+            context.extend(blocks([setup+"."],eq,None))
+        choices = {letter:([figures[option]] if q.get("visualChoices") else blocks([option],eq,None))
+                   for letter,option in zip("ABCD",q.pop("options"))}
+        q["reading"] = dict(context=context,stem=blocks([ask],eq,None),choices=choices)
+        q["choices"] = "ABCD"
+        q["kind"] = "MCQ"
+        q["solution"] = inline_text(q["solution"],eq)
+
+    for i,q in enumerate(written,21):
+        q["id"] = f"FINAL-{i}"
+        context = [figures[q["figure"]]]
         row = q["reading"] = dict(context=context)
-        if i<20:
-            if context:
-                setup,ask = q["ask"].rsplit(". ",1)
-                context.extend(blocks([setup+"."],eq,None))
-            else:
-                ask = q["ask"]
-            row["stem"] = blocks([ask],eq,None)
-            row["choices"] = {k:blocks([v],eq,None) for k,v in zip("ABCD",q.pop("options"))}
-            q["choices"] = "ABCD"
-            q["kind"] = "MCQ"
-            q["solution"] = inline_text(q["solution"],eq)
+        context[0] = dict(context[0],caption="Figure 1")
+        continuous = any("setup" in part for part in q["parts"])
+        text = blocks(q["stem"].splitlines(),eq,None)
+        row["stem"] = []
+        if continuous:
+            # Empty context selects the practice reader's single-column layout.
+            row["stem"].extend(text)
+            row["stem"].append(context.pop())
         else:
-            context[0] = dict(context[0],caption="Figure 1")
-            continuous = any("setup" in part for part in q["parts"])
-            text = blocks(q["stem"].splitlines(),eq,None)
-            row["stem"] = []
-            if continuous:
-                # Empty context selects the practice reader's single-column layout.
-                row["stem"].extend(text)
-                row["stem"].append(context.pop())
+            context.extend(text)
+        if "prompt" in q:
+            row["stem"] = task_blocks([("",[q["prompt"]])],eq,None)
+        for j,part in enumerate(q["parts"]):
+            letter = "abcde"[j]
+            lines = part.get("ask","").splitlines()
+            table = ["|"+"|".join(map(str,r))+"|" for r in zip(*part.get("table",[]))]
+            if "setup" in part:
+                stem = row["stem"]
+                stem.append('<hr class="fe-experiment">')
+                stem.extend(blocks(part["setup"][:1],eq,None))
+                stem.append(dict(figures["loaded"],caption="Figure 2"))
+                stem.extend(blocks(part["setup"][1:],eq,None))
+                stem.append('<div class="pt-caption">Table 1</div>')
+                stem.extend(blocks(table+part["analysis"],eq,None))
+                lines.extend(part["tasks"])
+                lines.insert(-1,"[[0,0,0,0,0|grid]]")
+                row["exampleGraph"] = [figures["fit"]]
             else:
-                context.extend(text)
-            if "prompt" in q:
-                row["stem"] = task_blocks([("",[q["prompt"]])],eq,None)
-            for j,part in enumerate(q["parts"]):
-                letter = "abcde"[j]
-                lines = part.get("ask","").splitlines()
-                table = ["|"+"|".join(map(str,r))+"|" for r in zip(*part.get("table",[]))]
-                if "setup" in part:
-                    stem = row["stem"]
-                    stem.append('<hr class="fe-experiment">')
-                    stem.extend(blocks(part["setup"][:1],eq,None))
-                    stem.append(dict(figures["loaded"],caption="Figure 2"))
-                    stem.extend(blocks(part["setup"][1:],eq,None))
-                    stem.append('<div class="pt-caption">Table 1</div>')
-                    stem.extend(blocks(table+part["analysis"],eq,None))
-                    lines.extend(part["tasks"])
-                    lines.insert(-1,"[[0,0,0,0,0|grid]]")
-                    row["exampleGraph"] = [figures["fit"]]
-                else:
-                    lines.extend(table)
-                if lines:
-                    def diagram(result,figure):
-                        result.append(dict(figures[figure],caption="Figure 3"))
-                    row["stem"].extend(task_blocks([(letter,lines)],eq,diagram))
-                for field in ("solution","note"):
-                    if field in part:
-                        part[field] = inline_text(part[field],eq)
-                part["points"] = [inline_text(c,eq) for c in part["points"]]
+                lines.extend(table)
+            if lines:
+                def diagram(result,figure):
+                    result.append(dict(figures[figure],caption="Figure 3"))
+                row["stem"].extend(task_blocks([(letter,lines)],eq,diagram))
+            for field in ("solution","note"):
+                if field in part:
+                    part[field] = inline_text(part[field],eq)
+            part["points"] = [inline_text(c,eq) for c in part["points"]]
     return paper

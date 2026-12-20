@@ -1,7 +1,7 @@
 // Run against an ordinary build with playwright-core and Chrome. Only disposable profiles.
 const {chromium}=require('playwright-core'), assert=require('node:assert/strict');
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8816/';
-const key='wlsa-physics.final.units1-5.v1', answers='CDBADABBBADDDACCCBAC';
+const key='wlsa-physics.final.units1-5.v1', answers='CADABCCBADCBBADCADDB';
 const {isolateScores,enterName}=require('./final-profile');
 async function test(browser,lang,width){
  const context=await browser.newContext({viewport:{width,height:870},reducedMotion:'reduce'});
@@ -51,6 +51,12 @@ async function test(browser,lang,width){
  await l('[data-exam-tool=calculator][aria-expanded=true]').waitFor();
  await l('.et-calculator button[aria-label^=Close]').click();
  const started=(await data()).started;
+ assert.equal((await data()).paperVersion,5);
+ const counts=await page.evaluate(()=>{
+  const mc=window.WLSA_FINAL.mcq;
+  return [mc.filter(q=>q.figure).length,mc.filter(q=>q.visualChoices).length,mc.filter(q=>q.reading.context.some(item=>typeof item==='string'&&item.includes('<table>'))).length];
+ });
+ assert.deepEqual(counts,[13,2,2]);
  for(let i=0;i<20;i++){
   assert.equal(await l('[data-option]').count(),4);
   assert.equal(await l('.pt-response').count(),0);
@@ -61,6 +67,10 @@ async function test(browser,lang,width){
    await l('.pt-viewer[open] [data-do=close]').click();
   }
   if([0,2,11,17].includes(i))await snap(i);
+  if(i===9||i===12){
+   await page.waitForFunction(()=>document.querySelectorAll('.pt-choice img').length===4&&[...document.querySelectorAll('.pt-choice img')].every(img=>img.naturalWidth&&img.alt));
+   if(width>=1200)assert(await l('.pt-controls').evaluate(n=>n.scrollHeight<=n.clientHeight+1));
+  }
   const btn=l('[data-option]').nth('ABCD'.indexOf(answers[i]));
   await btn.click();await l('[data-option][aria-checked=true]').waitFor();
   if(i===0){await page.reload();assert.equal(await l('[data-option][aria-checked=true] .pt-letter').innerText(),'C');assert((await data()).flags[0]);}
@@ -213,10 +223,13 @@ async function test(browser,lang,width){
  // An existing five-part submission must keep all five marks and the original prompt.
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));s.paperVersion=3;
+  s.answers.splice(0,20,...'CDBADABBBADDDACCCBAC');
   Object.assign(s.grades,{'23-0':3,'23-1':4,'23-2':3,'23-3':3,'23-4':2});
   localStorage.setItem(k,JSON.stringify(s));
  },key);
- await page.reload();await l('.pt-navigator').click();await l('[data-index="23"]').click();
+ await page.reload();
+ assert.match(await l('.pt-prompt').innerText(),/kinetic energy at/);
+ await l('.pt-navigator').click();await l('[data-index="23"]').click();
  assert.equal(await l('[data-guide-part]').count(),5);
  await l('.pt-self-check-question summary').click();
  assert.match(await l('.pt-controls').innerText(),/optimal design/);

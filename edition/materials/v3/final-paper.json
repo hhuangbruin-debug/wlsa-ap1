@@ -2,263 +2,282 @@
   "mcq": [
     {
       "unit": 3,
-      "ask": "A cart moves to the right along a horizontal track. The graph shows the net horizontal force on the cart. Its kinetic energy at $x=0$ is 5 J. What is its kinetic energy at $x=6$ m?",
+      "figure": "work",
+      "setup": "A cart moves in the positive $x$-direction along a horizontal track. The graph shows the net force on the cart as a function of position.",
+      "ask": "How does the change in the kinetic energy of the cart from $x=0$ to $x=2$ m compare with the change from $x=2$ m to $x=4$ m, and why?",
       "options": [
-        "3 J",
-        "5 J",
-        "7 J",
-        "11 J"
+        "The change is greater in the first interval because the force is increasing.",
+        "The change is greater in the second interval because the cart is moving faster.",
+        "The changes are equal because the areas under the graph are equal.",
+        "The changes have opposite signs because the slopes of the graph have opposite signs."
       ],
       "key": "C",
-      "solution": "The positive triangle gives 6 J and the negative rectangle gives −4 J. The signed work adds 2 J to the initial 5 J.",
-      "figure": "work"
+      "solution": "Both triangles lie above the position axis and each has an area of 3 J. The net force does positive work in both intervals. A decreasing force can still increase the kinetic energy of the cart."
     },
     {
       "unit": 4,
-      "ask": "A 0.20 kg ball moving east at 12 m/s hits a wall and rebounds west at 8.0 m/s. What is the horizontal impulse on the ball?",
+      "figure": "bumpers",
+      "setup": "Two carts of masses $m$ and $3m$ move toward each other on a level track as shown. The carts collide and stick together. Friction is negligible.",
+      "ask": "Which of the following correctly compares the decreases in the speeds of the carts and the magnitudes of the impulses exerted on them during the collision?",
       "options": [
-        "0.80 N·s east",
-        "0.80 N·s west",
-        "4.0 N·s east",
-        "4.0 N·s west"
+        "The lighter cart slows by a greater amount. The impulses have equal magnitudes.",
+        "The lighter cart slows by a greater amount and receives the larger impulse.",
+        "The carts slow by equal amounts. The heavier cart receives the larger impulse.",
+        "The carts slow by equal amounts and receive impulses of equal magnitude."
       ],
-      "key": "D",
-      "solution": "With east positive, the momentum change is $0.20(-8-12)=-4.0$ N·s. The reversal makes the two speed magnitudes add.",
-      "figure": null
+      "key": "A",
+      "solution": "The initial momenta cancel, so the joined carts come to rest. The speed of the lighter cart decreases by $3v$ and that of the heavier cart by $v$. Each cart changes momentum by the same magnitude, $3mv$."
     },
     {
       "unit": 5,
-      "ask": "A horizontal beam pivots at its left end. An upward force of magnitude $F$ acts at distance $L$ from the pivot. A second force of magnitude $F$ acts at distance $3L$ and points down and to the right at 30° below the beam. What is the net torque from these two forces?",
+      "figure": "beam",
+      "setup": "A rod of negligible mass can rotate about a fixed pivot at its left end. Two forces, each of magnitude $F$, are exerted on the rod as shown.",
+      "ask": "Which of the following changes, made alone, would result in zero net torque about the pivot when the rod is horizontal?",
       "options": [
-        "$\\frac12 FL$ counterclockwise",
-        "$\\frac12 FL$ clockwise",
-        "$2FL$ clockwise",
-        "$2FL$ counterclockwise"
+        "Doubling the magnitude of the upward force",
+        "Moving the upward force to a distance of $2L$ from the pivot",
+        "Moving the inclined force to a distance of $L$ from the pivot",
+        "Moving the inclined force to a distance of $2L$ from the pivot"
       ],
-      "key": "B",
-      "solution": "The upward force gives $FL$ counterclockwise. The downward component gives $3LF\\sin30^\\circ$ clockwise, leaving $\\frac12 FL$ clockwise.",
-      "figure": "beam"
+      "key": "D",
+      "solution": "Only the downward component of the inclined force produces torque. Its magnitude is $F\\sin 30^\\circ=F/2$. At a distance of $2L$ its clockwise torque has magnitude $FL$, equal to the counterclockwise torque."
     },
     {
       "unit": 1,
-      "ask": "A package slides horizontally off a roof. A second package leaves the same point at twice the horizontal speed. Air resistance is negligible. Compared with the first package, how long is the second in flight, and how far from the base does it land?",
+      "figure": "strobe",
+      "setup": "The dots indicate the positions of two balls at equal time intervals after the balls are launched horizontally from the same height. The first dot in each diagram represents the instant of launch. The time interval and the distance scale are the same for both diagrams. Air resistance is negligible.",
+      "ask": "Which of the following correctly compares the speeds of the balls at the last instant shown?",
       "options": [
-        "Same time, twice as far",
-        "Half the time, equally far",
-        "Twice the time, twice as far",
-        "Same time, four times as far"
+        "Ball Y is moving faster because it has a greater horizontal speed and the same vertical speed as ball X.",
+        "Ball Y is moving faster because it has a greater vertical speed and the same horizontal speed as ball X.",
+        "The speeds are equal because the balls have fallen the same distance.",
+        "The speeds are equal because the balls have the same acceleration."
       ],
       "key": "A",
-      "solution": "Both have the same vertical drop, initial vertical velocity and vertical acceleration. Doubling horizontal speed therefore doubles the range.",
-      "figure": null
+      "solution": "The horizontal spacing of successive dots is greater for Y. The balls start with zero vertical velocity and fall for the same time, so their vertical velocities are equal. The larger horizontal component makes the speed of Y greater."
     },
     {
       "unit": 3,
-      "ask": "A sled slides down a rough hill at constant speed. For the system of the sled, hill and Earth, which energy change occurs? Neglect transfer to the air.",
+      "figure": null,
+      "ask": "A conveyor belt moves to the right at constant speed. A block placed on the belt slides to the right more slowly than the belt. As the block slips, which of the following describes the work done by friction on the block relative to the ground and the change in thermal energy of the block and belt?",
       "options": [
-        "Kinetic energy increases as gravitational potential energy decreases.",
-        "Thermal energy decreases as kinetic energy increases.",
-        "Both thermal and gravitational potential energies stay constant.",
-        "Thermal energy increases as gravitational potential energy decreases."
+        "The work is positive, and the thermal energy remains constant.",
+        "The work is positive, and the thermal energy increases.",
+        "The work is negative, and the thermal energy increases.",
+        "The work is negative, and the thermal energy remains constant."
+      ],
+      "key": "B",
+      "solution": "The bottom of the block slips to the left relative to the belt. Friction on the block therefore points to the right, in the direction of its displacement relative to the ground. The rubbing surfaces also warm as they slide past one another."
+    },
+    {
+      "unit": 4,
+      "figure": null,
+      "setup": "",
+      "ask": "Two carts of masses $m$ and $3m$ are initially at rest on a horizontal track. A compressed spring of negligible mass between them is released. When the carts lose contact with the spring, their total kinetic energy is 12 J. The net external horizontal force is negligible. What is the kinetic energy of the cart of mass $m$ at that instant?",
+      "options": [
+        "3 J",
+        "6 J",
+        "9 J",
+        "12 J"
+      ],
+      "key": "C",
+      "solution": "The carts have equal and opposite momenta. For equal momentum magnitudes, $K=p^2/(2m)$ is inversely proportional to mass. The lighter cart has three times as much kinetic energy as the heavier cart, so it has three-fourths of 12 J."
+    },
+    {
+      "unit": 5,
+      "figure": "beads",
+      "setup": "Two identical beads of negligible size are attached to a rod of negligible mass. The rod is free to rotate in a horizontal plane about a vertical axle through its center. The same net torque is applied to the rod in each of the configurations shown.",
+      "ask": "A student claims that the angular accelerations are equal because the average distance of the beads from the axle is the same. Is the claim correct? Why or why not?",
+      "options": [
+        "Yes, because the sum of the distances from the axle is the same.",
+        "Yes, because the total mass and the net torque are the same.",
+        "No, because the sum of the squared distances is greater in configuration 1, so the angular acceleration is smaller in configuration 1.",
+        "No, because one bead is closer to the axle in configuration 1, so the angular acceleration is greater in configuration 1."
+      ],
+      "key": "C",
+      "solution": "In configuration 1 the rotational inertia is $m r^2+m(3r)^2=10mr^2$. In configuration 2 it is $2m(2r)^2=8mr^2$. Moving the outer bead inward reduces the rotational inertia more than moving the inner bead outward increases it."
+    },
+    {
+      "unit": 3,
+      "figure": "lifts",
+      "setup": "Two motors lift crates X and Y vertically at constant speeds. The mass of crate X is twice the mass of crate Y. The graph shows the height of each crate as a function of time. The grid lines are equally spaced.",
+      "ask": "At the instant the crates pass each other, how does the power delivered to crate X by its motor compare with the power delivered to crate Y by its motor?",
+      "options": [
+        "$P_X=\\frac{1}{2}P_Y$",
+        "$P_X=P_Y$",
+        "$P_X=2P_Y$",
+        "$P_X=4P_Y$"
+      ],
+      "key": "B",
+      "solution": "The slope of the line for X is half the slope for Y, so X moves upward half as fast. The motor lifting X exerts twice the force. The products of force and speed are therefore equal, regardless of the heights."
+    },
+    {
+      "unit": 4,
+      "figure": "bumper-pulse",
+      "setup": "A cart moving to the right with a momentum of $1.0$ kg·m/s collides with a bumper on a level track. The graph shows the magnitude of the force exerted by the bumper on the cart. The force is directed to the left throughout contact. Friction is negligible.",
+      "ask": "Immediately after the collision, what is the momentum of the cart?",
+      "options": [
+        "0.50 kg·m/s to the left",
+        "0.50 kg·m/s to the right",
+        "1.5 kg·m/s to the left",
+        "2.5 kg·m/s to the right"
+      ],
+      "key": "A",
+      "solution": "The triangular area is $\\frac{1}{2}(0.30)(10)=1.5$ N·s. The impulse is to the left. Taking right as positive gives a final momentum of $1.0-1.5=-0.50$ kg·m/s. The cart rebounds."
+    },
+    {
+      "unit": 5,
+      "figure": "torque-time",
+      "setup": "A wheel is initially at rest and has constant rotational inertia about a fixed axle. The graph shows the net torque on the wheel as a function of time. Counterclockwise is the positive direction.",
+      "ask": "Which of the following graphs could represent the angular velocity of the wheel as a function of time?",
+      "options": [
+        "omega-step",
+        "omega-flat",
+        "omega-zero",
+        "omega-peak"
       ],
       "key": "D",
-      "solution": "Speed stays constant. Friction at the sliding surfaces converts the decrease in gravitational potential energy into thermal energy within the system.",
-      "figure": null
-    },
-    {
-      "unit": 4,
-      "ask": "Carts of masses $m$ and $3m$ are initially at rest on a level track. A compressed spring between them is released. External horizontal forces are negligible. What fraction of the final total kinetic energy of the carts belongs to the lighter cart?",
-      "options": [
-        "$\\frac34$",
-        "$\\frac12$",
-        "$\\frac14$",
-        "$\\frac1{10}$"
-      ],
-      "key": "A",
-      "solution": "The carts have equal momentum magnitudes. Since $K=p^2/(2m)$, the lighter cart has three times the energy of the heavier one, or three quarters of the total.",
-      "figure": null
-    },
-    {
-      "unit": 5,
-      "ask": "Two beads, each of mass $m$, are fixed to a light rod at distances $r$ and $3r$ from a fixed axis perpendicular to the rod. Both are moved to distance $2r$. Under the same nonzero net torque, what is the ratio of the new angular acceleration to the original?",
-      "options": [
-        "$\\frac45$",
-        "$\\frac54$",
-        "$\\frac32$",
-        "$1$"
-      ],
-      "key": "B",
-      "solution": "The rotational inertia changes from $10mr^2$ to $8mr^2$. For fixed torque, $\\alpha$ changes by the inverse factor $10/8$.",
-      "figure": null
-    },
-    {
-      "unit": 3,
-      "ask": "A motor lifts a crate vertically. At instant P the crate moves up at speed $v$ with upward acceleration $g/2$. At instant Q it moves up at constant speed $2v$. What is the ratio of the mechanical power delivered to the crate at P to that at Q?",
-      "options": [
-        "$\\frac12$",
-        "$\\frac34$",
-        "$\\frac43$",
-        "$\\frac32$"
-      ],
-      "key": "B",
-      "solution": "The lifting forces are $3mg/2$ and $mg$. Comparing force times speed gives $(3mg/2)v/(2mgv)=3/4$.",
-      "figure": null
-    },
-    {
-      "unit": 4,
-      "ask": "Identical carts moving at the same speed hit different bumpers. A stops without bouncing in time $T$. B rebounds at half its incident speed in time $2T$. How does the magnitude of the average net force on B compare with that on A?",
-      "options": [
-        "$\\frac12$ as large",
-        "$\\frac34$ as large",
-        "$\\frac32$ as large",
-        "$3$ times as large"
-      ],
-      "key": "B",
-      "solution": "B undergoes $1.5$ times the momentum change in twice the time. Its average force magnitude is $1.5/2=0.75$ times A’s.",
-      "figure": null
-    },
-    {
-      "unit": 5,
-      "ask": "A wheel starts at rest and turns through 2.0 revolutions during its first 3.0 s with constant angular acceleration. How many additional revolutions does it complete during the next 3.0 s?",
-      "options": [
-        "6.0",
-        "4.0",
-        "8.0",
-        "2.0"
-      ],
-      "key": "A",
-      "solution": "From rest, $\\Delta\\theta=\\frac12\\alpha t^2$. In twice the time the total is 8 revolutions. Subtracting the first 2 leaves 6.",
-      "figure": null
+      "solution": "The slope of the angular velocity graph is the angular acceleration. It is positive and constant in the first interval, then negative with half the original magnitude for the same duration. The wheel slows down but continues to turn counterclockwise.",
+      "visualChoices": true
     },
     {
       "unit": 2,
-      "ask": "A block rests on the bed of a truck. The truck travels around a level, circular turn at constant speed and the block does not slip. Which horizontal force acts on the block?",
+      "figure": null,
+      "ask": "A small car travels at constant speed along a road. At point P the road is at the top of a circular hill. At point Q the road is at the bottom of a circular valley of the same radius. The car remains in contact with the road. Which of the following correctly ranks the normal forces exerted on the car at P and Q and the weight $W$ of the car?",
       "options": [
-        "Kinetic friction toward the center",
-        "Static friction away from the center",
-        "Static friction tangent to the circle",
-        "Static friction toward the center"
+        "$N_P=N_Q=W$",
+        "$N_P>W>N_Q$",
+        "$N_Q>W>N_P$",
+        "$N_Q=N_P>W$"
       ],
-      "key": "D",
-      "solution": "The block needs an inward acceleration. Since the surfaces do not slip, static friction supplies the inward force.",
-      "figure": null
+      "key": "C",
+      "solution": "At P the center of curvature is below the car, so the weight exceeds the upward normal force. At Q the center is above the car, so the normal force exceeds the weight. Constant speed does not imply constant velocity."
     },
     {
       "unit": 3,
-      "ask": "A particle moves along the $x$ axis under a single conservative force. The graph shows its potential energy. At which labeled position is the force in the positive direction with the greatest magnitude?",
+      "figure": "potential",
+      "setup": "A particle moves along the $x$-axis. The graph shows the potential energy of the particle–source system. The total mechanical energy is 10 J, and the only force on the particle is associated with this potential energy.",
+      "ask": "At which two labeled positions does the particle have the same speed but accelerations of different magnitudes?",
       "options": [
-        "P",
-        "Q",
-        "R",
-        "S"
-      ],
-      "key": "D",
-      "solution": "Where potential energy decreases, the force points right. The drop per meter is larger at S than at P. At Q the slope is zero, and at R the force points left.",
-      "figure": "potential"
-    },
-    {
-      "unit": 4,
-      "ask": "A 2.0 kg puck moving east at 3.0 m/s sticks to a 1.0 kg puck moving north at 8.0 m/s on frictionless ice. What is the speed of the joined pucks?",
-      "options": [
-        "2.0 m/s",
-        "2.7 m/s",
-        "4.7 m/s",
-        "3.3 m/s"
-      ],
-      "key": "D",
-      "solution": "The two perpendicular momentum components are 6 and 8 kg·m/s. The magnitude is $\\sqrt{6^2+8^2}=10$ kg·m/s. Divide by 3.0 kg.",
-      "figure": null
-    },
-    {
-      "unit": 5,
-      "ask": "A uniform horizontal plank of length $L$ and weight $W$ rests on supports at its ends. A student of weight $2W$ stands a distance $L/4$ from the left end. What upward force does the left support exert?",
-      "options": [
-        "$2W$",
-        "$W$",
-        "$\\frac32 W$",
-        "$\\frac52 W$"
-      ],
-      "key": "A",
-      "solution": "Taking torques about the right support gives $F_L L=W(L/2)+2W(3L/4)$. Thus $F_L=2W$.",
-      "figure": null
-    },
-    {
-      "unit": 3,
-      "ask": "Cart A of mass $m$ and cart B of mass $4m$ have equal nonzero kinetic energies. Each is stopped by an identical constant opposing force. How do their stopping distances and stopping times compare?",
-      "options": [
-        "B goes twice as far in the same time.",
-        "B goes four times as far in twice the time.",
-        "B goes just as far in twice the time.",
-        "B goes just as far in half the time."
-      ],
-      "key": "C",
-      "solution": "Equal work at equal force means equal distance. At fixed energy, $p=\\sqrt{2mK}$, so B has twice the momentum and needs twice the stopping time.",
-      "figure": null
-    },
-    {
-      "unit": 4,
-      "ask": "Cart X of mass $m$ moves right at speed $3v$ toward stationary cart Y of mass $2m$. After the collision X moves left at speed $v$. The horizontal external impulse is negligible. Which statement describes Y and the collision?",
-      "options": [
-        "$v$ to the right, elastic",
-        "$v$ to the right, inelastic",
-        "$2v$ to the right, elastic",
-        "$2v$ to the right, inelastic"
-      ],
-      "key": "C",
-      "solution": "Conservation gives $3mv=-mv+2mv_Y$, so $v_Y=2v$. The final kinetic energy is $\\frac12 mv^2+4mv^2$, equal to the initial $\\frac92 mv^2$.",
-      "figure": null
-    },
-    {
-      "unit": 5,
-      "ask": "A disk of mass $M$ and radius $R$ has rotational inertia $MR^2/2$ about its central axis. A parallel axle is placed at the rim. What net torque about this new axle produces angular acceleration of magnitude $a/R$, where $a$ is an acceleration?",
-      "options": [
-        "$\\frac12 MaR$",
-        "$MaR$",
-        "$\\frac32 MaR$",
-        "$2MaR$"
-      ],
-      "key": "C",
-      "solution": "The parallel-axis theorem gives $I=MR^2/2+MR^2$. Multiply by $a/R$ to get the required net torque.",
-      "figure": null
-    },
-    {
-      "unit": 3,
-      "ask": "A block moving at speed $v$ compresses a horizontal spring by a maximum distance $x$ on a frictionless surface. In a second trial, the initial speed is doubled and the spring constant is tripled. What is the new maximum compression?",
-      "options": [
-        "$\\frac23 x$",
-        "$\\frac{2}{\\sqrt3}x$",
-        "$\\frac43 x$",
-        "$2\\sqrt3 x$"
+        "P and R",
+        "Q and S",
+        "P and S",
+        "Q and R"
       ],
       "key": "B",
-      "solution": "At maximum compression $\\frac12 mv^2=\\frac12 kx^2$. Compression is proportional to speed and inversely proportional to the square root of stiffness.",
-      "figure": null
+      "solution": "The graph has the same height, 4 J, at Q and S. Thus the kinetic energy is 6 J at each position. At Q the graph is horizontal, so there is no force. At S it slopes downward, so there is a nonzero force in the positive direction."
     },
     {
       "unit": 4,
-      "ask": "Two carts on a level track collide. During contact, a fan on cart A exerts a constant 2.0 N force to the right for 0.30 s. Other external horizontal forces are negligible. Cart B gains 1.4 kg·m/s of rightward momentum during contact. What is the change in cart A’s momentum?",
+      "figure": "pucks",
+      "setup": "Puck X slides on a horizontal surface and collides with puck Y, which is initially at rest. The arrows represent the momentum of puck X immediately before and immediately after the collision. Each grid square represents the same amount of momentum. Friction is negligible.",
+      "ask": "Which of the following vectors represents the momentum of puck Y immediately after the collision? Each square represents the same amount of momentum as in the figure.",
       "options": [
-        "0.80 kg·m/s left",
-        "1.4 kg·m/s left",
-        "2.0 kg·m/s left",
-        "0.60 kg·m/s right"
+        "vector-up",
+        "vector-down",
+        "vector-reversed",
+        "vector-sum"
       ],
-      "key": "A",
-      "solution": "The fan gives the pair an impulse of $+0.60$ N·s. Thus $\\Delta p_A=0.60-1.4=-0.80$ kg·m/s.",
-      "figure": null
+      "key": "B",
+      "solution": "The initial momentum of the system is four grid units to the right. After the collision X has two units to the right and one unit upward. Y must have two units to the right and one unit downward so that the vertical components cancel.",
+      "visualChoices": true
     },
     {
       "unit": 5,
-      "ask": "A light string unwinds without slipping from a wheel of radius $R$ on a fixed axle. A hanging mass $m$ accelerates downward at $g/3$. Axle friction is negligible. What is the wheel’s rotational inertia?",
+      "figure": "plank",
+      "setup": "A uniform plank of mass $M$ rests on two narrow supports as shown. A student of mass $2M$ walks slowly from the center of the plank toward the right end of the plank. The supports are not attached to the plank.",
+      "ask": "How far to the right of support B is the student’s center of mass when the plank is just about to tip?",
       "options": [
-        "$\\frac13 mR^2$",
-        "$\\frac23 mR^2$",
-        "$2mR^2$",
-        "$3mR^2$"
+        "0.50 m",
+        "1.0 m",
+        "1.5 m",
+        "2.0 m"
+      ],
+      "key": "A",
+      "solution": "As the plank begins to tip, support A no longer exerts a force. The weight of the plank acts 1.0 m to the left of B. The student weighs twice as much as the plank, so the balancing distance on the right is 0.50 m."
+    },
+    {
+      "unit": 3,
+      "figure": null,
+      "setup": "",
+      "ask": "Cart X has mass $m$, and cart Y has mass $4m$. The carts initially have equal nonzero kinetic energies. Each cart is brought to rest by a constant net force of the same magnitude opposite its motion. How do the stopping distance and stopping time of cart Y compare with those of cart X?",
+      "options": [
+        "Twice the distance and the same time",
+        "Four times the distance and twice the time",
+        "The same distance and the same time",
+        "The same distance and twice the time"
+      ],
+      "key": "D",
+      "solution": "Equal kinetic energies require equal amounts of work to stop the carts. Equal forces therefore act over the same distance. Cart Y has half the speed but four times the mass, so it has twice the momentum and needs twice the stopping time."
+    },
+    {
+      "unit": 4,
+      "figure": null,
+      "setup": "Students record the velocities of two identical carts immediately before and after a collision on a level track. Positive velocity is to the right. The uncertainty in each measurement is negligible.\n|Cart|Before (m/s)|After (m/s)|\n|X|$+0.60$|$-0.10$|\n|Y|$-0.20$|$+0.50$|",
+      "ask": "Which conclusion about the two-cart system is supported by the data?",
+      "options": [
+        "The momentum increased because both carts reversed direction.",
+        "The momentum decreased because the sum of the speeds decreased.",
+        "The momentum was unchanged, but the kinetic energy decreased.",
+        "Both the momentum and the kinetic energy were unchanged."
       ],
       "key": "C",
-      "solution": "The tension is $mg-mg/3=2mg/3$. The torque is $TR$ and $\\alpha=g/(3R)$. Their ratio gives $I=2mR^2$.",
-      "figure": null
+      "solution": "For equal masses, compare the sums of the signed velocities for momentum and the sums of their squares for kinetic energy. The first sum is $0.40$ m/s both times. The sum of the squares decreases from 0.40 to 0.26 m²/s²."
+    },
+    {
+      "unit": 5,
+      "figure": "spools",
+      "setup": "Identical wheels are free to rotate about fixed, frictionless axles. A light string is wound around each rim. In trial 1, a student pulls down on the string with a constant force $F$. In trial 2, an object of weight $F$ is attached to the string and released from rest. Neither string slips.",
+      "ask": "Immediately after release, which wheel has the greater angular acceleration, and why?",
+      "options": [
+        "The wheel in trial 1, because the tension in trial 2 is less than the weight of the descending object.",
+        "The wheel in trial 2, because both the tension and the weight of the object exert torques on the wheel.",
+        "Neither, because the downward force has magnitude $F$ in each trial.",
+        "Neither, because the wheels have the same radius and rotational inertia."
+      ],
+      "key": "A",
+      "solution": "The hanging object accelerates downward, so the upward tension must be smaller than its weight. Only the tension acts on the rim. In trial 1 the full applied force is transmitted to the rim, giving a greater torque on the same rotational inertia."
+    },
+    {
+      "unit": 3,
+      "figure": null,
+      "setup": "An ideal spring launches a block from rest along a smooth, horizontal track. The block then slides across a rough strip of fixed length. Students measure the kinetic energy $K$ of the block just beyond the strip for several initial spring compressions $x$. The only energy dissipated is due to the same constant friction force on the strip in each trial.\n|$x$ (cm)|$K$ (J)|\n|4.0|0.30|\n|6.0|0.80|\n|8.0|1.50|",
+      "ask": "Which of the following is closest to the energy dissipated each time the block crosses the strip?",
+      "options": [
+        "0.40 J",
+        "0.30 J",
+        "0.20 J",
+        "0.10 J"
+      ],
+      "key": "D",
+      "solution": "Doubling the compression from 4.0 cm to 8.0 cm quadruples the spring energy. If the strip dissipates $E$ joules, then $1.50+E=4(0.30+E)$. This gives $E=0.10$ J. The middle trial also fits this value."
+    },
+    {
+      "unit": 4,
+      "figure": null,
+      "ask": "Students drop a ball of known mass and measure the distance it falls and the height to which it rebounds. Air resistance is negligible. What additional measurement, if any, is needed to determine the average force exerted by the floor on the ball, and why?",
+      "options": [
+        "None, because the heights determine the change in momentum",
+        "The maximum compression, because the force is greatest at that instant",
+        "The time of descent, because the floor reverses the impulse due to gravity",
+        "The contact time, because the impulse depends on the average force and its duration"
+      ],
+      "key": "D",
+      "solution": "Let $h_1$ and $h_2$ be the distances fallen and risen, respectively. The speeds at contact follow from the two heights. The momentum change is upward and has magnitude $m(\\sqrt{2gh_1}+\\sqrt{2gh_2})$. Divide by the contact time to obtain the average net force, then add $mg$ to obtain the average upward force from the floor."
+    },
+    {
+      "unit": 5,
+      "figure": "axles",
+      "setup": "Students apply several different torques to each of two wheels. Each wheel rotates in the positive direction throughout its trials. The frictional torque on each wheel is constant. The graph shows angular acceleration as a function of the applied torque.",
+      "ask": "Which of the following correctly compares the rotational inertias of the wheels and the magnitudes of the frictional torques on them?",
+      "options": [
+        "Wheel X has greater rotational inertia and greater frictional torque.",
+        "Wheel X has smaller rotational inertia and the same frictional torque.",
+        "Wheel X has greater rotational inertia and the same frictional torque.",
+        "The wheels have the same rotational inertia, but wheel X has smaller frictional torque."
+      ],
+      "key": "B",
+      "solution": "Both lines have the same horizontal intercept. At that applied torque each wheel has zero angular acceleration, so the frictional torques have equal magnitudes. The slope is $1/I$. The steeper line for X indicates a smaller rotational inertia."
     }
   ],
   "frq": [

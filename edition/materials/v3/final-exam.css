@@ -199,3 +199,11 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-reader .pt-choice [data-option].right{--verdict:#126345}
 .fe-reader .pt-choice [data-option].wrong{--verdict:#a51d39}
 .fe-reader .pt-choice [data-option][aria-checked=true]:is(.right,.wrong) .pt-letter{background:var(--verdict);border-color:var(--verdict);color:white}
+
+/* Keep graphical alternatives together when the response pane has room. */
+.fe-reader[data-kind="MCQ"] .pt-picks:has(.pt-crop){container-type:inline-size}
+.fe-reader .pt-choice .pt-crop{margin-inline:auto}
+@container (min-width:500px){
+ .fe-reader .pt-picks .pt-options-row:has(.pt-crop){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fe-reader .pt-choice:has(.pt-crop) button[data-option]{gap:6px;padding:10px 8px}
+}

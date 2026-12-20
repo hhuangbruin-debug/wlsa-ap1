@@ -82,7 +82,7 @@
     "source": [
       "7ee821b6bde91e3ac6"
     ],
-    "stem": "A projectile is fired with initial velocity $v_0$ at an angle $\\theta_0$ with the horizontal and follows the trajectory shown above. Which of the following pairs of graphs best represents the vertical components of the velocity and acceleration, $v$ and $a$, respectively, of the projectile as functions of time $t$?",
+    "stem": "A projectile is launched with speed $v_0$ at an acute angle $\\theta_0$ above the horizontal. Take upward as positive and neglect air resistance. Which of the following pairs of graphs best represents the vertical components of the velocity and acceleration, $v$ and $a$, respectively, of the projectile as functions of time $t$?",
     "choices": {
       "A": "[[0,119,100,284,150|Velocity and acceleration both decrease linearly through zero.]]",
       "B": "[[0,465,96,301,155|Velocity decreases linearly through zero and acceleration increases linearly through zero.]]",
@@ -1449,7 +1449,7 @@
     "source": [
       "2a16e594d42fbe293d"
     ],
-    "stem": "A wooden box is first pulled across a horizontal steel plate as shown in the diagram A. The box is then pulled across the same steel plate while the plate is inclined as shown in diagram B. How does the force required to overcome friction in the inclined case (B) compare to the horizontal case (A)?",
+    "stem": "A wooden box is pulled across a steel plate, first with the plate horizontal (A) and then with the plate inclined (B). In both cases the pull is parallel to the plate. How does the force required to overcome friction in the inclined case (B) compare to the horizontal case (A)?",
     "choices": {
       "A": "the frictional force is the same in both cases",
       "B": "the inclined case has a greater frictional force",

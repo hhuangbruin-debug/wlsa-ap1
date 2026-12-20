@@ -24,6 +24,7 @@ for(const lang of ['zh','en']){
   const html=visit('practice/item/'+q.id);
   assert.doesNotMatch(html,/\p{Script=Han}/u,q.id+' localized reader text under '+lang);
   assert(html.includes('class="pt-work" lang="en"')&&html.includes('Mark for Review'));
+  assert.doesNotMatch(html,/class="pt-repaired"/,q.id+' workbook callout in practice or print');
   const visible=html.split('<div class="pt-print">')[0];
   assert(visible.includes('data-reading="stem"'),q.id+' missing typeset stem');
   assert(visible.includes('class="pt-line"'),q.id+' missing native text');

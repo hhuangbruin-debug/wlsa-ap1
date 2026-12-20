@@ -144,7 +144,6 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-repaired ol{font:1.08rem/1.42 Georgia,serif;padding-left:3em;margin:0 0 20px;color:#151515}
 .pt-repaired li{display:list-item;list-style:upper-alpha;padding-left:4px}
 .pt-repaired li+li{margin-top:5px}
-.pt-repaired p{color:#3f5776;background:#f1f6fc;font-size:1rem;padding:11px 15px;border-radius:10px;line-height:1.6}
 .pt-viewer .pt-repaired ol{font-size:1.38rem}
 .pt-setup strong{font-weight:550;color:var(--pt-muted)}
 .pt-setup p{margin:7px 0 0;font:1.12rem/1.4 Georgia,serif;color:#151515}

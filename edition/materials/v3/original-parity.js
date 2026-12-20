@@ -2267,7 +2267,7 @@ const mockExam=(()=>{
   return '<div class="pt-reading">'+P.figure(material,q.diagram?'style="--size:'+width+'px;--aspect:1"':'')+'</div>'
  }
  function stem(q){
-  return local(q)?'<div class="pt-reading mx-scans">'+scans(q.stem.slice(q.sharedCount||0),'Question')+'</div>':P.reading(q,'stem')+P.workbookNote(q)
+  return local(q)?'<div class="pt-reading mx-scans">'+scans(q.stem.slice(q.sharedCount||0),'Question')+'</div>':P.reading(q,'stem')
  }
  function choices(q,e,graded){
   if(!local(q))return P.choices(q,{...e,graded});

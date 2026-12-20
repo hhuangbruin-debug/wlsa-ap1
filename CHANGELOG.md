@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:29 · Remove blue workbook clarifications
+
+- Removed the blue notes about missing letters, corrected option order and missing figures from practice, review, enlarged scans and print. The Olive build also removes the notes from timed exams and includes the formula editor changes from `5fe5231`. WK-7 and WD-31 now state the necessary physics conditions in the question itself. Answer labels, scoring keys, archived work and storage identifiers are unchanged.
+- The standard build, generated JavaScript syntax checks, six Node suites and offline ZIP integrity check passed. A new regression check covers all 366 practice and print views in both languages. Chrome verified the six affected questions offline in English and Chinese, including elimination, submission and correct grading of C on WK-26. Chrome also verified a resumed mock exam in both languages. All seven offline parts reproduce the tested ZIP byte for byte.
+
 ## 2026-12-20 10:28 · Correct vector arrows and add reasoning symbols
 
 - Aligned the bundled KaTeX stylesheet and fonts with the KaTeX JavaScript used by the formula editor. This restores vector arrows above letters in formula cards, the vector key, and saved equations. Versioned the linked stylesheet with the release to avoid stale browser CSS.

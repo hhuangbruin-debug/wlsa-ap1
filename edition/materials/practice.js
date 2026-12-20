@@ -593,21 +593,10 @@ const practiceUI=(()=>{
  }
  // Preserve the original workbook corrections in the enlarged scan view.
  const relabelled=new Set(['WK-45','WE-3','WG-18']);
- const given={
-  'WK-7':'The trajectory is missing from the page. Assume an upward launch at an acute angle, positive y upward and negligible air resistance.',
-  'WD-31':'Figure A and figure B are missing from the page. In A the plate is horizontal, in B it is tilted. The pull is parallel to the plate in both cases.'
- };
- function workbookNote(q,original=false){
-  if(q.src!=='wb')return '';
-  if(original&&q.id==='WP-15')return '<p class="pt-repaired">Retired wording. This scan asks for two true statements. The revised question asks for one false statement.</p>';
-  const hint=given[q.id];
-  const lang='en';
-  if(relabelled.has(q.id))return `<div class="pt-repaired">
-   ${original?`<ol type="A">${[...q.choices].map(k=>`<li>${reading(q,k,false)}</li>`).join('')}</ol>`:''}
-   <p lang="${lang}">${t('Choice labels follow the workbook’s corrected order.','选项按站内勘误的顺序排列。')}</p></div>`;
-  if(hint)return `<div class="pt-repaired" lang="${lang}"><p><b>Site clarification</b> ${hint}</p></div>`;
-  if(!/^ABCDE?$/.test(q.choices)&&q.kind==='MCQ')return `<div class="pt-repaired" lang="${lang}"><p>${t('The source skips a letter. Use the labels as printed.','原页选项字母跳号，按题面所印字母选择。')}</p></div>`;
-  return ''
+ function scanSupplement(q){
+  if(q.id==='WP-15')return '<p class="pt-repaired">Retired wording. This scan asks for two true statements. The revised question asks for one false statement.</p>';
+  if(!relabelled.has(q.id))return '';
+  return `<div class="pt-repaired"><ol type="A">${[...q.choices].map(k=>`<li>${reading(q,k,false)}</li>`).join('')}</ol></div>`
  }
  function region(q,answer=false){
   const items=answer?q.a:q.q;
@@ -615,7 +604,7 @@ const practiceUI=(()=>{
   // These page regions meet inside a figure shared with the next column.
   const joined=!answer&&['WT-7','WT-8','WD-32'].includes(q.id);
   return `<div class="pt-slices${joined?' pt-joined':''}" lang="en">${items.map(([key,w,h],i)=>
-   `<span class="pt-scan" data-slice="${i}"><img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${answer?'':paintMarks(q.id,i)}</span>`).join('')}${answer?'':workbookNote(q,true)}</div>`
+   `<span class="pt-scan" data-slice="${i}"><img width="${w}" height="${h}" ${i>1?'loading="lazy"':''} src="local-practice/slices/${key}.webp" alt="${desc} · ${q.id} · ${i+1}/${items.length}">${answer?'':paintMarks(q.id,i)}</span>`).join('')}${answer?'':scanSupplement(q)}</div>`
  }
  const hasSolution=q=>!!(q.a.length||LOCAL_EXPLANATIONS[q.id]);
  // The offline build supplies self-contained artwork shared by practice, review and print.
@@ -694,7 +683,7 @@ const practiceUI=(()=>{
   const options=[...q.choices].map(letter=>
    `<div class="pt-static-choice"><b>(${letter})</b>${reading(q,letter,false)}</div>`).join('');
   return `<div class="pt-paper">${reading(q,'context',false)}${reading(q,'stem',false)}
-   ${workbookNote(q)}${q.key.length===2?`<p>${t('Select two answers','选择两项')}</p>`:''}${options}</div>`
+   ${q.key.length===2?`<p>${t('Select two answers','选择两项')}</p>`:''}${options}</div>`
  }
 
  function magnify(sign){
@@ -1680,7 +1669,7 @@ const practiceUI=(()=>{
       <div class="pt-strip"><strong>${a.index+1}</strong>${mark}
        ${mc&&!review?`<button class="pt-eliminate" data-act="elimination" aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="${!!step.elimination}"><span>ABC</span></button>`:''}
       </div>
-      ${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}${workbookNote(q)}</div>${choices(q,step)}`:
+      ${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}</div>${choices(q,step)}`:
        `<article class="pt-sheet">${reading(q,'stem')}</article>${review?'':frqEditor.view(step.draft||'')}`}
       ${review?`<div class="pt-response">${feedback}${regraded}${responseActions}
         ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}</div>`:''}
@@ -1958,5 +1947,5 @@ const practiceUI=(()=>{
  });
  return {view,inReader,refreshFRQScore,calculatorTools,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
   nextStep,focus,leave,
-  exam:{reading,workbookNote,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
+  exam:{reading,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
 })();

@@ -140,6 +140,34 @@ def drawings(trials):
     yield "drums",d,"Front view. Block A hangs at the left tangent of the larger drum, radius xR. Block B hangs at the right tangent of the smaller drum, radius R. The axle is shared."
 
 
+    # The spring compression and the ball's rise have different reference levels.
+    d = Drawing(466,302)
+    for x,top in ((92,110),(284,180)):
+        d.line(x-49,260,x+49,260,2)
+        for i in range(-40,50,10):
+            d.line(x+i,261,x+i-6,269,1)
+        d.line(x-22,top,x+22,top,2)
+        ys = [top+8+(244-top)*n/12 for n in range(13)]
+        d.line(x,top,x,ys[0])
+        line = f"M{x} {ys[0]} "
+        for j,y in enumerate(ys[1:-1]):
+            line += f"L{x+(16 if j%2==0 else -16)} {y} "
+        d.path(line+f"L{x} {ys[-1]}V260",1.7)
+    d.text(92,291,"Uncompressed",17)
+    d.text(284,291,"At release",17)
+    d.circle(284,158,22,"#eee",1.7)
+    d.circle(284,34,22,"white",1.7)
+    for y in (34,158):
+        d.circle(284,y,2)
+        d.line(309,y,397,y,1,dash="5 4")
+    d.text(245,40,"Highest point",17,anchor="end")
+    d.line(284,62,284,131,1,dash="4 4")
+    d.line(117,110,217,110,1,dash="5 4")
+    d.line(177,180,259,180,1,dash="5 4")
+    dimension(d,(190,145),(190,110),"$x$",True)
+    dimension(d,(383,96),(383,34),"$H$",True)
+    yield "vertical",d,"The spring is compressed by x measured from its unloaded length. H is the vertical distance between the centers of the ball at release and at its highest point."
+
     d = Drawing(454, 185)
     d.path("M22 45V144H419V176",2)
     d.path("M22 113h14l6-13 12 26 12-26 12 26 12-26 12 26 6-13h16",1.6)
@@ -185,10 +213,14 @@ def drawings(trials):
 def compile_paper(destination):
     paper = json.loads(Path("materials/v3/final-paper.json").read_text())
     mcq,frq = paper["mcq"],paper["frq"]
+    # Preserve answers from the briefly available horizontal-launch version.
+    horizontal = paper["horizontalLab"]
+    horizontal["parts"] += [dict(frq[2]["parts"][2],setup=horizontal.pop("setup")),frq[2]["parts"][3].copy()]
+    written = frq+[paper["previousLab"], horizontal]
     assert Counter(q["unit"] for q in mcq)=={1:1,2:1,3:6,4:6,5:6}
     assert Counter(q["key"] for q in mcq)==dict.fromkeys("ABCD",5)
     assert all(len(q["options"])==len(set(q["options"]))==4 and q["solution"] for q in mcq)
-    assert [sum(len(p["points"]) for p in q["parts"]) for q in frq+[paper["previousLab"]]]==[15]*5
+    assert all(sum(len(p["points"]) for p in q["parts"])==15 for q in written)
     figures = {}
     trials = [(n,float(dist)) for n,dist in list(zip(*frq[2]["parts"][2]["table"]))[1:]]
     for name,d,alt in drawings(trials):
@@ -212,7 +244,7 @@ def compile_paper(destination):
 
     keys = sorted(set(math_keys(paper)))
     eq = equations(json.loads(subprocess.check_output(["node","tools/practice_math.cjs"],input=json.dumps(keys),text=True)))
-    for i,q in enumerate(mcq+frq+[paper["previousLab"]]):
+    for i,q in enumerate(mcq+written):
         q["id"] = f"FINAL-{i+1}"
         context = [figures[q["figure"]]] if q["figure"] else []
         row = q["reading"] = dict(context=context)

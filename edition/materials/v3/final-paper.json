@@ -363,30 +363,31 @@
       ]
     },
     {
-      "title": "Measuring a launcher spring",
+      "title": "Investigating spring launchers",
       "kind": "Experimental design and analysis",
-      "stem": "A group of students wishes to determine the spring constant $k_1$ of a spring attached to a horizontal table, as shown in Figure 1. A small block of known mass $m$ is held against the compressed spring and released from rest. The block leaves the spring when the spring returns to its unstretched length. The block then leaves the table horizontally and lands on the floor. Friction and air resistance are negligible.\nThe students have a meterstick, a plumb line, tape, paper, and carbon paper. They do not have any equipment that measures time or speed. The acceleration due to gravity $g$ is known.",
-      "figure": "launch",
+      "stem": "A group of students has a small plastic ball of unknown mass $m$ and a spring of known spring constant $k_1$. One end of the spring is fixed to a horizontal surface. The students place the ball on top of the spring, compress the spring a distance $x$ from its uncompressed length, and release the ball from rest. The ball moves vertically upward and leaves the spring. The center of the ball rises a maximum distance $H$ from its position at release, as shown in Figure 1.\nThe students wish to determine $m$ experimentally. They have a meterstick, a clamp stand, a plumb line, and a camera that can record video. They do not have a balance. The mass of the spring and the effects of air resistance are negligible.",
+      "figure": "vertical",
       "parts": [
         {
-          "ask": "Describe an experimental procedure to collect data that would allow the students to determine the value of $k_1$ by making a linear graph. Provide enough detail so that the experiment could be replicated, including any steps necessary to reduce experimental uncertainty.",
-          "solution": "Use the plumb line to mark the floor below the edge. Measure the vertical drop to the floor and the spring’s unloaded length. Tape down paper with carbon paper on top. Measure each compression relative to the unloaded spring. Release without pushing and measure from the floor mark to the first impact. Use at least five different compressions at fixed height and mass. Repeat each launch and average its range.",
+          "ask": "Describe an experimental procedure to collect data that would allow the students to determine the value of $m$ by making a linear graph. Provide enough detail so that the experiment could be replicated, including any steps necessary to reduce experimental uncertainty.",
+          "solution": "Clamp the meterstick vertically beside the path of the ball. Check its alignment with the plumb line. Record the height of the top of the unloaded spring. With the ball in place, measure the height of the top of the compressed spring. The difference is $x$. Position the camera perpendicular to the plane of the meterstick and the ball. Record the release. Advance the video one frame at a time to find the height of the center of the ball at release and at its highest point. Subtract the first reading from the second to obtain $H$. Repeat several times and average $H$ for each of at least five different compressions, using the same spring and ball.",
           "points": [
-            "measuring the launch height and locating the point on the floor directly below the edge of the table.",
-            "measuring the compression relative to the unstretched spring for several different compressions.",
-            "releasing the block from rest and measuring the horizontal distance to the first point of contact with the floor for each compression.",
-            "describing a specific step that reduces experimental uncertainty, such as averaging the ranges for repeated launches at each compression."
-          ]
+            "measuring the compression of the spring relative to its uncompressed length.",
+            "describing a method to measure the vertical rise of the same point on the ball from release to maximum height.",
+            "releasing the same ball from rest for several different compressions of the same spring and recording the corresponding heights.",
+            "describing a specific method to reduce experimental uncertainty, such as averaging repeated measurements of the maximum rise at each compression."
+          ],
+          "note": "Accept measurements made using the top, center, or bottom of the ball if the same reference point is used at both positions."
         },
         {
-          "ask": "For the data collected in the procedure from part (a), **describe** how the students could create a linear graph and how that graph could be used to determine the value of $k_1$.",
-          "solution": "At launch $\\frac12 k_1x^2=\\frac12 mv^2$. The flight time is $t=\\sqrt{2h/g}$ and $D=vt$. Therefore $D^2=(2hk_1/mg)x^2$. Plot $D^2$ vertically against $x^2$ horizontally. For slope $s$, $k_1=smg/(2h)$.",
+          "ask": "For the data collected in the procedure from part (a), **describe** how the students could create a linear graph and how that graph could be used to determine the value of $m$.",
+          "solution": "The ball is at rest both at release and at its highest point. Conservation of energy gives $\\frac{1}{2}k_1x^2=mgH$. Plot the average value of $H$ on the vertical axis and $x^2$ on the horizontal axis. The slope $s$ of the best-fit line is $\\dfrac{k_1}{2mg}$. The mass of the ball is therefore $m=\\dfrac{k_1}{2gs}$.",
           "points": [
-            "indicating quantities that yield a linear graph using the data collected in Part A.",
-            "relating the launch speed to the spring compression and the time of flight to the launch height, explicitly or through a correct graph equation.",
-            "correctly relating the slope of the best-fit line to the spring constant for the axes indicated."
+            "identifying two quantities from the data in Part A that yield a linear graph, such as $H$ and $x^2$.",
+            "correctly relating the elastic potential energy at release to the change in gravitational potential energy, explicitly or through an equivalent graph equation.",
+            "indicating how to determine the mass of the ball from the slope of the best-fit line for the indicated axes."
           ],
-          "note": "A graph of $D$ as a function of $x$ is also acceptable. For this graph, $k_1=mg s^2/(2h)$, where $s$ is the slope. Accept other equivalent linear graphs with consistent slope relationships."
+          "note": "If $x^2$ is plotted on the vertical axis and $H$ on the horizontal axis, the mass is $m=k_1s/(2g)$. Accept other linear graphs with consistent slope relationships."
         },
         {
           "ask": "The students find that the relationship between $D$ and $N$ is given by the following equation.",
@@ -417,8 +418,9 @@
             ]
           ],
           "setup": [
-            "The following day, the students replace the spring with another spring of unknown spring constant $k_2$. They attach $N$ identical masses, each of mass $m_0=0.100$ kg, to a small block of unknown mass $M$, as shown in Figure 2.",
-            "For each trial, the students compress the spring a distance $x_0=0.100$ m and release the block from rest. The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in the table."
+            "The following day, the students are given a second spring of unknown spring constant $k_2$. They attach the spring to a horizontal table and use it to launch a small block of unknown mass $M$. The students can attach $N$ identical masses to the block. Each of the added masses has a mass $m_0=0.100$ kg. Figure 2 shows the block with three masses attached.",
+            "The students vary the number of masses attached to the block. In each trial they compress the spring a distance $x_0=0.100$ m and release the block from rest. The block loses contact with the spring and leaves the table horizontally. Friction and air resistance are negligible.",
+            "The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in the table."
           ],
           "equation": "$\\dfrac{1}{D^2}=\\dfrac{gM}{2hk_2x_0^2}+\\dfrac{g m_0}{2hk_2x_0^2}N$",
           "tasks": [
@@ -441,7 +443,12 @@
           ],
           "note": "Use points on the best-fit line. A data point may be used if it lies on the line. For a graph against added mass in kilograms, the slope is approximately 5.11 m⁻²/kg and $k_2=g/(2hx_0^2s)$."
         }
-      ]
+      ],
+      "source": {
+        "label": "Cambridge International AS & A Level Physics, 9702/52, October/November 2019, Question 1",
+        "question": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9702_w19_qp_52.pdf#page=2",
+        "guide": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9702_w19_ms_52.pdf#page=4"
+      }
     },
     {
       "title": "Designing a two-drum lift",
@@ -560,6 +567,36 @@
           "Conclude that the inferred spring constant is too small."
         ]
       }
+    ]
+  },
+  "horizontalLab": {
+    "figure": "launch",
+    "stem": "A group of students wishes to determine the spring constant $k_1$ of a spring attached to a horizontal table, as shown in Figure 1. A small block of known mass $m$ is held against the compressed spring and released from rest. The block leaves the spring when the spring returns to its unstretched length. The block then leaves the table horizontally and lands on the floor. Friction and air resistance are negligible.\nThe students have a meterstick, a plumb line, tape, paper, and carbon paper. They do not have any equipment that measures time or speed. The acceleration due to gravity $g$ is known.",
+    "parts": [
+      {
+        "ask": "Describe an experimental procedure to collect data that would allow the students to determine the value of $k_1$ by making a linear graph. Provide enough detail so that the experiment could be replicated, including any steps necessary to reduce experimental uncertainty.",
+        "solution": "Use the plumb line to mark the floor below the edge. Measure the vertical drop to the floor and the spring’s unloaded length. Tape down paper with carbon paper on top. Measure each compression relative to the unloaded spring. Release without pushing and measure from the floor mark to the first impact. Use at least five different compressions at fixed height and mass. Repeat each launch and average its range.",
+        "points": [
+          "measuring the launch height and locating the point on the floor directly below the edge of the table.",
+          "measuring the compression relative to the unstretched spring for several different compressions.",
+          "releasing the block from rest and measuring the horizontal distance to the first point of contact with the floor for each compression.",
+          "describing a specific step that reduces experimental uncertainty, such as averaging the ranges for repeated launches at each compression."
+        ]
+      },
+      {
+        "ask": "For the data collected in the procedure from part (a), **describe** how the students could create a linear graph and how that graph could be used to determine the value of $k_1$.",
+        "solution": "At launch $\\frac12 k_1x^2=\\frac12 mv^2$. The flight time is $t=\\sqrt{2h/g}$ and $D=vt$. Therefore $D^2=(2hk_1/mg)x^2$. Plot $D^2$ vertically against $x^2$ horizontally. For slope $s$, $k_1=smg/(2h)$.",
+        "points": [
+          "indicating quantities that yield a linear graph using the data collected in Part A.",
+          "relating the launch speed to the spring compression and the time of flight to the launch height, explicitly or through a correct graph equation.",
+          "correctly relating the slope of the best-fit line to the spring constant for the axes indicated."
+        ],
+        "note": "A graph of $D$ as a function of $x$ is also acceptable. For this graph, $k_1=mg s^2/(2h)$, where $s$ is the slope. Accept other equivalent linear graphs with consistent slope relationships."
+      }
+    ],
+    "setup": [
+      "The following day, the students replace the spring with another spring of unknown spring constant $k_2$. They attach $N$ identical masses, each of mass $m_0=0.100$ kg, to a small block of unknown mass $M$, as shown in Figure 2.",
+      "For each trial, the students compress the spring a distance $x_0=0.100$ m and release the block from rest. The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in the table."
     ]
   }
 }

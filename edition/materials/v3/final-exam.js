@@ -30,6 +30,10 @@ const finalExam=(()=>{
     s.grades={};
    }
   }
+  if(s.paperVersion===2){
+   s.horizontalLab=!s.previousLab&&!!(s.submitted||complete(s,22));
+   s.paperVersion=3;
+  }
   return s;
  }
  function panel(){
@@ -146,7 +150,8 @@ const finalExam=(()=>{
       ${p.note?`<p class="sg-note"><strong>Scoring Note</strong> ${p.note}</p>`:''}</div>
       <div class="sg-example"><h4>Example Response</h4><span class="pt-line">${p.solution}</span>
       ${j===2&&q.reading.exampleGraph?P.reading(q,'exampleGraph'):''}</div></section>`;
-    }).join('')}</article>`;
+    }).join('')}
+    ${q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}</article>`;
  }
  const scoreText=(s,i)=>points(earned(s,i))+'/15 points'+(prior(s,i)?' · Previous guide. Selecting a mark starts a new self-score for this question.':'');
  function header(s,i){
@@ -161,7 +166,7 @@ const finalExam=(()=>{
    </div></div>`;
  }
  function sitting(s,i){
-  const review=!!s.submitted,mc=i<20,q=i===22&&s.previousLab?bank.previousLab:questions[i],kind=mc?'MCQ':'FRQ';
+  const review=!!s.submitted,mc=i<20,q=i===22&&s.previousLab?bank.previousLab:i===22&&s.horizontalLab?bank.horizontalLab:questions[i],kind=mc?'MCQ':'FRQ';
   const student=esc(P.studentName());
   const host='<div id="exam-tool-host"></div>';
   const save=`<span class="pt-exit">${student}<small id="fe-save" role="status">${review?'Answers locked':'Saved in this browser'}</small></span>`;
@@ -412,7 +417,7 @@ const finalExam=(()=>{
   if(act==='begin'&&confirmation&&!state){
    return change(()=>{
     const started=Date.now();
-    return {paperVersion:2,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
+    return {paperVersion:3,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
    },{start:true});
   }
   if(!state)return;

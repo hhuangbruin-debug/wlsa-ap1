@@ -30,6 +30,8 @@ async function check(browser,lang,width){
  await select('.pt-prompt',0);
  await click('.pt-navigator');await click('[data-index="22"]');
  await l('[data-question=FINAL-23]').waitFor();
+ assert.match(await l('.pt-doc').innerText(),/plastic ball/);
+ assert.equal(await l('.fe-source').count(),0);
  await select('.pt-controls .pt-line',0);
  await page.evaluate(()=>window.getSelection().removeAllRanges());
  await page.waitForFunction(()=>[...document.querySelectorAll('.pt-grid figure img')].every(i=>i.naturalWidth));
@@ -44,11 +46,22 @@ async function check(browser,lang,width){
  await assistant.locator('#ai-question').waitFor();
  assert.equal(await assistant.locator('#ai-question').inputValue(),'Existing study draft');
  await click('[data-fe=results]');await click('.pt-navigator');await click('[data-index="22"]');
+ await l('.fe-source').waitFor({state:'attached'});
+ assert.match(await l('.fe-source a').first().getAttribute('href'),/9702_w19_qp_52/);
  await l('.fe-guide .sg-part').nth(2).evaluate(n=>n.scrollIntoView({block:'start'}));await shot('rubric');
  await l('.fe-guide .sg-example img').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('.fe-guide .sg-example img')?.naturalWidth>0);
  await shot('solution');
  await select('.pt-controls .pt-line',1);
+ await page.evaluate(k=>{
+  const s=JSON.parse(localStorage.getItem(k));s.paperVersion=2;
+  s.answers[22]={draft:'My second lab'};s.grades={'22-0':4,'22-1':3,'22-2':5,'22-3':3};
+  localStorage.setItem(k,JSON.stringify(s));
+ },key);
+ await page.reload();await click('.pt-navigator');await click('[data-index="22"]');
+ assert.match(await l('.fe-answer').innerText(),/My second lab/);
+ assert.match(await l('.pt-doc').innerText(),/carbon paper/);
+ assert.match(await l('.fe-score').innerText(),/15\/15/);
  // An older answer must retain its own apparatus, table and recorded partial score.
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));delete s.paperVersion;

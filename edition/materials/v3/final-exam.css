@@ -87,3 +87,5 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-guide .sg-example{margin-bottom:10px}
 .fe-guide .sg-example .pt-line{margin-top:8px}
 .fe-reader .pt-subparts .pt-captioned{margin:18px auto}
+.fe-guide .fe-source{margin:18px 0;font-size:14px;line-height:1.5}
+.fe-guide .fe-source a{text-decoration:underline;color:var(--exam-blue)}

@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 14:25 · Sourced planning experiment for the Olive semester final
+
+- [FRQ 3](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) now adapts the plastic ball and vertical spring investigation from [Cambridge AS & A Level Physics 9702/52, October/November 2019, Question 1](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9702_w19_qp_52.pdf#page=2) and its [mark scheme](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9702_w19_ms_52.pdf#page=4). Parts A and B use a known spring constant to determine mass from a linear graph. The original diagram distinguishes compression from the ball’s rise. Parts C and D retain a separate horizontal launch, simulated observations, graph and best-fit calculation. The guide identifies the source after submission.
+- The four parts award 4, 3, 5 and 3 raw marks. Saved responses to either earlier lab keep the matching experiment, diagram and prior scores. The one-attempt storage key and deadline are unchanged.
+- Ran `python3 build.py`, all seven Node suites, syntax checks for 16 scripts and ZIP checks. The preview download matched the ZIP byte for byte. English desktop and Chinese mobile sessions passed locally, on the preview and on Olive for all 24 questions, both older lab versions, the post-submit citation, grading, AI blocking, timed submission and completion screens. Local offline revision navigation passed. Live assets matched the build.
+- Olive only, release `1956e13eaba60e23`, deployment `dpl_8aqV7m84MedZndFPxas9uxXXYu9R`. Remote main remained at `d10fbf9`. The [latest prior GitHub Actions run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) passed. No production promotion or new Actions run.
+
 ## 2026-12-20 14:21 · Olive mock exam AI controls and final exam lab
 
 - Disabled Ask AI text selection, study and grading controls, and requests during active mock exams. The lock follows timed attempts across Olive tabs in the same browser. Existing AI drafts remain available after submission.

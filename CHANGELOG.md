@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 15:58 · Henry’s GitHub Pages release of the Olive mock exam
+
+- Integrated the combined Olive edition from `d109973` with Henry’s latest `main` at `d10fbf9`. The timed final runs at the Pages project path with a fresh browser-local sitting. Library scans use Olive’s public image route. The private write-only score service accepts requests from Olive and Henry’s Pages origin. FRQ text, attachments and MCQ choices stay on the student’s device.
+- Enabled a manual Pages release for an explicitly selected main SHA. Ordinary pushes and pull requests only validate the build. The Pages artifact excludes server code and Vercel configuration. Victor’s deployment remains separate.
+- Ran `python3 build.py`, all Node suites, score service tests with simulated storage, syntax checks for every generated JavaScript file, ZIP integrity checks and byte comparison of the reassembled archive. English desktop and Chinese mobile browser tests passed for the full exam, timer, grading, AI lock, notes and offline reader. A simulated Pages origin passed the entry and submission checks in both languages with intercepted score delivery. Publication checks follow separately.
+
 ## 2026-12-20 15:49 · Compact final mock answer review on Olive
 
 - Matched APStudy’s answer review navigator and the status beside the MCQ number. The review strip shows a green check with Correct or a red cross with Incorrect or Unanswered on light gray. The dashed rule applies only to that strip. The navigator uses the reference title, section labels, color legend, current pin and underline. It retains all four FRQs and displays pending grades when applicable. The active exam, answer choices, explanations, scoring guide and saved work are unchanged.

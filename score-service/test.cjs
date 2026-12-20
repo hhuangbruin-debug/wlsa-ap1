@@ -21,15 +21,28 @@ const host='wlsa-ap1-olive.vercel.app',headers={host,origin:'https://'+host,'con
 const sample={id:crypto.randomUUID(),nickname:'Alex',surname:'Chen',correct:12,frq:[null,null,null,null],timedOut:false,revision:0};
 async function send(expected,changes={},over={}){
  let code;
- await handler({method:'POST',headers,body:{...sample,...changes},...over},{setHeader(){},status(n){code=n;return this},end(){}});
+ const response={};
+ await handler({method:'POST',headers,body:{...sample,...changes},...over},{setHeader(k,v){response[k]=v},status(n){code=n;return this},end(){}});
  assert.equal(code,expected);
+ return response;
 }
 (async()=>{
  await send(405,{},{method:'GET'});
  await send(403,{},{headers:{...headers,origin:'https://other.invalid'}});
  await send(400,{id:'bad'});await send(400,{surname:''});await send(400,{frq:[12,16,11,9]});
  await send(400,{correct:21});await send(400,{nickname:'=1'});
- await send(204,{answers:['C']});
+ const origin='https://hhuangbruin-debug.github.io',pages={...headers,origin};
+ const rejected=await send(403,{},{method:'OPTIONS',headers:{...headers,origin:origin+'.invalid'}});
+ assert.equal(rejected['Access-Control-Allow-Origin'],undefined);
+ await send(403,{},{headers:{...pages,host:'other.invalid'}});
+ const preflight=await send(204,{},{method:'OPTIONS',headers:{host,origin,'access-control-request-method':'POST'}});
+ assert.equal(preflight['Access-Control-Allow-Origin'],origin);
+ assert.equal(preflight['Access-Control-Allow-Methods'],'POST');
+ assert.equal(preflight['Access-Control-Allow-Headers'],'Content-Type');
+ assert.equal(etag,0);
+ const posted=await send(204,{answers:['C']},{headers:pages});
+ assert.equal(posted['Access-Control-Allow-Origin'],origin);
+ assert.equal(posted['Access-Control-Allow-Credentials'],undefined);
  assert.equal(row.total,null);
  assert.equal(row.mcq,24);
  assert.equal(row.answers,undefined);

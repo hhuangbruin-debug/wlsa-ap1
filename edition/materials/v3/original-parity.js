@@ -2246,7 +2246,8 @@ const mockExam=(()=>{
   </section>`
  }
  function scans(paths,desc){
-  return (paths||[]).map((src,i)=>`<img class="mx-scan" src="/local-exam-library/${src.split('/').map(encodeURIComponent).join('/')}" alt="${desc} · ${i+1}">`).join('')
+  const assets=location.hostname==='hhuangbruin-debug.github.io'?'https://wlsa-ap1-olive.vercel.app':'';
+  return (paths||[]).map((src,i)=>`<img class="mx-scan" src="${assets}/local-exam-library/${src.split('/').map(encodeURIComponent).join('/')}" alt="${desc} · ${i+1}">`).join('')
  }
  function contextOf(q){
   if(!local(q))return P.reading(q,'context');

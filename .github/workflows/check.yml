@@ -5,6 +5,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      pages_commit:
+        description: 'Leave blank for checks only. For an approved Pages release, enter the full main commit SHA.'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -24,7 +30,10 @@ jobs:
         run: |
           python3 build.py
           for f in tests/*.cjs; do node "$f"; done
-          for f in dist/*.js; do node --check "$f"; done
+          find dist -name '*.js' -print0 | xargs -0 -n1 node --check
+          npm ci --prefix score-service --ignore-scripts --no-audit --no-fund
+          node score-service/test.cjs
+          cat dist/offline-part-*.bin | cmp - dist/AP_Physics_1_2027.zip
           python3 -m zipfile -t dist/AP_Physics_1_2027.zip
       - name: Verify the practice interface in Chrome
         if: github.ref == 'refs/heads/codex/apstudy-practice-rounds'
@@ -45,3 +54,26 @@ jobs:
           name: practice-preview
           path: ${{ runner.temp }}/practice-preview
           retention-days: 7
+      - name: Prepare static Pages files
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.pages_commit == github.sha
+        run: |
+          rm -r dist/api
+          rm dist/package.json dist/package-lock.json dist/vercel.json dist/.vercelignore
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.pages_commit == github.sha
+        with:
+          path: dist
+  publish:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.pages_commit == github.sha
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: pages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

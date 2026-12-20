@@ -36,16 +36,14 @@ git remote add origin https://github.com/hhuangbruin-debug/wlsa-ap1.git
 git push -u origin main
 ```
 
-在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。打开 Actions → Check and publish AP Physics 1 → Run workflow，选择 main。首次推送早于启用 Pages 时，首次发布可能失败，启用后重新运行即可。绿色成功标记出现后从 Settings → Pages 打开正式网址。
-
-也可用 GitHub Desktop 添加本地项目并发布为公开仓库。务必包含 .github/workflows/pages.yml。用网页上传时，若系统隐藏此文件夹，使用 Add file → Create new file，输入 .github/workflows/pages.yml 并复制同名文件的内容。仓库根目录应直接看到 materials、dist、questions 和 build.py。
+在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。日常推送只执行检查。单次发布到 GitHub Pages 需要单独授权。在 Actions → Check AP Physics 1 → Run workflow 选择 main，在 pages_commit 输入已获授权的 main 完整提交 SHA。留空只运行检查。部署详情见 [部署说明](docs/deployment.md)。
 
 ## 师生直接协作
 
 1. 接受仓库协作者邀请。开始前查看 questions 文件夹，选择未使用的题号。选择题从 q101 开始，FRQ 从 f17 开始。
 2. 打开 main 分支。在 questions 中复制 example.json.txt 或 frq-example.json.txt，另存为题号加 .json，例如 q101.json。把 id 改为对应题号。FRQ 模板来自原题，只演示格式，请改写全部题目和解析。
 3. 写原创英文题干和中文提示、解析。ref 对应 materials/topics.txt 的考点编号。选择题 type 可用概念辨析、图像分析、比例推理、数值计算。四个选项须不同，key 为 A 到 D 的一个字母。FRQ 的 type 可用 MR、ED、TBR、QQT，rubric 以斜线分隔。数学公式用美元符号包围，JSON 里的反斜线要写两次。不要写 HTML 标签。
-4. 在 GitHub 网页选择 Commit changes → Commit directly to the main branch。每位协作者可直接提交，无需老师审核。检查 Actions 的发布结果。如果检查未通过，请根据日志修正，同学仍然能看到上一版网站。
+4. 在 GitHub 网页选择 Commit changes → Commit directly to the main branch。每位协作者可直接提交，无需老师审核。查看 Actions 的检查结果。如果检查未通过，请根据日志修正，同学仍然能看到上一版网站。
 5. 已有题号不能改动或复用。请勿提交学生名单、成绩、真实考试材料、密钥或未经许可的内容。公开仓库能显示贡献者的 GitHub 用户名。
 
 ## 邀请同学

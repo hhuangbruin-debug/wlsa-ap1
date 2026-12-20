@@ -1,13 +1,22 @@
 // Write-only student endpoint. Teachers read the private store using Vercel credentials.
 const {get,put}=require('@vercel/blob');
 const host='wlsa-ap1-olive.vercel.app';
+const pagesOrigin='https://hhuangbruin-debug.github.io';
 const validName=value=>typeof value==='string'&&value.length<=32&&/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*(?:[ ’'-]\p{Script=Latin}[\p{Script=Latin}\p{M}]*)*$/u.test(value);
 const validId=value=>typeof value==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value);
 const integer=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');
- if(req.method!=='POST')return res.status(405).end();
- if(req.headers.host!==host||req.headers.origin!=='https://'+host)return res.status(403).end();
+ if(!['POST','OPTIONS'].includes(req.method))return res.status(405).end();
+ const origin=req.headers.origin;
+ if(req.headers.host!==host||!['https://'+host,pagesOrigin].includes(origin))return res.status(403).end();
+ res.setHeader('Vary','Origin');
+ if(origin===pagesOrigin){
+  res.setHeader('Access-Control-Allow-Origin',pagesOrigin);
+  res.setHeader('Access-Control-Allow-Methods','POST');
+  res.setHeader('Access-Control-Allow-Headers','Content-Type');
+ }
+ if(req.method==='OPTIONS')return res.status(204).end();
  if(req.headers['content-type']?.split(';')[0]!=='application/json'||Number(req.headers['content-length'])>2048)return res.status(400).end();
  let body;
  try{body=req.body}catch{return res.status(400).end()}

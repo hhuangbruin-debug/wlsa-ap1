@@ -129,10 +129,13 @@ const finalExam=(()=>{
  const receiptKey=key+'.receipt';
  let sending=false,retry,delayed=false;
  function notice(){
-  return `<small class="fe-delivery" role="status" ${delayed?'':'hidden'}>${t('Score delivery pending. Reconnect and keep Olive open to retry.','成绩待同步。请恢复网络连接并保持页面打开以便重试。')}</small>`;
+  return `<small class="fe-delivery" role="status" ${delayed?'':'hidden'}>${t('Score delivery pending. Reconnect and keep this page open to retry.','成绩待同步。请恢复网络连接并保持页面打开以便重试。')}</small>`;
  }
  async function sendScore(){
-  if(offline||sending||location.hostname!=='wlsa-ap1-olive.vercel.app')return;
+  if(offline||sending)return;
+  const olive='https://wlsa-ap1-olive.vercel.app';
+  const pages=location.origin==='https://hhuangbruin-debug.github.io'&&location.pathname.startsWith('/wlsa-ap1/');
+  if(!pages&&location.origin!==olive)return;
   clearTimeout(retry);
   let s;
   try{s=read()}catch{return}
@@ -144,7 +147,7 @@ const finalExam=(()=>{
    const body=JSON.stringify({...s.student,revision,timedOut:!!s.timedOut,
     correct:bank.mcq.filter((q,i)=>s.answers[i]===q.key).length,
     frq:bank.frq.map((_,j)=>graded(s,j+20)?earned(s,j+20):null)});
-   const res=await fetch('/api/final-score',{method:'POST',headers:{'Content-Type':'application/json'},
+   const res=await fetch((pages?olive:'')+'/api/final-score',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},
     body,keepalive:true,signal:AbortSignal.timeout(20000)});
    if(res.status!==204)throw Error('Score delivery pending');
    localStorage.setItem(receiptKey,receipt);

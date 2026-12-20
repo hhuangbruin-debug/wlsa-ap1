@@ -127,7 +127,8 @@ function render(stay=false){
  frame();
  root.innerHTML=(typeof fn==='function'?fn:home)();
  if(page==='mock')mockExam.mount();
- campus.mount(stay);
+ campus.mount(stay||(page==='mock'&&route[1]==='final'));
+ finalExam.mount();
  const reader=practiceUI.inReader()||mockExam.testing();
  document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
  dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);

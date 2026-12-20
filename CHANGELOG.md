@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 13:41 · Olive final exam timing, scoring and completion
+
+- [Specialty Limited final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) now awards 2 points for each correct MCQ and scales each written question to 15 points, for 100 points total. Raw rubric entries and answers are preserved. FRQ 4 retains the two-drum rotational dynamics problem.
+- One 90-minute deadline persists across navigation and reloads. The sticky countdown turns red at 5:00. Expiry submits saved work, including on return from a suspended browser. Unfinished untimed drafts receive 90 minutes on first resume. Manual submission and expiry show the module-over message, then a completion card with falling confetti, score access and home links. Reduced motion is supported.
+- Built with `python3 build.py`. Seven Node suites, syntax checks for 16 generated scripts, ZIP integrity and seven-part byte comparison passed. Chrome checked local and offline navigation and prior work in both languages. English desktop and Chinese mobile checks passed locally and on Olive for manual submission, two tabs, scoring including partial credit, the red threshold, expiry, draft recovery and both end screens. Deadline tests used an isolated browser clock. The live mobile test passed after extending its navigation timeout following a slow page load. All seven Vercel preview download parts reassembled to the local ZIP.
+- Verified release `e7ea78e223aaf066` on Olive only, deployment `dpl_BDmSeMJbYpab3rHFCLKSCkZAJHyh`. Live runtime, exam data and download manifest matched the build. Remote main stayed at `d10fbf9`. The CLI release did not trigger GitHub Actions. The [last prior run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) passed. No change to Victor’s production domain.
+
 ## 2026-12-20 12:01 · WLSA AP Physics 1 semester final on Olive
 
 - Added a separate [Specialty Limited final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) on local branch `codex/olive-final-exam`. The release integrates the eight-form review branch, current main `d10fbf9` and the latest textbook label and image changes. Original production and GitHub Pages were untouched.

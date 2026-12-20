@@ -71,3 +71,49 @@
  .fe-table table{font-size:.8rem}
  .fe-table th,.fe-table td{padding:8px 3px}
 }
+
+.fe-timebar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:var(--nav);z-index:5;background:#f6f8fc;padding:10px 4px;font-size:.94rem;font-weight:600}
+.fe-clock{display:inline-flex;align-items:center;justify-content:center;min-width:106px;padding:6px 14px;border-radius:8px;background:#e5edf9;color:#162f5b;font-size:1.25rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.fe-clock.urgent{color:#bd1024;background:#ffeaec}
+.fe-wrap:has(.fe-timebar) .fe-row:first-child{margin-bottom:0}
+.fe-wrap:has(.fe-timebar) :is(button,textarea,summary,input){scroll-margin-top:calc(var(--nav) + 70px)}
+body:has(.fe-end){overflow:hidden}
+body:has(.fe-end)>:is(header,footer){display:none}
+.fe-end{position:fixed;inset:0;z-index:90;overflow:auto;background:#fafafa;text-align:center;color:#1e1e1e;font:400 16px/1.5 "Practice Roboto",Arial,sans-serif}
+.fe-end h1{font:400 32px/40px "Practice Roboto",Arial,sans-serif;letter-spacing:0;color:inherit}
+.fe-over{display:grid;place-items:center;padding:22px}
+.fe-over h1{margin:0 0 24px;color:#334ee3;font:300 28px/36px Inter,sans-serif;letter-spacing:-.03em}
+.fe-over p{font-size:19px;line-height:1.48;margin:12px 0}
+.fe-over svg{display:block;margin:70px auto 0;width:64px;height:64px;fill:currentColor;animation:fe-spinner 1s linear infinite}
+@keyframes fe-spinner{to{transform:rotate(360deg)}}
+.fe-top{height:43px;background:white;display:flex;align-items:center;justify-content:center}
+.fe-top a{margin:auto;width:min(910px,92%);display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:14px;font-weight:500}
+@media(max-width:520px){.fe-confetti i:nth-child(n+58){display:none}}
+.fe-finished h1{margin:44px auto 36px;outline:none}
+.fe-card{width:min(456px,92%);margin:0 auto 36px;background:white;border-radius:8px;box-shadow:0 0 14px #0002;padding:40px 32px}
+.fe-card svg{display:block;width:min(246px,100%);margin:0 auto 24px}
+.fe-card p{margin:0 auto 24px;line-height:24px;font-size:16px;color:inherit;max-width:378px}
+.fe-card button{display:inline;color:#2148b8;text-decoration:underline;text-underline-offset:2px}
+.fe-home{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 23px;border:1px solid #1e1e1e;border-radius:30px;background:#ffdc00;font-size:14px;font-weight:700}
+@media(hover:hover) and (pointer:fine){.fe-home:hover{background:#ffcb00}.fe-top a:hover{text-decoration:underline}}
+.fe-confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fe-confetti i{position:absolute;width:6px;height:9px;top:-14px;animation:fe-fall linear both;opacity:.9}
+.fe-confetti i:nth-child(3n){border-radius:50%;width:8px;height:8px}
+.fe-confetti i:nth-child(4n){width:9px;height:6px;opacity:.75}
+@keyframes fe-fall{
+ 0%{transform:translate3d(0,0,0) rotate(0) rotateY(0)}
+ 50%{transform:translate3d(var(--drift),45vh,0) rotate(calc(var(--spin) / 2)) rotateY(550deg)}
+ 100%{transform:translate3d(calc(var(--drift) / 3),calc(100vh + 36px),0) rotate(var(--spin)) rotateY(1100deg)}
+}
+@media(max-width:520px),(max-height:720px){
+ .fe-finished h1{margin:24px auto;font-size:27px}
+ .fe-card{padding:24px 20px}
+ .fe-card svg{width:180px}
+ .fe-card p{margin-bottom:20px}
+ .fe-over h1{font-size:25px}
+ .fe-over p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .fe-over svg,.fe-confetti i{animation:none}
+ .fe-confetti{display:none}
+}

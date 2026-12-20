@@ -6,7 +6,7 @@ async function test(browser,lang,width){
  const context=await browser.newContext({viewport:{width,height:870},reducedMotion:'reduce'});
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});
- page.setDefaultTimeout(12000);
+ page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(60000);
  const l=s=>page.locator(s),click=a=>l('[data-fe="'+a+'"]').click();
  const data=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
  const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'viewport overflow');
@@ -17,6 +17,7 @@ async function test(browser,lang,width){
  assert.equal(await l('#exam-form option').count(),9);
  await fit();
  await l('.fe-banner a').click();await l('.fe-list').waitFor();await fit();
+ assert.deepEqual(await l('.fe-list b:last-child').allTextContents(),['40','15','15','15','15','100']);
  await click('start');await click('cancel');assert.equal(await data(),null);
  await click('start');await click('begin');await l('.fe-options').waitFor();
  await click('flag');await l('.fe-flag[aria-pressed=true]').waitFor();
@@ -51,11 +52,14 @@ async function test(browser,lang,width){
  await l('.fe-options [aria-pressed=true]').waitFor();
  await click('check');
  await click('confirm');await click('cancel');assert(!(await data()).submitted);
- await click('confirm');await click('submit');await l('.fe-results').waitFor();
- await other.locator('.fe-results').waitFor({timeout:4500});
+ await click('confirm');await click('submit');await l('.fe-over').waitFor();
+ await l('.fe-finished').waitFor();await fit();
+ assert.equal(await l('.fe-confetti').isVisible(),false);
+ await other.locator('.fe-finished').waitFor({timeout:5500});
+ await click('results');await l('.fe-results').waitFor();
  assert.equal(await other.locator('textarea,[data-fe=begin]').count(),0);
  await other.close();
- assert.match(await l('.fe-results').innerText(),/20\/20/);
+ assert.match(await l('.fe-results').innerText(),/40\/40/);
  assert.equal(await l('.fe-options button:disabled').count(),4);
  for(let i=20;i<24;i++){
   await l('[data-fe=go][data-index="'+i+'"]').click();
@@ -66,17 +70,28 @@ async function test(browser,lang,width){
    await scores.nth(j).selectOption(String(n));
    await page.waitForFunction(([k,id,n])=>JSON.parse(localStorage.getItem(k)).grades[id]===n,[key,i+'-'+j,n]);
   }
+  assert.match(await l('.fe-nav [aria-current]').innerText(),/15\/15/);
   await fit();if(i===23)await snap('guide');
  }
- assert.match(await l('.fe-results').innerText(),/80\/80/);
+ assert.match(await l('.fe-results').innerText(),/100\/100/);
  await page.goto(site+'?lang='+(lang==='en'?'zh':'en')+'#mock/final');
  await l('.fe-results').waitFor();
  assert.equal(await l('[data-fe=start]').count(),0);
  assert.equal((await data()).started,started);
- assert.match(await l('.fe-results').innerText(),/80\/80/);
+ assert.match(await l('.fe-results').innerText(),/100\/100/);
+ // Retain raw marks and calculate a fractional score before rounding the total.
+ await l('[data-index="21"]').click();
+ await l('[data-fe-score="21-0"]').selectOption('2');
+ await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('98.75/100'));
+ await l('[data-index="22"]').click();
+ await l('[data-fe-score="22-0"]').selectOption('3');
+ await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('97.6/100'));
+ await l('[data-index="23"]').click();
+ await l('[data-fe-score="23-0"]').selectOption('3');
+ await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('96.85/100'));
  assert.deepEqual(errors,[]);
  await context.close();
- console.log(lang,width,'full sitting, reload, two tabs, locked results, 80 marks OK');
+ console.log(lang,width,'full sitting, reload, two tabs, locked results, 100 points OK');
 }
 (async()=>{
  const b=await chromium.launch({channel:'chrome'});

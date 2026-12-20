@@ -424,7 +424,7 @@
     },
     {
       "title": "Designing a two-drum lift",
-      "kind": "Extended mathematical routines",
+      "kind": "Extended mathematical routines · Rotational dynamics",
       "stem": "Two rigidly joined drums rotate together on a fixed frictionless horizontal axle. The assembly has rotational inertia $2mR^2$. Two identical blocks A and B, each of mass $m$, hang from light strings wound in opposite senses at radii $xR$ and $R$, respectively, where $x>1$. A hangs on the left. The strings stay taut and do not slip. On release from rest, A descends and B rises. Take counterclockwise as positive. Use forces and torques.",
       "figure": "drums",
       "parts": [

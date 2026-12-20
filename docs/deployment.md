@@ -51,7 +51,9 @@ OLIVE and the original domain currently use separate localStorage and IndexedDB 
 
 ## Current presentation release
 
-Olive serves release `46550ca53a43c637`, deployment `dpl_6utuMs9SotGXUBhdJNohLbiNoNro`, from `codex/olive-final-exam`. The [semester final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) uses a separate browser-local record, `wlsa-physics.final.units1-5.v1`. Keep that key and the paper order stable for saved attempts. This is client-side practice with a one-sitting workflow. It does not provide authenticated exam security. The downloaded edition opens Olive for the final. Run `PRACTICE_URL=http://127.0.0.1:8817/ node tests/final-browser.js` with Chrome and playwright-core against a server serving the regular build. The previous Olive deployment was `dpl_84U3BazCKcwBKUC7CSA13ANk5RZM`.
+Olive serves release `e7ea78e223aaf066`, deployment `dpl_BDmSeMJbYpab3rHFCLKSCkZAJHyh`, from `codex/olive-final-exam`. The [semester final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) uses a separate browser-local record, `wlsa-physics.final.units1-5.v1`. Keep that key and the paper order stable for saved attempts. This is client-side practice with a one-sitting workflow. It does not provide authenticated exam security. The downloaded edition opens Olive for the final. Run `PRACTICE_URL=http://127.0.0.1:8817/ node tests/final-browser.js` with Chrome and playwright-core against a server serving the regular build. The previous untimed Olive deployment was `dpl_6utuMs9SotGXUBhdJNohLbiNoNro`.
+
+The final has one 90-minute deadline. Existing unfinished drafts gain a deadline when resumed. Each correct MCQ earns 2 points. Each FRQ retains its original raw rubric and scales to 15 points, with rounding for display only. Run `PRACTICE_URL=http://127.0.0.1:8817/ node tests/final-timer-browser.js` to simulate the five-minute warning, automatic submission, completion screens and draft recovery using an isolated browser clock.
 
 ## Prior integrated release
 

@@ -916,7 +916,7 @@
           "conserving momentum across the penetration",
           "solving for the block’s speed"
         ],
-        "example": "$mv_0=mv_0/3+4mV$ gives $V=v_0/6$."
+        "example": "$mv_0=mv_0/3+4mv$ gives $v=v_0/6$."
       },
       "b": {
         "criteria": [
@@ -1051,7 +1051,7 @@
           "conserving horizontal momentum using the combined mass",
           "finding the speed at the table edge"
         ],
-        "example": "$mv_0=101mV$. With no friction, the speed stays $V=v_0/101$ until launch."
+        "example": "$mv_0=101mv$. With no friction, the speed stays $v=v_0/101$ until launch."
       },
       "b": {
         "criteria": [

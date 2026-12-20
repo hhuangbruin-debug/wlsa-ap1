@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:31 · Match practice and mock velocity notation to the revision notes
+
+- Lowercased the velocity symbols in the WK-14 compass graphic, accessible description, question and mock explanation, the WE-5 softball stem and four formulas, and WFP-1 and WFP-7 momentum guides. No choice values, ordering, answer keys, rubrics or storage identifiers changed. Volume retains uppercase `V`.
+- Rebuilt with `python3 build.py`. Seven Node suites passed, along with JavaScript syntax, offline ZIP integrity and part comparison. Chrome verified both instances of `ω = v/r` in Chapter 6, the new graphic and all four softball choices locally and offline in English and Chinese.
+
 ## 2026-12-20 11:30 · Independent question panels across textbook review
 
 - Applied the selected A+C layout across Chapter P and Chapters 1–9. One question opens at a time. Headers retain answer status when moving between questions. Chapter changes from Review stay in Review. Navy MCQs have individual answer checking and explanations. Teal FRQs separate the prompt, lettered tasks, available hints and solutions. The two released questions retain their official question and scoring links.

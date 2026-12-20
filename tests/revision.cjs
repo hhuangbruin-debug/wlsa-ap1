@@ -2,6 +2,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
+const mapFormulas=require('../edition/tools/revision_math.cjs');
+const formulaSource=(tex,{displayMode})=>JSON.stringify([tex,displayMode]);
 const original={};
 vm.runInNewContext(fs.readFileSync('revision-notes/book-data.js','utf8')
  .replace('export const chapters = ','globalThis.chapters = ')
@@ -12,7 +14,7 @@ const source=original.chapters,destination=built.window.REVISION_CHAPTERS;
 assert.equal(source.length,10);
 assert.equal(source.reduce((sum,c)=>sum+c.pages.length,0),376);
 assert.equal(destination.length,source.length);
-let images=0;
+let images=0,formulas=0;
 for(let ci=0;ci<source.length;ci++){
  const a=source[ci],b=destination[ci];
  assert.equal(b.id,a.id);
@@ -21,7 +23,10 @@ for(let ci=0;ci<source.length;ci++){
   const before=a.pages[pi],after=b.pages[pi];
   assert.equal(after.searchText,before.searchText);
   assert.equal(after.title,before.title);
-  assert.equal(after.html,before.html.replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/'));
+  const expected=before.html.replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/');
+  assert.equal(mapFormulas(after.html,formulaSource),mapFormulas(expected,formulaSource));
+  formulas+=(after.html.match(/class="katex"/g)||[]).length;
+  assert(!/class="(?:base|strut|overlay|sizing |mord accent[ "])/.test(after.html),'Stale KaTeX markup in '+after.title);
   for(const [,src] of after.html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)){
    images++;
    assert(src.startsWith('revision-notes/'),src);
@@ -31,6 +36,9 @@ for(let ci=0;ci<source.length;ci++){
  }
 }
 assert(images>400);
+assert.equal(formulas,3365);
+assert.deepEqual(fs.readFileSync('dist/revision-notes/assets/katex.min.css'),
+ fs.readFileSync('edition/node_modules/katex/dist/katex.min.css'),'Reader and editor must use the renderer’s stylesheet');
 const root=fs.readFileSync('dist/index.html','utf8');
 assert(root.includes('revision-notes/assets/katex.min.css'));
 assert(fs.readFileSync('dist/runtime.js','utf8').includes('#revision/'));

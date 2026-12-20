@@ -2,7 +2,7 @@
 
 This directory is a frozen copy of the reading content from the Physics Kinematics Textbook site, edition 10, source commit `370b68da` (site version 50). `book-data.js` contains the original chapter titles, page titles, text, equations, captions, and diagram markup. The adjacent `revision-figures/` and `assets/` directories contain the referenced images, font files, and KaTeX stylesheet.
 
-`python3 build.py` turns the chapter data into `dist/revision-notes/data.js`, adjusts only relative asset paths, and copies the required files into the website and offline ZIP. The AP1 `#revision` view joins all source pages in a section into one continuous reading view and highlights examiner advice. It removes the source site's demos and upload controls while retaining its reading content and diagrams.
+`python3 build.py` turns the chapter data into `dist/revision-notes/data.js`, updates relative asset paths, regenerates the equations from their embedded LaTeX with the same KaTeX package as the editor, and copies the required files into the website and offline ZIP. The AP1 `#revision` view joins all source pages in a section into one continuous reading view and highlights examiner advice. It removes the source site's demos and upload controls while retaining its reading content and diagrams.
 
 The archived source has one known error on chapter 6, page 5: the work equation says `W=rΔθ` although the nearby definition identifies torque as `τ`. The AP1 view displays `W=τΔθ` for that equation; the archived `book-data.js` stays unchanged.
 

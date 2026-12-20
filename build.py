@@ -153,10 +153,11 @@ old.write_text(old.read_text().replace('<main class="shell"', '<div class="shell
 reader=Path('revision-notes')
 source=(reader/'book-data.js').read_text()
 assert source.startswith('export const chapters = ')
-pages=source.split(';\nexport const pages = ',1)[0].replace('export const chapters = ','window.REVISION_CHAPTERS = ',1)
+pages=source.split(';\nexport const pages = ',1)[0].removeprefix('export const chapters = ')
+pages=subprocess.run(['node','edition/tools/revision_math.cjs'],input=pages,text=True,stdout=subprocess.PIPE,check=True).stdout
 pages=pages.replace('revision-figures/','revision-notes/revision-figures/').replace('assets/','revision-notes/assets/')
 if (P/'revision-notes').exists(): shutil.rmtree(P/'revision-notes')
 shutil.copytree(reader,P/'revision-notes',ignore=lambda folder,names:{'book-data.js'} if Path(folder)==reader else set())
-(P/'revision-notes/data.js').write_text(pages+';\n')
+(P/'revision-notes/data.js').write_text('window.REVISION_CHAPTERS = '+pages+';\n')
 subprocess.run([sys.executable,'build.py'],cwd='edition',check=True)
 

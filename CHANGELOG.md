@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:54 · Rebuild revision formulas with the shared KaTeX version
+
+- Re-typeset all 3,365 archived equations from their embedded LaTeX in the ordinary build. The old textbook markup used different classes for accents, sizing and spacing from the editor stylesheet. The web and offline readers now use the same renderer as the editor. Preserved all source LaTeX, display modes, surrounding HTML, search text and 432 image placements across 376 pages. The existing torque correction still applies.
+- Added regression checks for stale markup, stylesheet parity, arrow alignment, exponent clearance and horizontal access to long equations. The build, all six Node suites, generated JavaScript syntax, ZIP integrity, extracted reader data and seven-part comparison passed.
+- Chrome checked 93 revision sections at 320, 390 and 1440 px, including 451 vector arrows and 138 radicals. No formula clipping or page overflow was detected. The formula reference, 43 topics, 28 models and a timed mock with radicals passed the layout checks at the same widths. English and Chinese reader, practice, formula editor and offline checks passed locally. No student storage changes.
+
 ## 2026-12-20 10:49 · Verified corrected answer labels on Olive
 
 - Olive serves release `d18ee9e019e7823f` from `21d96a5`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50572173618) passed. The original production domain was untouched.

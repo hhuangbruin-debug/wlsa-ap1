@@ -61,6 +61,14 @@ async function checkFormulaLayout(p){
    centered:Math.abs(arrow.left+arrow.width/2-box.left-box.width/2)<box.width*.4}];
  }));
  assert(positions.length>=7 && positions.every(v=>v.above&&v.centered),'Arrows must clear the A and B glyphs in text and display math');
+ const component=p.locator('#rev-source-4 .katex-display').first();
+ assert.equal(await component.locator('annotation').textContent(),'v_x=v_{x0}+a_xt');
+ const visibleMath=el=>el.locator('.katex-html').evaluate(node=>node.textContent.replace(/[\s\u200b]/g,''));
+ assert.equal(await visibleMath(component),'vx=vx0+axt');
+ await p.evaluate(()=>{location.hash='#revision/1/1.5/56'});
+ const jet=p.locator('#rev-source-56 .katex-display').filter({hasText:'239'}).filter({hasText:'258'}).first();
+ await jet.waitFor();
+ assert.match(await visibleMath(jet),/^v=.*239.*96.*258/);
  await p.evaluate(()=>{location.hash='#revision/P/P.7'});
  const formula=p.locator('.rev-body .katex-display').filter({hasText:'4(2)(-2)'}).first();
  await formula.waitFor();

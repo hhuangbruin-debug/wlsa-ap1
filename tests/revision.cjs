@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const mapFormulas=require('../edition/tools/revision_math.cjs');
+const {motionTex,searchNotation}=require('../edition/tools/revision_notation.cjs');
 const formulaSource=(tex,{displayMode})=>JSON.stringify([tex,displayMode]);
 const original={};
 vm.runInNewContext(fs.readFileSync('revision-notes/book-data.js','utf8')
@@ -21,10 +22,10 @@ for(let ci=0;ci<source.length;ci++){
  assert.equal(b.pages.length,a.pages.length);
  for(let pi=0;pi<a.pages.length;pi++){
   const before=a.pages[pi],after=b.pages[pi];
-  assert.equal(after.searchText,before.searchText);
+  assert.equal(after.searchText,searchNotation(a.id,before.searchText));
   assert.equal(after.title,before.title);
   const expected=before.html.replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/');
-  assert.equal(mapFormulas(after.html,formulaSource),mapFormulas(expected,formulaSource));
+  assert.equal(mapFormulas(after.html,formulaSource),mapFormulas(expected,(tex,opts)=>formulaSource(motionTex(a.id,tex),opts)));
   formulas+=(after.html.match(/class="katex"/g)||[]).length;
   assert(!/class="(?:base|strut|overlay|sizing |mord accent[ "])/.test(after.html),'Stale KaTeX markup in '+after.title);
   for(const [,src] of after.html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)){
@@ -35,6 +36,26 @@ for(let ci=0;ci<source.length;ci++){
   assert.equal((after.html.match(/<svg\b/g)||[]).length,(before.html.match(/<svg\b/g)||[]).length);
  }
 }
+// Read the actual KaTeX output separately from the source comparison.
+const page=(chapter,number)=>destination[chapter].pages[number-1];
+for(const c of destination.slice(1,8))for(const p of c.pages){
+ assert(!p.html.includes('<mi>V</mi>'),p.title);
+ assert(!/V(?![a-z]{2})/.test(p.searchText),p.title);
+ if(c.id==='1')assert(!/<mi>[XY]<\/mi>/.test(p.html),p.title);
+}
+for(const n of [4,27]){
+ const {html,searchText}=page(1,n);
+ assert(searchText.includes('v_x=v_{x0}+a_xt'));
+ for(const sub of ['<mi>v</mi><mi>x</mi>','<mi>v</mi><mrow><mi>x</mi><mn>0</mn></mrow>','<mi>a</mi><mi>x</mi>'])
+  assert(html.includes('<msub>'+sub+'</msub>'),sub);
+}
+assert(page(1,56).searchText.includes('v={\\sqrt{239'));
+assert(page(1,56).searchText.includes('v\\,=\\,258'));
+assert(page(4,6).searchText.includes('F_X')&&page(4,6).searchText.includes('F_Y'));
+assert(page(5,20).searchText.includes('v_t=r\\omega'));
+assert(page(5,20).searchText.includes('a_t=r\\alpha'));
+assert(page(6,14).searchText.includes('\\omega\\sum_i m_i r_i^2'));
+assert(page(8,16).html.includes('<mi>V</mi>')&&page(8,16).html.includes('<mi>v</mi>'));
 assert(images>400);
 assert.equal(formulas,3365);
 assert.deepEqual(fs.readFileSync('dist/revision-notes/assets/katex.min.css'),

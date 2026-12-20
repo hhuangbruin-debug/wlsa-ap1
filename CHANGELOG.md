@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:28 · Lowercase velocity and component notation in revision notes
+
+- Normalized 242 formulas across 63 mechanics pages in the reader and search index. Both jet results use plain `v`. Equations and definitions share `v_x`, `v_{x0}` and `a_x`, with one subscript level. Uppercase volume, named objects, archived source data and assessment choices are unchanged.
+- Corrected the tangential relations to `v_t = rω` and `a_t = rα` and restored the second factor of radius in the angular momentum derivation.
+- Integrated the aligned chapter contents. The ordinary `python3 build.py` pipeline, all seven Node suites, generated JavaScript syntax checks, ZIP integrity and seven-part comparison passed. Verified all 3,365 formulas and 432 image placements. Chrome checked both examples and formula search on English desktop and Chinese mobile. The full revision tests passed in both languages on the local site and extracted offline copy, including saved work and answer review.
+
 ## 2026-12-20 11:26 · Verified aligned revision contents on Olive
 
 - Olive now serves release `a76e3830b1085e90` from `9bc422f`, deployment `dpl_D8BZ1ajHnL7t31UunaHyAa3dYtn6`. The original production release remains `3a66c114aa4e5096`. Integrated the newer mock-exam scoring guide release before publishing.

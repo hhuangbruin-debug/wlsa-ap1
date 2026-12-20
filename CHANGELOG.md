@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-21 07:48 · Open textbook questions by default
+
+- Open question cards by default in textbook sections outside Chapter Review and Practice. Each card can be closed and reopened independently; chapter reviews keep their existing one-at-a-time behavior.
+- Ran `python3 build.py`, all Node `.cjs` suites, built JavaScript syntax checks and offline ZIP integrity. Chrome verified 158 questions across 56 sections in English and Chinese, both online locally and in the extracted offline edition, including closing and reopening cards. The bilingual chapter-review, answer, navigation and saved-attempt regression checks also passed locally and offline. Not yet published.
+
 ## 2026-12-20 21:36 · Revision note boxes scroll with the text
 
 - Kept all revision-note asides in the document flow, including the four mathematical prerequisite tips, so they no longer cover text when scrolling. The contents navigation remains sticky.

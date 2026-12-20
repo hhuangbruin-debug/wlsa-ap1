@@ -6,7 +6,8 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   const page=await browser.newPage({viewport:{width:390,height:900}});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto((process.env.PRACTICE_URL||'http://127.0.0.1:8877/')+'?lang=zh#revision');
+  const site=process.env.PRACTICE_OFFLINE?require('node:url').pathToFileURL(process.env.PRACTICE_OFFLINE).href:(process.env.PRACTICE_URL||'http://127.0.0.1:8877/');
+  await page.goto(site+'?lang='+(process.env.PRACTICE_LANG||'zh')+'#revision');
   await page.locator('.rev-paper').waitFor();
   const sections=await page.evaluate(()=>window.REVISION_CHAPTERS.flatMap(c=>
    c.sections.filter(s=>s.id!=='Review').flatMap(s=>{
@@ -22,6 +23,14 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
    const counts=await page.evaluate(()=>{
     const cards=[...document.querySelectorAll('.rev-task')];
     let mcqs=0,examples=0,parts=0;
+    if(cards.some(card=>!card.classList.contains('is-current')||card.querySelector('.rev-task-body').hidden||card.querySelector('.rev-task-head').getAttribute('aria-expanded')!=='true'))throw Error('Question not open by default');
+    if(cards.length>1){
+     const first=cards[0],second=cards[1];
+     first.querySelector('.rev-task-head').click();
+     if(!first.querySelector('.rev-task-body').hidden||second.querySelector('.rev-task-body').hidden)throw Error('Questions do not close independently');
+     first.querySelector('.rev-task-head').click();
+     if(first.querySelector('.rev-task-body').hidden||second.querySelector('.rev-task-body').hidden)throw Error('Question did not reopen independently');
+    }
     for(const card of cards){
      if(!card.classList.contains('is-current'))card.querySelector('button').click();
      const example=card.querySelector('.rev-example[id^="example-"]');

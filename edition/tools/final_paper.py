@@ -123,6 +123,30 @@ def drawings(trials):
     dimension(d,(217,242),(453,242),"$D$")
     yield "launch",d,"A compressed spring launches a block to the right from a table of height h. Range D is measured from below the edge to first impact."
 
+    # The two vertical tangents of the support rope straddle the movable axle.
+    d = Drawing(416,374)
+    d.circle(194,93,78,"#eee",1.8)
+    d.circle(194,93,40,"white",1.8)
+    d.arrow(194,93,138.85,37.85,1.25,8)
+    d.text(139,84,"$R$",20)
+    d.arrow(194,93,234,93,1.25,8)
+    d.text(214,84,"$r$",20)
+    d.circle(194,93,3.5)
+    d.circle(175,240,59,"white",1.6)
+    d.path("M116 93V240A59 59 0 0 0 234 240V93",2.5)
+    d.line(175,240,175,330,1.9)
+    d.circle(175,240,3.5)
+    block(d,175,347,"$m$")
+    d.line(272,93,272,248,2.4)
+    d.arrow(294,181,294,244,2,11)
+    d.text(312,217,"$v$",21)
+    d.text(304,141,"Pull cord",18,anchor="start")
+    d.line(276,135,297,135,1)
+    d.text(52,149,"Rope",18)
+    d.line(79,143,112,143,1)
+    d.text(148,234,"$P$",18)
+    yield "hoist",d,"The left side of the support rope meets the left edge of the larger drum. The right side meets the right edge of the smaller drum. A load of mass m hangs from the axle of pulley P. A separate cord is pulled downward at speed v at the right edge of the larger drum."
+
     d = Drawing(396,332)
     d.circle(198,112,92,"#eee",1.8)
     d.circle(198,112,46,"white",1.8)
@@ -216,7 +240,7 @@ def compile_paper(destination):
     # Preserve answers from the briefly available horizontal-launch version.
     horizontal = paper["horizontalLab"]
     horizontal["parts"] += [dict(frq[2]["parts"][2],setup=horizontal.pop("setup")),frq[2]["parts"][3].copy()]
-    written = frq+[paper["previousLab"], horizontal]
+    written = frq+[paper["previousLab"], horizontal, paper["previousRotation"]]
     assert Counter(q["unit"] for q in mcq)=={1:1,2:1,3:6,4:6,5:6}
     assert Counter(q["key"] for q in mcq)==dict.fromkeys("ABCD",5)
     assert all(len(q["options"])==len(set(q["options"]))==4 and q["solution"] for q in mcq)
@@ -263,21 +287,25 @@ def compile_paper(destination):
             context[0] = dict(context[0],caption="Figure 1")
             context.extend(blocks(q["stem"].splitlines(),eq,None))
             row["stem"] = []
+            if "prompt" in q:
+                row["stem"] = task_blocks([("",[q["prompt"]])],eq,None)
             for j,part in enumerate(q["parts"]):
-                lines = [part["ask"]]
+                letter = "abcde"[j]
+                lines = [part["ask"]] if "ask" in part else []
                 table = ["|"+"|".join(map(str,r))+"|" for r in zip(*part.get("table",[]))]
                 if "setup" in part:
-                    row["stem"].append(dict(figures["loaded"],caption="Figure 2"))
-                    row["stem"].extend(blocks(part["setup"]+table,eq,None))
-                    lines.append(part["equation"])
+                    context.insert(0, '<h2 class="fe-context-label">For Parts A and B</h2>')
+                    context.extend(['<hr class="fe-experiment">', '<h2 class="fe-context-label">For Parts C and D</h2>',
+                                    dict(figures["loaded"],caption="Figure 2")])
+                    context.extend(blocks(part["setup"]+table+part["analysis"],eq,None))
+                    context.append(dict(figures["grid"],caption="Figure 3"))
+                    row["stem"].append('<hr class="fe-experiment">')
                     lines.extend(part["tasks"])
-                    lines.insert(-1, "[[0,0,0,0,0|grid]]")
                     row["exampleGraph"] = [figures["fit"]]
                 else:
                     lines.extend(table)
-                def diagram(result, name):
-                    result.append(dict(figures[name],caption="Figure 3"))
-                row["stem"].extend(task_blocks([("abcde"[j],lines)],eq,diagram))
+                if lines:
+                    row["stem"].extend(task_blocks([(letter,lines)],eq,None))
                 for field in ("solution","note"):
                     if field in part:
                         part[field] = inline_text(part[field],eq)

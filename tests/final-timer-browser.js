@@ -3,7 +3,8 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8817/';
 const key='wlsa-physics.final.units1-5.v1',duration=5400000;
 async function enterName(page){
- await page.context().route('**/api/final-score',route=>route.fulfill({status:204}));
+ if(new URL(site).hostname==='wlsa-ap1-olive.vercel.app')
+  await page.context().route('**/api/final-score',route=>route.fulfill({status:204}));
  await page.fill('#fe-nickname','  Alex  ');
  await page.fill('#fe-surname','Chen');
 }

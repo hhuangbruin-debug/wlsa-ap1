@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 14:51 · Shorter rotation problem and split-pane FRQ layout on Olive
+
+- FRQ 4 now uses a single open-ended question adapted from [BPhO Round 1, November 2012, Section 1, Q1(b)](https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_Q1.pdf#page=3) and the [published solution](https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_S.pdf#page=1). The monochrome diagram shows a separate pull cord. Students determine the velocity of the load and the required pull, with no prescribed steps. The post-submit guide accepts equivalent methods and allocates 8 and 7 raw marks. Existing responses to the five-part problem retain that question and rubric.
+- Final FRQ prompts and the response editor appear on the right. Context, apparatus, data, the given equation and graph grid appear on the left. FRQ 3 separates Part B from Part C with a horizontal rule and labels the corresponding experiments in the context pane. Phones stack the context before the questions. The superseded all-left preview was never assigned to Olive.
+- Ran `python3 build.py`, Node suites, score-service checks, JavaScript syntax checks in dist, offline navigation, ZIP tests and a byte comparison of the preview download. Verified desktop English and mobile Chinese locally, on the preview and on Olive. Checks covered the divider, question placement, the complete pulley diagram, old and new marking, saved answers, names, AI lock, timer and submission. Inspected screenshots. The first live run timed out opening a second tab. Repeated both complete sessions with HTTP caching enabled, a longer navigation timeout and isolated score submissions. No student pacing trial was conducted.
+- Olive only, release `c0f400881b33d911`, deployment `dpl_FaMtpPVhJwdhif53XhKCsEW5WXhe`. Remote main remained at `d10fbf9`. The [latest prior GitHub Actions run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) passed. No push or production promotion.
+
 ## 2026-12-20 14:35 · Named scores for the Olive semester final
 
 - [Olive’s final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) asks for an English nickname and surname before starting. The bottom-left corner displays the name throughout both sections and review. Removed the browser-save label. Existing active attempts keep their original deadlines and responses when adding a name. Anonymous completed attempts stay local.

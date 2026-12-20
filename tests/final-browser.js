@@ -3,15 +3,20 @@ const {chromium}=require('playwright-core'), assert=require('node:assert/strict'
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8816/';
 const key='wlsa-physics.final.units1-5.v1', answers='CDBADABBBADDDACCCBAC';
 async function enterName(page){
- await page.context().route('**/api/final-score',route=>route.fulfill({status:204}));
  await page.fill('#fe-nickname','  Alex  ');
  await page.fill('#fe-surname','Chen');
 }
 async function test(browser,lang,width){
  const context=await browser.newContext({viewport:{width,height:870},reducedMotion:'reduce'});
+ context.setDefaultNavigationTimeout(150000);
+ // Keep HTTP caching for the second tab. Never send these synthetic results to Olive.
+ await context.addInitScript(()=>{
+  const original=window.fetch.bind(window);
+  window.fetch=(url,...args)=>url==='/api/final-score'?Promise.resolve(new Response(null,{status:204})):original(url,...args);
+ });
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});
- page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(60000);
+ page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(150000);
  const l=s=>page.locator(s),click=a=>l('[data-fe="'+a+'"]').click();
  const data=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
  const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'viewport overflow');
@@ -63,16 +68,27 @@ async function test(browser,lang,width){
   assert.equal(await l('.pt-bottom .pt-exit').innerText(),'Alex Chen');
   assert(await l('.pt-bottom .pt-exit').isVisible());
   await fit();await snap(i);
+  assert.equal(await l('.pt-controls .fe-prompts').count(),1);
+  assert.equal(await l('.pt-doc .pt-part,.pt-controls .pt-captioned').count(),0);
+  if(i===23){
+   assert.equal(await l('.pt-part,.fe-source').count(),0);
+   assert.match(await l('.fe-prompts').innerText(),/velocity of the load/);
+   assert(!(await l('.fe-prompts').innerText()).includes('**'));
+   assert(await l('.pt-doc .pt-viewport').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+   await l('.fe-prompts').evaluate(n=>n.scrollIntoView({block:'nearest'}));await snap('hoist');
+  }
   await l('#ptDraft').first().fill('Work <b> & '+i);
   assert.equal(await l('.fe-note,[data-fe-paper]').count(),0);
   if(i===22){
-   assert.equal(await l('.pt-grid figure').count(),3);
+   assert.equal(await l('.pt-doc figure').count(),3);
+   assert.deepEqual(await l('.pt-controls .pt-part').allTextContents(),['Part A','Part B','Part C','Part D']);
+   assert.equal(await l('.pt-doc .pt-data-table').count(),1);
    assert.equal(await l('.pt-subparts li').count(),3);
    await page.waitForFunction(()=>[...document.querySelectorAll('.pt-grid figure img')].every(img=>img.naturalWidth>0));
   }
   await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).answers[n].draft==='Work <b> & '+n,[key,i]);
   if(i===21){
-   assert.equal(await l('.pt-controls .pt-sheet strong').filter({hasText:'justify'}).count(),2);
+   assert.equal(await l('.pt-controls .fe-prompts strong').filter({hasText:'justify'}).count(),2);
    await page.reload();assert.equal(await l('#ptDraft').first().innerText(),'Work <b> & 21');
   }
   if(i!==23){await click('next');await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).at===n,[key,i+1]);}
@@ -100,6 +116,11 @@ async function test(browser,lang,width){
   const scores=l('[data-fe-score]');
   assert.equal(await l('.fe-guide ol li').count(),15);
   if(i===22)await l('.fe-guide .sg-example figure img').waitFor({state:'attached'});
+  if(i===23){
+   assert.equal(await scores.count(),2);
+   assert.match(await l('.fe-source a').first().getAttribute('href'),/BPhO_R1_2013_Q1/);
+   assert.match(await l('.fe-guide').innerText(),/power argument/);
+  }
   let maximum=0;
   for(let j=0;j<await scores.count();j++){
    const n=await scores.nth(j).locator('button').count()-1;
@@ -125,8 +146,19 @@ async function test(browser,lang,width){
  await l('[data-fe-score="22-0"] [data-fe-mark="3"]').click();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('98/100'));
  await l('.pt-navigator').click();await l('[data-index="23"]').click();
- await l('[data-fe-score="23-0"] [data-fe-mark="2"]').click();
+ await l('[data-fe-score="23-0"] [data-fe-mark="7"]').click();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('97/100'));
+ // An existing five-part submission must keep all five marks and the original prompt.
+ await page.evaluate(k=>{
+  const s=JSON.parse(localStorage.getItem(k));s.paperVersion=3;
+  Object.assign(s.grades,{'23-0':3,'23-1':4,'23-2':3,'23-3':3,'23-4':2});
+  localStorage.setItem(k,JSON.stringify(s));
+ },key);
+ await page.reload();await l('.pt-navigator').click();await l('[data-index="23"]').click();
+ assert.equal(await l('[data-fe-score]').count(),5);
+ assert.match(await l('.pt-controls').innerText(),/optimal design/);
+ assert.match(await l('.fe-score').innerText(),/15\/15/);
+ assert.match(await l('.fe-results').innerText(),/98\/100/);
  assert.deepEqual(errors,[]);
  await context.close();
  console.log(lang,width,'full sitting, reload, two tabs, locked results, 100 points OK');

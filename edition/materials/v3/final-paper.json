@@ -265,7 +265,7 @@
     {
       "title": "From ramp to runway",
       "kind": "Mathematical routines",
-      "stem": "A 2.0 kg block A starts from rest 1.8 m above a level track. It slides down a smooth ramp and sticks to a stationary 1.0 kg block B on the smooth track. The pair then enter a rough horizontal strip and stop after 4.0 m. Neglect air resistance and any external horizontal impulse during impact. Use $g=10$ m/s². Show your work.",
+      "stem": "A 2.0 kg block A starts from rest 1.8 m above a level track. It slides down a smooth ramp and sticks to a stationary 1.0 kg block B on the smooth track. The pair then enter a horizontal strip with uniform kinetic friction and stop after 4.0 m. Neglect air resistance and any external horizontal impulse during impact. Use $g=10$ m/s².",
       "figure": "ramp",
       "parts": [
         {
@@ -305,7 +305,7 @@
           ]
         },
         {
-          "ask": "The strip has uniform kinetic friction. Determine its coefficient of kinetic friction and the time the blocks spend sliding on it.",
+          "ask": "Determine the coefficient of kinetic friction on the strip and the time the blocks spend sliding on it.",
           "solution": "The normal force is 30 N, giving $\\mu_k=6/30=0.20$. The acceleration is $-6/3=-2.0$ m/s². The time to stop is $4/2=2.0$ s.",
           "points": [
             "Use the total weight for the normal force and find 0.20.",
@@ -318,7 +318,7 @@
     {
       "title": "A collision in three representations",
       "kind": "Qualitative and quantitative translation",
-      "stem": "Cart A (1.0 kg) travels right at 6.0 m/s toward stationary cart B (2.0 kg). During contact, the graph gives the horizontal force of A on B. Right is positive. The track is level and frictionless. Contact begins at 0 s and ends at 1.0 s.",
+      "stem": "Cart A (1.0 kg) travels right at 6.0 m/s toward stationary cart B (2.0 kg). During contact, the graph gives the horizontal force of A on B. Right is positive. The track is level and frictionless. Contact begins at 0 s and ends at 1.0 s.\n**For Part D**, the carts repeat the collision with a new bumper. The new force pulse is triangular with the same positive area as the original pulse but twice the duration.",
       "figure": "pulse",
       "parts": [
         {
@@ -351,7 +351,7 @@
           ]
         },
         {
-          "ask": "A new bumper produces a triangular pulse with the same positive area but twice the duration. Compare the new peak force and the final speed of B with their original values. In words, **justify** both comparisons without referring to any formulas.",
+          "ask": "Compare the peak force and the final speed of B with the new bumper to their original values. In words, **justify** both comparisons without referring to any formulas.",
           "solution": "The peak is half as high. Doubling the width of a triangle while preserving its area requires halving its height. The same area represents the same push accumulated over contact, so the same cart starting from rest gains the same momentum and finishes at the same speed.",
           "points": [
             "Predict that the peak force is halved.",
@@ -390,7 +390,6 @@
           "note": "If $x^2$ is plotted on the vertical axis and $H$ on the horizontal axis, the mass is $m=k_1s/(2g)$. Accept other linear graphs with consistent slope relationships."
         },
         {
-          "ask": "The students find that the relationship between $D$ and $N$ is given by the following equation.",
           "solution": "The horizontal axis represents $N$. The corresponding values of $1/D^2$, in m⁻², are 0.980, 1.52, 1.98, 2.44, and 3.08. The straight line has a nonzero vertical intercept.",
           "points": [
             "indicating $N$ or the total added mass $Nm_0$ on the horizontal axis.",
@@ -422,16 +421,20 @@
             "The students vary the number of masses attached to the block. In each trial they compress the spring a distance $x_0=0.100$ m and release the block from rest. The block loses contact with the spring and leaves the table horizontally. Friction and air resistance are negligible.",
             "The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in the table."
           ],
-          "equation": "$\\dfrac{1}{D^2}=\\dfrac{gM}{2hk_2x_0^2}+\\dfrac{g m_0}{2hk_2x_0^2}N$",
           "tasks": [
-            "The students create a graph with $1/D^2$ plotted on the vertical axis.",
             "(i) Indicate which measured or calculated quantity could be plotted on the horizontal axis to yield a linear graph whose slope can be used to calculate an experimental value for $k_2$.",
             "Vertical axis: $1/D^2$ (m⁻²)",
             "Horizontal axis: __________",
-            "(ii) On a copy of the grid in Figure 3, **plot** the data points for the quantities indicated in Part C (i). Clearly **scale** and label the horizontal axis, including units, if appropriate.",
+            "(ii) On a copy of the grid in Figure 3, plot the data points for the quantities indicated in Part C (i). Clearly scale and label the horizontal axis, including units, if appropriate.",
             "(iii) Draw a straight best-fit line for the data graphed in Part C (ii)."
           ],
-          "note": "The number of attached masses is dimensionless. If total added mass is used, the horizontal axis should be labeled in units of mass."
+          "note": "The number of attached masses is dimensionless. If total added mass is used, the horizontal axis should be labeled in units of mass.",
+          "ask": "Refer to the second spring and the data in the table.",
+          "analysis": [
+            "The students find that the relationship between $D$ and $N$ is given by the following equation.",
+            "$\\dfrac{1}{D^2}=\\dfrac{gM}{2hk_2x_0^2}+\\dfrac{g m_0}{2hk_2x_0^2}N$",
+            "The students create a graph with $1/D^2$ plotted on the vertical axis."
+          ]
         },
         {
           "ask": "Calculate an experimental value for the spring constant $k_2$ using the best-fit line that you drew in Figure 3 in Part C (iii). Use $g=10.0$ m/s².",
@@ -451,57 +454,47 @@
       }
     },
     {
-      "title": "Designing a two-drum lift",
+      "title": "A differential hoist",
       "kind": "Extended mathematical routines · Rotational dynamics",
-      "stem": "Two rigidly joined drums rotate together on a fixed frictionless horizontal axle. The assembly has rotational inertia $2mR^2$. Two identical blocks A and B, each of mass $m$, hang from light strings wound in opposite senses at radii $xR$ and $R$, respectively, where $x>1$. A hangs on the left. The strings stay taut and do not slip. On release from rest, A descends and B rises. Take counterclockwise as positive. Use forces and torques.",
-      "figure": "drums",
+      "figure": "hoist",
+      "stem": "Two drums of radii $R$ and $r$ ($R>r$) rotate together about a fixed horizontal axle. A rope passes under pulley P, which supports a load of mass $m$. Each end of the rope is wound on a different drum, as shown.\nA student pulls a separate cord downward at a constant speed $v$. Neither the rope nor the cord stretches or slips. Neglect axle friction and the masses of the rope, cord, and pulley P.",
+      "prompt": "Determine the velocity of the load and the magnitude of the force the student exerts on the cord.",
       "parts": [
         {
-          "ask": "Let the angular acceleration be $\\alpha$. Write each block’s acceleration magnitude in terms of $\\alpha$. Derive expressions for the two tensions in terms of $m$, $g$, $R$, $x$ and $\\alpha$.",
-          "solution": "No slip gives $a_A=xR\\alpha$ down and $a_B=R\\alpha$ up. Hence $mg-T_A=mxR\\alpha$ and $T_B-mg=mR\\alpha$. Thus $T_A=m(g-xR\\alpha)$ and $T_B=m(g+R\\alpha)$.",
+          "heading": "Velocity of the load",
+          "solution": "Consider one revolution. The student pulls $2\\pi R$ of cord, so the elapsed time is $2\\pi R/v$. The larger drum takes up $2\\pi R$ of rope while the smaller drum releases $2\\pi r$. The two straight segments together shorten by $2\\pi(R-r)$. Each shortens by the rise of the load. The load therefore rises $\\pi(R-r)$ per turn, giving an upward velocity of magnitude $u=\\dfrac{v(R-r)}{2R}$.",
           "points": [
-            "Use the same angular acceleration and the correct radius for each block.",
-            "Apply Newton’s second law to A to obtain its tension with consistent signs.",
-            "Apply Newton’s second law to B to obtain its tension with consistent signs."
-          ]
+            "Relates the pull to the motion of the larger drum, for example $v=R\\omega$.",
+            "Accounts for the common angular motion of both drums.",
+            "Identifies the speed or displacement of the rope on the smaller drum, consistent with its radius.",
+            "Accounts for the opposite motions of the two sides of the rope.",
+            "Obtains the net rate of rope take-up, $v(1-r/R)$, or the corresponding length per turn.",
+            "Accounts for the two supporting segments, each of which shortens as the pulley rises.",
+            "Obtains $v(R-r)/(2R)$ or an equivalent speed.",
+            "Indicates that the load moves upward, explicitly or by a defined sign convention."
+          ],
+          "note": "An equivalent velocity argument uses the two contact points of the lower pulley. Their signed velocities are $v$ and $-rv/R$ with upward positive. Their mean is the velocity of the axle. Award equivalent credit for a consistent displacement, velocity, or energy argument."
         },
         {
-          "ask": "Apply the rotational form of Newton’s second law to the drums. Eliminate both tensions and derive the upward acceleration of B in terms of $x$ and $g$ only.",
-          "solution": "The tensions produce opposing torques. $xRT_A-RT_B=2mR^2\\alpha$. Substitution gives $x(g-xR\\alpha)-(g+R\\alpha)=2R\\alpha$. Collecting terms gives $(x-1)g=(x^2+3)R\\alpha$. Thus $a_B=\\frac{x-1}{x^2+3}g$.",
+          "heading": "Force on the cord",
+          "solution": "The load moves at constant velocity. Each side of the support rope has tension $T=mg/2$. Taking clockwise torques on the upper assembly as positive gives $FR+Tr-TR=0$. Thus $F=\\dfrac{mg(R-r)}{2R}$.",
           "points": [
-            "Equate the net torque from both tensions, with opposite signs and correct lever arms, to the given inertia times the angular acceleration.",
-            "Substitute the tension expressions consistently.",
-            "Collect the acceleration terms including the squared radius ratio.",
-            "Isolate the correct upward acceleration of B."
-          ]
-        },
-        {
-          "ask": "A designer can change $x$ using a guide of negligible mass, leaving the assembly’s inertia unchanged. Find both values of $x$ for which B accelerates upward at $g/8$. For which design does A descend faster after the same short time? Explain.",
-          "solution": "Setting $8(x-1)=x^2+3$ gives $x^2-8x+11=0$. Completing the square gives $(x-4)^2=5$, so $x=4\\pm\\sqrt5$. Both exceed 1. B has the same acceleration in both designs, but $a_A=xa_B$, so the larger ratio gives A more speed in the same time.",
-          "points": [
-            "Form the quadratic from the target acceleration.",
-            "Obtain both admissible roots.",
-            "Use the no-slip speed or acceleration ratio to justify selecting the larger root."
-          ]
-        },
-        {
-          "ask": "Find the largest possible upward acceleration of B and the value of $x$ that achieves it. Prove that no other allowed ratio can do better. Use algebra only, without calculus.",
-          "solution": "Write $x^2+3=6(x-1)+(x-3)^2$. Since $x>1$, the ratio $a_B/g$ equals $1/(6+(x-3)^2/(x-1))$. The added term is nonnegative and vanishes only at $x=3$. Hence the maximum is $g/6$. An equivalent proof uses the discriminant of the quadratic in $x$ for a prescribed acceleration.",
-          "points": [
-            "Complete a square or use a discriminant to establish an algebraic bound valid for every allowed radius ratio.",
-            "Obtain the maximum upward acceleration of $g/6$.",
-            "Show that equality is attained only at $x=3$."
-          ]
-        },
-        {
-          "ask": "For the optimal design the system is released from rest. How far has B risen when A has descended a distance $H$? Determine B’s speed at that instant.",
-          "solution": "The strings travel distances in the ratio of the radii, so B rises $H/3$. With constant acceleration $g/6$, $v_B^2=2(g/6)(H/3)$, giving $v_B=\\sqrt{gH}/3$.",
-          "points": [
-            "Obtain the rise of B from the shared angular displacement.",
-            "Use constant-acceleration kinematics to obtain the speed or a consistent equivalent."
-          ]
+            "Identifies steady motion, so there is no change in the system’s kinetic energy or in the load’s velocity.",
+            "Accounts for the full weight $mg$ of the load.",
+            "Accounts for the two equal supporting tensions or the corresponding load displacement in a work calculation.",
+            "Represents the input correctly, for example as torque $FR$ or power $Fv$.",
+            "Represents the load contribution correctly, for example as opposing torque $T(R-r)$ or power $mgu$.",
+            "Equates input and output consistently by balancing torques, work, or power.",
+            "Obtains $F=mg(R-r)/(2R)$ or an equivalent result."
+          ],
+          "note": "Alternatively, the student supplies power $Fv$ while gravitational potential energy increases at rate $mgu$. Thus $F=mg\\,u/v$. A work or power argument earns full credit without calculating tension. Credit consistent follow-through from an earlier error. No particular method or order is required."
         }
-      ]
+      ],
+      "source": {
+        "label": "British Physics Olympiad 2012–13, Round 1, Section 1, Question 1(b)",
+        "question": "https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_Q1.pdf#page=3",
+        "guide": "https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_S.pdf#page=1"
+      }
     }
   ],
   "previousLab": {
@@ -597,6 +590,59 @@
     "setup": [
       "The following day, the students replace the spring with another spring of unknown spring constant $k_2$. They attach $N$ identical masses, each of mass $m_0=0.100$ kg, to a small block of unknown mass $M$, as shown in Figure 2.",
       "For each trial, the students compress the spring a distance $x_0=0.100$ m and release the block from rest. The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in the table."
+    ]
+  },
+  "previousRotation": {
+    "title": "Designing a two-drum lift",
+    "kind": "Extended mathematical routines · Rotational dynamics",
+    "stem": "Two rigidly joined drums rotate together on a fixed frictionless horizontal axle. The assembly has rotational inertia $2mR^2$. Two identical blocks A and B, each of mass $m$, hang from light strings wound in opposite senses at radii $xR$ and $R$, respectively, where $x>1$. A hangs on the left. The strings stay taut and do not slip. On release from rest, A descends and B rises. Take counterclockwise as positive. Use forces and torques.",
+    "figure": "drums",
+    "parts": [
+      {
+        "ask": "Let the angular acceleration be $\\alpha$. Write each block’s acceleration magnitude in terms of $\\alpha$. Derive expressions for the two tensions in terms of $m$, $g$, $R$, $x$ and $\\alpha$.",
+        "solution": "No slip gives $a_A=xR\\alpha$ down and $a_B=R\\alpha$ up. Hence $mg-T_A=mxR\\alpha$ and $T_B-mg=mR\\alpha$. Thus $T_A=m(g-xR\\alpha)$ and $T_B=m(g+R\\alpha)$.",
+        "points": [
+          "Use the same angular acceleration and the correct radius for each block.",
+          "Apply Newton’s second law to A to obtain its tension with consistent signs.",
+          "Apply Newton’s second law to B to obtain its tension with consistent signs."
+        ]
+      },
+      {
+        "ask": "Apply the rotational form of Newton’s second law to the drums. Eliminate both tensions and derive the upward acceleration of B in terms of $x$ and $g$ only.",
+        "solution": "The tensions produce opposing torques. $xRT_A-RT_B=2mR^2\\alpha$. Substitution gives $x(g-xR\\alpha)-(g+R\\alpha)=2R\\alpha$. Collecting terms gives $(x-1)g=(x^2+3)R\\alpha$. Thus $a_B=\\frac{x-1}{x^2+3}g$.",
+        "points": [
+          "Equate the net torque from both tensions, with opposite signs and correct lever arms, to the given inertia times the angular acceleration.",
+          "Substitute the tension expressions consistently.",
+          "Collect the acceleration terms including the squared radius ratio.",
+          "Isolate the correct upward acceleration of B."
+        ]
+      },
+      {
+        "ask": "A designer can change $x$ using a guide of negligible mass, leaving the assembly’s inertia unchanged. Find both values of $x$ for which B accelerates upward at $g/8$. For which design does A descend faster after the same short time? Explain.",
+        "solution": "Setting $8(x-1)=x^2+3$ gives $x^2-8x+11=0$. Completing the square gives $(x-4)^2=5$, so $x=4\\pm\\sqrt5$. Both exceed 1. B has the same acceleration in both designs, but $a_A=xa_B$, so the larger ratio gives A more speed in the same time.",
+        "points": [
+          "Form the quadratic from the target acceleration.",
+          "Obtain both admissible roots.",
+          "Use the no-slip speed or acceleration ratio to justify selecting the larger root."
+        ]
+      },
+      {
+        "ask": "Find the largest possible upward acceleration of B and the value of $x$ that achieves it. Prove that no other allowed ratio can do better. Use algebra only, without calculus.",
+        "solution": "Write $x^2+3=6(x-1)+(x-3)^2$. Since $x>1$, the ratio $a_B/g$ equals $1/(6+(x-3)^2/(x-1))$. The added term is nonnegative and vanishes only at $x=3$. Hence the maximum is $g/6$. An equivalent proof uses the discriminant of the quadratic in $x$ for a prescribed acceleration.",
+        "points": [
+          "Complete a square or use a discriminant to establish an algebraic bound valid for every allowed radius ratio.",
+          "Obtain the maximum upward acceleration of $g/6$.",
+          "Show that equality is attained only at $x=3$."
+        ]
+      },
+      {
+        "ask": "For the optimal design the system is released from rest. How far has B risen when A has descended a distance $H$? Determine B’s speed at that instant.",
+        "solution": "The strings travel distances in the ratio of the radii, so B rises $H/3$. With constant acceleration $g/6$, $v_B^2=2(g/6)(H/3)$, giving $v_B=\\sqrt{gH}/3$.",
+        "points": [
+          "Obtain the rise of B from the shared angular displacement.",
+          "Use constant-acceleration kinematics to obtain the speed or a consistent equivalent."
+        ]
+      }
     ]
   }
 }

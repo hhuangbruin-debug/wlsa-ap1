@@ -34,6 +34,10 @@ const finalExam=(()=>{
    s.horizontalLab=!s.previousLab&&!!(s.submitted||complete(s,22));
    s.paperVersion=3;
   }
+  if(s.paperVersion===3){
+   s.previousRotation=!!(s.submitted||complete(s,23));
+   s.paperVersion=4;
+  }
   return s;
  }
  function panel(){
@@ -105,15 +109,21 @@ const finalExam=(()=>{
  }
  // Preserve historical results until that question is scored against the new guide.
  const previousMax=[15,12,13,20];
- const hasMark=(grades,i)=>questions[i].parts.some((_,j)=>grades?.[i+'-'+j]!=null);
- const prior=(s,i)=>hasMark(s.previousGrades,i)&&!hasMark(s.grades,i);
+ function question(s,i){
+  if(i===22&&s.previousLab)return bank.previousLab;
+  if(i===22&&s.horizontalLab)return bank.horizontalLab;
+  if(i===23&&s.previousRotation)return bank.previousRotation;
+  return questions[i];
+ }
+ const hasMark=(s,grades,i)=>question(s,i).parts.some((_,j)=>grades?.[i+'-'+j]!=null);
+ const prior=(s,i)=>hasMark(s,s.previousGrades,i)&&!hasMark(s,s.grades,i);
  const points=n=>Number(n.toFixed(2));
  function earned(s,i){
   const old=prior(s,i),grades=old?s.previousGrades:s.grades;
-  const marks=sum(questions[i].parts.map((_,j)=>grades[i+'-'+j]||0));
+  const marks=sum(question(s,i).parts.map((_,j)=>grades[i+'-'+j]||0));
   return old?15*marks/previousMax[i-20]:marks;
  }
- const graded=(s,i)=>questions[i].parts.every((_,j)=>(prior(s,i)?s.previousGrades:s.grades)[i+'-'+j]!=null);
+ const graded=(s,i)=>question(s,i).parts.every((_,j)=>(prior(s,i)?s.previousGrades:s.grades)[i+'-'+j]!=null);
  // A pending score can be reconstructed after a reload from the locked sitting.
  // No response text, answer selections, attachments or notes leave the browser.
  const receiptKey=key+'.receipt';
@@ -206,11 +216,11 @@ const finalExam=(()=>{
     <div class="pt-past-draft fe-answer">${frqEditor.format(draft(a))}</div>
     ${a.paper?'<p>See work on paper.</p>':''}</div>
     <article class="sg-guide fe-guide"><div class="sg-title"><h2>Scoring Guide</h2><strong class="fe-score">${scoreText(s,i)}</strong></div>
-    <p>Select the points earned for each part. Each criterion is worth 1 point. Equivalent reasoning earns credit.</p>
+    <p>Select the points earned for each section of the guide. Each criterion is worth 1 point. Equivalent reasoning earns credit.</p>
     ${q.parts.map((p,j)=>{
-     const id=i+'-'+j,letter=lettersForParts[j];
-     return `<section class="sg-part"><div class="sg-rubric"><h3>Part ${letter}</h3>
-      <div class="sg-scores" data-fe-score="${id}" role="group" aria-label="Part ${letter} points">
+     const id=i+'-'+j,heading=p.heading||'Part '+lettersForParts[j];
+     return `<section class="sg-part"><div class="sg-rubric"><h3>${heading}</h3>
+      <div class="sg-scores" data-fe-score="${id}" role="group" aria-label="${heading} points">
        ${Array.from({length:p.points.length+1},(_,n)=>`<button type="button" data-fe-mark="${n}" aria-pressed="${s.grades[id]===n}" class="${s.grades[id]===n?'sg-highlight':''}">${n}</button>`).join('')}
       </div>
       <ol>${p.points.map(c=>`<li>${q.reading.exampleGraph?'1 point is earned for ':''}${c}</li>`).join('')}</ol>
@@ -218,7 +228,7 @@ const finalExam=(()=>{
       <div class="sg-example"><h4>Example Response</h4><span class="pt-line">${p.solution}</span>
       ${j===2&&q.reading.exampleGraph?P.reading(q,'exampleGraph'):''}</div></section>`;
     }).join('')}
-    ${q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}</article>`;
+    ${q.source&&q.prompt?`<p class="sg-note fe-source">The pulley arrangement and velocity question are adapted from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">published solution</a>. This version uses a separate pull cord and adds the force calculation.</p>`:q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}</article>`;
  }
  const scoreText=(s,i)=>points(earned(s,i))+'/15 points'+(prior(s,i)?' · Previous guide. Selecting a mark starts a new self-score for this question.':'');
  function header(s,i){
@@ -233,7 +243,7 @@ const finalExam=(()=>{
    </div></div>`;
  }
  function sitting(s,i){
-  const review=!!s.submitted,mc=i<20,q=i===22&&s.previousLab?bank.previousLab:i===22&&s.horizontalLab?bank.horizontalLab:questions[i],kind=mc?'MCQ':'FRQ';
+  const review=!!s.submitted,mc=i<20,q=question(s,i),kind=mc?'MCQ':'FRQ';
   const student=esc(s.student?s.student.nickname+' '+s.student.surname:P.studentName());
   const host='<div id="exam-tool-host"></div>';
   const save=`<span class="pt-exit">${student}</span>`;
@@ -245,7 +255,7 @@ const finalExam=(()=>{
   const stem=P.reading(q,'stem');
   const body=mc?`<div class="pt-prompt${single?' pt-sheet':''}">${stem}</div>${P.choices(q,step)}
     ${review?`<div class="pt-response"><p>Your answer <strong>${step.answer||'—'}</strong> · Correct answer <strong>${q.key}</strong></p><p>${q.solution}</p></div>`:''}`:
-    `<article class="pt-sheet">${stem}</article>${response(q,i,s)}`;
+    `<article class="pt-sheet fe-prompts">${stem}</article>${response(q,i,s)}`;
   return `<div class="pt-work fe-reader" lang="en" data-question="${q.id}" data-kind="${kind}">
    ${header(s,i)}
    ${P.questionGrid({q,mc,single,step,review,number:i%20+1,mark,body})}
@@ -490,7 +500,7 @@ const finalExam=(()=>{
    if(state)return change(s=>s.student?s:{...s,student});
    return change(()=>{
     const started=Date.now();
-    return {student,paperVersion:3,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
+    return {student,paperVersion:4,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
    },{start:true});
   }
   if(!state)return;

@@ -100,3 +100,10 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-reader .pt-subparts .pt-captioned{margin:18px auto}
 .fe-guide .fe-source{margin:18px 0;font-size:14px;line-height:1.5}
 .fe-guide .fe-source a{text-decoration:underline;color:var(--exam-blue)}
+.fe-reader .fe-experiment{height:0;border:0;border-top:1px solid #555;margin:32px 0 22px}
+.fe-reader .fe-experiment+.pt-part{margin-top:0;padding-top:0}
+.fe-reader .pt-reading .fe-context-label{font:inherit;font-weight:700;color:inherit;letter-spacing:normal;margin:0 0 12px}
+.fe-reader[data-question="FINAL-24"] .pt-frq .pt-doc .pt-figure.pt-diagram{--base-size:min(100cqw,345px)}
+@media(min-width:741px){
+ .fe-reader .pt-writing #ptDraft{min-height:clamp(145px,28dvh,280px);max-height:max(350px,100dvh - 320px)}
+}

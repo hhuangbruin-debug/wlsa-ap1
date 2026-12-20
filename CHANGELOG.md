@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:34 · Verified focused question layout on Olive
+
+- Olive serves release `26d8f0b9e4b989e9`, deployment `dpl_2g69hhgMzZLc8Niaoo3EaiuZ92D1`, from `f9fe462` on `codex/review-question-layout`. This includes the concurrent practice and mock notation corrections. Only the Olive alias was updated.
+- [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820), the ordinary build, all seven Node suites, generated JavaScript checks and offline integrity checks passed. Seven preview download parts reproduced the 55,813,220-byte ZIP. The live runtime, stylesheet, release and download manifest match the build.
+- Chrome verified all ten chapter reviews in English and Chinese on the local build, extracted ZIP, preview and live Olive. The local 390 px scan passed all 158 in-text questions. Live checks at 320, 390 and 1440 px passed switching from MCQ 8 to FRQ 1, revealing the solution, returning to the graded answer and jumping to Chapter 2. Existing attempts, drafts, photos, search, zoom, vector accents and square-root clearance passed the regression checks.
+
 ## 2026-12-20 11:31 · Match practice and mock velocity notation to the revision notes
 
 - Lowercased the velocity symbols in the WK-14 compass graphic, accessible description, question and mock explanation, the WE-5 softball stem and four formulas, and WFP-1 and WFP-7 momentum guides. No choice values, ordering, answer keys, rubrics or storage identifiers changed. Volume retains uppercase `V`.

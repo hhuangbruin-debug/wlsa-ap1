@@ -49,21 +49,27 @@ for(let ci=0;ci<source.length;ci++){
   assert.equal((builtHtml.match(/<svg\b/g)||[]).length,(originalHtml.match(/<svg\b/g)||[]).length);
  }
 }
-// Each numbered example has a supplement, including the lab in Chapter 9.
+// Only calculations and derivations receive supplemental working. Original
+// part letters must survive even when earlier parts have been skipped.
 const katex=require('../edition/node_modules/katex');
-const supplements=new Set();
+const examples=new Set(),supplements=new Set();
+const expectedParts={'1-1':'AB','1-6':'BD','1-8':'ABC','4-6':'AB','4-7':'BC','4-10':'AB',
+ '4-12':'AB','4-16':'A','5-7':'A','5-9':'AB','6-9':'AB'};
 let solutions=0;
 for(const c of destination)for(const p of c.pages){
  const ids=[...p.html.matchAll(/id="(example-[P0-9]+-\d+)"/g)].map(m=>m[1]);
- assert.deepEqual(Object.keys(p.working||{}),ids);
+ for(const key of Object.keys(p.working||{}))assert(ids.includes(key),key);
  for(const id of ids){
-  assert(!supplements.has(id),id);
+  assert(!examples.has(id),id);
+  examples.add(id);
+  const parts=p.working?.[id];
+  const letters=expectedParts[id.slice(8)]||'';
+  if(!parts){assert(!letters,id);continue}
   supplements.add(id);
-  const parts=p.working[id];
-  assert(parts.length,id);
+  assert.equal(parts.length,letters.length||1,id);
   for(const [i,part] of parts.entries()){
    solutions++;
-   assert.equal(part.part,parts.length>1?'ABCDE'[i]:undefined,id);
+   assert.equal(part.part,letters[i],id);
    assert.equal(part.rows.length,5,id);
    assert(part.answer.trim(),id);
    for(const line of part.rows){
@@ -74,13 +80,12 @@ for(const c of destination)for(const p of c.pages){
      katex.renderToString('\\displaystyle '+tex+(j<line.length-1?',':''),{strict:'error'});
     }
    }
-   const key=p.html.split('id="'+id+'"')[1].split('class="worked"')[0].match(/The correct answer is\s*([A-D])/)?.[1];
-   if(key)assert(part.answer.startsWith(key+'.'),id);
   }
  }
 }
-assert.equal(supplements.size,103);
-assert.equal(solutions,132);
+assert.equal(examples.size,103);
+assert.equal(supplements.size,54);
+assert.equal(solutions,64);
 console.log(solutions,'five-step solutions checked for',supplements.size,'numbered examples.');
 // Read the actual KaTeX output separately from the source comparison.
 const page=(chapter,number)=>destination[chapter].pages[number-1];
@@ -95,11 +100,11 @@ assert.deepEqual([...carPrompt.matchAll(/<strong>([A-D]\.)<\/strong>/g)].map(m=>
 assert(!carPrompt.includes('mcq-options'));
 assert(crumplePage.searchText.includes('each car’s acceleration is constant'));
 assert(crumplePage.searchText.includes('10.7%')&&!crumplePage.searchText.includes('9.3 times lower'));
-assert(crumplePage.working['example-4-5'].every(p=>!p.answer.includes('collapse distance')));
+assert(!crumplePage.working?.['example-4-5']);
 assert(dart.searchText.includes('Interval I begins at first contact'));
 assert(dart.searchText.includes('The correct answer is A. Interval I only.'));
 assert(!dart.searchText.includes('dart-block-string-Earth'));
-assert(dart.working['example-4-13'][0].answer.includes('Interval I only'));
+assert(!dart.working?.['example-4-13']);
 for(const [p,tex] of [[crumplePage,String.raw`\frac{F_Y}{F_X}=\frac{d_X}{d_Y}=\frac{1.40}{0.150}\approx9.33`],
  [dart,String.raw`\Delta p_x=-(m+M)v\ne0`]]){
  assert(p.searchText.includes(tex)&&p.html.includes(tex));

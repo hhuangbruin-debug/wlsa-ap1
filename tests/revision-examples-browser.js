@@ -30,11 +30,13 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
      if(quiz&&blocks.length)throw Error('Unexpected MCQ working '+example?.id);
      if(example){
       examples++;
-      if(!quiz&&(!blocks.length||!blocks.every(b=>b.closest('details.solution:not([open])'))))throw Error('Reveal failed '+example.id);
+      const qualitative=['2-1','2-2','2-4','2-6','3-7','4-5','5-6','7-2'].includes(example.id.slice(8));
+      if(Boolean(blocks.length)!==(!quiz&&!qualitative))throw Error('Unexpected working selection '+example.id);
+      if(!blocks.every(b=>b.closest('details.solution:not([open])')))throw Error('Reveal failed '+example.id);
      }else if(blocks.length)throw Error('Unexpected working outside numbered example');
      if(example?.id==='example-4-5'){
       const letters=[...example.querySelectorAll('.example-question strong')].map(e=>e.textContent);
-      if(quiz||letters.join('')!=='A.B.C.D.'||blocks.length!==4)throw Error('Expected four written prompts in 4.5');
+      if(quiz||letters.join('')!=='A.B.C.D.')throw Error('Expected four written prompts in 4.5');
      }
      if(example?.id==='example-4-13'){
       const choices=[...quiz.querySelectorAll('label span')].map(e=>e.textContent.trim());
@@ -59,7 +61,9 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
       if(card.querySelector('#example-2-18')&&quiz.dataset.answer!=='3')throw Error('Wrong period ratio');
      }else{
       card.querySelector('details.solution summary').click();
-      if(!card.querySelector('details.solution[open]'))throw Error('Missing solution');
+      const solution=card.querySelector('details.solution[open]');
+      if(!solution||!solution.textContent.trim())throw Error('Missing solution');
+      if(example&&!blocks.length&&solution.textContent.includes('5-step working'))throw Error('Qualitative working '+example.id);
      }
      for(const block of blocks){
       parts++;
@@ -85,7 +89,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   await lab.locator('details.solution > summary').click();
   await lab.locator('.rev-working > p:last-child').waitFor();
   assert.equal(examples+1,103);
-  assert.equal(parts+await lab.locator('.rev-working').count(),91);
+  assert.equal(parts+await lab.locator('.rev-working').count(),64);
   console.log({sections:sections.length,questions,choices,errors});
   assert.equal(questions,158);
   assert.equal(choices,41);

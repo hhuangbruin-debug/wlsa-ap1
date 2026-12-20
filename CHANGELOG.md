@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 21:30 · Five-step working limited to calculations and derivations
+
+- Reviewed each part of the numbered examples. The reader now shows 64 sets of working across 54 examples. Purely qualitative questions and MCQs retain their full explanations. Mixed examples keep their original part letters. Example 9.1 uses the five steps only to derive density from the graph slope.
+- Integrated the speedometer credit change. Verified release 33e2fa1162a5f0ca with python3 build.py, all Node suites, built JavaScript syntax, ZIP integrity and byte-for-byte reassembly. Chrome passed the English and Chinese reader and offline checks, 158 exercise interactions and the lab check. Verified the displayed letters on all five mixed examples at 1440 and 390 px.
+
 ## 2026-12-20 21:28 · Speedometer image credit
 
 - Moved the speedometer caption and its existing image credit beside the photo instead of leaving them on the following page. Preserved the existing fix that keeps examiner tips scrolling with the notes.

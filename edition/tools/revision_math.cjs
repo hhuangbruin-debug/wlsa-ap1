@@ -48,7 +48,9 @@ if (require.main === module) {
     page.searchText = searchNotation(chapter.id, page.searchText, page.id);
     if (chapter.id === '4') updateMomentumExample(page);
     for (const [, id] of page.html.matchAll(/class="worked" id="([^"]+)"/g)) {
-      if (!working[id]) throw Error('Missing compact working for ' + id);
+      // An empty list explicitly marks an MCQ or a purely qualitative example.
+      if (!Array.isArray(working[id])) throw Error('Unreviewed working for ' + id);
+      if (!working[id].length) continue;
       (page.working ??= {})[id] = working[id];
     }
   }

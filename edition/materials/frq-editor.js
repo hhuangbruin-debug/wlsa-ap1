@@ -27,8 +27,15 @@ const frqEditor=(()=>{
   if(tag==='math'&&typeof children[0]==='string'){
    const tex=children[0];
    let rendered=escape(tex);
-   try{if(window.katex)rendered=katex.renderToString(String.raw`\displaystyle `+tex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000})}catch{}
-   return '<span class="pt-equation" data-latex="'+attribute(tex)+'" contenteditable="false" tabindex="0" title="Double-click or press Enter to edit equation" aria-label="Equation: '+attribute(tex)+'">'+rendered+'</span>'
+   const multiStart=String.raw`\begin{array}{l}`,multiEnd=String.raw`\end{array}`;
+   let displayTex=tex;
+   if(tex.startsWith(multiStart)&&tex.endsWith(multiEnd)){
+    const body=tex.slice(multiStart.length,-multiEnd.length);
+    displayTex=body.includes(String.raw`\begin{`)?String.raw`\def\arraystretch{1.8}`+tex:
+     String.raw`\begin{aligned}&`+body.replaceAll(String.raw`\\`,String.raw`\\&`)+String.raw`\end{aligned}`
+   }
+   try{if(window.katex)rendered=katex.renderToString(String.raw`\displaystyle `+displayTex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000})}catch{}
+   return '<span class="pt-equation'+(tex.startsWith(String.raw`\begin{array}{l}`)?' pt-equation-multiline':'')+'" data-latex="'+attribute(tex)+'" contenteditable="false" tabindex="0" title="Double-click or press Enter to edit equation" aria-label="Equation: '+attribute(tex)+'">'+rendered+'</span>'
   }
   if(tag==='br')return '<br>';
   const content=children.map(format).join('');
@@ -187,12 +194,18 @@ const frqEditor=(()=>{
   if(!Mathfield)return flash('The formula editor did not load. Reload this page.');
   Mathfield.fontsDirectory=location.protocol==='file:'?null:new URL('mathlive-fonts/',document.baseURI).href;
   Mathfield.soundsDirectory=null;
+  const displayPrefix=String.raw`\displaylines{`,arrayPrefix=String.raw`\begin{array}{l}`,arraySuffix=String.raw`\end{array}`;
+  const editableValue=source=>displayPrefix+(source.startsWith(arrayPrefix)&&source.endsWith(arraySuffix)?source.slice(arrayPrefix.length,-arraySuffix.length):source)+'}';
+  const sourceValue=value=>{
+   const body=(value.startsWith(displayPrefix)&&value.endsWith('}')?value.slice(displayPrefix.length,-1):value).trim().replace(/(?:\\\\\s*)+$/,'').trim();
+   return body.includes(String.raw`\\`)?arrayPrefix+body+arraySuffix:body
+  };
   const popup=document.createElement('dialog');
   popup.className='pt-equation-dialog';
   popup.setAttribute('aria-label',existing?'Edit equation':'Insert equation');
   popup.innerHTML=`<div class="pt-equation-head"><h2>${existing?'Edit equation':'Equation'}</h2><button type="button" data-close aria-label="Close">${ic('X',20)}</button></div>
    <div class="pt-equation-stage"><label for="ptEquationField">Your formula</label><math-field id="ptEquationField" math-virtual-keyboard-policy="manual" aria-label="Edit formula visually"></math-field>
-    <p>Choose a formula, then click a part to edit it. Tab moves between empty boxes. <button type="button" data-keyboard>More keys</button></p></div>
+    <p>Press Enter for a new line. Tab moves between empty boxes. <button type="button" data-new-line>Add line</button> <button type="button" data-keyboard>More keys</button></p></div>
    <div class="pt-equation-tabs" role="tablist" aria-label="Formula tools"><button type="button" role="tab" data-eq-tab="build" aria-selected="true">Build a formula</button><button type="button" role="tab" data-eq-tab="formulas" aria-selected="false">AP Physics 1 formulas</button></div>
    <div class="pt-equation-panel" data-eq-panel="build" role="tabpanel"></div>
    <div class="pt-equation-panel" data-eq-panel="formulas" role="tabpanel" hidden><div class="pt-formula-filters"><input type="search" aria-label="Search formulas" placeholder="Find a formula, e.g. kinetic energy"><select aria-label="Formula topic"><option value="">All topics</option>${FRQ_EQUATION_BANK.map(([group])=>'<option>'+group+'</option>').join('')}</select></div><div class="pt-formula-list"></div></div>
@@ -245,11 +258,16 @@ const frqEditor=(()=>{
    e.currentTarget.textContent=window.mathVirtualKeyboard.visible?'Hide keys':'More keys';
    field.focus()
   };
+  popup.querySelectorAll('[data-new-line],[data-keyboard]').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+  popup.querySelector('[data-new-line]').onclick=()=>{
+   field.focus();field.executeCommand('addRowAfter');
+   setTimeout(()=>{if(popup.open)field.focus({preventScroll:true})},0);refresh()
+  };
   function refresh(){
-   const tex=field.value.trim();
+   const tex=sourceValue(field.value);
    if(!tex){error.textContent='';submit.disabled=true;return}
    try{
-    if(tex.length>1000)throw Error('Keep the formula under 1,000 characters.');
+    if(tex.length>4000)throw Error('Keep the work under 4,000 characters.');
     if(tex.includes(String.raw`\placeholder`))throw Error('Fill every empty box before inserting.');
     if(field.errors?.length)throw Error('Check the formula for an incomplete part.');
     if(!window.katex)throw Error('Equation renderer is unavailable. Reload this page.');
@@ -264,18 +282,26 @@ const frqEditor=(()=>{
    field.insert(key.dataset.symbol||key.dataset.structure,{selectionMode:key.dataset.structure?'placeholder':'after'});
    field.focus();refresh()
   };
+  list.addEventListener('mousedown',e=>{if(e.target.closest('[data-formula]')){e.preventDefault();field.focus()}});
   list.onclick=e=>{
    const card=e.target.closest('[data-formula]');if(!card)return;
-   field.setValue(all[Number(card.dataset.formula)].tex);
+   const tex=all[Number(card.dataset.formula)].tex;
+   if(field.value.startsWith(displayPrefix)&&field.value.includes(String.raw`\\`))field.insert(tex,{selectionMode:'after'});
+   else field.setValue(editableValue(tex));
    for(const b of list.querySelectorAll('[data-formula]'))b.setAttribute('aria-pressed',String(b===card));
-   field.focus();refresh()
+   field.focus();setTimeout(()=>{if(popup.open)field.focus({preventScroll:true})},0);refresh()
   };
   popup.querySelector('[data-close]').onclick=()=>popup.close();
   popup.querySelector('[data-cancel]').onclick=()=>popup.close();
   submit.onclick=()=>{
    refresh();if(submit.disabled)return;
-   const tex=field.value.trim();popup.close();insert(tex,existing)
+   const tex=sourceValue(field.value);popup.close();insert(tex,existing)
   };
+  popup.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&e.composedPath().includes(field)){
+    e.preventDefault();e.stopPropagation();field.executeCommand('addRowAfter');refresh();return
+   }
+  },true);
   popup.addEventListener('keydown',e=>e.stopPropagation());
   popup.onclose=()=>{
    if(window.mathVirtualKeyboard){window.mathVirtualKeyboard.visible=false;window.mathVirtualKeyboard.container=document.body}
@@ -283,7 +309,7 @@ const frqEditor=(()=>{
   };
   document.body.append(popup);
   if(window.mathVirtualKeyboard)window.mathVirtualKeyboard.container=popup;
-  popup.showModal();field.value=existing?.dataset.latex||'';field.focus();refresh()
+  popup.showModal();field.value=editableValue(existing?.dataset.latex||'');field.focus();refresh()
  }
  const groups=[
   [['bold','Bold (Ctrl+B)'],['italic','Italic (Ctrl+I)'],['underline','Underline (Ctrl+U)']],

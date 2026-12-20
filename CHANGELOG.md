@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:01 · Write multiple equation lines in free responses
+
+- Pressing Enter in the formula editor now starts another math line. An Add line control does the same on touch devices. The editor scrolls long derivations while keeping the formula palette and save controls accessible.
+- Multiple lines save as one standard LaTeX array in the existing `['math', source]` draft format. Saved work renders as legible aligned steps, reopens for further editing, survives reload and submission, and reaches AI review as LaTeX. Existing single-line formulas and browser storage identifiers remain compatible. Formula presets selected after a line break fill the current line without deleting earlier steps.
+- Validation: the standard `python3 build.py` produced release `a0b85b85052beb35`. All 15 generated JavaScript files passed syntax checking; the offline ZIP passed integrity checking and its seven pieces matched byte for byte. All Node suites passed. Chrome passed the English and Chinese equation editor, including Enter, the Add line button, presets on later lines, reload, continued editing, submission and AI handoff. English and Chinese practice, prior saved work and revision browser checks passed from the offline edition. A long derivation remained scrollable at 390 px. GitHub Actions and OLIVE deployment are pending; the original production site remains unchanged.
+
 ## 2026-12-20 10:33 · Confirm vector symbols on the shared OLIVE release
 
 - Fast-forwarded this branch to the collaborator's workbook release, which already includes the vector-arrow and ∵/∴ keys from `5fe5231`. The live OLIVE alias serves the matching release `70129cade4807209`; no further alias reassignment was needed. The original production site remains unchanged.

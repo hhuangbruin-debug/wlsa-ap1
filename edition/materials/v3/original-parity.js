@@ -2064,7 +2064,13 @@ const mockExam=(()=>{
  let demo=null, stored=null, initialHelp=false;
  let selected='A', mode='both',strict=true, a, log, inTest=false, navOpen=false;
  function read(k,fallback){
-  try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}
+  try{
+   const value=JSON.parse(localStorage.getItem(k))??fallback;
+   for(const sitting of k===historyKey?value:[value]){
+    for(const e of sitting?.mcq||[])restoreChoiceLabels(e,bank.get(e.id))
+   }
+   return value
+  }catch{return fallback}
  }
  function write(k,val){
   try{localStorage.setItem(k,JSON.stringify(val))}
@@ -2143,6 +2149,7 @@ const mockExam=(()=>{
   if(f.mcq.length!==42||f.frq.some(k=>!k))return flash(tr('Choose a fixed form.','请改选固定试卷。'));
   const entries=ids=>ids.map(id=>({id,answer:'',flag:false,removed:[],elimination:true}));
   a={id:f.id,uid:Date.now().toString(36),local:!!f.local,at:Date.now(),mode,strict,mcq:entries(f.mcq),frq:entries(f.frq),name:($('#exam-name')?.value.trim()||'Student').slice(0,42)};
+  for(const e of a.mcq)restoreChoiceLabels(e,bank.get(e.id));
   initSection(mode==='frq'?1:0);initialHelp=true;
   if(location.hash==='#mock/exam')redraw();else location.hash='mock/exam'
  }
@@ -2513,7 +2520,8 @@ const mockExam=(()=>{
  function pause(){a.paused=left();persist()}
  function keys(){
   closeMenus();
-  modal(`<h2>Keyboard Shortcuts</h2><dl>${Object.entries({'A – D':'Select answer','Ctrl + Alt + B / X':'Back / Next','Ctrl + Alt + G':'Question menu','Ctrl + Alt + V':'Mark for review','Ctrl + Alt + T':'Show / hide timer','Ctrl + Alt + O':'Answer elimination','Ctrl + Alt + 1–4':'Eliminate choice','Ctrl + Alt + C / R':'Calculator / Reference','Ctrl + H / L':'Notes / Line reader'}).map(([k,v])=>'<dt>'+v+'</dt><dd>'+k+'</dd>').join('')}</dl><div><button class="btn blue" data-mx="close">Close</button></div>`)
+  const five=a.mcq.some(e=>bank.get(e.id)?.choices.length===5);
+  modal(`<h2>Keyboard Shortcuts</h2><dl>${Object.entries({[five?'A – E':'A – D']:'Select answer','Ctrl + Alt + B / X':'Back / Next','Ctrl + Alt + G':'Question menu','Ctrl + Alt + V':'Mark for review','Ctrl + Alt + T':'Show / hide timer','Ctrl + Alt + O':'Answer elimination',[five?'Ctrl + Alt + 1–5':'Ctrl + Alt + 1–4']:'Eliminate choice','Ctrl + Alt + C / R':'Calculator / Reference','Ctrl + H / L':'Notes / Line reader'}).map(([k,v])=>'<dt>'+v+'</dt><dd>'+k+'</dd>').join('')}</dl><div><button class="btn blue" data-mx="close">Close</button></div>`)
  }
  function scanView(){
   const entry=review?review.s[sections[review.i]][review.j]:current(),q=bank.get(entry.id);
@@ -2591,11 +2599,11 @@ const mockExam=(()=>{
   if(e.ctrlKey&&e.altKey){
    const fn=({b:back,x:forward,g:commands.nav,v:flag,t:hide,o:elimination})[k];
    if(fn){e.preventDefault();fn()}
-   else if(/^[1-4]$/.test(k)){e.preventDefault();changeOption('ABCD'[+k-1],true)}
+   else if(/^[1-5]$/.test(k)){e.preventDefault();changeOption('ABCDE'[+k-1],true)}
    return
   }
   if(e.ctrlKey||e.altKey||e.metaKey||$('.mx-pop'))return;
-  if(/^[abcd]$/.test(k)){e.preventDefault();changeOption(k.toUpperCase(),false)}
+  if(/^[abcde]$/.test(k)){e.preventDefault();changeOption(k.toUpperCase(),false)}
   if(e.target.hasAttribute?.('data-option')&&k.startsWith('arrow')){
    const os=$$('.mx-work [data-option]'),i=os.indexOf(e.target);
    const o=os[(i+(['arrowright','arrowdown'].includes(k)?1:-1)+os.length)%os.length];

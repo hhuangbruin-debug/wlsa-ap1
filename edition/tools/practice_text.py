@@ -25,6 +25,9 @@ def read_transcripts(questions, equations):
         assert row["source"] == [s[0] for s in q["q"]], f"Check revised source for {name}"
         assert list(row.get("choices", {})) == list(q["choices"]), f"Choice order for {name}"
         assert set(row) <= {"source", "context", "stem", "choices", "labelMasks"}, name
+        if q["kind"] == "MCQ":
+            assert q["choices"] in ("ABCD", "ABCDE"), f"Nonconsecutive choices for {name}"
+            assert q["key"] and set(q["key"]) <= set(q["choices"]), f"Invalid key for {name}"
         if q["kind"] == "FRQ":
             assert "choices" not in row and "context" not in row, name
         elif re.search(r"\b(?:which|select|choose)\s+two\b", row["stem"].replace("*", ""), re.I):

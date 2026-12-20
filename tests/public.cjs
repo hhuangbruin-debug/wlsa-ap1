@@ -48,6 +48,9 @@ for(const lang of ['zh','en']){
   if(q.id==='WFP-5')assert(visible.includes('<table>')&&visible.includes('<th scope="col">'));
   assert(!visible.includes('id="ptSolution"'),q.id+' showed the guide early');
   if(q.kind==='MCQ'){
+   assert.match(q.choices,/^ABCDE?$/,q.id+' consecutive choices');
+   if(q.id==='WK-51')assert.equal(q.choices,'ABCDE');
+   assert.equal([...html.matchAll(/class="pt-static-choice"><b>\(([A-E])\)/g)].map(m=>m[1]).join(''),q.choices,q.id+' print order');
    const choices=[...visible.matchAll(/data-option="([A-Z])"[^>]*>([\s\S]*?)<\/button>/g)];
    assert(visible.includes('aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="true"'));
    assert.equal([...visible.matchAll(/data-strike="([A-E])"/g)].map(m=>m[1]).join(''),q.choices,q.id+' elimination by default');

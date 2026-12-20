@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:47 · Consecutive answer labels and matching workbook guides
+
+- Compared the workbook scans with the answer keys. WK-5, WK-26 and WD-8 now show A–D with keys C, B and C respectively. WK-51 retains all five choices A–E. The choice text, order and correct answers are unchanged. Review and print use matching typeset scoring guides for the three affected items.
+- Map earlier responses, saved keys and eliminations by position once, retaining scores, notes and storage identifiers. The build checks for gaps and invalid keys.
+- The standard build, all generated JavaScript syntax checks, six Node suites, offline ZIP integrity and the Olive seven-part comparison passed. Tests covered all 322 practice MCQs and every old letter for the three changed items. The separate Olive unit bank has 1,111 MCQs with A–D. Chrome passed English desktop and Chinese mobile checks for submission, reload, explanations, five-choice keyboard selection and resumed timed exams, including the extracted offline edition.
+
 ## 2026-12-20 10:33 · Confirm vector symbols on the shared OLIVE release
 
 - Fast-forwarded this branch to the collaborator's workbook release, which already includes the vector-arrow and ∵/∴ keys from `5fe5231`. The live OLIVE alias serves the matching release `70129cade4807209`; no further alias reassignment was needed. The original production site remains unchanged.

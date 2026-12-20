@@ -250,6 +250,35 @@ for(const lang of ['zh','en']){
  env.study.revoke('prior');env=launch();assert.equal(env.study.events().length,2);
  assert(env.study.attempt('withdrawn').revoked);
  console.log(lang,'workbook corrections, archived scores, drafts and all nine select-two items passed');
+ // Workbook letter gaps changed, but choice order and saved scores must not.
+ for(const [id,oldLetters,oldKey,key] of [['WK-5','ABCE','C','C'],['WK-26','BCDE','C','B'],['WD-8','ABDE','D','C']]){
+  const ref=env.byId.get(id).ref;
+  for(const [i,letter] of [...'ABCD'].entries()){
+   saved.clear();
+   const answer=oldLetters[i],ok=letter===key;
+   const item={id,ref,answer,key:oldKey,ok,graded:true};
+   saved.set(logKey,JSON.stringify({attempts:[{uid:'old',mode:'single',finished:true,items:[item]}],
+    events:[{key:id,answer,ok,at:1000,attempt:'old'}]}));
+   saved.set('wlsa-ap1-practice-v1-single-'+id,JSON.stringify({uid:'resume',mode:'single',stage:'answer',index:0,
+    items:[{id,ref,answer,removed:[oldLetters[(i+1)%4]],note:'keep'}]}));
+   location.hash='#practice/item/'+id;env=launch();
+   const step=env.current().current;
+   assert.equal(step.answer,letter);assert.equal(step.removed[0],'ABCD'[(i+1)%4]);assert.equal(step.note,'keep');
+   env.choose(letter);env=launch();assert.equal(env.current().current.answer,letter);
+   env.click('forward');env.click('submit');env=launch();env.click('responses');
+   for(const uid of ['old','resume']){
+    const result=env.study.attempt(uid).items[0];
+    assert.equal(result.answer,letter);assert.equal(result.key,key);assert.equal(result.ok,ok);
+   }
+   assert.equal(env.study.events().length,2);
+   assert(env.study.events().every(e=>e.key===id&&e.answer===letter&&e.ok===ok));
+   for(const panel of env.html().split('<div class="pt-print">')){
+    assert(panel.includes('Correct answer · '+key));
+    assert.doesNotMatch(panel,/local-practice\/slices|undefined/);
+   }
+  }
+ }
+ console.log(lang,'consecutive workbook labels, saved choices, keys, eliminations and print guides passed');
 // FRQ totals are derived from validated criteria and stay separate from MCQ accuracy.
  saved.clear();location.hash='#practice';env=launch();
  const guides=JSON.parse(fs.readFileSync('edition/materials/frq-guides.json','utf8'));

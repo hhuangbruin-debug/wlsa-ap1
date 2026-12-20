@@ -69,6 +69,7 @@ const practiceUI=(()=>{
   // A choice made on the retired two-answer prompt cannot answer a new question.
   if(!a.finished)for(const e of a.items){
    const q=byId.get(e.id);
+   restoreChoiceLabels(e,q);
    if(q.kind==='MCQ')e.elimination??=true;
    const version=q.promptVersion;
    if(!version||e.promptVersion===version)continue;
@@ -599,6 +600,7 @@ const practiceUI=(()=>{
   return `<div class="pt-repaired"><ol type="A">${[...q.choices].map(k=>`<li>${reading(q,k,false)}</li>`).join('')}</ol></div>`
  }
  function region(q,answer=false){
+  if(q.legacyChoices&&!answer)return paper(q);
   const items=answer?q.a:q.q;
   const desc=answer?t('Scoring guide','评分说明'):t('Question','题目');
   // These page regions meet inside a figure shared with the next column.
@@ -648,7 +650,7 @@ const practiceUI=(()=>{
    for(const block of [...row.context,...row.stem,...Object.values(row.choices).flat()]){
     if(block.file)urls.add(pictureUrl(block.file))
    }
-   if(a.finished&&!FRQ_GUIDES[id])for(const [key] of byId.get(id).a)urls.add('local-practice/slices/'+key+'.webp')
+   if(a.finished&&!FRQ_GUIDES[id]&&!byId.get(id).legacyChoices)for(const [key] of byId.get(id).a)urls.add('local-practice/slices/'+key+'.webp')
   }
   preloadQueue=[...upcoming].filter(url=>!visible.has(url)&&!warmed.has(url));
   warmNext()
@@ -784,6 +786,7 @@ const practiceUI=(()=>{
    return print?guide:guide+`<details class="sg-original"><summary>Original workbook solution · p. ${q.answerPage}</summary>${region(q,true)}</details>`
   }
   const note=LOCAL_EXPLANATIONS[q.id]?.en;
+  if(q.legacyChoices)return `<div class="pt-derivation"><b>Correct answer · ${q.key}</b><p>${note}</p></div>`;
   if(!note)return region(q,true);
   if(q.src!=='wb')return '<div class="pt-derivation"><div class="pt-reading" lang="en">'+note+'</div><p class="pt-credit">'+credit(q)+'</p></div>';
   const label=q.id==='WP-15'?'Original workbook pages (retired question)':'Original scoring guide (incorrect answer label)';

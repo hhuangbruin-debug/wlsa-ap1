@@ -68,6 +68,18 @@ assert len(practice)==len({q["id"] for q in practice})==326
 assert all(q["src"]=="wb" and q["questionPdf"]==q["guidePdf"]=="workbook1.pdf" and q["id"].startswith("W") and q["a"] for q in practice)
 # Keep the source scans intact. Corrections are typeset with the lesson formulas.
 notes = {
+    "WK-5": {
+        "en": r"In the first second the body travels $24$ m. Over the next $10$ s its displacement is $24(10)-\frac12(6)(10)^2=-60$ m. Its final position is $24-60=-36$ m.",
+        "zh": r"第一秒内物体前进 $24$ 米，随后 $10$ 秒内的位移为 $24(10)-\frac12(6)(10)^2=-60$ 米，最终位置为 $24-60=-36$ 米。",
+    },
+    "WK-26": {
+        "en": r"The velocity increases while the acceleration is positive and decreases when it becomes negative. The acceleration changes sign at $t=4$ s, so the velocity is greatest then.",
+        "zh": r"加速度为正时速度增大，为负时速度减小。加速度在 $t=4$ 秒时由正变负，此时速度最大。",
+    },
+    "WD-8": {
+        "en": r"Each half of the string provides an upward force of $T\cos\theta$. Vertical equilibrium gives $2T\cos\theta=W$, so $T=\frac{W}{2\cos\theta}$.",
+        "zh": r"两段绳子的拉力各有竖直向上的分量 $T\cos\theta$。由竖直方向受力平衡得 $2T\cos\theta=W$，因此 $T=\frac{W}{2\cos\theta}$。",
+    },
     "WP-15": {
         "en": (
             r"B is false. The cars start at rest, so their final momenta are equal in magnitude and opposite in direction. "
@@ -98,6 +110,8 @@ notes = {
     },
 }
 for item in practice:
+    if "legacyChoices" in item:
+        assert item["id"] in notes, "Relabeled choices need a matching scoring guide"
     if item["id"] in notes:
         notes[item["id"]]["ref"] = item["ref"]
 slices = sorted(

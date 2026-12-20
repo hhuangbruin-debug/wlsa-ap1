@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 15:39 · Clear MCQ results in Olive’s final mock
+
+- Added a full-width review strip with a check and “You got this right”, a cross and “You got this wrong”, or a dash and “You skipped this question”. The score appears on the right. A filled letter and heavier border identify the selected option. Active questions and scoring are unchanged.
+- Ran `python3 build.py`, Node tests, JavaScript syntax checks in dist, offline reader tests, ZIP integrity checks and a byte comparison of the assembled preview download. Checked right, wrong and skipped results in English desktop and Chinese mobile sessions locally, on the preview and on Olive. Verified the active question hides the result and reviewed screenshots, including Question 12. Rechecked the five-minute warning, saved work, submission, scoring and AI lock using isolated browser profiles. Compared live assets with the build.
+- Olive only, release `153d0d02d1ddb1a4`, deployment `dpl_GQeNzLQruQFosrayKsiy7VMTXfU8`. Remote main remained at `d10fbf9`. The [latest existing GitHub Actions run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) concluded with success. No push or production promotion.
+
 ## 2026-12-20 15:31 · Five-minute warning and practice-style answer review on Olive
 
 - At 05:00 the final mock shows the red timer and an APStudy-style “5 Minutes Left in the Exam” notice with a close button and an automatic submission reminder. Closing it persists across navigation and reloads in the same tab. The notice does not pause the clock or take focus from the editor.

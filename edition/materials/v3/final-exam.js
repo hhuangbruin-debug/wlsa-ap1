@@ -263,6 +263,17 @@ const finalExam=(()=>{
     <div class="bb-more bb-more-csa"><button class="bb-more-trigger" data-fe="more" aria-label="More" aria-expanded="false">${P.icons.more}<span>More</span></button></div>
    </div></div>`;
  }
+ function mcqVerdict(answer,key){
+  const right=answer===key;
+  const [outcome,message,path]=!answer?['skipped','You skipped this question','M6 10h8']:
+   right?['right','You got this right','M5 10l3.5 3.5L15 7']:['wrong','You got this wrong','M6.5 6.5l7 7m0-7l-7 7'];
+  return `<span class="fe-verdict is-${outcome}" role="status">
+   <svg aria-hidden="true" width="21" height="21" viewBox="0 0 20 20">
+    <circle cx="10" cy="10" r="10" fill="currentColor"/>
+    <path d="${path}" fill="none" stroke="var(--verdict)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+   <span>${message}</span><b>${right?2:0}/2 points</b></span>`;
+ }
  function sitting(s,i){
   const review=!!s.submitted,mc=i<20,q=question(s,i),kind=mc?'MCQ':'FRQ';
   const student=esc(s.student?s.student.nickname+' '+s.student.surname:P.studentName());
@@ -271,8 +282,7 @@ const finalExam=(()=>{
   if(i===24)return `<div class="pt-work fe-reader" lang="en">${header(s,i)}
     <section class="bb-section-review">${checklist(s)}</section><div class="pt-bottom pt-check-footer">${save}<div class="pt-actions">${checkButtons()}</div></div>${host}</div>`;
   const step=stepFor(s,i),single=!q.reading.context.length;
-  const mark=review?`<span class="pt-outcome">${mc?(step.answer===q.key?'Correct · 2/2':'Incorrect · 0/2'):'Free Response · 15 points'}</span>`:
-   P.reviewMark(q,'final',s.flags[i]);
+  const mark=review?(mc?mcqVerdict(step.answer,q.key):''):P.reviewMark(q,'final',s.flags[i]);
   const stem=P.reading(q,'stem');
   const selfCheck=review&&!mc;
   const body=selfCheck?null:mc?`<div class="pt-prompt${single?' pt-sheet':''}">${stem}</div>${P.choices(q,step)}

@@ -23,6 +23,9 @@ async function check(browser,lang,width){
  await page.clock.setFixedTime(start+1000);
  await page.waitForFunction(()=>document.querySelector('.fe-clock').textContent==='89:59');
  await l('[data-option=C]').click();await l('[data-option=C][aria-checked=true]').waitFor();
+ assert.equal(await l('.fe-verdict').count(),0);
+ await l('.pt-navigator').click();await l('[data-index="11"]').click();
+ await l('[data-option=A]').click();await l('[data-option=A][aria-checked=true]').waitFor();
  await page.clock.setFixedTime(s.deadline-301000);
  await page.reload();
  assert.equal(await l('.fe-clock').textContent(),'05:01');
@@ -85,7 +88,24 @@ async function check(browser,lang,width){
  await page.goto(url);await l('.fe-results').waitFor();
  assert.match(await l('.fe-results').innerText(),/2\/40/);
  assert.equal(await l('#ptDraft,.fe-clock,[data-fe=start]').count(),0);
- await l('.pt-navigator').click();await l('[data-index="19"]').click();
+ for(const [index,outcome,message,score] of [
+  [0,'right','You got this right','2/2 points'],
+  [11,'wrong','You got this wrong','0/2 points'],
+  [19,'skipped','You skipped this question','0/2 points']
+ ]){
+  if(index){await l('.pt-navigator').click();await l('[data-index="'+index+'"]').click()}
+  const verdict=l('.fe-verdict.is-'+outcome);
+  assert.equal(await verdict.locator('span').innerText(),message);
+  assert.equal(await verdict.locator('b').innerText(),score);
+  assert.equal(await verdict.locator('svg').count(),1);
+  assert(await verdict.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().right<=innerWidth));
+  assert.equal(await l('[data-option][aria-checked=true]').count(),outcome==='skipped'?0:1);
+  if(process.env.CAPTURE){
+   await page.waitForFunction(()=>[...document.querySelectorAll('.pt-grid img')].every(img=>img.naturalWidth));
+   await l('.pt-strip').scrollIntoViewIfNeeded();
+   await shot('verdict-'+outcome);
+  }
+ }
  await l('.pt-navigator').click();
  const misses=l('.bb-nav-popover .is-incorrect .bb-square-number');
  assert.equal(await misses.count(),19);

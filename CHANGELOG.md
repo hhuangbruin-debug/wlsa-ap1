@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 20:03 · Checked the shared selection toolbar across practice and mock exams
+
+- Expanded the Chrome regression test to drag across question text in regular practice MCQs and FRQs, the final mock and a standard mock. It checks for one toolbar with the three swatches, underline, delete and note controls. It also checks that notes remain attached to the correct question and that highlighting leaves answers and practice drafts intact.
+- Passed locally and on GitHub Pages in English at 1440 px and Chinese at 390 px, including all four FRQs in the final and the four in Form A. A separate live check passed when moving from MCQ to FRQ in a mixed practice round. Used disposable profiles with score delivery intercepted.
+- Ran python3 build.py, Node suites, dist JavaScript syntax checks, ZIP validation and offline reassembly. Only tests and this log changed. The live release remains `710e4f3a8bb7a786`.
+
 ## 2026-12-20 19:55 · One selection toolbar in mock exams
 
 - Removed the duplicate droplet toolbar. The timed final and regular mocks now use the practice reader’s color, underline, delete and note controls. An unfinished practice round no longer responds to selections in an exam. Each reader retains its own saved annotations, including earlier solid underlines.

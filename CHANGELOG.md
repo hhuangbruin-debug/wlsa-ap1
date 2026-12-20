@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:30 · Independent question panels across textbook review
+
+- Applied the selected A+C layout across Chapter P and Chapters 1–9. One question opens at a time. Headers retain answer status when moving between questions. Chapter changes from Review stay in Review. Navy MCQs have individual answer checking and explanations. Teal FRQs separate the prompt, lettered tasks, available hints and solutions. The two released questions retain their official question and scoring links.
+- Kept all 36 chapter MCQs, 19 written or released tasks and 10 readiness checks. Adapted 158 additional examples and understanding checks in 56 sections, including 41 worked MCQs. Kept the original diagrams, formula markup, saved work identifiers, revised velocity notation, aligned contents and mock guides.
+- Built release `b41072d0a61968a6` with `python3 build.py`. All seven Node suites, generated script syntax, ZIP integrity and seven-part byte comparison passed. Chrome checked every chapter review in English and Chinese, including prior attempts and offline pages, and exercised all 158 in-text items at mobile width during development. The integrated release is undergoing browser and deployment checks.
+
 ## 2026-12-20 11:28 · Lowercase velocity and component notation in revision notes
 
 - Normalized 242 formulas across 63 mechanics pages in the reader and search index. Both jet results use plain `v`. Equations and definitions share `v_x`, `v_{x0}` and `a_x`, with one subscript level. Uppercase volume, named objects, archived source data and assessment choices are unchanged.

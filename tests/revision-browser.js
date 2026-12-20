@@ -22,6 +22,8 @@ async function checkConceptReview(p,lang){
  const keys='CADBDCBA';
  for(const [i,key] of [...keys].entries()){
   const q=questions.nth(i),options=q.locator('label'),feedback=q.locator('.feedback');
+  if(i)await questions.nth(i-1).locator('xpath=..').locator('[data-step="1"]').click();
+  assert.equal(await p.locator('.rev-body fieldset.mcq:visible').count(),1);
   const correct='ABCD'.indexOf(key),wrong=(correct+1)%4;
   assert.equal(await options.count(),4);
   assert(await options.evaluateAll(rows=>rows.every((row,j)=>!j||row.getBoundingClientRect().top>=rows[j-1].getBoundingClientRect().bottom)));
@@ -42,11 +44,68 @@ async function checkConceptReview(p,lang){
   assert.equal(await q.locator('.rev-wrong').count(),0);
  }
  assert.equal(await questions.locator('input:checked').count(),8);
- assert.equal(await questions.locator('.reason:visible').count(),8);
+ assert.equal(await questions.locator('.reason:visible').count(),1);
+ await p.locator('.rev-task-head').first().click();
+ assert(await first.locator('.reason').isVisible());
+ assert.match(await first.locator('.feedback').innerText(),/Correct\.|回答正确/);
+ assert.equal(await p.locator('.rev-task:not(.is-current) .rev-task-state[data-result=right]').count(),7);
  assert.equal(await questions.locator('.reason .katex-html').count(),1);
  assert.equal(await p.locator('.rev-body .frq-photo-entry,.rev-body input:not([type=radio])').count(),0);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  console.log(lang,'all eight review questions, reveal, grading, explanations and keyboard retry passed');
+}
+async function checkChapters(p){
+ for(const chapter of 'P123456789'){
+  await p.evaluate(c=>{location.hash='#revision/'+c+'/Review'},chapter);
+  await p.waitForFunction(c=>document.querySelector('#revisionChapter')?.value===c&&document.querySelector('.rev-counts'),chapter);
+  const stats=await p.evaluate(c=>{
+   const source=window.REVISION_CHAPTERS.find(x=>x.id===c).pages.filter(page=>page.section==='Review');
+   const root=document.querySelector('.rev-body');
+   const cards=[...root.querySelectorAll('.rev-task')];
+   const keys=[];
+   for(const card of cards){
+    if(!card.classList.contains('is-current'))card.querySelector('.rev-task-head').click();
+    if(root.querySelectorAll('.rev-task-body:not([hidden])').length!==1)throw Error('Panel count');
+    const quiz=card.querySelector('.mcq'),solution=card.querySelector('details.solution');
+    if(quiz){
+     const options=[...quiz.querySelectorAll('label')];
+     if(options.length!==4||options.some(o=>!o.querySelector('span').textContent.trim()))throw Error('Missing choice');
+     options[Number(quiz.dataset.answer)].click();
+     quiz.querySelector('button.check').click();
+     if(quiz.querySelector('.reason').hidden||!quiz.querySelector('.reason').textContent.trim())throw Error('Missing reason');
+     keys.push(quiz.querySelector('.rev-right b').textContent);
+    }else if(solution){
+     solution.querySelector('summary').click();
+     if(!solution.open||solution.textContent.length<35)throw Error('Missing solution');
+    }else if(card.querySelectorAll('a[href]').length<2)throw Error('Missing released links');
+    if(document.documentElement.scrollWidth>innerWidth+2)throw Error('Overflow '+c+' '+card.querySelector('h3').textContent);
+   }
+   const original=document.createElement('template');
+   original.innerHTML=source.map(s=>s.html).join('');
+   const math=node=>[...node.querySelectorAll('annotation')].map(n=>n.textContent).sort();
+   return {count:cards.length,keys:keys.join(''),written:root.querySelectorAll('[data-kind=FRQ]').length,
+    mathPreserved:JSON.stringify(math(original.content))===JSON.stringify(math(root))};
+  },chapter);
+  assert.equal(stats.count,chapter==='P'||chapter==='1'?10:chapter==='9'?3:6);
+  assert.equal(stats.keys,chapter==='1'?'CADBDCBA':'P9'.includes(chapter)?'':'ABCD');
+  assert.equal(stats.written,chapter==='P'?0:chapter==='9'?3:2);
+  assert(stats.mathPreserved,'Changed formula in chapter '+chapter);
+ }
+ await p.evaluate(()=>{location.hash='#revision/1/Review/65'});
+ await p.locator('#rev-source-65 .rev-task.is-current').waitFor();
+ assert.equal(await p.locator('.rev-task.is-current .rev-subparts>li').count(),4);
+ await p.locator('.rev-task.is-current [data-step="-1"]').click();
+ assert.equal(await p.locator('.rev-task.is-current .rev-task-id').innerText(),'MCQ 8');
+ console.log('All ten chapter reviews, choices, solutions, links, formulas and navigation passed');
+}
+async function openFormula(formula){
+ await formula.waitFor({state:'attached'});
+ await formula.evaluate(node=>{
+  const card=node.closest('.rev-task');
+  if(card&&!card.classList.contains('is-current'))card.querySelector('button').click();
+  if(node.closest('details'))node.closest('details').open=true;
+ });
+ await formula.waitFor();
 }
 async function checkFormulaLayout(p){
  await p.evaluate(()=>{location.hash='#revision/1/1.1'});
@@ -67,11 +126,11 @@ async function checkFormulaLayout(p){
  assert.equal(await visibleMath(component),'vx=vx0+axt');
  await p.evaluate(()=>{location.hash='#revision/1/1.5/56'});
  const jet=p.locator('#rev-source-56 .katex-display').filter({hasText:'239'}).filter({hasText:'258'}).first();
- await jet.waitFor();
+ await openFormula(jet);
  assert.match(await visibleMath(jet),/^v=.*239.*96.*258/);
  await p.evaluate(()=>{location.hash='#revision/P/P.7'});
  const formula=p.locator('.rev-body .katex-display').filter({hasText:'4(2)(-2)'}).first();
- await formula.waitFor();
+ await openFormula(formula);
  await p.evaluate(()=>document.fonts.ready);
  const layout=await formula.evaluate(el=>{
   const root=el.querySelector('.sqrt'),power=root.querySelector('.msupsub .mord');
@@ -132,7 +191,7 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  assert.deepEqual(after,before,'Reading notes must not modify old saved data');
  assert.equal(await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('wlsa-ap1-frq-images',1);q.onsuccess=()=>r(q.result)});return new Promise(r=>{const q=db.transaction('images').objectStore('images').get('existing-photo');q.onsuccess=()=>{db.close();r(q.result)}})}),'data:image/png;base64,cHJlc2VydmVk');
  assert.equal(await l('#revisionChapter option').count(),10);
- await checkConceptReview(p,lang);await checkFormulaLayout(p);
+ await checkConceptReview(p,lang);await checkChapters(p);await checkFormulaLayout(p);
  const next=l('.rev-tools a').last();const previous=p.url();await next.click();assert.notEqual(p.url(),previous);await l('.rev-paper').waitFor();
  await l('.rev-contents-panel summary').click();await l('.rev-layout.is-folded').waitFor();
  await l('#revisionSearch').fill('momentum');await l('#revisionSearchResults a').first().waitFor();
@@ -161,7 +220,7 @@ for(const lang of offline?['en','zh']:[]){
  const p=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(require('node:url').pathToFileURL(offline).href+'?lang='+lang+'#revision');
  await p.locator('.rev-paper').waitFor();await p.locator('#revisionSearch').fill('force');await p.locator('#revisionSearchResults a').first().waitFor();
- assert.equal(await p.locator('#revisionChapter option').count(),10);await checkConceptReview(p,lang);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
+ assert.equal(await p.locator('#revisionChapter option').count(),10);await checkConceptReview(p,lang);await checkChapters(p);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
 }
 } finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

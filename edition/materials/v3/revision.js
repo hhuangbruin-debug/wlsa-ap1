@@ -42,6 +42,7 @@ const revisionUI=(()=>{
   quiz.querySelector('.reason').id=id+'-explanation';
   quiz.querySelectorAll('input[type=radio]').forEach(input=>input.name=id);
  }
+ const renderQuestions=revisionQuestions(label,prepareQuiz);
  function quizFeedback(quiz,action){
   const feedback=quiz.querySelector('.feedback'),reason=quiz.querySelector('.reason');
   const reveal=quiz.querySelector('.rev-reveal');
@@ -60,13 +61,18 @@ const revisionUI=(()=>{
   reveal.textContent=show?label('Hide answer','隐藏答案'):label('Show answer','查看答案');
   feedback.hidden=!show&&!needsChoice;
   feedback.textContent=needsChoice?label('Choose an answer first.','请先选择一个选项。'):'';
+  const state=quiz.closest('.rev-task').querySelector('.rev-task-state');
+  state.dataset.result=graded?(selected===correct?'right':'wrong'):'';
+  const letter=selected?.closest('label').querySelector('b').textContent;
+  state.textContent=graded?letter+' · '+(selected===correct?label('Correct','正确'):label('Retry','需重试')):
+    show?label('Answer viewed','已看答案'):selected?label('Selected ','已选 ')+letter:'';
   if(needsChoice)feedback.scrollIntoView({block:'nearest'});
   if(!show)return;
   const verdict=graded?(selected===correct?label('Correct. ','回答正确。'):label('Incorrect. ','回答错误。')):'';
   feedback.textContent=verdict+label('The answer is '+key+'.','正确答案是 '+key+'。');
-  reason.scrollIntoView({block:'nearest'});
+  (reason.offsetHeight>innerHeight/2?feedback:reason).scrollIntoView({block:'nearest'});
  }
- function cleaned(html,chapterId,pageNumber,title){
+ function cleaned(html,chapterId,pageNumber){
   const template=document.createElement('template');
   template.innerHTML=html;
   // Demos and upload controls belong to the original interactive site.
@@ -76,13 +82,6 @@ const revisionUI=(()=>{
   content.querySelectorAll('button,input').forEach(control=>{
    if(!control.matches('fieldset.mcq[data-answer] > button.check,fieldset.mcq[data-answer] > label > input[type=radio]'))control.remove();
   });
-  const quizzes=content.querySelectorAll('fieldset.mcq[data-answer]');
-  if(quizzes.length){
-   const heading=document.createElement('h3');
-   heading.textContent=title;
-   content.prepend(heading);
-   quizzes.forEach((quiz,i)=>prepareQuiz(quiz,'rev-'+chapterId+'-'+pageNumber+'-'+i));
-  }
   template.content.querySelectorAll('a.ced-image-zoom').forEach(a=>a.replaceWith(...a.childNodes));
   let blueNumber=0;
   template.content.querySelectorAll('.formula').forEach(box=>{
@@ -110,7 +109,7 @@ const revisionUI=(()=>{
     const next=node.nextSibling;box.append(node);node=next;
    }
   });
-  return template.innerHTML;
+  return content;
  }
  function view(){
   const chapters=window.REVISION_CHAPTERS;
@@ -144,7 +143,7 @@ const revisionUI=(()=>{
       <article class="rev-paper" lang="en">
        <div class="rev-meta">${esc(chapter.title)} · ${label('Section','节')} ${esc(section.id)}</div>
        <h2>${esc(section.id)} · ${esc(section.title)}</h2>
-       <div class="rev-body">${entries.map(({p,i})=>`<div class="rev-part" id="rev-source-${i+1}">${cleaned(p.html,chapter.id,i+1,p.title)}</div>`).join('')}</div>
+       <div class="rev-body">${renderQuestions(entries,chapter.id,focus,cleaned)}</div>
        <div class="rev-bottom"><a href="${before}">‹ ${label('Previous section','上一节')}</a><a href="${after}">${label('Next section','下一节')} ›</a></div>
       </article>
     </div>
@@ -154,7 +153,10 @@ const revisionUI=(()=>{
   if(e.target.matches('.rev-body .mcq input[type=radio]'))quizFeedback(e.target.closest('.mcq'),'reset');
   if(e.target.id==='revisionChapter'){
    const chapter=window.REVISION_CHAPTERS.find(c=>c.id===e.target.value);
-   if(chapter)location.hash=routeFor(chapter.id,firstSection(chapter).id);
+   if(chapter){
+    const review=document.querySelector('.rev-counts')&&chapter.sections.find(s=>s.id==='Review');
+    location.hash=routeFor(chapter.id,(review||firstSection(chapter)).id);
+   }
   }
  });
  document.addEventListener('toggle',e=>{

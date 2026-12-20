@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:32 · Verified the workbook update on Olive
+
+- Olive serves release `70129cade4807209` from `c0c9ae8` on `codex/remove-workbook-callouts`. This branch includes the latest Olive exam library, timed exams and formula editor. The original production site was untouched.
+- [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50570639778) passed. Chrome confirmed all six affected questions on the shared address in English and Chinese, including WK-26 grading and a resumed timed exam. All seven hosted download parts responded successfully.
+
 ## 2026-12-20 10:29 · Remove blue workbook clarifications
 
 - Removed the blue notes about missing letters, corrected option order and missing figures from practice, review, enlarged scans and print. The Olive build also removes the notes from timed exams and includes the formula editor changes from `5fe5231`. WK-7 and WD-31 now state the necessary physics conditions in the question itself. Answer labels, scoring keys, archived work and storage identifiers are unchanged.

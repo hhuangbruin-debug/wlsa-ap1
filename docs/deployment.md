@@ -51,8 +51,8 @@ OLIVE and the original domain currently use separate localStorage and IndexedDB 
 
 ## Current presentation release
 
-Olive now serves the visual AP Physics 1 formula editor, release `befa5b57841d72cf`, deployment `dpl_Ey8wSyrkiYdP8AyV4ZWYWEQQqFD9`, from source commit `314c1fc` on `codex/olive-original-parity`. The collaborator's readable revision equations and steady MCQ controls, original-interface parity features and full-topic review remain built in. The formula bank, MathLive editor, local font assets, and revision assets are included by the ordinary `python3 build.py` pipeline and in the offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this edition.
+Olive serves release `70129cade4807209`, deployment `dpl_97pRdFMofzch9MSXrMRWBJ4Ew2yD`, from source commit `c0c9ae8` on `codex/remove-workbook-callouts`. It removes the blue workbook clarifications and includes the vector accent and reasoning symbol fixes from `5fe5231`. The collaborator's readable revision equations and steady MCQ controls, original-interface parity features and full-topic review remain built in. The formula bank, MathLive editor, local font assets, and revision assets are included by the ordinary `python3 build.py` pipeline and in the offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this edition.
 
-The previous readable-formula and steady-MCQ release was `0b4dd04ae4ca3bc4`, deployment `dpl_66vQ9oeh2WngPH2BwWsvSncLcNDf`, and remains available for rollback. The original production site is unchanged.
+The prior visual formula editor release `befa5b57841d72cf`, deployment `dpl_Ey8wSyrkiYdP8AyV4ZWYWEQQqFD9`, remains available for rollback. The original production site is unchanged.
 
 Verify the actual olive alias after uploading a candidate. Explicitly promote the intended tested deployment when needed, and check for concurrent releases before replacing the shared alias.

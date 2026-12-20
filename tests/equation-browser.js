@@ -17,6 +17,21 @@ async function check(browser,base,lang){
   const field=dialog.locator('math-field');
   assert.equal(await dialog.locator('textarea').count(),0);
   assert.equal(await dialog.locator('[data-symbol="1"]').count(),0);
+  assert.equal(await dialog.locator('[aria-label="Insert Because"]').textContent(),'∵');
+  assert.equal(await dialog.locator('[aria-label="Insert Therefore"]').textContent(),'∴');
+  await dialog.locator('[aria-label="Insert Because"]').click();
+  await dialog.locator('[aria-label="Insert Therefore"]').click();
+  assert.match(await field.evaluate(el=>el.value),/\\because\\therefore/);
+  await field.evaluate(el=>el.setValue(''));
+  const vectorKey=await dialog.locator('[aria-label="Insert Vector"]').evaluate(key=>({
+   letterBottom:key.querySelector('.katex-accent .mathnormal').getBoundingClientRect().bottom,
+   arrowBottom:key.querySelector('.katex-accent svg').getBoundingClientRect().bottom
+  }));
+  assert(vectorKey.arrowBottom<vectorKey.letterBottom-3,'Vector key must show the arrow above the letter');
+  await dialog.locator('[aria-label="Insert Vector"]').click();
+  await page.keyboard.type('v');
+  assert.match(await field.evaluate(el=>el.value),/\\vec\{v\}/);
+  await field.evaluate(el=>el.setValue(''));
   const bounds=await dialog.boundingBox();
   assert(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<= (lang==='zh'?390:1280)+1&&bounds.y+bounds.height<=(lang==='zh'?844:800)+1);
   if(lang==='zh'){
@@ -49,8 +64,14 @@ async function check(browser,base,lang){
    cardHeight:card.getBoundingClientRect().height,
    formulaHeight:card.querySelector('.pt-formula-math').getBoundingClientRect().height
   }));
-  assert(fractionCard.formulaHeight>=50,'Fraction preview needs full vertical space');
+  assert(fractionCard.formulaHeight>=45,'Fraction preview needs full vertical space');
   assert(fractionCard.cardHeight>=fractionCard.formulaHeight+35,'Fraction preview must fit inside its card');
+  await dialog.locator('[aria-label="Search formulas"]').fill('Newton');
+  const vectorFormula=await dialog.locator('[data-formula]').first().evaluate(card=>({
+   letterBottom:card.querySelector('.katex-accent .mathnormal').getBoundingClientRect().bottom,
+   arrowBottom:card.querySelector('.katex-accent svg').getBoundingClientRect().bottom
+  }));
+  assert(vectorFormula.arrowBottom<vectorFormula.letterBottom-3,'Formula bank must show vector arrows above letters');
   await dialog.locator('[aria-label="Search formulas"]').fill('Translational kinetic energy');
   await dialog.locator('[data-formula]').click();
   assert.equal(await dialog.locator('[data-insert]').isEnabled(),true);

@@ -201,7 +201,7 @@ const frqEditor=(()=>{
   const submit=popup.querySelector('[data-insert]');
   const symbolGroups=[
    ['Operations & symbols',[
-    ['Plus','+'],['Minus','-'],['Equals','='],['Multiply',String.raw`\times`],['Divide',String.raw`\div`],['Open parenthesis','('],['Close parenthesis',')'],['Plus or minus',String.raw`\pm`],['Approximately',String.raw`\approx`],['Less than or equal',String.raw`\leq`],['Greater than or equal',String.raw`\geq`]
+    ['Plus','+'],['Minus','-'],['Equals','='],['Multiply',String.raw`\times`],['Divide',String.raw`\div`],['Open parenthesis','('],['Close parenthesis',')'],['Plus or minus',String.raw`\pm`],['Approximately',String.raw`\approx`],['Less than or equal',String.raw`\leq`],['Greater than or equal',String.raw`\geq`],['Because',String.raw`\because`],['Therefore',String.raw`\therefore`]
    ]],
    ['Physics variables',[
     ...'xvyat mFpEKUrIPTAVgk'.replaceAll(' ','').split('').map(x=>[x,x]),['Theta',String.raw`\theta`],['Omega',String.raw`\omega`],['Alpha',String.raw`\alpha`],['Torque',String.raw`\tau`],['Density',String.raw`\rho`],['Mu',String.raw`\mu`],['Pi',String.raw`\pi`],['Delta',String.raw`\Delta`],['Infinity',String.raw`\infty`]

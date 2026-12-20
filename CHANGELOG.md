@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:28 · Correct vector arrows and add reasoning symbols
+
+- Aligned the bundled KaTeX stylesheet and fonts with the KaTeX JavaScript used by the formula editor. This restores vector arrows above letters in formula cards, the vector key, and saved equations. Versioned the linked stylesheet with the release to avoid stale browser CSS.
+- Added symbol-only ∵ (because/since) and ∴ (therefore) keys to the formula builder. Their inserted source remains readable as LaTeX for saved answers and future review tools. Added browser checks for both keys and vector arrow placement.
+- Validation: the standard `python3 build.py` passed and generated release `af2bc17f1810141a`. All 15 generated JavaScript files passed syntax checking. The offline ZIP passed integrity checking and its seven pieces matched byte for byte. All Node suites passed. Chrome verified the formula editor, vector placement, both new keys, practice, saved work, and revision notes from the offline package in English and Chinese. GitHub Actions and OLIVE deployment are pending. The original production site remains unchanged.
+
 ## 2026-12-20 10:19 · Visual formula editor verified on OLIVE
 
 - Assigned preview deployment `dpl_Ey8wSyrkiYdP8AyV4ZWYWEQQqFD9` from source commit `314c1fc` to `wlsa-ap1-olive.vercel.app`. The alias serves release `befa5b57841d72cf`; the original production domain still serves `3a66c114aa4e5096`.

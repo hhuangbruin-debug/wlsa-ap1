@@ -32,6 +32,14 @@ assert len(unit_bank["items"]) == 1286 and len(unit_bank["forms"]) == 6
 shutil.copyfile("src/styles.css", P / "edition.css")
 shutil.copyfile("node_modules/katex/dist/katex.min.js", P / "equations.js")
 shutil.copyfile("node_modules/katex/LICENSE", P / "equations-LICENSE.txt")
+# Use the stylesheet and fonts from the same KaTeX package as equations.js.
+# The archived reader's older CSS misses the SVG accent rules used by \vec.
+katex_assets = P / "revision-notes/assets"
+shutil.copyfile("node_modules/katex/dist/katex.min.css", katex_assets / "katex.min.css")
+katex_fonts = katex_assets / "fonts"
+if katex_fonts.exists():
+    shutil.rmtree(katex_fonts)
+shutil.copytree("node_modules/katex/dist/fonts", katex_fonts)
 shutil.copyfile("node_modules/mathlive/mathlive.min.js", P / "mathlive.js")
 shutil.copyfile("node_modules/mathlive/LICENSE.txt", P / "mathlive-LICENSE.txt")
 mathlive_fonts = P / "mathlive-fonts"
@@ -322,6 +330,10 @@ version = hashlib.sha256(
 ).hexdigest()[:16]
 online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
 online = online.replace("</body>", '<script src="refresh.js"></script></body>')
+online = online.replace(
+    'href="revision-notes/assets/katex.min.css"',
+    'href="revision-notes/assets/katex.min.css?v=' + version + '"',
+)
 for name in files:
     online = online.replace('"' + name + '"', '"' + name + "?v=" + version + '"')
 (P / "index.html").write_text(online)

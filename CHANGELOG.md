@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 16:15 · Exam panel and candidate instructions on GitHub Pages
+
+- Removed the unit range and emphasis from the mock exam panel in both languages. Retained the duration and question counts. Used a restrained navy heading, one-attempt notice, scoring table and four numbered instructions. The first step now says “Continue” and the name form identifies “Begin exam” as the timed start. The exam paper, scoring and attempt logic are unchanged.
+- Ran `python3 build.py`, Node suites, generated JavaScript syntax checks, ZIP integrity and reassembly checks and offline reader tests. Compared the final paper byte for byte with the prior release. Checked both languages at widths of 320, 390, 820 and 1366 pixels, including the panel, instructions and canceling name entry. Verified simulated Pages submissions, the full sitting, timer, AI lock and scoring in isolated profiles. Added regression checks for topic hints and table values.
+- GitHub Pages release `cd7580c8b478ee72`. [Deployment runs](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/workflows/check.yml) include validation before publishing. Both Vercel sites remain unchanged.
+
 ## 2026-12-20 16:08 · Formal bilingual instructions for the final exam on GitHub Pages
 
 - Replaced the introductory topic breakdown and individual FRQ descriptions with section totals. Clarified the 90-minute limit, automatic submission at 00:00, single attempt, independent work without AI, preparations and attaching images of handwritten responses. Recorded Henry’s GitHub Pages site as the sole default website release target. Both Vercel deployments remain unchanged.

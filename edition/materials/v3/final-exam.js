@@ -40,27 +40,28 @@ const finalExam=(()=>{
   }
   return s;
  }
+ const examTag=()=>`<div class="fe-tag"><span lang="en">Specialty Limited</span> ${t('One attempt only','仅限一次作答')}</div>`;
  function panel(){
   let s;
   try{s=read()}catch{}
   const action=offline?t('Open on Olive','在 Olive 打开'):s?.submitted?t('View results','查看成绩'):s?t('Resume exam','继续考试'):t('Exam details','查看详情');
   return `<section class="fe-banner" aria-label="${title}">
-   <div><div class="fe-tag"><span lang="en">Specialty Limited</span> ${t('Can only attempt once','仅可作答一次')}</div>
+   <div>${examTag()}
    <h2 lang="en">${name}</h2>
-   <p>${t('Units 1–5 · Focus on Units 3–5','第 1–5 单元 · 重点为第 3–5 单元')} &nbsp; · &nbsp; 20 MCQ + 4 FRQ · ${t('90 minutes','90 分钟')}</p></div>
+   <p>${t('90 minutes · 20 multiple-choice questions · 4 free-response questions','90 分钟 · 20 道选择题 · 4 道简答题')}</p></div>
    <a href="${link}" class="course-btn">${action} ${campus.arrow}</a></section>`;
  }
  function identify(resume=false){
   return `<article class="fe-sheet fe-entry">
-   <div class="fe-tag"><span>Specialty Limited</span> ${t('Can only attempt once','仅可作答一次')}</div>
+   ${examTag()}
    <h1 lang="en">${name}</h1>
-   <p>${resume?t('Enter your name to resume. Your timer is still running.','请输入姓名继续考试。倒计时仍在进行。'):t('Enter your full name as your teacher knows it. Your 90 minutes start when you confirm.','请填写老师熟悉的英文名和姓氏。确认后开始 90 分钟倒计时。')}</p>
+   <p>${resume?t('Enter your name to resume. Your timer is still running.','请输入姓名继续考试。倒计时仍在进行。'):t('Enter the English nickname and surname your teacher uses to identify you. Select “Begin exam” to start your 90-minute attempt.','请填写老师熟悉的英文名和姓氏。选择“开始考试”后，系统将开始 90 分钟倒计时。')}</p>
    <div class="fe-fields">
     <label>${t('English nickname','英文名')}<input id="fe-nickname" required maxlength="32" autocomplete="nickname" spellcheck="false" placeholder="Alex"></label>
     <label>${t('Surname','姓氏（拼音或英文）')}<input id="fe-surname" required maxlength="32" autocomplete="family-name" spellcheck="false" placeholder="Chen"></label>
    </div>
    <aside>${t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}</aside>
-   <div class="fe-actions">${resume?'':button('cancel',t('Cancel','取消'))}${button('begin',resume?t('Resume exam','继续考试'):t('Use my one attempt','确认开始唯一一次作答'),true)}</div>
+   <div class="fe-actions">${resume?'':button('cancel',t('Cancel','取消'))}${button('begin',resume?t('Resume exam','继续考试'):t('Begin exam','开始考试'),true)}</div>
   </article>`;
  }
  function identity(){
@@ -84,19 +85,29 @@ const finalExam=(()=>{
 
  function intro(){
   if(confirmation)return identify();
-  return `<article class="fe-sheet">
-   <div class="fe-tag"><span>Specialty Limited</span> ${t('One attempt only','仅限一次作答')}</div>
+  return `<article class="fe-sheet fe-instructions">
+   ${examTag()}
    <h1 lang="en">${name}</h1>
-   <p>${t('This exam consists of 20 multiple-choice questions and 4 free-response questions. You have 90 minutes to complete both sections. When the timer reaches 00:00, the exam will end and the system will automatically submit your saved responses.','本次考试共设 20 道选择题和 4 道简答题，两部分共计 90 分钟。倒计时归零（00:00）时，考试结束，系统将自动提交已保存的答案。')}</p>
-   <div class="fe-list">
-    <div><b>${t('20 MCQs','20 题')}</b><span>${t('Multiple choice · 2 points each','选择题 · 每题 2 分')}</span><b>40</b></div>
-    <div><b>${t('4 FRQs','4 题')}</b><span>${t('Free response · 15 points each','简答题 · 每题 15 分')}</span><b>60</b></div>
-    <div><b>${t('Total','总计')}</b><span>${t('Points','分值')}</span><b>100</b></div>
+   <p class="fe-timing"><strong>${t('You have 90 minutes to complete both sections.','两部分共计 90 分钟。')}</strong> ${t('The timer runs even if you leave this page. At 00:00, your saved responses are submitted automatically and cannot be changed.','离开页面后，系统仍将继续计时。倒计时归零（00:00）时，系统将自动提交已保存的答案。交卷后无法修改答案。')}</p>
+   <table class="fe-list" aria-label="${t('Exam format and scoring','考试结构及分值')}">
+    <thead><tr><th scope="col">${t('Section','考试部分')}</th><th scope="col">${t('Questions','题数')}</th><th scope="col">${t('Points each','每题分值')}</th><th scope="col">${t('Points','分值')}</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">${t('I. Multiple choice','一、选择题')}</th><td>20</td><td>2</td><td>40</td></tr>
+     <tr><th scope="row">${t('II. Free response','二、简答题')}</th><td>4</td><td>15</td><td>60</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">${t('Total','总计')}</th><td>24</td><td>—</td><td>100</td></tr></tfoot>
+   </table>
+   <h2>${t('Instructions for candidates','考生须知')}</h2>
+   <ol>
+    <li><strong>${t('Work independently.','独立作答。')}</strong> ${t('For an accurate assessment of your preparation, complete the exam without AI tools or outside assistance.','为如实评估备考情况，请独立完成考试，不使用人工智能工具，也不寻求他人协助。')}</li>
+    <li><strong>${t('Limit distractions.','排除干扰。')}</strong> ${t('Choose a quiet place. Close unrelated tabs and applications, silence notifications, and put away devices you will not need.','请选择安静的场所，关闭无关的浏览器标签页、应用程序和消息提醒，收起与考试无关的电子设备。')}</li>
+    <li><strong>${t('Prepare your materials.','备齐考试用品。')}</strong> ${t('Have a calculator, scratch paper, pens or pencils, and an eraser ready.','请备好计算器、草稿纸、钢笔或铅笔及橡皮。')}</li>
+    <li><strong>${t('Attach handwritten responses.','预留上传时间。')}</strong> ${t('If you write on paper, have a phone or camera ready. Allow time to photograph your work, check that it is legible, and attach each image to the correct question.','如在纸上作答，请用手机或相机逐题拍照，确保字迹清晰，并在考试结束前将照片附在对应题目的答题区内。')}</li>
+   </ol>
+   <div class="fe-actions">
+    <p>${t('The timer starts when you select “Begin exam” on the next screen. To resume, use the same browser and device.','在下一页选择“开始考试”后，系统开始计时。如需继续作答，请使用原设备和原浏览器。')}</p>
+    ${button('start',t('Continue','继续'),true)}
    </div>
-   <p>${t('To simulate exam conditions, we recommend that you work independently in a quiet setting without using AI tools or seeking outside assistance. Close unrelated tabs and applications, silence notifications, and set aside any devices you do not need for the exam.','为模拟正式考试环境，建议您在安静的场所独立作答，不使用人工智能工具，也不寻求他人协助。请关闭与考试无关的浏览器标签页和应用程序，关闭消息提醒，并将考试无需使用的电子设备放在一旁。')}</p>
-   <p>${t('Before you begin, prepare a calculator, scratch paper, pens or pencils, and an eraser. If you plan to submit handwritten work, have a camera or phone ready. Allow time to photograph your work and attach a clear image to each corresponding response before the exam ends.','考试开始前，请备好计算器、草稿纸、钢笔或铅笔及橡皮。如需提交手写答案，请备好相机或手机，并预留充足时间，在考试结束前将清晰的照片分别附在相应题目的答题区内。')}</p>
-   <aside>${t('You may attempt this exam only once. The timer continues to run if you leave this page. To resume, return using the same browser on the same device. You cannot change your responses after submission.','本次考试仅限一次作答。离开本页面后，系统仍将继续计时。如需继续作答，请使用原设备和原浏览器返回本页面。交卷后，您将无法修改答案。')}</aside>
-   <div class="fe-actions">${button('start',t('Start exam','开始考试'),true)}</div>
   </article>`;
  }
 

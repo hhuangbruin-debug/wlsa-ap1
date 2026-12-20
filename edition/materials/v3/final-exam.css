@@ -1,20 +1,37 @@
 .fe-wrap{max-width:850px;margin:auto;color:#172f4e}
 .fe-banner,.fe-sheet{padding:clamp(19px,3vw,34px);border:1px solid #c5d8e5;border-radius:16px;margin:0 0 26px;background:#fff}
 .fe-banner,.fe-actions,.fe-results{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.fe-banner{background:linear-gradient(108deg,#102959,#124563);color:white;border:none;gap:22px}
+.fe-banner{background:#132f52;color:white;border:none;gap:22px;border-radius:9px}
 .fe-banner>div{flex:1 1 350px}
 .fe-banner h2,.fe-sheet h1{font-size:clamp(1.28rem,2.15vw,1.8rem);font-weight:690;letter-spacing:-.03em;line-height:1.18;margin:14px 0 10px;color:inherit}
 .fe-banner p{margin:0;font-size:.91rem;color:#d0e4f6}
 .fe-tag{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.84rem;font-weight:600}
-.fe-tag span{background:#c5f2e5;color:#095451;border-radius:5px;padding:4px 9px;text-transform:uppercase;font-size:.7rem;letter-spacing:.09em}
+.fe-tag span{color:#086864;text-transform:uppercase;font-size:.74rem;letter-spacing:.08em;font-weight:700}
+.fe-banner .fe-tag span{color:#b7f1e5;padding-right:12px;border-right:1px solid #7790a7}
+.fe-sheet{border-radius:8px;border-top:4px solid #152f50}
+.fe-sheet .fe-tag{justify-content:space-between;line-height:1.4}
+.fe-sheet h1{letter-spacing:-.02em;line-height:1.23;font-size:clamp(1.28rem,2.1vw,1.65rem);text-wrap:balance}
 .fe-banner .course-btn,.fe-banner .course-btn:hover{color:#0f3157;background:white}
 .fe-banner .course-btn:hover{background:#d7f7f0}
 .fe-back{display:inline-block;color:#24517f;font-weight:600;font-size:.9rem;padding:10px 0}
 
 .fe-sheet p{line-height:1.65;margin:.85em 0}
-.fe-list{margin:22px 0;font-size:.94rem}
-.fe-list>div{display:grid;grid-template-columns:75px 1fr auto;gap:10px;border-bottom:1px solid #e0e9f1;padding:11px 0}
-.fe-list>div:last-child{color:#086864}
+.fe-instructions{color:#22354a;line-height:1.55}
+.fe-instructions :is(h1,h2,strong),.fe-list{color:#132f52}
+.fe-instructions h2{font-size:1.15rem;letter-spacing:-.01em;margin:0 0 10px;font-weight:700}
+.fe-instructions .fe-timing{margin:12px 0 20px;line-height:1.55}
+.fe-list{border-collapse:collapse;width:100%;margin:0 0 24px;font-size:.94rem;font-variant-numeric:tabular-nums;line-height:1.35}
+.fe-list :is(th,td){padding:8px 12px;text-align:right;border-bottom:1px solid #d6dfe7}
+.fe-list th:first-child{text-align:left}
+.fe-list thead th{background:#edf2f7;font-size:.87rem;font-weight:650;border-top:1px solid #aebdcd}
+.fe-list tbody th{font-weight:500}
+.fe-list tfoot :is(th,td){border-bottom:1px solid #94a9bc;font-weight:700}
+.fe-instructions ol{padding-left:1.55em;margin:0}
+.fe-instructions li{padding-left:.32em;margin:0 0 10px}
+.fe-instructions li::marker{font-weight:650;color:#086864}
+.fe-instructions .fe-actions{border-top:1px solid #bccad7;padding-top:18px;gap:18px}
+.fe-instructions .fe-actions p{flex:1 1 380px;margin:0;color:#40556c;font-size:.91rem;line-height:1.5}
+.fe-instructions .fe-actions button{min-width:124px}
 .fe-sheet aside,.fe-results{background:#eef6fa;color:#20466a;border-radius:10px;padding:16px 19px;line-height:1.58}
 .fe-results{margin-bottom:18px;background:#e2f5ee;color:#10534b}
 .fe-actions{margin-top:22px;justify-content:flex-end}
@@ -22,7 +39,11 @@
 @media(max-width:720px){
  .fe-actions{gap:7px}
  .fe-actions button{padding:0 11px;font-size:.85rem;flex:auto}
- .fe-list>div{grid-template-columns:65px 1fr auto}
+ .fe-list :is(th,td){padding:8px 4px}
+ .fe-list{font-size:.86rem}
+ .fe-list thead th{font-size:.78rem}
+ .fe-list th:first-child{width:38%}
+ .fe-instructions .fe-actions{gap:12px}
  .fe-banner,.fe-sheet{padding:17px}
 }
 body:has(.fe-end)>:is(header,footer){display:none}

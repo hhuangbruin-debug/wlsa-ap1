@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:20 · Align revision chapter contents
+
+- Stretched chapter links across the contents panel to override the site's generic centered navigation rule. Aligned section keys and titles in consistent columns, including wrapped titles, and use the wider two-column contents layout at tablet widths. The fold control and section routes remain the same.
+- Validation before integrating concurrent OLIVE work: `python3 build.py` produced release `7fc2ff485fd9d6fa`; all Node suites, generated JavaScript syntax, offline ZIP integrity and seven-part byte comparison passed. The extracted offline edition passed English and Chinese revision navigation, quiz, saved-work and search checks. Chrome confirmed aligned link and title positions, working folding, and no horizontal overflow at 390, 900, 1201 and 1440 px in both languages. Deployment checks will follow after integrating the newer mock-exam release.
+
 ## 2026-12-20 11:13 · Verified multiline equations on Olive
 
 - Olive now serves release `b7ba938728afb4b4` from `7bf45ef` on `codex/olive-original-parity`, deployment `dpl_AMVp9tUsb8wbXPSLxQYqFRht4a5k`. The original production release remains `3a66c114aa4e5096`. Integrated the concurrent workbook scoring and revision Concept Review updates before deployment.

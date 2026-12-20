@@ -124,7 +124,7 @@ const revisionUI=(()=>{
   const position=sections.findIndex(({c,s})=>c===chapter&&s===section);
   const previous=sections[Math.max(0,position-1)],next=sections[Math.min(sections.length-1,position+1)];
   const before=routeFor(previous.c.id,previous.s.id),after=routeFor(next.c.id,next.s.id);
-  const contents=chapter.sections.map(s=>!chapter.pages.some(p=>p.section===s.id)?'':`<a href="${routeFor(chapter.id,s.id)}" ${s===section?'aria-current="location"':''}><b>${esc(s.id)}</b> ${esc(s.title)}</a>`).join('');
+  const contents=chapter.sections.map(s=>!chapter.pages.some(p=>p.section===s.id)?'':`<a href="${routeFor(chapter.id,s.id)}" ${s===section?'aria-current="location"':''}><b class="rev-contents-key">${esc(s.id)}</b> <span class="rev-contents-title">${esc(s.title)}</span></a>`).join('');
   const focus=oldPage||Number(route[3]);
   if(focus&&entries.some(({i})=>i+1===focus))requestAnimationFrame(()=>{
    if(page==='revision')document.getElementById('rev-source-'+focus)?.scrollIntoView({block:'start'});

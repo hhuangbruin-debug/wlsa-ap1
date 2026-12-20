@@ -22,6 +22,7 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  await l('.pt-results-actions [data-goto]').click();
  await l('[data-guide-part=a] [data-criterion="0"]').check();
  await act('finishRubric');await act('record');
+ await p.waitForFunction(()=>Boolean(localStorage.getItem('wlsa-ap1-sources-log-v1')));
  const recordURL=p.url();
  await p.goto(site+'?lang='+lang+'#practice/item/WFK-1');
  await l('#ptDraft').fill('Unfinished response from the previous release.');
@@ -35,7 +36,14 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  old=false;
  await p.goto(site+'?lang='+lang+'#revision');await p.reload();
  await l('.rev-paper').waitFor();
- assert.deepEqual(await p.evaluate(()=>({...localStorage})),before,'Reading notes must not modify old saved data');
+ const after=await p.evaluate(()=>({...localStorage}));
+ const sourceKey='wlsa-ap1-sources-log-v1';
+ const sourceBefore=JSON.parse(before[sourceKey]),sourceAfter=JSON.parse(after[sourceKey]);
+ assert.deepEqual(sourceAfter.attempts,sourceBefore.attempts,'Reading notes must preserve saved attempts');
+ assert.deepEqual(sourceAfter.events,sourceBefore.events,'Reading notes must preserve saved review events');
+ // Leaving practice may finish a daily study-time bucket after this snapshot.
+ delete before[sourceKey];delete after[sourceKey];
+ assert.deepEqual(after,before,'Reading notes must not modify old saved data');
  assert.equal(await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('wlsa-ap1-frq-images',1);q.onsuccess=()=>r(q.result)});return new Promise(r=>{const q=db.transaction('images').objectStore('images').get('existing-photo');q.onsuccess=()=>{db.close();r(q.result)}})}),'data:image/png;base64,cHJlc2VydmVk');
  assert.equal(await l('#revisionChapter option').count(),10);
  const next=l('.rev-tools a').last();const previous=p.url();await next.click();assert.notEqual(p.url(),previous);await l('.rev-paper').waitFor();

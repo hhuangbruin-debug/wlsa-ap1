@@ -1392,7 +1392,7 @@ const mockReviewNotes = {
   'WE-7': 'During the skid μmgd = ½mv². Solving gives d = v²/(2μg). Doubling the mass doubles both the braking force and the initial energy, leaving the distance unchanged.',
   'WT-8': 'The uniform pole’s weight acts at the pivot. The fish’s lever arm is L/4, half the lever arm of either end mass. After canceling gL/2, torque balance gives 3.5 + m/2 = 5.0 with masses in kilograms. The fish has mass 3.0 kg.',
   'WP-41': 'The area under the force–time graph is the impulse. Each triangle contributes 1 N·s and the rectangle contributes 4 N·s. Divide the total 6 N·s by 2 kg to get a speed increase of 3 m/s.',
-  'WK-14': 'Draw both velocity vectors with their tails together. The arrow from the tip of V₁ to the tip of V₂ points west and slightly north. This change in velocity sets the direction of the average acceleration.',
+  'WK-14': 'Draw both velocity vectors with their tails together. The arrow from the tip of v₁ to the tip of v₂ points west and slightly north. This change in velocity sets the direction of the average acceleration.',
   'WC-16': 'The wheel center moves at constant velocity. The stone rotates about that center at constant angular speed, so its acceleration points toward the hub. At the bottom of the tire that direction is straight up.',
   'WD-25': 'Horizontal balance gives f = P cos θ, which is smaller than P. The upward component of the pull also supports part of the weight, so N = W − P sin θ is smaller than W.',
   'WE-18': 'At IV the ball is at rest 1 m above II. When half the total energy is potential energy, the ball is at half that height, 0.5 m above II. This is point III.',

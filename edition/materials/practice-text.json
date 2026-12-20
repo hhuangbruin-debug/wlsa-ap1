@@ -188,8 +188,8 @@
     "source": [
       "ef4430602bc124d218"
     ],
-    "context": "[[0,310,4,507,253|Compass diagrams show V₁ pointing north of east at time t₁ and V₂ pointing north at time t₂.]]",
-    "stem": "Vectors $\\mathbf{V}_1$ and $\\mathbf{V}_2$ shown above have equal magnitudes. The vectors represent the velocities of an object at times $t_1$, and $t_2$, respectively. The average acceleration of the object between time $t_1$ and $t_2$ was",
+    "context": "[[0,310,4,507,253|Compass diagrams show v₁ pointing north of east at time t₁ and v₂ pointing north at time t₂.]]",
+    "stem": "Vectors $\\mathbf{v}_1$ and $\\mathbf{v}_2$ shown above have equal magnitudes. The vectors represent the velocities of an object at times $t_1$, and $t_2$, respectively. The average acceleration of the object between time $t_1$ and $t_2$ was",
     "choices": {
       "A": "directed north",
       "B": "directed west",
@@ -2338,12 +2338,12 @@
     "source": [
       "a8e9d58bdc2eeaff94"
     ],
-    "stem": "A softball player catches a ball of mass $m$, which is moving towards her with horizontal speed $V$. While bringing the ball to rest, her hand moved back a distance $d$. Assuming constant deceleration, the horizontal force exerted on the ball by the hand is",
+    "stem": "A softball player catches a ball of mass $m$, which is moving towards her with horizontal speed $v$. While bringing the ball to rest, her hand moved back a distance $d$. Assuming constant deceleration, the horizontal force exerted on the ball by the hand is",
     "choices": {
-      "A": "$\\frac{mV^2}{2d}$",
-      "B": "$\\frac{mV^2}{d}$",
-      "C": "$\\frac{2mV}{d}$",
-      "D": "$\\frac{mV}{d}$"
+      "A": "$\\frac{mv^2}{2d}$",
+      "B": "$\\frac{mv^2}{d}$",
+      "C": "$\\frac{2mv}{d}$",
+      "D": "$\\frac{mv}{d}$"
     }
   },
   "WE-6": {

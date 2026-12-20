@@ -166,9 +166,9 @@ def directions():
             d.text(x + dx * 84, 93 + dy * 77, label)
         d.subscript(x, 199, "t", num, 18, "Time ")
     d.arrow(98, 87, 98 + 44 * cos(radians(30)), 65, 3.4, 12)
-    d.subscript(151, 65, "V", 1, 19)
+    d.subscript(151, 65, "v", 1, 19)
     d.arrow(306, 87, 306, 43, 3.4, 12)
-    d.subscript(328, 53, "V", 2, 19)
+    d.subscript(328, 53, "v", 2, 19)
     return d.svg()
 
 

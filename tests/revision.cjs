@@ -77,7 +77,7 @@ assert(root.includes(`data.js?v=${release}`));
 const practiceData=fs.readFileSync('dist/data.js','utf8');
 const correctedFigures=[
  ['2d3a83c58bfbf7a888aa.svg','b4d1300cfc4fe430555f.svg'],
- ['f117997f90e921a32dac.svg','15c67399254d982cdac0.svg'],
+ ['f117997f90e921a32dac.svg','8fd1a8f66504cb761667.svg'],
  ['faedd91f9f48f482f734.svg','78a6b522030b2eccc682.svg'],
 ];
 for(const [oldName,newName] of correctedFigures){
@@ -88,9 +88,15 @@ for(const [oldName,newName] of correctedFigures){
 }
 const threeCars=fs.readFileSync('dist/local-practice/figures/78a6b522030b2eccc682.svg','utf8');
 assert.equal((threeCars.match(/font-style="normal">[0-5]<\/tspan>/g)||[]).length,18);
-const directions=fs.readFileSync('dist/local-practice/figures/15c67399254d982cdac0.svg','utf8');
+const directions=fs.readFileSync('dist/local-practice/figures/8fd1a8f66504cb761667.svg','utf8');
 assert(directions.includes('Time <tspan font-style="italic">t</tspan>'));
-assert(directions.includes('<tspan font-style="italic">V</tspan>'));
+assert.equal(directions.split('<tspan font-style="italic">v</tspan>').length-1,2);
+assert(!practiceData.includes('15c67399254d982cdac0.svg'));
+const practice=JSON.parse(fs.readFileSync('edition/materials/practice-text.json'));
+assert(practice['WK-14'].stem.includes('\\mathbf{v}_1'));
+assert(practice['WE-5'].stem.includes('$v$'));
+assert(Object.values(practice['WE-5'].choices).every(choice=>choice.includes('mv')));
+for(const n of [2,8])assert(page(6,n).searchText.includes('\\omega={\\frac{v}{r}}'));
 const cars=fs.readFileSync('dist/local-practice/figures/b4d1300cfc4fe430555f.svg','utf8');
 assert(cars.includes('font-style="normal">0</tspan>'));
 console.log('Revision notes retain all',376,'pages and',images,'image placements.');

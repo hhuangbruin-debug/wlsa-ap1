@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:31 · Match practice and mock velocity notation to the revision notes
+
+- Lowercased the velocity symbols in the WK-14 compass graphic, accessible description, question and mock explanation, the WE-5 softball stem and four formulas, and WFP-1 and WFP-7 momentum guides. No choice values, ordering, answer keys, rubrics or storage identifiers changed. Volume retains uppercase `V`.
+- Rebuilt with `python3 build.py`. Seven Node suites passed, along with JavaScript syntax, offline ZIP integrity and part comparison. Chrome verified both instances of `ω = v/r` in Chapter 6, the new graphic and all four softball choices locally and offline in English and Chinese.
+
 ## 2026-12-20 11:28 · Lowercase velocity and component notation in revision notes
 
 - Normalized 242 formulas across 63 mechanics pages in the reader and search index. Both jet results use plain `v`. Equations and definitions share `v_x`, `v_{x0}` and `a_x`, with one subscript level. Uppercase volume, named objects, archived source data and assessment choices are unchanged.

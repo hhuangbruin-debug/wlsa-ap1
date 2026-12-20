@@ -549,7 +549,7 @@ const practiceUI=(()=>{
   }
   step.removed=step.removed?.filter(ch=>ch!==letter);
   saveCurrent();
-  refreshChoices(step,'[data-option="'+letter+'"]')
+  refreshChoices(step)
  }
  function partControls(q,step,answer=false){
   if(!q.positions)return '';
@@ -745,12 +745,27 @@ const practiceUI=(()=>{
    }).join('')}</div>
   </div>`
  }
- function refreshChoices(step,focus){
+ function refreshChoices(step){
   const q=byId.get(step.id),picks=$('.pt-picks');
   if(picks){
-   picks.outerHTML=choices(q,step);
-   restoreTextMarks(q.id);
-   if(focus)$(focus)?.focus({preventScroll:true})
+   const template=document.createElement('template');
+   template.innerHTML=choices(q,step);
+   const updated=template.content.querySelector('.pt-picks');
+   // Keep the answer buttons mounted. Replacing them made a click briefly
+   // lose focus, then focus a new button, which looked like a pop-in.
+   for(const choice of picks.querySelectorAll('.pt-choice')){
+    const option=choice.querySelector('[data-option]');
+    const next=updated.querySelector('[data-option="'+option.dataset.option+'"]').closest('.pt-choice');
+    choice.className=next.className;
+    option.setAttribute('aria-checked',next.querySelector('[data-option]').getAttribute('aria-checked'));
+    const oldStrike=choice.querySelector('[data-strike]'),newStrike=next.querySelector('[data-strike]');
+    if(oldStrike&&newStrike){
+     oldStrike.setAttribute('aria-pressed',newStrike.getAttribute('aria-pressed'));
+     oldStrike.setAttribute('aria-label',newStrike.getAttribute('aria-label'));
+     oldStrike.innerHTML=newStrike.innerHTML;
+    }else if(oldStrike)oldStrike.remove();
+    else if(newStrike)choice.append(newStrike);
+   }
   }
 
  }
@@ -765,7 +780,7 @@ const practiceUI=(()=>{
   }
   step.removed=[...removed];
   saveCurrent();
-  refreshChoices(step,'[data-strike="'+letter+'"]')
+  refreshChoices(step)
  }
  function credit(q){
   if(q.src==='graphs')return 'Original AP Physics 1 graph practice.';

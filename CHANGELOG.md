@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 09:46 · Make textbook equations readable and MCQ selection steady
+
+- Scoped the shared blue hover styling to buttons. The revision reader now emphasizes the source's 45 reference equations and 56 selected reusable AP Physics 1 relationships; 247 arithmetic, intermediate, and out-of-scope formula cards display as ordinary math. The archived textbook text, equations, and figures are unchanged.
+- Matched the selected MCQ answer to Bluebook's steady blue border and letter marker. Answer and elimination updates keep their existing buttons mounted, avoiding the focus pop-in; the broad button press scaling was removed. Saved answer formats and scoring remain unchanged.
+- Based the equation emphasis on the College Board AP Physics 1 course framework and exam reference sheet. Integrated these changes on top of the newest olive parity branch, including its concurrent equation-editor release.
+- Validation: `python3 build.py` with Pandoc 3.9, generated JavaScript syntax, all six Node suites, offline ZIP integrity, the full English desktop/Chinese mobile practice browser checks, and the English/Chinese online plus English offline equation-editor checks passed. Chrome checked formula hover contrast, the numeric example's plain styling, stable MCQ button identity and blue border in both languages online and at 390 px in the extracted offline edition. Olive deployment and post-release checks remain pending.
+
 ## 2026-12-20 09:39 · Equation editor verified on OLIVE
 
 - Promoted deployment `dpl_6AEvGsU7zA3nEPFYPJCTtrR55MrG` from source commit `e3000df` to `wlsa-ap1-olive.vercel.app`, release `e4b7f44029f1b5d3`.

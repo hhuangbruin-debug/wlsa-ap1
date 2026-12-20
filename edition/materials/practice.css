@@ -439,7 +439,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 .pt-choice-copy{flex:1;min-width:0}
 .pt-choice-result{display:block;margin-top:5px;font:700 13px/20px "Practice Roboto",Arial,sans-serif}
 .pt-choice button[data-option] svg{margin-left:auto}
-.pt-choice button[data-option][aria-checked=true]{background:white;border-color:#333;color:#202124;box-shadow:0 0 0 1px #333,inset 0 0 0 1px var(--exam-blue)}
+.pt-choice button[data-option][aria-checked=true]{background:white;border-color:var(--exam-blue);color:#202124;box-shadow:inset 0 0 0 2px var(--exam-blue)}
 .pt-choice [data-option][aria-checked=true] .pt-letter{color:white;background:var(--exam-blue)}
 .pt-choice button[data-option].right{color:#202124;background:#f2f9f5;border-color:#176548;box-shadow:none}
 .pt-choice button[data-option].wrong{color:#202124;background:#fff6f7;border-color:#a51d39;box-shadow:none}

@@ -2,14 +2,10 @@
 const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8817/';
 const key='wlsa-physics.final.units1-5.v1';
-async function enterName(page){
- if(new URL(site).hostname==='wlsa-ap1-olive.vercel.app')
-  await page.context().route('**/api/final-score',route=>route.fulfill({status:204}));
- await page.fill('#fe-nickname','  Alex  ');
- await page.fill('#fe-surname','Chen');
-}
+const {isolateScores,enterName}=require('./final-profile');
 async function check(browser,lang,width){
  const ctx=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'});
+ await isolateScores(ctx);
  const page=await ctx.newPage(),assistant=await ctx.newPage(),errors=[];
  for(const p of [page,assistant]){
   p.on('pageerror',e=>errors.push(e.message));
@@ -34,21 +30,24 @@ async function check(browser,lang,width){
  await assistant.locator('#ai-locked').waitFor();
  assert.equal(await assistant.locator('#ai-question').isVisible(),false);
  await select('.pt-prompt',0);
- await click('.pt-navigator');await click('[data-index="22"]');
+ await click('.pt-navigator');
+ assert.equal(await l('.bb-nav-popover .bb-square').count(),24);
+ await click('[data-index="22"]');
  await l('[data-question=FINAL-23]').waitFor();
- assert.match(await l('.pt-doc').innerText(),/plastic ball/);
+ assert.match(await l('.fe-prompts').innerText(),/plastic ball/);
  assert.equal(await l('.fe-source').count(),0);
- await select('.pt-doc .pt-line',0);
+ await select('.fe-prompts .pt-line',0);
  await page.evaluate(()=>window.getSelection().removeAllRanges());
  await page.waitForFunction(()=>[...document.querySelectorAll('.pt-grid figure img')].every(i=>i.naturalWidth));
  await shot('question');
  const divider=l('.pt-controls hr.fe-experiment');
  assert.equal(await divider.count(),1);
- assert(await divider.evaluate(n=>n.nextElementSibling.textContent==='Part C'&&n.previousElementSibling.textContent.includes('linear graph')&&parseFloat(getComputedStyle(n).borderTopWidth)>=1));
- await l('.pt-doc .fe-experiment').evaluate(n=>n.scrollIntoView({block:'start'}));
+ assert(await divider.evaluate(n=>n.nextElementSibling.textContent.includes('The following day')&&n.previousElementSibling.tagName==='OL'&&parseFloat(getComputedStyle(n).borderTopWidth)>=1));
+ assert.deepEqual(await l('.fe-prompts h2').allTextContents(),['Part A','Part B','Part C','Part D']);
+ assert.match(await l('.fe-prompts').innerText(),/The students correctly determine that the relationship/);
  await divider.evaluate(n=>n.scrollIntoView({block:'center'}));await shot('divider');
  await l('.pt-data-table').evaluate(n=>n.scrollIntoView({block:'start'}));await shot('data');
- await l('.pt-doc figure').last().scrollIntoViewIfNeeded();await shot('grid');
+ await l('.fe-prompts figure').last().scrollIntoViewIfNeeded();await shot('grid');
  await click('.pt-navigator');await click('[data-fe=check]');
  await select('.bb-review-intro h1',0);
  await page.goto(url+'ai');await l('#ai-locked').waitFor();
@@ -63,7 +62,7 @@ async function check(browser,lang,width){
  await l('.fe-guide .sg-example img').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('.fe-guide .sg-example img')?.naturalWidth>0);
  await shot('solution');
- await select('.pt-doc .pt-line',1);
+ await select('.fe-prompts .pt-line',1);
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));s.paperVersion=2;
   s.answers[22]={draft:'My second lab'};s.grades={'22-0':4,'22-1':3,'22-2':5,'22-3':3};
@@ -71,7 +70,7 @@ async function check(browser,lang,width){
  },key);
  await page.reload();await click('.pt-navigator');await click('[data-index="22"]');
  assert.match(await l('.fe-answer').innerText(),/My second lab/);
- assert.match(await l('.pt-doc').innerText(),/carbon paper/);
+ assert.match(await l('.fe-prompts').innerText(),/carbon paper/);
  assert.match(await l('.fe-score').innerText(),/15\/15/);
  // An older answer must retain its own apparatus, table and recorded partial score.
  await page.evaluate(k=>{

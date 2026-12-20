@@ -101,9 +101,39 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-guide .fe-source{margin:18px 0;font-size:14px;line-height:1.5}
 .fe-guide .fe-source a{text-decoration:underline;color:var(--exam-blue)}
 .fe-reader .fe-experiment{height:0;border:0;border-top:1px solid #555;margin:32px 0 22px}
-.fe-reader .fe-experiment+.pt-part{margin-top:0;padding-top:0}
-.fe-reader .pt-reading .fe-context-label{font:inherit;font-weight:700;color:inherit;letter-spacing:normal;margin:0 0 12px}
 .fe-reader[data-question="FINAL-24"] .pt-frq .pt-doc .pt-figure.pt-diagram{--base-size:min(100cqw,345px)}
 @media(min-width:741px){
  .fe-reader .pt-writing #ptDraft{min-height:clamp(145px,28dvh,280px);max-height:max(350px,100dvh - 320px)}
+}
+
+/* The lab flows from setup through the graph to the answer field in one column. */
+.pt-work.fe-reader{--exam-rule:#171717;--exam-pale:#e6edf7}
+.fe-reader .pt-frq .pt-reading{font-size:16px;line-height:23px}
+.fe-reader .bb-nav-popover .lucide-map-pin circle{fill:currentColor;stroke:none}
+@media(min-width:901px){
+ .fe-reader .pt-section-info h1{font:500 19px/24px "Practice Roboto",Arial,sans-serif;letter-spacing:-.4px}
+ .fe-reader .pt-clock{gap:9px}
+ .fe-reader .pt-bottom .pt-actions{gap:12px}
+ .fe-reader .pt-nav-anchor .pt-navigator.bb-nav-toggle{height:40px}
+}
+.fe-reader .pt-single.pt-frq .pt-pane{width:100%;max-width:664px}
+.fe-reader .pt-single.pt-frq .pt-strip{margin-bottom:26px}
+.fe-reader .pt-single.pt-frq .pt-captioned{margin:32px auto}
+.fe-reader .pt-single.pt-frq .pt-subparts .pt-captioned{margin:24px auto}
+.fe-reader .pt-single.pt-frq .pt-part{margin-top:32px}
+.fe-reader .pt-single.pt-frq .pt-line+.pt-caption{margin-top:22px}
+.fe-reader .pt-single.pt-frq .pt-subparts{padding-left:36px}
+.fe-reader .pt-single.pt-frq .pt-subparts li+li{margin-top:16px}
+.fe-reader .pt-single.pt-frq .pt-data-table{margin-top:8px}
+.fe-reader .bb-nav-popover .bb-square,.fe-reader .bb-section-review .bb-review-grid .bb-square,
+.fe-reader .bb-legend-unanswered{border-style:solid}
+.fe-reader .bb-nav-popover .bb-legend{border-color:#aaa}
+.fe-reader .bb-nav-popover .bb-legend-flag{width:13px;height:18px}
+.fe-reader .bb-nav-popover .bb-question-grid{column-gap:0}
+.fe-reader .bb-nav-popover .bb-square.is-unanswered{border-color:black;color:var(--exam-blue)}
+.fe-reader .bb-nav-popover .bb-current-pin{top:-18px}
+.fe-reader .bb-nav-popover .bb-go-review{font-size:14px;color:var(--exam-blue);border-color:var(--exam-blue)}
+@media(max-width:495px){
+ .fe-reader .bb-nav-popover .bb-legend{gap:12px}
+ .fe-reader .pt-single.pt-frq .pt-subparts{padding-left:24px}
 }

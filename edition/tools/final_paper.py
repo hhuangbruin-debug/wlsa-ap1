@@ -285,27 +285,38 @@ def compile_paper(destination):
             q["solution"] = inline_text(q["solution"],eq)
         else:
             context[0] = dict(context[0],caption="Figure 1")
-            context.extend(blocks(q["stem"].splitlines(),eq,None))
+            continuous = any("setup" in part for part in q["parts"])
+            text = blocks(q["stem"].splitlines(),eq,None)
             row["stem"] = []
+            if continuous:
+                # Empty context selects the practice reader's single-column layout.
+                row["stem"].extend(text)
+                row["stem"].append(context.pop())
+            else:
+                context.extend(text)
             if "prompt" in q:
                 row["stem"] = task_blocks([("",[q["prompt"]])],eq,None)
             for j,part in enumerate(q["parts"]):
                 letter = "abcde"[j]
-                lines = [part["ask"]] if "ask" in part else []
+                lines = part.get("ask","").splitlines()
                 table = ["|"+"|".join(map(str,r))+"|" for r in zip(*part.get("table",[]))]
                 if "setup" in part:
-                    context.insert(0, '<h2 class="fe-context-label">For Parts A and B</h2>')
-                    context.extend(['<hr class="fe-experiment">', '<h2 class="fe-context-label">For Parts C and D</h2>',
-                                    dict(figures["loaded"],caption="Figure 2")])
-                    context.extend(blocks(part["setup"]+table+part["analysis"],eq,None))
-                    context.append(dict(figures["grid"],caption="Figure 3"))
-                    row["stem"].append('<hr class="fe-experiment">')
+                    stem = row["stem"]
+                    stem.append('<hr class="fe-experiment">')
+                    stem.extend(blocks(part["setup"][:1],eq,None))
+                    stem.append(dict(figures["loaded"],caption="Figure 2"))
+                    stem.extend(blocks(part["setup"][1:],eq,None))
+                    stem.append('<div class="pt-caption">Table 1</div>')
+                    stem.extend(blocks(table+part["analysis"],eq,None))
                     lines.extend(part["tasks"])
+                    lines.insert(-1,"[[0,0,0,0,0|grid]]")
                     row["exampleGraph"] = [figures["fit"]]
                 else:
                     lines.extend(table)
                 if lines:
-                    row["stem"].extend(task_blocks([(letter,lines)],eq,None))
+                    def diagram(result,figure):
+                        result.append(dict(figures[figure],caption="Figure 3"))
+                    row["stem"].extend(task_blocks([(letter,lines)],eq,diagram))
                 for field in ("solution","note"):
                     if field in part:
                         part[field] = inline_text(part[field],eq)

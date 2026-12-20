@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 15:09 · Combined question navigator and continuous lab layout on Olive
+
+- Compared the final with the native Bluebook exam preview. Both sections share one navigator with all 24 questions, solid outlines, current question pin and review flags. Students can jump directly between MCQs and FRQs. The page borders and question strip use solid rules. Physics graphs retain their measurement guides.
+- FRQ 2 introduces the new bumper immediately before the Part D comparison. FRQ 3 keeps both experiments in one scrolling column with a solid divider after Part B, the table and equation before Part C and the grid with Part C(ii). The new sentence begins “The students correctly determine that the relationship between D and N”. No exam-day booklet messages appear. The paper version, saved responses, time limit and scoring remain unchanged.
+- Ran `python3 build.py`, the Node test suites, score-service checks, JavaScript syntax checks throughout dist, offline reader tests and a ZIP integrity check. Compared the assembled preview download byte for byte with the build. Tested English desktop and Chinese mobile locally, on the preview and on Olive. Verified direct navigation, response persistence, marking, AI lock, countdown, automatic submission, completion screens and earlier lab responses. Synthetic scores were isolated. Inspected screenshots and compared the live assets with the build.
+- Olive only, release `7433e0f2a2945f97`, deployment `dpl_9rGC6uxqoW4ccFUMG1xhPk3rAY7i`. Remote main remained at `d10fbf9`. [Latest existing GitHub Actions run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) concluded with success. No push or production promotion.
+
 ## 2026-12-20 14:51 · Shorter rotation problem and split-pane FRQ layout on Olive
 
 - FRQ 4 now uses a single open-ended question adapted from [BPhO Round 1, November 2012, Section 1, Q1(b)](https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_Q1.pdf#page=3) and the [published solution](https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_S.pdf#page=1). The monochrome diagram shows a separate pull cord. Students determine the velocity of the load and the required pull, with no prescribed steps. The post-submit guide accepts equivalent methods and allocates 8 and 7 raw marks. Existing responses to the five-part problem retain that question and rubric.

@@ -2,18 +2,11 @@
 const {chromium}=require('playwright-core'), assert=require('node:assert/strict');
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8816/';
 const key='wlsa-physics.final.units1-5.v1', answers='CDBADABBBADDDACCCBAC';
-async function enterName(page){
- await page.fill('#fe-nickname','  Alex  ');
- await page.fill('#fe-surname','Chen');
-}
+const {isolateScores,enterName}=require('./final-profile');
 async function test(browser,lang,width){
  const context=await browser.newContext({viewport:{width,height:870},reducedMotion:'reduce'});
  context.setDefaultNavigationTimeout(150000);
- // Keep HTTP caching for the second tab. Never send these synthetic results to Olive.
- await context.addInitScript(()=>{
-  const original=window.fetch.bind(window);
-  window.fetch=(url,...args)=>url==='/api/final-score'?Promise.resolve(new Response(null,{status:204})):original(url,...args);
- });
+ await isolateScores(context);
  const page=await context.newPage(),errors=[];
  page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});
  page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(150000);
@@ -67,9 +60,28 @@ async function test(browser,lang,width){
  for(let i=20;i<24;i++){
   assert.equal(await l('.pt-bottom .pt-exit').innerText(),'Alex Chen');
   assert(await l('.pt-bottom .pt-exit').isVisible());
+  await page.waitForFunction(()=>[...document.querySelectorAll('.pt-grid figure img')].every(img=>img.naturalWidth>0));
   await fit();await snap(i);
   assert.equal(await l('.pt-controls .fe-prompts').count(),1);
-  assert.equal(await l('.pt-doc .pt-part,.pt-controls .pt-captioned').count(),0);
+  if(i!==22)assert.equal(await l('.pt-doc .pt-part,.pt-controls .pt-captioned').count(),0);
+  assert(!/On exam day/i.test(await l('.pt-grid').innerText()));
+  if(i===21){
+   assert(!/bumper/.test(await l('.pt-doc').innerText()));
+   assert.match(await l('[data-question-part=d]+.pt-line').innerText(),/new bumper/);
+   await l('.pt-navigator').click();
+   const nav=l('.bb-nav-popover');
+   assert.equal(await nav.locator('strong').innerText(),'All questions');
+   assert.equal(await nav.locator('.bb-square').count(),24);
+   assert(await nav.locator('.bb-nav-sections').evaluate(n=>n.scrollHeight<=n.clientHeight+1));
+   assert.deepEqual(await nav.locator('.bb-nav-section').evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll('.bb-square').length)),[20,4]);
+   assert.equal(await nav.locator('.bb-legend span').count(),3);
+   assert.equal(await nav.locator('[aria-current=step]').innerText(),'2');
+   assert(await nav.locator('.bb-square').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).borderStyle==='solid')));
+   assert(await l('.pt-strip').evaluate(n=>getComputedStyle(n,'::after').backgroundImage==='none'));
+   await snap('navigator');
+   await page.keyboard.press('Escape');
+   await nav.waitFor({state:'detached'});
+  }
   if(i===23){
    assert.equal(await l('.pt-part,.fe-source').count(),0);
    assert.match(await l('.fe-prompts').innerText(),/velocity of the load/);
@@ -80,10 +92,13 @@ async function test(browser,lang,width){
   await l('#ptDraft').first().fill('Work <b> & '+i);
   assert.equal(await l('.fe-note,[data-fe-paper]').count(),0);
   if(i===22){
-   assert.equal(await l('.pt-doc figure').count(),3);
+   assert.equal(await l('.pt-doc,.pt-separator').count(),0);
+   assert.equal(await l('.pt-single .fe-prompts figure').count(),3);
+   assert.equal(await l('[data-question-part=c]+ol li:nth-child(2) figure').count(),1);
+   if(width>900)assert.equal(await l('.pt-pane').evaluate(n=>n.offsetWidth),664);
    assert.deepEqual(await l('.pt-controls .pt-part').allTextContents(),['Part A','Part B','Part C','Part D']);
-   assert.equal(await l('.pt-doc .pt-data-table').count(),1);
-   assert.equal(await l('.pt-subparts li').count(),3);
+   assert.equal(await l('.pt-controls .pt-data-table').count(),1);
+   assert.equal(await l('.pt-subparts li').count(),7);
    await page.waitForFunction(()=>[...document.querySelectorAll('.pt-grid figure img')].every(img=>img.naturalWidth>0));
   }
   await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).answers[n].draft==='Work <b> & '+n,[key,i]);

@@ -2,12 +2,7 @@
 const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8817/';
 const key='wlsa-physics.final.units1-5.v1',duration=5400000;
-async function enterName(page){
- if(new URL(site).hostname==='wlsa-ap1-olive.vercel.app')
-  await page.context().route('**/api/final-score',route=>route.fulfill({status:204}));
- await page.fill('#fe-nickname','  Alex  ');
- await page.fill('#fe-surname','Chen');
-}
+const {isolateScores,enterName}=require('./final-profile');
 async function check(browser,lang,width){
  const page=await browser.newPage({viewport:{width,height:791},reducedMotion:'no-preference'});
  const l=s=>page.locator(s),data=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
@@ -19,6 +14,7 @@ async function check(browser,lang,width){
  const shot=async tag=>{if(process.env.CAPTURE)await page.screenshot({path:'/tmp/final-'+tag+'-'+lang+'.png'})};
  const start=Date.now();
  await page.clock.setFixedTime(start);
+ await isolateScores(page.context());
  await page.goto(url);
  await click('start');await enterName(page);await click('begin');await l('.fe-clock').waitFor();
  assert.equal(await l('.fe-clock').textContent(),'90:00');
@@ -36,7 +32,7 @@ async function check(browser,lang,width){
  await l('.fe-clock.urgent').waitFor();
  assert.equal(await l('.fe-clock').textContent(),'05:00');
  assert.equal(await l('.fe-clock').evaluate(n=>getComputedStyle(n).color),'rgb(189, 16, 36)');
- await l('.pt-navigator').click();await l('[data-index="23"]').click();
+ await l('.pt-navigator').click();await click('check');await l('[data-index="23"]').click();
  await l('#ptDraft').fill('Last response');
  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).answers[23].draft==='Last response',key);
  assert(await l('.fe-clock').evaluate(n=>n.getBoundingClientRect().top>=0&&n.getBoundingClientRect().top<120));
@@ -75,6 +71,7 @@ async function check(browser,lang,width){
 async function recovery(browser){
  const page=await browser.newPage();
  const url=site+'?lang=en#mock/final';
+ await isolateScores(page.context());
  await page.goto(url);
  await page.locator('[data-fe=start]').click();
  await enterName(page);await page.locator('[data-fe=begin]').click();

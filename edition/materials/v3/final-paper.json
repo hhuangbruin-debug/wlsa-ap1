@@ -318,7 +318,7 @@
     {
       "title": "A collision in three representations",
       "kind": "Qualitative and quantitative translation",
-      "stem": "Cart A (1.0 kg) travels right at 6.0 m/s toward stationary cart B (2.0 kg). During contact, the graph gives the horizontal force of A on B. Right is positive. The track is level and frictionless. Contact begins at 0 s and ends at 1.0 s.\n**For Part D**, the carts repeat the collision with a new bumper. The new force pulse is triangular with the same positive area as the original pulse but twice the duration.",
+      "stem": "Cart A (1.0 kg) travels right at 6.0 m/s toward stationary cart B (2.0 kg). During contact, the graph gives the horizontal force of A on B. Right is positive. The track is level and frictionless. Contact begins at 0 s and ends at 1.0 s.",
       "figure": "pulse",
       "parts": [
         {
@@ -351,7 +351,7 @@
           ]
         },
         {
-          "ask": "Compare the peak force and the final speed of B with the new bumper to their original values. In words, **justify** both comparisons without referring to any formulas.",
+          "ask": "The carts repeat the collision with a new bumper. The new force pulse is triangular with the same positive area as the original pulse but twice the duration.\nCompare the new peak force and the final speed of cart B with their original values. In words, **justify** both comparisons without referring to any formulas.",
           "solution": "The peak is half as high. Doubling the width of a triangle while preserving its area requires halving its height. The same area represents the same push accumulated over contact, so the same cart starting from rest gains the same momentum and finishes at the same speed.",
           "points": [
             "Predict that the peak force is halved.",
@@ -369,7 +369,7 @@
       "figure": "vertical",
       "parts": [
         {
-          "ask": "Describe an experimental procedure to collect data that would allow the students to determine the value of $m$ by making a linear graph. Provide enough detail so that the experiment could be replicated, including any steps necessary to reduce experimental uncertainty.",
+          "ask": "(i) Describe an experimental procedure the students could use to determine the mass $m$ of the ball using a linear graph. Indicate the quantities to be measured and how each would be measured.\n(ii) Describe one way to reduce experimental uncertainty in the measurements.",
           "solution": "Clamp the meterstick vertically beside the path of the ball. Check its alignment with the plumb line. Record the height of the top of the unloaded spring. With the ball in place, measure the height of the top of the compressed spring. The difference is $x$. Position the camera perpendicular to the plane of the meterstick and the ball. Record the release. Advance the video one frame at a time to find the height of the center of the ball at release and at its highest point. Subtract the first reading from the second to obtain $H$. Repeat several times and average $H$ for each of at least five different compressions, using the same spring and ball.",
           "points": [
             "measuring the compression of the spring relative to its uncompressed length.",
@@ -380,7 +380,7 @@
           "note": "Accept measurements made using the top, center, or bottom of the ball if the same reference point is used at both positions."
         },
         {
-          "ask": "For the data collected in the procedure from part (a), **describe** how the students could create a linear graph and how that graph could be used to determine the value of $m$.",
+          "ask": "(i) Indicate the quantities the students should plot on the horizontal and vertical axes to obtain a linear graph using the data collected in Part A.\n(ii) Describe how the students could use a feature of the graph to determine $m$.",
           "solution": "The ball is at rest both at release and at its highest point. Conservation of energy gives $\\frac{1}{2}k_1x^2=mgH$. Plot the average value of $H$ on the vertical axis and $x^2$ on the horizontal axis. The slope $s$ of the best-fit line is $\\dfrac{k_1}{2mg}$. The mass of the ball is therefore $m=\\dfrac{k_1}{2gs}$.",
           "points": [
             "identifying two quantities from the data in Part A that yield a linear graph, such as $H$ and $x^2$.",
@@ -419,19 +419,16 @@
           "setup": [
             "The following day, the students are given a second spring of unknown spring constant $k_2$. They attach the spring to a horizontal table and use it to launch a small block of unknown mass $M$. The students can attach $N$ identical masses to the block. Each of the added masses has a mass $m_0=0.100$ kg. Figure 2 shows the block with three masses attached.",
             "The students vary the number of masses attached to the block. In each trial they compress the spring a distance $x_0=0.100$ m and release the block from rest. The block loses contact with the spring and leaves the table horizontally. Friction and air resistance are negligible.",
-            "The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in the table."
+            "The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in Table 1."
           ],
           "tasks": [
-            "(i) Indicate which measured or calculated quantity could be plotted on the horizontal axis to yield a linear graph whose slope can be used to calculate an experimental value for $k_2$.",
-            "Vertical axis: $1/D^2$ (m⁻²)",
-            "Horizontal axis: __________",
-            "(ii) On a copy of the grid in Figure 3, plot the data points for the quantities indicated in Part C (i). Clearly scale and label the horizontal axis, including units, if appropriate.",
-            "(iii) Draw a straight best-fit line for the data graphed in Part C (ii)."
+            "(i) Label the horizontal axis of Figure 3 with a measured or calculated quantity, including units if appropriate, so that the slope of a linear graph can be used to determine $k_2$.",
+            "(ii) On a copy of the grid in Figure 3, plot the data for the quantities indicated in Part C (i). Clearly label the horizontal axis with a numerical scale.",
+            "(iii) Draw a straight best-fit line for the data plotted in Part C (ii)."
           ],
           "note": "The number of attached masses is dimensionless. If total added mass is used, the horizontal axis should be labeled in units of mass.",
-          "ask": "Refer to the second spring and the data in the table.",
           "analysis": [
-            "The students find that the relationship between $D$ and $N$ is given by the following equation.",
+            "The students correctly determine that the relationship between $D$ and $N$ is given by the following equation.",
             "$\\dfrac{1}{D^2}=\\dfrac{gM}{2hk_2x_0^2}+\\dfrac{g m_0}{2hk_2x_0^2}N$",
             "The students create a graph with $1/D^2$ plotted on the vertical axis."
           ]

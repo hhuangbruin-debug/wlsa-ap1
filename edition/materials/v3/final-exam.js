@@ -168,7 +168,7 @@ const finalExam=(()=>{
  }
  const P=practiceUI.exam;
  function navigator(s,i,popup=true){
-  const outcomes=new Set();
+  const outcomes=new Set(['correct','incorrect']);
   const tile=(q,k)=>{
    const here=i===k,flag=s.flags[k],answered=complete(s,k);
    const result=!s.submitted?'':k<20?s.answers[k]===q.key?'correct':'incorrect':
@@ -180,17 +180,19 @@ const finalExam=(()=>{
     ${here?P.pin(18):''}<span class="bb-square-number">${k%20+1}</span>${flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
   };
   const sections=[bank.mcq,bank.frq].map((items,j)=>{
-   const heading=j?'Section II: Free Response':'Section I: Multiple Choice';
+   const heading=s.submitted?(j?'Section II - FRQ':'Section I - MCQ'):
+    (j?'Section II: Free Response':'Section I: Multiple Choice');
    const grid=`<div class="bb-question-grid">${items.map((q,k)=>tile(q,20*j+k)).join('')}</div>`;
    return popup?`<section class="bb-nav-section"><h2 class="bb-nav-section-title">${heading}</h2>${grid}</section>`:
     `<section class="bb-review-group"><h3>${heading}</h3><div class="bb-review-grid">${grid}</div></section>`;
   }).join('');
   if(!popup)return sections;
-  const labels={correct:'Full credit',incorrect:'No credit',partial:'Partial credit',pending:'Self-check pending'};
-  const legend=s.submitted?[...outcomes].map(result=>`<span><i class="bb-legend-result is-${result}"></i>${labels[result]}</span>`).join(''):
+  const labels={correct:'Correct',incorrect:'Incorrect',partial:'Partial credit',pending:'Grading pending'};
+  const title=s.submitted?'Answer review questions':'All questions';
+  const legend=s.submitted?Object.keys(labels).filter(result=>outcomes.has(result)).map(result=>`<span><i class="bb-legend-result is-${result}"></i>${labels[result]}</span>`).join(''):
    '<span><i class="bb-legend-unanswered"></i>Unanswered</span><span><i class="bb-legend-flag"></i>For Review</span>';
-  return `<section class="bb-nav-popover" role="dialog" aria-label="Question navigation">
-   <div class="bb-nav-heading"><strong>All questions</strong><button data-fe="close" aria-label="Close question navigation">${ic('X',21)}</button></div>
+  return `<section class="bb-nav-popover${s.submitted?' fe-review-nav':''}" role="dialog" aria-label="${s.submitted?title:'Question navigation'}">
+   <div class="bb-nav-heading"><strong>${title}</strong><button data-fe="close" aria-label="Close question navigation">${ic('X',21)}</button></div>
    <div class="bb-legend bb-feedback-legend"><span>${P.pin(19)}Current</span>${legend}</div>
    <div class="bb-nav-sections">${sections}</div>
    ${s.submitted?'':'<button class="bb-go-review" data-fe="check">Go to Review Page</button>'}</section>`;
@@ -265,14 +267,12 @@ const finalExam=(()=>{
  }
  function mcqVerdict(answer,key){
   const right=answer===key;
-  const [outcome,message,path]=!answer?['skipped','You skipped this question','M6 10h8']:
-   right?['right','You got this right','M5 10l3.5 3.5L15 7']:['wrong','You got this wrong','M6.5 6.5l7 7m0-7l-7 7'];
-  return `<span class="fe-verdict is-${outcome}" role="status">
-   <svg aria-hidden="true" width="21" height="21" viewBox="0 0 20 20">
-    <circle cx="10" cy="10" r="10" fill="currentColor"/>
-    <path d="${path}" fill="none" stroke="var(--verdict)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  const message=right?'Correct':answer?'Incorrect':'Unanswered';
+  return `<span class="fe-verdict ${right?'is-right':'is-wrong'}" role="status">
+   <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="${right?'M20 6 9 17l-5-5':'M18 6 6 18M6 6l12 12'}"/>
    </svg>
-   <span>${message}</span><b>${right?2:0}/2 points</b></span>`;
+   <span>${message}</span></span>`;
  }
  function sitting(s,i){
   const review=!!s.submitted,mc=i<20,q=question(s,i),kind=mc?'MCQ':'FRQ';

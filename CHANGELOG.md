@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 15:49 · Compact final mock answer review on Olive
+
+- Matched APStudy’s answer review navigator and the status beside the MCQ number. The review strip shows a green check with Correct or a red cross with Incorrect or Unanswered on light gray. The dashed rule applies only to that strip. The navigator uses the reference title, section labels, color legend, current pin and underline. It retains all four FRQs and displays pending grades when applicable. The active exam, answer choices, explanations, scoring guide and saved work are unchanged.
+- Ran `python3 build.py`, Node suites, JavaScript syntax checks in dist, offline reader tests and ZIP integrity checks. Compared the preview download with the built archive. Checked English desktop and Chinese mobile locally, in preview and on Olive. Verified all three status labels, 24 tiles, the pending legend, question navigation, timed submission, saved answers and grading in isolated profiles. Compared the live assets to the build. Inspected a sample with Question 12 incorrect and four partial-credit FRQs.
+- Olive only, release `cb53dd63b4d7dff6`, deployment `dpl_3qWCbyQpy71GwsT4Ah8svma4PSog`. Remote main remained at `d10fbf9`. The [latest existing GitHub Actions run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) concluded with success. No push or production promotion.
+
 ## 2026-12-20 15:39 · Clear MCQ results in Olive’s final mock
 
 - Added a full-width review strip with a check and “You got this right”, a cross and “You got this wrong”, or a dash and “You skipped this question”. The score appears on the right. A filled letter and heavier border identify the selected option. Active questions and scoring are unchanged.

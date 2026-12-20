@@ -150,25 +150,22 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-reader .fe-time-warning button:hover{background:#ffffff25}
 .fe-reader .fe-time-warning button:focus-visible{outline:2px solid white;outline-offset:-3px}
 
-/* After submission, use words and a symbol as well as color for each MCQ result. */
-.fe-reader .pt-strip:has(.fe-verdict){padding:0;align-items:stretch}
-.fe-reader .pt-strip:has(.fe-verdict)::after{display:none}
-.fe-reader .pt-strip:has(.fe-verdict)>strong{min-width:44px;font-weight:700}
-.fe-reader .fe-verdict{
- --verdict:#414c5c;display:flex;flex:1;align-items:center;gap:10px;
- background:var(--verdict);color:#fff;min-height:44px;padding:8px 14px;
- font:700 17px/1.3 "Practice Roboto",Arial,sans-serif
+/* Match the reference only in submitted answer review. */
+.fe-reader .pt-strip:has(.fe-verdict){
+ --exam-rule:repeating-linear-gradient(90deg,#171717 0 22px,transparent 22px 24px)
 }
-.fe-reader .fe-verdict.is-right{--verdict:#126345}
-.fe-reader .fe-verdict.is-wrong{--verdict:#a51d39}
-.fe-reader .fe-verdict svg{flex:none}
-.fe-reader .fe-verdict b{margin-left:auto;border-left:1px solid #ffffff80;padding-left:14px;white-space:nowrap;font-size:15px}
+.fe-reader .fe-verdict{
+ display:inline-flex;align-items:center;gap:7px;padding-inline:14px;
+ font:700 14px/1.2 "Practice Roboto",Arial,sans-serif
+}
+.fe-reader .fe-verdict.is-right{color:#1b684e}
+.fe-reader .fe-verdict.is-wrong{color:#a21f38}
+.fe-reader .fe-review-nav .bb-legend{border-color:#888}
+.fe-reader .fe-review-nav .bb-legend.bb-feedback-legend{justify-content:space-around;column-gap:12px}
+.fe-reader .fe-review-nav .lucide-map-pin circle{fill:none;stroke:currentColor}
+.fe-reader .fe-review-nav .bb-current-pin{top:-21px}
+.fe-reader .fe-review-nav .bb-question-grid{column-gap:8px}
 .fe-reader .pt-choice [data-option][aria-checked=true]:is(.right,.wrong){box-shadow:inset 0 0 0 1px var(--verdict)}
 .fe-reader .pt-choice [data-option].right{--verdict:#126345}
 .fe-reader .pt-choice [data-option].wrong{--verdict:#a51d39}
 .fe-reader .pt-choice [data-option][aria-checked=true]:is(.right,.wrong) .pt-letter{background:var(--verdict);border-color:var(--verdict);color:white}
-@media(max-width:600px){
- .fe-reader .pt-strip:has(.fe-verdict)>strong{min-width:36px}
- .fe-reader .fe-verdict{font-size:15px;padding:8px 10px;gap:7px}
- .fe-reader .fe-verdict b{padding-left:9px;font-size:14px}
-}

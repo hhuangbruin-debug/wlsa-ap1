@@ -88,25 +88,29 @@ async function check(browser,lang,width){
  await page.goto(url);await l('.fe-results').waitFor();
  assert.match(await l('.fe-results').innerText(),/2\/40/);
  assert.equal(await l('#ptDraft,.fe-clock,[data-fe=start]').count(),0);
- for(const [index,outcome,message,score] of [
-  [0,'right','You got this right','2/2 points'],
-  [11,'wrong','You got this wrong','0/2 points'],
-  [19,'skipped','You skipped this question','0/2 points']
+ for(const [index,outcome,message] of [
+  [0,'right','Correct'],
+  [11,'wrong','Incorrect'],
+  [19,'wrong','Unanswered']
  ]){
   if(index){await l('.pt-navigator').click();await l('[data-index="'+index+'"]').click()}
   const verdict=l('.fe-verdict.is-'+outcome);
-  assert.equal(await verdict.locator('span').innerText(),message);
-  assert.equal(await verdict.locator('b').innerText(),score);
+  assert.equal(await verdict.innerText(),message);
+  assert(await l('.pt-strip').evaluate(n=>n.offsetHeight===33&&getComputedStyle(n,'::after').backgroundImage.includes('repeating-linear-gradient')));
   assert.equal(await verdict.locator('svg').count(),1);
   assert(await verdict.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().right<=innerWidth));
-  assert.equal(await l('[data-option][aria-checked=true]').count(),outcome==='skipped'?0:1);
+  assert.equal(await l('[data-option][aria-checked=true]').count(),index===19?0:1);
   if(process.env.CAPTURE){
    await page.waitForFunction(()=>[...document.querySelectorAll('.pt-grid img')].every(img=>img.naturalWidth));
    await l('.pt-strip').scrollIntoViewIfNeeded();
-   await shot('verdict-'+outcome);
+   await shot('verdict-'+(index===19?'skipped':outcome));
   }
  }
  await l('.pt-navigator').click();
+ assert.equal(await l('.bb-nav-heading strong').innerText(),'Answer review questions');
+ assert.deepEqual(await l('.bb-nav-section-title').allTextContents(),['Section I - MCQ','Section II - FRQ']);
+ assert.deepEqual(await l('.bb-nav-popover .bb-legend span').allTextContents(),['Current','Correct','Incorrect','Grading pending']);
+ assert.deepEqual(await l('.bb-nav-section').evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll('.bb-square').length)),[20,4]);
  const misses=l('.bb-nav-popover .is-incorrect .bb-square-number');
  assert.equal(await misses.count(),19);
  assert(await misses.evaluateAll(ns=>ns.every(n=>getComputedStyle(n).color==='rgb(255, 255, 255)')));

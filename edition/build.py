@@ -32,6 +32,12 @@ assert len(unit_bank["items"]) == 1286 and len(unit_bank["forms"]) == 6
 shutil.copyfile("src/styles.css", P / "edition.css")
 shutil.copyfile("node_modules/katex/dist/katex.min.js", P / "equations.js")
 shutil.copyfile("node_modules/katex/LICENSE", P / "equations-LICENSE.txt")
+shutil.copyfile("node_modules/mathlive/mathlive.min.js", P / "mathlive.js")
+shutil.copyfile("node_modules/mathlive/LICENSE.txt", P / "mathlive-LICENSE.txt")
+mathlive_fonts = P / "mathlive-fonts"
+if mathlive_fonts.exists():
+    shutil.rmtree(mathlive_fonts)
+shutil.copytree("node_modules/mathlive/fonts", mathlive_fonts)
 
 
 def read(k, fields, n):
@@ -296,7 +302,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision", "ai-study", "v3/original-parity")
+            for s in ("dashboard", "selection", "frq-equation-bank", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision", "ai-study", "v3/original-parity")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
@@ -308,10 +314,11 @@ def bilingual(target, names):
 
 bilingual("runtime.js", ["lab", "app"])
 bilingual("refresh.js", ["updates"])
-files = ["edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "equations.js", "runtime.js", "refresh.js", "vercel.json"]
+files = ["edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "equations.js", "mathlive.js", "runtime.js", "refresh.js", "vercel.json"]
 version = hashlib.sha256(
     html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
+    + b"".join(p.name.encode() + p.read_bytes() for p in sorted(mathlive_fonts.iterdir()) if p.is_file())
 ).hexdigest()[:16]
 online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
 online = online.replace("</body>", '<script src="refresh.js"></script></body>')
@@ -339,6 +346,23 @@ for k, v in assets.items():
     css = css.replace("url(" + k + ")", "url(" + v + ")")
     html = html.replace('href="' + k + '"', 'href="' + v + '"')
 html = html.replace('<link rel="stylesheet" href="edition.css">', "<style>" + css + "</style>")
+katex_css = (P / "revision-notes/assets/katex.min.css").read_text()
+katex_css = re.sub(
+    r"url\(fonts/([^)]*\.woff2)\)",
+    lambda match: "url(" + uri(P / "revision-notes/assets/fonts" / match[1]) + ")",
+    katex_css,
+)
+html = html.replace(
+    '<link rel="stylesheet" href="revision-notes/assets/katex.min.css">',
+    "<style>" + katex_css + "</style>",
+)
+mathlive_css = Path("node_modules/mathlive/mathlive-fonts.css").read_text()
+mathlive_css = re.sub(
+    r"url\(fonts/([^)]+)\)",
+    lambda match: "url(" + uri(mathlive_fonts / match[1]) + ")",
+    mathlive_css,
+)
+html = html.replace("</head>", "<style>" + mathlive_css + "</style></head>")
 html = html.replace('<script src="local-exam-library/questions.js"></script>', '')
 html = html.replace(
     "<body>",
@@ -351,15 +375,20 @@ for script in ["icons", "data", "equations", "runtime"]:
         f'<script src="{script}.js"></script>',
         "<script>" + (P / (script + ".js")).read_text() + "</script>",
     )
-assert "<script src=" not in html
+assert html.count('<script src="mathlive.js"></script>') == 1
+assert html.count("<script src=") == 1
 with zipfile.ZipFile(
     P / "AP_Physics_1_2027.zip.tmp", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8
 ) as z:
     z.write(P / "AP_Physics_1_Bilingual_Reference.pdf", "AP_Physics_1_Bilingual_Reference.pdf")
     z.writestr("AP_Physics_1_Henry_Huang.html", html)
+    z.write(P / "mathlive.js", "mathlive.js")
     for p in (P / "fonts").glob("*.txt"):
         z.write(p, "licenses/" + p.name)
     z.write(P / "equations-LICENSE.txt", "licenses/katex.txt")
+    z.write(P / "mathlive-LICENSE.txt", "licenses/mathlive.txt")
+    for font in sorted(mathlive_fonts.iterdir()):
+        z.write(font, "mathlive-fonts/" + font.name)
     with zipfile.ZipFile(P / "classic/AP_Physics_1_2027.zip") as original:
         for name in original.namelist():
             z.writestr("classic/"+name,original.read(name))

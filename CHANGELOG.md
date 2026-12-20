@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:02 · Visual AP Physics 1 equation builder
+
+- Replaced the raw LaTeX input popup with a visual math field, symbol and layout tiles, and a searchable set of 65 editable formulas organized by topic. Removed number tiles and gave the toolbar an explicit `f(x)` icon. The formula list follows the current College Board AP Physics 1 reference information and adds common classroom relations.
+- Matched the practice interface with a plain white panel, thin borders, neutral tiles, and no blurred backdrop. Enlarged math layout in the formula list and saved responses, separated initial velocity subscripts for readability, and included local MathLive fonts and scripts in the standard site and offline build.
+- Validation: `npm ci` and the ordinary `python3 build.py` passed. All generated JavaScript passed `node --check`; the offline ZIP passed integrity checking and its seven download pieces matched byte for byte. All Node suites passed. Chrome checked the visual builder, empty-layout validation, formula bank rendering, edit/reload/submit/AI flow, mobile fit, and the optional keyboard in English and Chinese from the offline package. The full practice browser regression and saved-attempt/revision regression passed in both languages before the final keyboard-toggle adjustment; the equation flow passed again after it. GitHub Actions and OLIVE deployment are pending. The original production site remains untouched.
+
 ## 2026-12-20 09:39 · Equation editor verified on OLIVE
 
 - Promoted deployment `dpl_6AEvGsU7zA3nEPFYPJCTtrR55MrG` from source commit `e3000df` to `wlsa-ap1-olive.vercel.app`, release `e4b7f44029f1b5d3`.

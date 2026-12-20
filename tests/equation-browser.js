@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 
 async function check(browser,base,lang){
- const context=await browser.newContext();
+ const context=await browser.newContext({viewport:{width:lang==='zh'?390:1280,height:lang==='zh'?844:800}});
  const page=await context.newPage();
  page.setDefaultTimeout(10000);
  const errors=[];
@@ -11,39 +11,61 @@ async function check(browser,base,lang){
  try{
   await page.goto(base+'?lang='+lang+'#practice/item/WFP-5');
   await page.locator('#ptDraft').fill('Momentum is conserved: ');
+  assert.equal(await page.locator('[data-edit=equation] .pt-fx-icon').textContent(),'f(x)');
   await page.locator('[data-edit=equation]').click();
   const dialog=page.locator('.pt-equation-dialog');
-  await dialog.locator('textarea').fill('\\frac{');
+  const field=dialog.locator('math-field');
+  assert.equal(await dialog.locator('textarea').count(),0);
+  assert.equal(await dialog.locator('[data-symbol="1"]').count(),0);
+  const bounds=await dialog.boundingBox();
+  assert(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<= (lang==='zh'?390:1280)+1&&bounds.y+bounds.height<=(lang==='zh'?844:800)+1);
+  if(lang==='zh'){
+   await dialog.locator('[data-keyboard]').click();
+   assert.equal(await page.evaluate(()=>mathVirtualKeyboard.visible),true);
+   await dialog.locator('[data-keyboard]').click();
+   assert.equal(await page.evaluate(()=>mathVirtualKeyboard.visible),false)
+  }
+  await dialog.locator('[data-structure]').first().click();
   assert.equal(await dialog.locator('[data-insert]').isDisabled(),true);
-  await dialog.locator('textarea').fill('p=mv');
-  assert.equal(await dialog.locator('[data-insert]').isEnabled(),true);
-  assert.equal(await dialog.locator('.katex-mathml annotation').textContent(),'p=mv');
+  await page.keyboard.type('1');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('2');
+  await dialog.locator('[data-insert]').waitFor({state:'visible'});
+  await page.waitForFunction(()=>!document.querySelector('.pt-equation-dialog [data-insert]').disabled);
+  const first=await field.evaluate(el=>el.value);
+  assert.match(first,/\\frac/);
   await dialog.locator('[data-insert]').click();
   const equation=page.locator('#ptDraft .pt-equation');
-  assert.equal(await equation.getAttribute('data-latex'),'p=mv');
-  assert.equal(await equation.locator('annotation').textContent(),'p=mv');
+  assert.equal(await equation.getAttribute('data-latex'),first);
+  assert.match(await equation.locator('annotation').textContent(),/\\frac/);
   await page.reload();
   await equation.waitFor();
-  assert.equal(await equation.getAttribute('data-latex'),'p=mv');
+  assert.equal(await equation.getAttribute('data-latex'),first);
   await equation.dblclick();
-  await dialog.locator('textarea').fill('p=\\frac{mv^2}{v}');
+  await dialog.locator('[data-eq-tab=formulas]').click();
+  assert.equal(await dialog.locator('[data-formula]').count(),65);
+  assert.equal(await dialog.locator('.katex-error').count(),0);
+  await dialog.locator('[aria-label="Search formulas"]').fill('Translational kinetic energy');
+  await dialog.locator('[data-formula]').click();
   assert.equal(await dialog.locator('[data-insert]').isEnabled(),true);
+  const selected=await field.evaluate(el=>el.value);
+  assert.match(selected,/K=.*mv\^2/);
   await dialog.locator('[data-insert]').click();
-  assert.equal(await equation.getAttribute('data-latex'),'p=\\frac{mv^2}{v}');
+  assert.equal(await equation.getAttribute('data-latex'),selected);
   const saved=await page.evaluate(()=>localStorage.getItem('wlsa-ap1-practice-v1-single-WFP-5'));
-  assert.match(saved,/"math","p=\\\\frac\{mv\^2\}\{v\}"/);
+  assert.match(saved,/"math","K=/);
   await page.locator('[data-act=forward]').click();
   await page.locator('[data-act=requestSubmit]').click();
   await page.locator('[data-act=submit]').click();
   await page.locator('.pt-results-actions [data-goto]').click();
   const submitted=page.locator('.pt-past-draft .pt-equation');
   await submitted.waitFor();
-  assert.equal(await submitted.getAttribute('data-latex'),'p=\\frac{mv^2}{v}');
+  assert.equal(await submitted.getAttribute('data-latex'),selected);
   await page.locator('[data-ai-grade]').click();
   await page.locator('#ai-answer').waitFor();
-  assert.match(await page.locator('#ai-answer').inputValue(),/\$p=\\frac\{mv\^2\}\{v\}\$/);
+  assert((await page.locator('#ai-answer').inputValue()).includes('$'+selected+'$'));
   assert.deepEqual(errors,[]);
-  console.log(lang,base.startsWith('file:')?'offline':'online','equation insert, reload, edit, submission and AI handoff passed');
+  console.log(lang,base.startsWith('file:')?'offline':'online','visual equation builder, formula bank, reload, editing, submission and AI handoff passed');
  }finally{await context.close()}
 }
 

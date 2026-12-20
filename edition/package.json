@@ -2,6 +2,7 @@
   "name": "wlsa-ap1-equations",
   "private": true,
   "dependencies": {
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "mathlive": "0.111.4"
   }
 }

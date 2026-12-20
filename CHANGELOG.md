@@ -7,6 +7,17 @@
 - Stretched chapter links across the contents panel to override the site's generic centered navigation rule. Aligned section keys and titles in consistent columns, including wrapped titles, and use the wider two-column contents layout at tablet widths. The fold control and section routes remain the same.
 - Validation before integrating concurrent OLIVE work: `python3 build.py` produced release `7fc2ff485fd9d6fa`; all Node suites, generated JavaScript syntax, offline ZIP integrity and seven-part byte comparison passed. The extracted offline edition passed English and Chinese revision navigation, quiz, saved-work and search checks. Chrome confirmed aligned link and title positions, working folding, and no horizontal overflow at 390, 900, 1201 and 1440 px in both languages. Deployment checks will follow after integrating the newer mock-exam release.
 
+## 2026-12-20 11:20 · Verified mock guides on Olive
+
+- Olive serves `4a62f2a0d5f97806` from `bebd00f`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50574948445) passed. The original production site was unchanged.
+- On the preview and Olive, Chrome checked representative saved reviews from Forms A–H and random mode in English and Chinese. Remote question images loaded, ordinary and enlarged guides agreed, and self-assessed points survived reload. The seven hosted offline parts produced a 55,810,695-byte ZIP with the same SHA-256 as the tested local build.
+
+## 2026-12-20 11:19 · Mock exam answer and scoring guide audit
+
+- Reviewed the 336 multiple-choice and 32 free-response placements in Forms A through H. No answer letters needed changing. Checked all 1,111 random-bank keys against the original marked answers and all 46 eligible written-response point allocations against the source guides. The question banks, choices, order, saved answers and score weights are unchanged.
+- Updated five workbook-based mock reviews and replaced ten unit-bank MCQ explanations and eight written-response guides. Fixes include the half-period in D6, launch speed in C’s third FRQ, signed velocity changes in E’s third FRQ, and the scale of the cylinder inertia in random mode. Corrected guides follow each question in both ordinary and enlarged review.
+- Built with `python3 build.py`. All seven Node suites, generated JavaScript syntax, archive integrity and the seven-part comparison passed. New regression checks grade both correct and incorrect answers across all fixed forms. Chrome checked English desktop and Chinese mobile review, enlargement and saved self-scores locally, using stand-in images for the remote library. Extracted offline Forms A and B passed in both languages. The full mock implementation is on the Olive branch.
+
 ## 2026-12-20 11:13 · Verified multiline equations on Olive
 
 - Olive now serves release `b7ba938728afb4b4` from `7bf45ef` on `codex/olive-original-parity`, deployment `dpl_AMVp9tUsb8wbXPSLxQYqFRht4a5k`. The original production release remains `3a66c114aa4e5096`. Integrated the concurrent workbook scoring and revision Concept Review updates before deployment.

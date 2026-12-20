@@ -1365,8 +1365,8 @@ const mockReviewNotes = {
   'WK-19': 'As a light ball gains speed, upward air resistance increases. Its downward acceleration decreases, so the fall takes longer than a constant-g calculation predicts.',
   'WE-3': 'The ball’s speed stays constant as its velocity changes direction. Its kinetic energy stays constant too, so the net work equals ΔK = 0.',
   'WT-7': 'At tipping, the roof edge is the pivot. The plank’s center lies 2.5 − 2.0 = 0.50 m inside that edge. Balancing torques gives 100g(0.50 m) = 50gx, so x = 1.0 m.',
-  'WD-29': 'Take upward as positive. The scale reads the normal force N. The downward acceleration gives N − mg = −m(1.0 m/s²), so N = 50(9.8 − 1.0) N = 440 N. The nearest choice is 450 N.',
-  'WG-22': 'The spacecraft is still at P immediately after the brief forward thrust. Its tangential speed now exceeds the circular speed at that radius. It moves outward into an ellipse whose closest point to Earth is P.',
+  'WD-29': 'Take upward as positive. The scale reads the normal force N. The downward acceleration gives N − mg = −m(1.0 m/s²), so N = 50(9.8 − 1.0) N = 440 N. Using g ≈ 10 m/s² gives the listed 450 N.',
+  'WG-22': 'Assume a small forward thrust that keeps the spacecraft in a bound orbit. The spacecraft is still at P immediately after the thrust. Its tangential speed now exceeds the circular speed at that radius. It moves outward into an ellipse whose closest point to Earth is P.',
   'WK-32': 'From rest, distance fallen is proportional to elapsed time squared. At 2 s the total distance is 4h. Subtract the first second’s h to obtain 3h during the next second.',
   'WE-30': 'The area under the force–displacement graph equals the change in kinetic energy. The first three graphs each cover half the grid. The curved graph lies above the diagonal and encloses more area.',
   'WP-33': 'The vertical momenta cancel. The horizontal momenta add to 2m₀v₀ cos 60°. Dividing by the combined mass 2m₀ gives a final speed of v₀/2.',
@@ -1432,7 +1432,7 @@ const mockReviewNotes = {
     '(a) 2 pts · Use 55 = 25(3.0) + ½a(3.0)². The acceleration points left and has magnitude 4.44 m/s².',
     '(b) 1 pt · Draw the upward normal force, downward weight and leftward static friction on the crate.',
     '(c) 2 pts · The crate stays fixed relative to the bed. The largest static friction is μₛmg, so the minimum coefficient is 4.44/9.8 ≈ 0.45.',
-    '(d) 2 pts · For the new setup, a = 25/10 = 2.5 m/s². The spring alone accelerates the crate. Its extension is ma/k = 900(2.5)/9200 ≈ 0.245 m.',
+    '(d) 2 pts · Assuming uniform acceleration in the new setup, a = 25/10 = 2.5 m/s². The spring alone accelerates the crate. Its extension is ma/k = 900(2.5)/9200 ≈ 0.245 m.',
     '(e) 1 pt · Less. At constant velocity in equilibrium, the net horizontal force is zero. With no friction the spring must be relaxed.'
   ].join('\n'),
   'WFP-9': [
@@ -1449,7 +1449,7 @@ const mockReviewNotes = {
   'WFC-4': [
     '(a) 2 pts · Time N complete revolutions. Divide the total distance 2πrN by the elapsed time. Multiple turns reduce the effect of reaction time.',
     '(b) 2 pts · The horizontal-cord model gives T = mv²/r = 0.200(3.7)²/0.500 = 5.476 N, or about 5.5 N.',
-    '(c) 2 pts · State your denominator. Using the mean of the two values gives 100 × |5.8 − 5.476| ÷ 5.638 ≈ 5.7%. The scan uses a signed comparison with the measured value and rounds the prediction first.',
+    '(c) 2 pts · State your denominator. Using the mean of the two values gives 100 × |5.8 − 5.476| ÷ 5.638 ≈ 5.7%. Using 5.5 N gives 5.3% by the same method. Also accept the signed comparison with the measured value if the reference is stated. The rounded prediction is 5.2% low.',
     '(d) 4 pts · Show weight downward and tension toward the tube, above horizontal. The vertical component balances weight. The inward component gives the centripetal force. Hence tan θ = gr/v², giving about 20° above horizontal. Using the measured tension instead with sin θ = mg/T gives a similar angle.'
   ].join('\n'),
   'WFS-1': [
@@ -2318,11 +2318,25 @@ const mockExam=(()=>{
   if(q.src==='wb')return 'Practice Book · '+escape(q.label||'p. '+q.page)+' · '+q.id;
   return escape(practiceUI.sourceName(q))+' · '+q.id
  }
+ // Use the same solution for ordinary review and enlarged scans. Some
+ // source scans contradict their own answer or refer to a missing option.
+ function reviewGuide(q,e){
+  const correction=mockGuideCorrections[q.id];
+  if(Array.isArray(correction))return correction.map((part,index)=>
+   `<p><b>(${String.fromCharCode(97+index)}) ${q.partPoints[index]} pts</b> · ${escape(part)}</p>`
+  ).join('');
+  const note=correction||mockReviewNotes[q.id];
+  const text=note?`<p class="mx-explanation">${escape(note)}</p>`:'';
+  if(correction||q.id==='WT-3'||q.id==='WG-22')return text;
+  const guide=local(q)?scans(q.guide,'Scoring guide'):P.explanation(q,e);
+  if(!note)return guide;
+  const label=q.kind==='FRQ'?'Original scoring guide':'Workbook solution';
+  return text+`<details><summary>${label}</summary>${guide}</details>`
+ }
  function reviewItem(s,i,j){
   review={s,i,j};
-  const e=s[sections[i]][j],q=bank.get(e.id),note=mockReviewNotes[q.id];
+  const e=s[sections[i]][j],q=bank.get(e.id);
   const link=n=>'#mock/review/'+s.uid+'/'+i+'/'+n;
-  const guide=local(q)?scans(q.guide,'Scoring guide'):P.explanation(q,e);
   return `<div class="mx-review" lang="en">
    <div class="mx-crumb"><a href="#mock/results/${s.uid}">← Results</a> / ${labels[i]} / Question ${j+1}</div>
    <div class="mx-reading">
@@ -2330,8 +2344,8 @@ const mockExam=(()=>{
     <section class="mx-guidance">
      ${i?`<h2>${types[j]}</h2><label>Your points <select id="mx-marks"><option value="">—</option>${Array.from({length:weights[j]+1},(_,n)=>`<option ${e.points===n?'selected':''}>${n}</option>`).join('')}</select> / ${weights[j]}</label>`:`<h2>${e.answer?e.correct?'Correct':'Incorrect':'Unanswered'}</h2><p>Your answer <b>${escape(e.answer||'—')}</b>　 Correct answer <b>${q.key}</b></p>`}
      <div class="mx-meta">${source(q)}</div>${local(q)?'<button class="course-btn secondary" data-mx="scan">Enlarge scan</button>':''}
-     ${note?`<p class="mx-explanation">${escape(note)}</p><details><summary>${i?'Original scoring guide':'Workbook solution · option labels may differ'}</summary>${guide}</details>`:guide}
-     ${i?'<small>Use the mock point scale. The source guide may use different totals.</small>':''}
+     ${reviewGuide(q,e)}
+     ${i&&!local(q)?'<small>Use the mock point scale. The source guide may use different totals.</small>':''}
     </section>
    </div><div class="mx-launch">${j?`<a class="course-btn secondary" href="${link(j-1)}">Back</a>`:''}<a class="course-btn" href="${j<s[sections[i]].length-1?link(j+1):'#mock/results/'+s.uid}">${j<s[sections[i]].length-1?'Next':'Results'}${campus.arrow}</a></div></div>`
  }
@@ -2507,12 +2521,14 @@ const mockExam=(()=>{
  function scanView(){
   const entry=review?review.s[sections[review.i]][review.j]:current(),q=bank.get(entry.id);
   const choices=Object.entries(q.options).map(([letter,imgs])=>'<div class="scan-line"><b>'+letter+'</b><div>'+scans(imgs,letter)+'</div></div>').join('');
-  modal('<div class="scan-view"><div>'+scans(q.stem,'Question')+choices+(review?scans(q.guide,'Scoring guide'):'')+'</div></div>'+
+  modal('<div class="scan-view"><div>'+scans(q.stem,'Question')+choices+(review?reviewGuide(q,entry):'')+'</div></div>'+
     '<div class="scan-actions"><button class="btn quiet" data-mx="smaller" aria-label="Zoom out">−</button><button class="btn quiet" data-mx="bigger" aria-label="Zoom in">+</button><button class="btn blue" data-mx="close">Close</button></div>')
  }
  function resizeScan(factor){
   const inner=$('.scan-view>div');
-  inner.style.width=Math.min(1500,Math.max(300,inner.offsetWidth*factor))+'px'
+  const width=Math.min(1500,Math.max(300,inner.offsetWidth*factor));
+  inner.style.width=width+'px';
+  inner.style.fontSize=Math.max(14,18*width/820)+'px'
  }
  function zoom(button){
   const fig=button.closest('figure');if(!fig)return;

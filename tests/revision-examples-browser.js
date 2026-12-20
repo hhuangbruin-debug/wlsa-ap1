@@ -26,11 +26,12 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
      if(!card.classList.contains('is-current'))card.querySelector('button').click();
      const example=card.querySelector('.rev-example[id^="example-"]');
      const blocks=[...card.querySelectorAll('.rev-working')];
+     const quiz=card.querySelector('.mcq');
+     if(quiz&&blocks.length)throw Error('Unexpected MCQ working '+example?.id);
      if(example){
       examples++;
-      if(!blocks.length||!blocks.every(b=>b.closest('details.solution:not([open]),.reason[hidden]')))throw Error('Reveal failed '+example.id);
+      if(!quiz&&(!blocks.length||!blocks.every(b=>b.closest('details.solution:not([open])'))))throw Error('Reveal failed '+example.id);
      }else if(blocks.length)throw Error('Unexpected working outside numbered example');
-     const quiz=card.querySelector('.mcq');
      if(example?.id==='example-4-5'){
       const letters=[...example.querySelectorAll('.example-question strong')].map(e=>e.textContent);
       if(quiz||letters.join('')!=='A.B.C.D.'||blocks.length!==4)throw Error('Expected four written prompts in 4.5');
@@ -48,6 +49,13 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
       quiz.querySelector('input[value="'+quiz.dataset.answer+'"]').click();
       quiz.querySelector('button.check').click();
       if(!quiz.querySelector('.rev-right input:checked')||quiz.querySelector('.reason').hidden)throw Error('Missing feedback');
+      const reason=quiz.querySelector('.reason');
+      if(!reason.textContent.trim()||card.querySelector('.rev-working'))throw Error('Wrong MCQ explanation '+example?.id);
+      const toggle=quiz.querySelector('.rev-reveal');
+      toggle.click();
+      if(!reason.hidden)throw Error('MCQ explanation did not close');
+      toggle.click();
+      if(reason.hidden||card.querySelector('.rev-working'))throw Error('MCQ explanation did not reopen correctly');
       if(card.querySelector('#example-2-18')&&quiz.dataset.answer!=='3')throw Error('Wrong period ratio');
      }else{
       card.querySelector('details.solution summary').click();
@@ -77,7 +85,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
   await lab.locator('details.solution > summary').click();
   await lab.locator('.rev-working > p:last-child').waitFor();
   assert.equal(examples+1,103);
-  assert.equal(parts+await lab.locator('.rev-working').count(),132);
+  assert.equal(parts+await lab.locator('.rev-working').count(),91);
   console.log({sections:sections.length,questions,choices,errors});
   assert.equal(questions,158);
   assert.equal(choices,41);

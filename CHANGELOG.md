@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 21:19 · Five-step working for written examples only
+
+- Kept the full explanations and removed the extra five-step display from all 41 multiple-choice examples, including 4.13. Written examples retain 91 sets of working, including all four parts of 4.5.
+- Verified release 29cc7609a1fb62a7 with python3 build.py, all Node tests, built JavaScript syntax checks, ZIP integrity and byte-for-byte reassembly. Chrome passed 158 exercises across 56 sections in English and Chinese, including MCQ answer checks, hiding and reopening explanations, and a separate lab check. Verified 4.5 and 4.13 locally and offline at 320, 390 and 1440 px.
+
 ## 2026-12-20 21:13 · Revised momentum examples 4.5 and 4.13
 
 - Updated the prompts, full explanations, search text and five-step working for both examples. Example 4.5 now uses A. through D. for its four written parts and specifies the stopping distances, deceleration and passenger assumptions. Example 4.13 retains its diagram and tests impact versus swing with four selectable intervals and answer A.

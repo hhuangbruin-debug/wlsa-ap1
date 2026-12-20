@@ -218,14 +218,13 @@ function revisionQuestions(label,prepareQuiz){
     const title=answer&&h.textContent.trim()||p.title;
     h.remove();
     example.querySelectorAll('.example-label').forEach(n=>n.remove());
-    // Both the disclosure and the quiz move these nodes into the hidden explanation.
-    const steps=p.working?.[example.id];
-    if(answer&&steps&&window.katex)answer.append(...steps.map(compactWorking));
     const quiz=answer&&!review&&workedQuiz(example,answer);
     const kind=review?'FRQ':quiz?'MCQ':answer?'Example':'Check';
     if(answer&&!quiz){
      const solution=disclosure('',...answer.childNodes);
      solution.className='solution';
+     const steps=p.working?.[example.id];
+     if(steps&&window.katex)solution.append(...steps.map(compactWorking));
      answer.replaceWith(solution);
     }
     example.className='rev-example';

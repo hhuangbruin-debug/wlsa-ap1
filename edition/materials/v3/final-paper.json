@@ -1,0 +1,484 @@
+{
+  "mcq": [
+    {
+      "unit": 3,
+      "ask": "A cart moves to the right along a horizontal track. The graph shows the net horizontal force on the cart. Its kinetic energy at $x=0$ is 5 J. What is its kinetic energy at $x=6$ m?",
+      "options": [
+        "3 J",
+        "5 J",
+        "7 J",
+        "11 J"
+      ],
+      "key": "C",
+      "solution": "The positive triangle gives 6 J and the negative rectangle gives −4 J. The signed work adds 2 J to the initial 5 J.",
+      "figure": "work"
+    },
+    {
+      "unit": 4,
+      "ask": "A 0.20 kg ball moving east at 12 m/s hits a wall and rebounds west at 8.0 m/s. What is the horizontal impulse on the ball?",
+      "options": [
+        "0.80 N·s east",
+        "0.80 N·s west",
+        "4.0 N·s east",
+        "4.0 N·s west"
+      ],
+      "key": "D",
+      "solution": "With east positive, the momentum change is $0.20(-8-12)=-4.0$ N·s. The reversal makes the two speed magnitudes add.",
+      "figure": null
+    },
+    {
+      "unit": 5,
+      "ask": "A horizontal beam pivots at its left end. An upward force of magnitude $F$ acts at distance $L$ from the pivot. A second force of magnitude $F$ acts at distance $3L$ and points down and to the right at 30° below the beam. What is the net torque from these two forces?",
+      "options": [
+        "$\\frac12 FL$ counterclockwise",
+        "$\\frac12 FL$ clockwise",
+        "$2FL$ clockwise",
+        "$2FL$ counterclockwise"
+      ],
+      "key": "B",
+      "solution": "The upward force gives $FL$ counterclockwise. The downward component gives $3LF\\sin30^\\circ$ clockwise, leaving $\\frac12 FL$ clockwise.",
+      "figure": "beam"
+    },
+    {
+      "unit": 1,
+      "ask": "A package slides horizontally off a roof. A second package leaves the same point at twice the horizontal speed. Air resistance is negligible. Compared with the first package, how long is the second in flight, and how far from the base does it land?",
+      "options": [
+        "Same time, twice as far",
+        "Half the time, equally far",
+        "Twice the time, twice as far",
+        "Same time, four times as far"
+      ],
+      "key": "A",
+      "solution": "Both have the same vertical drop, initial vertical velocity and vertical acceleration. Doubling horizontal speed therefore doubles the range.",
+      "figure": null
+    },
+    {
+      "unit": 3,
+      "ask": "A sled slides down a rough hill at constant speed. For the system of the sled, hill and Earth, which energy change occurs? Neglect transfer to the air.",
+      "options": [
+        "Kinetic energy increases as gravitational potential energy decreases.",
+        "Thermal energy decreases as kinetic energy increases.",
+        "Both thermal and gravitational potential energies stay constant.",
+        "Thermal energy increases as gravitational potential energy decreases."
+      ],
+      "key": "D",
+      "solution": "Speed stays constant. Friction at the sliding surfaces converts the decrease in gravitational potential energy into thermal energy within the system.",
+      "figure": null
+    },
+    {
+      "unit": 4,
+      "ask": "Carts of masses $m$ and $3m$ are initially at rest on a level track. A compressed spring between them is released. External horizontal forces are negligible. What fraction of the final total kinetic energy of the carts belongs to the lighter cart?",
+      "options": [
+        "$\\frac34$",
+        "$\\frac12$",
+        "$\\frac14$",
+        "$\\frac1{10}$"
+      ],
+      "key": "A",
+      "solution": "The carts have equal momentum magnitudes. Since $K=p^2/(2m)$, the lighter cart has three times the energy of the heavier one, or three quarters of the total.",
+      "figure": null
+    },
+    {
+      "unit": 5,
+      "ask": "Two beads, each of mass $m$, are fixed to a light rod at distances $r$ and $3r$ from a fixed axis perpendicular to the rod. Both are moved to distance $2r$. Under the same nonzero net torque, what is the ratio of the new angular acceleration to the original?",
+      "options": [
+        "$\\frac45$",
+        "$\\frac54$",
+        "$\\frac32$",
+        "$1$"
+      ],
+      "key": "B",
+      "solution": "The rotational inertia changes from $10mr^2$ to $8mr^2$. For fixed torque, $\\alpha$ changes by the inverse factor $10/8$.",
+      "figure": null
+    },
+    {
+      "unit": 3,
+      "ask": "A motor lifts a crate vertically. At instant P the crate moves up at speed $v$ with upward acceleration $g/2$. At instant Q it moves up at constant speed $2v$. What is the ratio of the mechanical power delivered to the crate at P to that at Q?",
+      "options": [
+        "$\\frac12$",
+        "$\\frac34$",
+        "$\\frac43$",
+        "$\\frac32$"
+      ],
+      "key": "B",
+      "solution": "The lifting forces are $3mg/2$ and $mg$. Comparing force times speed gives $(3mg/2)v/(2mgv)=3/4$.",
+      "figure": null
+    },
+    {
+      "unit": 4,
+      "ask": "Identical carts moving at the same speed hit different bumpers. A stops without bouncing in time $T$. B rebounds at half its incident speed in time $2T$. How does the magnitude of the average net force on B compare with that on A?",
+      "options": [
+        "$\\frac12$ as large",
+        "$\\frac34$ as large",
+        "$\\frac32$ as large",
+        "$3$ times as large"
+      ],
+      "key": "B",
+      "solution": "B undergoes $1.5$ times the momentum change in twice the time. Its average force magnitude is $1.5/2=0.75$ times A’s.",
+      "figure": null
+    },
+    {
+      "unit": 5,
+      "ask": "A wheel starts at rest and turns through 2.0 revolutions during its first 3.0 s with constant angular acceleration. How many additional revolutions does it complete during the next 3.0 s?",
+      "options": [
+        "6.0",
+        "4.0",
+        "8.0",
+        "2.0"
+      ],
+      "key": "A",
+      "solution": "From rest, $\\Delta\\theta=\\frac12\\alpha t^2$. In twice the time the total is 8 revolutions. Subtracting the first 2 leaves 6.",
+      "figure": null
+    },
+    {
+      "unit": 2,
+      "ask": "A block rests on the bed of a truck. The truck travels around a level, circular turn at constant speed and the block does not slip. Which horizontal force acts on the block?",
+      "options": [
+        "Kinetic friction toward the center",
+        "Static friction away from the center",
+        "Static friction tangent to the circle",
+        "Static friction toward the center"
+      ],
+      "key": "D",
+      "solution": "The block needs an inward acceleration. Since the surfaces do not slip, static friction supplies the inward force.",
+      "figure": null
+    },
+    {
+      "unit": 3,
+      "ask": "A particle moves along the $x$ axis under a single conservative force. The graph shows its potential energy. At which labeled position is the force in the positive direction with the greatest magnitude?",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "key": "D",
+      "solution": "Where potential energy decreases, the force points right. The drop per meter is larger at S than at P. At Q the slope is zero, and at R the force points left.",
+      "figure": "potential"
+    },
+    {
+      "unit": 4,
+      "ask": "A 2.0 kg puck moving east at 3.0 m/s sticks to a 1.0 kg puck moving north at 8.0 m/s on frictionless ice. What is the speed of the joined pucks?",
+      "options": [
+        "2.0 m/s",
+        "2.7 m/s",
+        "4.7 m/s",
+        "3.3 m/s"
+      ],
+      "key": "D",
+      "solution": "The two perpendicular momentum components are 6 and 8 kg·m/s. The magnitude is $\\sqrt{6^2+8^2}=10$ kg·m/s. Divide by 3.0 kg.",
+      "figure": null
+    },
+    {
+      "unit": 5,
+      "ask": "A uniform horizontal plank of length $L$ and weight $W$ rests on supports at its ends. A student of weight $2W$ stands a distance $L/4$ from the left end. What upward force does the left support exert?",
+      "options": [
+        "$2W$",
+        "$W$",
+        "$\\frac32 W$",
+        "$\\frac52 W$"
+      ],
+      "key": "A",
+      "solution": "Taking torques about the right support gives $F_L L=W(L/2)+2W(3L/4)$. Thus $F_L=2W$.",
+      "figure": null
+    },
+    {
+      "unit": 3,
+      "ask": "Cart A of mass $m$ and cart B of mass $4m$ have equal nonzero kinetic energies. Each is stopped by an identical constant opposing force. How do their stopping distances and stopping times compare?",
+      "options": [
+        "B goes twice as far in the same time.",
+        "B goes four times as far in twice the time.",
+        "B goes just as far in twice the time.",
+        "B goes just as far in half the time."
+      ],
+      "key": "C",
+      "solution": "Equal work at equal force means equal distance. At fixed energy, $p=\\sqrt{2mK}$, so B has twice the momentum and needs twice the stopping time.",
+      "figure": null
+    },
+    {
+      "unit": 4,
+      "ask": "Cart X of mass $m$ moves right at speed $3v$ toward stationary cart Y of mass $2m$. After the collision X moves left at speed $v$. The horizontal external impulse is negligible. Which statement describes Y and the collision?",
+      "options": [
+        "$v$ to the right, elastic",
+        "$v$ to the right, inelastic",
+        "$2v$ to the right, elastic",
+        "$2v$ to the right, inelastic"
+      ],
+      "key": "C",
+      "solution": "Conservation gives $3mv=-mv+2mv_Y$, so $v_Y=2v$. The final kinetic energy is $\\frac12 mv^2+4mv^2$, equal to the initial $\\frac92 mv^2$.",
+      "figure": null
+    },
+    {
+      "unit": 5,
+      "ask": "A disk of mass $M$ and radius $R$ has rotational inertia $MR^2/2$ about its central axis. A parallel axle is placed at the rim. What net torque about this new axle produces angular acceleration of magnitude $a/R$, where $a$ is an acceleration?",
+      "options": [
+        "$\\frac12 MaR$",
+        "$MaR$",
+        "$\\frac32 MaR$",
+        "$2MaR$"
+      ],
+      "key": "C",
+      "solution": "The parallel-axis theorem gives $I=MR^2/2+MR^2$. Multiply by $a/R$ to get the required net torque.",
+      "figure": null
+    },
+    {
+      "unit": 3,
+      "ask": "A block moving at speed $v$ compresses a horizontal spring by a maximum distance $x$ on a frictionless surface. In a second trial, the initial speed is doubled and the spring constant is tripled. What is the new maximum compression?",
+      "options": [
+        "$\\frac23 x$",
+        "$\\frac{2}{\\sqrt3}x$",
+        "$\\frac43 x$",
+        "$2\\sqrt3 x$"
+      ],
+      "key": "B",
+      "solution": "At maximum compression $\\frac12 mv^2=\\frac12 kx^2$. Compression is proportional to speed and inversely proportional to the square root of stiffness.",
+      "figure": null
+    },
+    {
+      "unit": 4,
+      "ask": "Two carts on a level track collide. During contact, a fan on cart A exerts a constant 2.0 N force to the right for 0.30 s. Other external horizontal forces are negligible. Cart B gains 1.4 kg·m/s of rightward momentum during contact. What is the change in cart A’s momentum?",
+      "options": [
+        "0.80 kg·m/s left",
+        "1.4 kg·m/s left",
+        "2.0 kg·m/s left",
+        "0.60 kg·m/s right"
+      ],
+      "key": "A",
+      "solution": "The fan gives the pair an impulse of $+0.60$ N·s. Thus $\\Delta p_A=0.60-1.4=-0.80$ kg·m/s.",
+      "figure": null
+    },
+    {
+      "unit": 5,
+      "ask": "A light string unwinds without slipping from a wheel of radius $R$ on a fixed axle. A hanging mass $m$ accelerates downward at $g/3$. Axle friction is negligible. What is the wheel’s rotational inertia?",
+      "options": [
+        "$\\frac13 mR^2$",
+        "$\\frac23 mR^2$",
+        "$2mR^2$",
+        "$3mR^2$"
+      ],
+      "key": "C",
+      "solution": "The tension is $mg-mg/3=2mg/3$. The torque is $TR$ and $\\alpha=g/(3R)$. Their ratio gives $I=2mR^2$.",
+      "figure": null
+    }
+  ],
+  "frq": [
+    {
+      "title": "From ramp to runway",
+      "kind": "Mathematical routines",
+      "stem": "A 2.0 kg block A starts from rest 1.8 m above a level track. It slides down a smooth ramp and sticks to a stationary 1.0 kg block B on the smooth track. The pair then enter a rough horizontal strip and stop after 4.0 m. Neglect air resistance and any external horizontal impulse during impact. Use $g=10$ m/s². Show your work.",
+      "figure": "ramp",
+      "parts": [
+        {
+          "ask": "Determine the speed of A just before the collision.",
+          "solution": "The normal force does no work. With the track as the zero of potential energy, $m_Agh=\\frac12 m_Av^2$. Thus $v=\\sqrt{2gh}=6.0$ m/s.",
+          "points": [
+            "Use conservation of mechanical energy on the smooth ramp.",
+            "Relate the height drop to speed by canceling the mass or substituting consistently.",
+            "Obtain 6.0 m/s."
+          ]
+        },
+        {
+          "ask": "Calculate the speed of the two blocks just after they stick together.",
+          "solution": "Both blocks share a final speed $u$. During impact $m_Av=(m_A+m_B)u$, so $u=2(6)/3=4.0$ m/s.",
+          "points": [
+            "Conserve horizontal momentum during impact.",
+            "Use a common final velocity and the combined mass.",
+            "Obtain 4.0 m/s or a consistent value from (a)."
+          ]
+        },
+        {
+          "ask": "How much kinetic energy is lost during the collision? Identify one physical form the lost energy can take.",
+          "solution": "Initially $K_i=\\frac12(2)(6)^2=36$ J. Immediately afterward $K_f=\\frac12(3)(4)^2=24$ J. The 12 J decrease can become internal energy as the blocks deform.",
+          "points": [
+            "Evaluate the incoming kinetic energy.",
+            "Evaluate the kinetic energy of the joined blocks.",
+            "Subtract final from initial energy to find 12 J or a consistent loss.",
+            "Identify a physical destination such as internal energy or sound."
+          ]
+        },
+        {
+          "ask": "Calculate the magnitude of the average friction force on the pair on the rough strip.",
+          "solution": "Friction removes 24 J over 4.0 m. From $-f d=0-K_f$, the magnitude is $f=6.0$ N.",
+          "points": [
+            "Relate the frictional work to the loss of kinetic energy, or use constant-acceleration kinematics and Newton’s second law for uniform friction.",
+            "Obtain 6.0 N or the force consistent with (c)."
+          ]
+        },
+        {
+          "ask": "The strip has uniform kinetic friction. Determine its coefficient of kinetic friction and the time the blocks spend sliding on it.",
+          "solution": "The normal force is 30 N, giving $\\mu_k=6/30=0.20$. The acceleration is $-6/3=-2.0$ m/s². The time to stop is $4/2=2.0$ s.",
+          "points": [
+            "Use the total weight for the normal force and find 0.20.",
+            "Use a consistent acceleration or an average speed of half the entry speed.",
+            "Obtain 2.0 s or a consistent time."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A collision in three representations",
+      "kind": "Qualitative and quantitative translation",
+      "stem": "Cart A (1.0 kg) travels right at 6.0 m/s toward stationary cart B (2.0 kg). During contact, the graph gives the horizontal force of A on B. Right is positive. The track is level and frictionless. Contact begins at 0 s and ends at 1.0 s.",
+      "figure": "pulse",
+      "parts": [
+        {
+          "ask": "Which cart has the greater magnitude of acceleration at 0.25 s? JUSTIFY your answer in words without referring to any formulas.",
+          "solution": "A accelerates more strongly. The carts push on each other equally hard in opposite directions. The lighter cart has less inertia, so its velocity changes more rapidly.",
+          "points": [
+            "Select A.",
+            "Describe the equal magnitudes of the mutual forces in words.",
+            "Connect smaller inertia to a more rapid velocity change without invoking a formula."
+          ]
+        },
+        {
+          "ask": "Sketch the horizontal force of B on A from 0 to 1.0 s. Label the axes and the coordinates of the point of largest force magnitude. A precise description of the line segments is also acceptable.",
+          "solution": "Plot force in N against time in s. Draw straight segments from (0, 0) to (0.50, −10) and back to (1.0, 0).",
+          "points": [
+            "Reflect the complete pulse below the time axis, retaining its endpoints and straight sides.",
+            "Label both axes and the minimum at 0.50 s and −10 N."
+          ]
+        },
+        {
+          "ask": "Use the graph to determine the signed impulse on B. Then calculate the final velocity of each cart.",
+          "solution": "The triangular area gives $J_B=\\frac12(1.0)(10)=+5.0$ N·s. B finishes with $v_B=5.0/2.0=+2.5$ m/s. A loses the same momentum, so $v_A=(6.0-5.0)/1.0=+1.0$ m/s.",
+          "points": [
+            "Use signed area under the force graph.",
+            "Obtain +5.0 N·s.",
+            "Obtain +2.5 m/s for B from momentum change.",
+            "Apply the opposite impulse to A or conserve system momentum to obtain +1.0 m/s."
+          ]
+        },
+        {
+          "ask": "A new bumper produces a triangular pulse with the same positive area but twice the duration. Compare the new peak force and the final speed of B with their original values. JUSTIFY both comparisons in words without referring to any formulas.",
+          "solution": "The peak is half as high. Doubling the width of a triangle while preserving its area requires halving its height. The same area represents the same push accumulated over contact, so the same cart starting from rest gains the same momentum and finishes at the same speed.",
+          "points": [
+            "Predict half the peak force and relate it verbally to the wider triangle of equal area.",
+            "Predict unchanged final speed.",
+            "Explain in words how equal accumulated impulse gives equal final momentum for the same initially stationary cart."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Measuring a launcher spring",
+      "kind": "Experimental design and analysis",
+      "stem": "A spring fixed on a level table launches a small block of known mass $m$ horizontally. The block is released from rest at compression $x$, loses contact at the spring’s natural length, then leaves the edge at height $h$ above the floor. Assume negligible friction and air resistance unless stated. You have a meterstick, tape, paper, carbon paper and a plumb line.",
+      "figure": "launch",
+      "parts": [
+        {
+          "ask": "Design a procedure to determine the spring constant from the horizontal range. Identify the quantities measured, how each is measured, what you vary, and how you reduce uncertainty.",
+          "solution": "Use the plumb line to mark the floor below the edge. Measure the vertical drop to the floor and the spring’s unloaded length. Tape down paper with carbon paper on top. Measure each compression relative to the unloaded spring. Release without pushing and measure from the floor mark to the first impact. Use at least five different compressions at fixed height and mass. Repeat each launch and average its range.",
+          "points": [
+            "Measure vertical drop and mark the projection of the edge.",
+            "Measure compression relative to the unloaded spring and vary it over several values.",
+            "Measure horizontal range to first impact with a repeatable release.",
+            "Describe repeated trials and averaging, or another specific uncertainty reduction."
+          ]
+        },
+        {
+          "ask": "Starting from energy and projectile motion, derive an equation relating horizontal range $D$ to compression. Identify two quantities to graph so the best-fit slope yields the spring constant.",
+          "solution": "At launch $\\frac12 kx^2=\\frac12 mv^2$. The flight time is $t=\\sqrt{2h/g}$ and $D=vt$. Therefore $D^2=(2hk/mg)x^2$. Plot $D^2$ vertically against $x^2$ horizontally. For slope $s$, $k=smg/(2h)$. Alternatively, plot $D$ against $x$ and square that slope in the expression for $k$.",
+          "points": [
+            "Relate spring energy to launch kinetic energy.",
+            "Use vertical free fall to find flight time.",
+            "Relate range to horizontal speed and eliminate speed and time.",
+            "Give linear axes and a matching slope relation for the spring constant."
+          ]
+        },
+        {
+          "ask": "Another group uses $m=0.20$ kg, $h=0.80$ m and $g=10$ m/s². Using the table below, plot $D^2$ versus $x^2$ on paper. Draw a best-fit line and determine the spring constant. Report the slope and units of your result.",
+          "solution": "The points lie near a straight line through the origin. Two widely spaced points on the fit are approximately (20, 1600) and (140, 11200) in squared centimeters. The slope is about 80, dimensionless. Thus $k\\approx80(0.20)(10)/(2\\times0.80)=100$ N/m.",
+          "points": [
+            "Plot the five points with labeled axes, correct units and a consistent scale.",
+            "Draw a representative line and estimate a dimensionless slope near 80 from widely separated points on it.",
+            "Obtain approximately 100 N/m with units, or a consistent result using the measured slope."
+          ],
+          "table": [
+            [
+              "$x^2$ (cm²)",
+              16,
+              36,
+              64,
+              100,
+              144
+            ],
+            [
+              "$D^2$ (cm²)",
+              1300,
+              2810,
+              5190,
+              7910,
+              11600
+            ]
+          ]
+        },
+        {
+          "ask": "For one launch the block encounters friction on the tabletop. If a student applies the frictionless model to that single launch, is the inferred spring constant too large or too small? Explain.",
+          "solution": "Friction dissipates some of the stored energy before launch. The smaller launch speed shortens the range at unchanged flight time. The model attributes that shortfall to a weaker spring, underestimating the spring constant.",
+          "points": [
+            "Explain why friction reduces launch speed or range at fixed compression.",
+            "Conclude that the inferred spring constant is too small."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Designing a two-drum lift",
+      "kind": "Extended mathematical routines",
+      "stem": "Two rigidly joined drums rotate together on a fixed frictionless horizontal axle. The assembly has rotational inertia $2mR^2$. Two identical blocks A and B, each of mass $m$, hang from light strings wound in opposite senses at radii $xR$ and $R$, respectively, where $x>1$. A hangs on the left. The strings stay taut and do not slip. On release from rest, A descends and B rises. Take counterclockwise as positive. Use forces and torques.",
+      "figure": "drums",
+      "parts": [
+        {
+          "ask": "Let the angular acceleration be $\\alpha$. Write each block’s acceleration magnitude in terms of $\\alpha$. Derive expressions for the two tensions in terms of $m$, $g$, $R$, $x$ and $\\alpha$.",
+          "solution": "No slip gives $a_A=xR\\alpha$ down and $a_B=R\\alpha$ up. Hence $mg-T_A=mxR\\alpha$ and $T_B-mg=mR\\alpha$. Thus $T_A=m(g-xR\\alpha)$ and $T_B=m(g+R\\alpha)$.",
+          "points": [
+            "Use the same angular acceleration and the correct radius for each block.",
+            "Apply Newton’s second law to A with consistent signs.",
+            "Apply Newton’s second law to B with consistent signs.",
+            "Isolate both tensions correctly."
+          ]
+        },
+        {
+          "ask": "Apply the rotational form of Newton’s second law to the drums. Eliminate both tensions and derive the upward acceleration of B in terms of $x$ and $g$ only.",
+          "solution": "The tensions produce opposing torques. $xRT_A-RT_B=2mR^2\\alpha$. Substitution gives $x(g-xR\\alpha)-(g+R\\alpha)=2R\\alpha$. Collecting terms gives $(x-1)g=(x^2+3)R\\alpha$. Thus $a_B=\\frac{x-1}{x^2+3}g$.",
+          "points": [
+            "Use opposing torques with the respective lever arms.",
+            "Equate net torque to the given inertia times angular acceleration.",
+            "Substitute the tension expressions consistently.",
+            "Collect the acceleration terms including the squared radius ratio.",
+            "Isolate the correct upward acceleration of B."
+          ]
+        },
+        {
+          "ask": "A designer can change $x$ using a guide of negligible mass, leaving the assembly’s inertia unchanged. Find both values of $x$ for which B accelerates upward at $g/8$. For which design does A descend faster after the same short time? Explain.",
+          "solution": "Setting $8(x-1)=x^2+3$ gives $x^2-8x+11=0$. Completing the square gives $(x-4)^2=5$, so $x=4\\pm\\sqrt5$. Both exceed 1. B has the same acceleration in both designs, but $a_A=xa_B$, so the larger ratio gives A more speed in the same time.",
+          "points": [
+            "Form the quadratic from the target acceleration.",
+            "Obtain the smaller admissible root.",
+            "Obtain the larger admissible root.",
+            "Use the no-slip speed or acceleration ratio to justify selecting the larger root."
+          ]
+        },
+        {
+          "ask": "Find the largest possible upward acceleration of B and the value of $x$ that achieves it. Prove that no other allowed ratio can do better. Use algebra only, without calculus.",
+          "solution": "Write $x^2+3=6(x-1)+(x-3)^2$. Since $x>1$, the ratio $a_B/g$ equals $1/(6+(x-3)^2/(x-1))$. The added term is nonnegative and vanishes only at $x=3$. Hence the maximum is $g/6$. An equivalent proof uses the discriminant of the quadratic in $x$ for a prescribed acceleration.",
+          "points": [
+            "Set up a valid algebraic bound or a quadratic for a trial acceleration.",
+            "Complete a square or obtain a correct discriminant condition.",
+            "Establish a global bound on the allowed domain.",
+            "Give the maximum acceleration of $g/6$.",
+            "Identify the unique attainable equality case $x=3$."
+          ]
+        },
+        {
+          "ask": "For the optimal design the system is released from rest. How far has B risen when A has descended a distance $H$? Determine B’s speed at that instant.",
+          "solution": "The strings travel distances in the ratio of the radii, so B rises $H/3$. With constant acceleration $g/6$, $v_B^2=2(g/6)(H/3)$, giving $v_B=\\sqrt{gH}/3$.",
+          "points": [
+            "Obtain the rise of B from the shared angular displacement.",
+            "Use constant-acceleration kinematics to obtain the speed or a consistent equivalent."
+          ]
+        }
+      ]
+    }
+  ]
+}

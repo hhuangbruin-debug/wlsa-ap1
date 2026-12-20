@@ -2178,6 +2178,7 @@ const mockExam=(()=>{
   const status=a&&(a.stage==='break'||a.stage==='ready'?tr('Break','中场休息'):labels[a.section]+' · '+(a.index+1)+' / '+items().length);
   return `<div class="mock-hub">
     <div class="course-title"><h1>${tr('Mock exam','模拟考试')}</h1><a href="#guide">${tr('Exam guide','考试指南')+' 2027'}${ic('ChevronRight',17)}</a></div>
+    ${finalExam.panel()}
     ${a?`<section class="mx-config"><h2>${escape(title(a))}</h2><p>${status}</p><p>${!resume?tr('Reopen the version with the same question bank to continue.','请在含有这套题库的版本中继续。'):a.paused!=null?tr('Paused','已暂停'):a.stage==='ready'?tr('Ready for Section II','可以开始第二部分'):tr('Time remaining','剩余时间')+' <b data-mx-time>'+clock(left())+'</b>'}</p><div class="mx-launch">${resume?`<a class="course-btn" href="#mock/exam">${tr('Resume','继续考试')}${campus.arrow}</a>`:''}<button class="mx-plain" data-mx="discard">${tr('Discard attempt','放弃本次')}</button></div></section>`:`<section class="mx-config">
      <div class="mx-pick"><div class="mx-modes">${modes.map(([k,v])=>`<button data-mx="mode" data-value="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}</div>
       <label class="mx-select">${tr('Test','试卷')}<select id="exam-form">${forms.map(x=>`<option value="${x.id}" ${x===f?'selected':''}>${title(x)}</option>`).join('')}</select></label></div>
@@ -2350,6 +2351,7 @@ const mockExam=(()=>{
    </div><div class="mx-launch">${j?`<a class="course-btn secondary" href="${link(j-1)}">Back</a>`:''}<a class="course-btn" href="${j<s[sections[i]].length-1?link(j+1):'#mock/results/'+s.uid}">${j<s[sections[i]].length-1?'Next':'Results'}${campus.arrow}</a></div></div>`
  }
  function view(){
+  if(route[1]==='final')return finalExam.view();
   const ended=reconcile();
   if(route[1]==='preview')preview();
   if(ended&&route[1]==='exam'){route=['mock','results',ended];history.replaceState(null,'','#'+route.join('/'))}
@@ -2578,7 +2580,7 @@ const mockExam=(()=>{
   if(inTest&&!e.target.closest('.mx-pop,[data-mx="nav"],[data-mx="more"],[data-mx="directions"]'))closeMenus()
  });
  document.addEventListener('click',e=>{
-  if(page!=='mock')return;
+  if(page!=='mock'||route[1]==='final')return;
   const b=e.target.closest?.('button');if(!b||b.disabled||syncDeadline())return;
   const d=b.dataset;
   if(d.scale!==undefined)return P.changeScale(b);

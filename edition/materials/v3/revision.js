@@ -179,12 +179,6 @@ const revisionUI=(()=>{
    quizFeedback(button.closest('.mcq'),action);
    return;
   }
-  const img=e.target.closest('.rev-body figure img');
-  if(!img)return;
-  const zoom=document.createElement('dialog');zoom.className='rev-zoom';zoom.setAttribute('aria-label',img.alt||'Diagram');
-  const close=document.createElement('button');close.textContent=label('Close','关闭');close.addEventListener('click',()=>zoom.close());
-  const copy=img.cloneNode();copy.removeAttribute('loading');zoom.append(close,copy);
-  zoom.addEventListener('close',()=>zoom.remove(),{once:true});document.body.append(zoom);zoom.showModal();
  });
  return {view};
 })();

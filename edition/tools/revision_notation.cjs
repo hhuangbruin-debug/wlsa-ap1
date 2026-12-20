@@ -1,6 +1,7 @@
 // The archived mechanics chapters use V for speed. In fluids and labs V is volume.
 // Work only on formula source, before KaTeX produces both HTML and MathML.
 function motionTex(chapter, tex) {
+  tex = tex.replace(/^\\mathrm(?=\{[A-E]\.?\}(?:[.\\\s]|$))/, '\\mathbf');
   if (!/^[1-7]$/.test(chapter)) return tex;
   if (chapter === '1') {
     // A magnitude is a scalar. The jet example uses two spellings of "x+y".

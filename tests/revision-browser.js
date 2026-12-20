@@ -197,11 +197,11 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  await l('#revisionSearch').fill('momentum');await l('#revisionSearchResults a').first().waitFor();
  await l('#revisionSearchResults a').first().click();await l('.rev-paper').waitFor();
  await l('.rev-layout.is-folded').waitFor();
- // Read a section with a raster diagram and exercise the retained zoom control.
+ // Read a section with a raster diagram and check that clicking no longer opens a zoom dialog.
  const imageRoute=await p.evaluate(()=>{for(const c of window.REVISION_CHAPTERS){const item=c.pages.find(p=>/<figure[\s>][\s\S]*?<img/.test(p.html));if(item)return '#revision/'+c.id+'/'+encodeURIComponent(item.section)}});
  await p.evaluate(hash=>{location.hash=hash},imageRoute);
  await l('.rev-body figure img').first().waitFor();await l('.rev-body figure img').first().click();
- await l('.rev-zoom').waitFor();await l('.rev-zoom button').click();await l('.rev-zoom').waitFor({state:'detached'});
+ assert.equal(await l('.rev-zoom').count(),0);
  const chapter=await l('#revisionChapter option').last().getAttribute('value');await l('#revisionChapter').selectOption(chapter);await l('.rev-paper').waitFor();
  await p.evaluate(()=>document.fonts.ready);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Reader must fit viewport');

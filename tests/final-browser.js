@@ -1,0 +1,84 @@
+// Run against an ordinary build with playwright-core and Chrome. Only disposable profiles.
+const {chromium}=require('playwright-core'), assert=require('node:assert/strict');
+const site=process.env.PRACTICE_URL||'http://127.0.0.1:8816/';
+const key='wlsa-physics.final.units1-5.v1', answers='CDBADABBBADDDACCCBAC';
+async function test(browser,lang,width){
+ const context=await browser.newContext({viewport:{width,height:870},reducedMotion:'reduce'});
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});
+ page.setDefaultTimeout(12000);
+ const l=s=>page.locator(s),click=a=>l('[data-fe="'+a+'"]').click();
+ const data=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+ const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'viewport overflow');
+ const snap=async n=>{if(process.env.CAPTURE)await page.screenshot({path:'/tmp/final-'+lang+n+'.png',fullPage:true})};
+ const url=site+'?lang='+lang+'#mock';
+ await page.goto(url);
+ await l('.fe-banner').waitFor();
+ assert.equal(await l('#exam-form option').count(),9);
+ await fit();
+ await l('.fe-banner a').click();await l('.fe-list').waitFor();await fit();
+ await click('start');await click('cancel');assert.equal(await data(),null);
+ await click('start');await click('begin');await l('.fe-options').waitFor();
+ await click('flag');await l('.fe-flag[aria-pressed=true]').waitFor();
+ const started=(await data()).started;
+ for(let i=0;i<20;i++){
+  assert.equal(await l('.fe-options button').count(),4);
+  assert.equal(await l('.fe-body aside').count(),0);
+  await fit();
+  if([0,2,11,17].includes(i))await snap(i);
+  const btn=l('.fe-options button').nth('ABCD'.indexOf(answers[i]));
+  await btn.click();await l('.fe-options [aria-pressed=true]').waitFor();
+  if(i===0){await page.reload();assert.equal(await l('.fe-options [aria-pressed=true] b').innerText(),'C');assert((await data()).flags[0]);}
+  await click('next');
+  await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).at===n,[key,i+1]);
+ }
+ for(let i=20;i<24;i++){
+  await fit();await snap(i);
+  await l('textarea').first().fill('Work <b> & '+i);
+  await l('[data-fe-paper]').check();
+  await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).answers[n].paper,[key,i]);
+  if(i===21){
+   assert.equal(await l('.fe-part p strong').count(),2);
+   await page.reload();assert.equal(await l('textarea').first().inputValue(),'Work <b> & 21');
+  }
+  if(i!==23){await click('next');await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).at===n,[key,i+1]);}
+ }
+ const other=await context.newPage();
+ await other.goto(url+'/final');await other.locator('textarea').first().waitFor();
+ await click('check');await l('[data-fe=confirm]').waitFor();await fit();
+ assert(await l('.fe-nav button').first().isVisible());
+ await l('.fe-nav button').first().click();
+ await l('.fe-options [aria-pressed=true]').waitFor();
+ await click('check');
+ await click('confirm');await click('cancel');assert(!(await data()).submitted);
+ await click('confirm');await click('submit');await l('.fe-results').waitFor();
+ await other.locator('.fe-results').waitFor({timeout:4500});
+ assert.equal(await other.locator('textarea,[data-fe=begin]').count(),0);
+ await other.close();
+ assert.match(await l('.fe-results').innerText(),/20\/20/);
+ assert.equal(await l('.fe-options button:disabled').count(),4);
+ for(let i=20;i<24;i++){
+  await l('[data-fe=go][data-index="'+i+'"]').click();
+  assert.equal(await l('.fe-answer').first().innerText(),'Work <b> & '+i);
+  const scores=l('[data-fe-score]');
+  for(let j=0;j<await scores.count();j++){
+   const n=await scores.nth(j).locator('option').count()-2;
+   await scores.nth(j).selectOption(String(n));
+   await page.waitForFunction(([k,id,n])=>JSON.parse(localStorage.getItem(k)).grades[id]===n,[key,i+'-'+j,n]);
+  }
+  await fit();if(i===23)await snap('guide');
+ }
+ assert.match(await l('.fe-results').innerText(),/80\/80/);
+ await page.goto(site+'?lang='+(lang==='en'?'zh':'en')+'#mock/final');
+ await l('.fe-results').waitFor();
+ assert.equal(await l('[data-fe=start]').count(),0);
+ assert.equal((await data()).started,started);
+ assert.match(await l('.fe-results').innerText(),/80\/80/);
+ assert.deepEqual(errors,[]);
+ await context.close();
+ console.log(lang,width,'full sitting, reload, two tabs, locked results, 80 marks OK');
+}
+(async()=>{
+ const b=await chromium.launch({channel:'chrome'});
+ try{await test(b,'en',1280);await test(b,'zh',390)}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

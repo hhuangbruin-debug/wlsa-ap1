@@ -32,7 +32,7 @@
 .rev-body .rev-tip-icon {width:21px;height:21px;flex:none;color:#965d10}
 .rev-body .rev-examiner-tip p:first-of-type {margin-top:0}.rev-body .rev-examiner-tip p:last-child {margin-bottom:0}
 .rev-body .rev-examiner-tip strong {color:#5a3810}
-.rev-body figure {margin:22px auto;text-align:center;max-width:100%}.rev-body figure img,.rev-body figure svg {display:block;max-width:100%;height:auto;margin:auto}.rev-body figure img {cursor:zoom-in}.rev-body figcaption {font:400 .94rem/1.5 Inter,sans-serif;color:#425d73;margin-top:8px}
+.rev-body figure {margin:22px auto;text-align:center;max-width:100%}.rev-body figure img,.rev-body figure svg {display:block;max-width:100%;height:auto;margin:auto}.rev-body figcaption {font:400 .94rem/1.5 Inter,sans-serif;color:#425d73;margin-top:8px}
 .rev-body .formula {padding:3px 0;margin:10px 0;color:#18314d;line-height:1.6;border:0;background:transparent;box-shadow:none;break-inside:avoid}
 .rev-body .formula.rev-exam-equation {padding:13px 17px;margin:18px 0;background:#edf3f8;border-left:3px solid #7299ad}
 .rev-body .formula math {font-size:1.12em;margin:auto}
@@ -42,7 +42,6 @@
 .rev-bottom {border-top:1px solid #dbe4ee;margin-top:28px;padding-top:16px;font:600 1rem Inter,sans-serif}
 .rev-results {background:#fff;border:1px solid #d9e5f3;border-radius:11px;padding:8px;margin:-8px 0 18px;max-height:340px;overflow:auto}.rev-results a {display:block;padding:9px 12px;border-radius:7px;color:#163c6b}.rev-results a:hover {background:#edf4ff}.rev-results small {display:block;color:#5a6981;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rev-loading {padding:60px;text-align:center}
-.rev-zoom {border:0;border-radius:12px;max-width:min(96vw,1400px);max-height:95vh;padding:14px;background:#fff}.rev-zoom::backdrop {background:#061526bd}.rev-zoom button {display:block;margin:0 0 8px auto;padding:7px 13px;border:1px solid #afc3d9;background:#fff;border-radius:7px}.rev-zoom img {display:block;max-width:90vw;max-height:80vh;object-fit:contain}
 /* Keep the added reader link, search and every existing destination accessible. */
 @media(min-width:1201px){header .bar{gap:18px}header .bar nav{gap:12px}header .bar nav a{font-size:.86rem}header .bar .tools{gap:12px}header .bar .find{width:38px;min-width:38px;padding:0;justify-content:center}header .bar .find span,header .bar .find kbd{display:none}}
 @media(min-width:811px) and (max-width:1200px){header .bar nav{display:none;position:absolute;top:var(--nav);background:white;left:0;right:0;height:auto;padding:12px 4% 18px;border-top:1px solid var(--line);box-shadow:0 12px 15px #1b294510}header .bar nav.open{display:grid;gap:2px}header .bar nav a{padding:10px;border-radius:8px;font-size:1rem}header .bar nav a.active{background:var(--pale)}header .bar nav a.active:after{display:none}header .bar .burger{display:flex}}

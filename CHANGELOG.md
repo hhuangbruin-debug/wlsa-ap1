@@ -2,6 +2,24 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 12:01 · WLSA AP Physics 1 semester final on Olive
+
+- Added a separate [Specialty Limited final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) on local branch `codex/olive-final-exam`. The release integrates the eight-form review branch, current main `d10fbf9` and the latest textbook label and image changes. Original production and GitHub Pages were untouched.
+- 20 original MCQs (6 each on Units 3, 4 and 5 plus 1 each on Units 1 and 2). Four original written questions carry 15, 12, 13 and 20 practice marks. Students can type or work on paper. The untimed sitting autosaves under `wlsa-physics.final.units1-5.v1`. Submission locks answers and opens worked solutions and manual FRQ scoring. One attempt applies to the current browser profile with its saved data, without cross-device identity enforcement. The offline edition links to Olive for this paper.
+- Built with `python3 build.py`. All seven Node suites, syntax checks on 16 generated scripts, offline ZIP integrity and seven-part comparison passed. Chrome checked both languages, desktop and mobile across the local build, Vercel preview and live Olive, including navigation, reload, two tabs, submission lock and a full 80/80 scoring run. Local and offline reader regressions passed. The offline mock hub retained its two core forms and linked to the online final in both languages.
+- Verified Olive release `46550ca53a43c637`, deployment `dpl_6utuMs9SotGXUBhdJNohLbiNoNro`. All seven hosted parts matched the build on the preview, including three retried downloads. The live script, exam data and manifest matched locally. This CLI deployment did not trigger GitHub Actions. The latest [previous branch run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) was successful.
+
+## 2026-12-20 11:42 · 移除教材笔记图片放大功能
+
+- 移除教材笔记图片点击放大弹窗、放大鼠标样式及弹窗样式。原始教材的放大链接继续在阅读时解包，图片保持原有响应式尺寸。
+- `python3 build.py` 成功，12 个生成的 JavaScript 文件语法检查及离线 ZIP 完整性检查通过。Chrome 在中英文页面验证图片点击不会打开弹窗，且无放大鼠标样式或原始放大链接。
+- Olive 已指向部署 `dpl_84U3BazCKcwBKUC7CSA13ANk5RZM`，版本 `d8e82394704a5028`。Chrome 在 Olive 中英文页面复查通过。此次通过 Vercel CLI 发布，未触发 GitHub Actions。原生产域名未更新。
+
+## 2026-12-20 11:39 · 统一教材选择题字母粗细
+
+- 第 6 章飞轮题的 A–C 使用粗体 TeX 标签，D 使用常规字体。阅读器现在统一显示独立的选择题字母为粗体，保留公式及原始教材数据。
+- `python3 build.py` 使用临时安装的 Pandoc 成功完成；12 个生成的 JavaScript 文件语法检查及离线 ZIP 完整性检查通过。已检查标签匹配；中英文浏览器交互和 Olive 线上尚未验证。
+
 ## 2026-12-20 11:34 · Verified focused question layout on Olive
 
 - Olive serves release `26d8f0b9e4b989e9`, deployment `dpl_2g69hhgMzZLc8Niaoo3EaiuZ92D1`, from `f9fe462` on `codex/review-question-layout`. This includes the concurrent practice and mock notation corrections. Only the Olive alias was updated.

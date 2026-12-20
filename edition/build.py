@@ -315,6 +315,7 @@ html = html.replace(
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
     + Path("materials/v3/original-parity.css").read_text()
+    + Path("materials/v3/final-exam.css").read_text()
     + Path("materials/v3/revision.css").read_text()
     + "</style></head>",
 )
@@ -330,7 +331,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         dashboard = "\n".join(
             Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-equation-bank", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision-questions", "v3/revision", "ai-study", "v3/mock-guides", "v3/original-parity")
+            for s in ("dashboard", "selection", "frq-equation-bank", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision-questions", "v3/revision", "ai-study", "v3/mock-guides", "v3/final-exam", "v3/original-parity")
         )
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
@@ -342,13 +343,16 @@ def bilingual(target, names):
 
 bilingual("runtime.js", ["lab", "app"])
 bilingual("refresh.js", ["updates"])
-files = ["edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "equations.js", "mathlive.js", "runtime.js", "refresh.js", "vercel.json"]
+# Keep the single sitting at one origin. The offline edition links to Olive.
+(P / "final-paper.js").write_text(subprocess.check_output(["node", "tools/final-paper.cjs"], text=True))
+files = ["final-paper.js", "edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "equations.js", "mathlive.js", "runtime.js", "refresh.js", "vercel.json"]
 version = hashlib.sha256(
     html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
     + b"".join(p.name.encode() + p.read_bytes() for p in sorted(mathlive_fonts.iterdir()) if p.is_file())
 ).hexdigest()[:16]
 online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
+online = online.replace('<script src="runtime.js">', '<script src="final-paper.js"></script><script src="runtime.js">')
 online = online.replace("</body>", '<script src="refresh.js"></script></body>')
 online = online.replace(
     'href="revision-notes/assets/katex.min.css"',

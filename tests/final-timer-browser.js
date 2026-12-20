@@ -2,6 +2,11 @@
 const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8817/';
 const key='wlsa-physics.final.units1-5.v1',duration=5400000;
+async function enterName(page){
+ await page.context().route('**/api/final-score',route=>route.fulfill({status:204}));
+ await page.fill('#fe-nickname','  Alex  ');
+ await page.fill('#fe-surname','Chen');
+}
 async function check(browser,lang,width){
  const page=await browser.newPage({viewport:{width,height:791},reducedMotion:'no-preference'});
  const l=s=>page.locator(s),data=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
@@ -14,7 +19,7 @@ async function check(browser,lang,width){
  const start=Date.now();
  await page.clock.setFixedTime(start);
  await page.goto(url);
- await click('start');await click('begin');await l('.fe-clock').waitFor();
+ await click('start');await enterName(page);await click('begin');await l('.fe-clock').waitFor();
  assert.equal(await l('.fe-clock').textContent(),'90:00');
  const s=await data();
  assert.equal(s.deadline-s.started,duration);
@@ -71,14 +76,17 @@ async function recovery(browser){
  const url=site+'?lang=en#mock/final';
  await page.goto(url);
  await page.locator('[data-fe=start]').click();
- await page.locator('[data-fe=begin]').click();
+ await enterName(page);await page.locator('[data-fe=begin]').click();
  await page.locator('.fe-clock').waitFor();
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));
-  s.started-=86400000;delete s.deadline;s.answers[1]='B';s.at=20;s.answers[20]={0:'Initial work',1:'Second part'};
+  s.started-=86400000;delete s.deadline;delete s.student;s.answers[1]='B';s.at=20;s.answers[20]={0:'Initial work',1:'Second part'};
   localStorage.setItem(k,JSON.stringify(s));
  },key);
- await page.reload();await page.locator('.fe-clock').waitFor();
+ await page.reload();await page.locator('#fe-nickname').waitFor();
+ const deadline=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).deadline,key);
+ await enterName(page);await page.locator('[data-fe=begin]').click();await page.locator('.fe-clock').waitFor();
+ assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).deadline,key),deadline);
  assert.match(await page.locator('#ptDraft').innerText(),/Initial work[\s\S]*Second part/);
  assert(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).deadline>Date.now()+5390000,key));
  await page.evaluate(k=>{

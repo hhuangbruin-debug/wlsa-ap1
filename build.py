@@ -168,3 +168,7 @@ shutil.copytree(reader,P/'revision-notes',ignore=lambda folder,names:{'book-data
 (P/'revision-notes/data.js').write_text('window.REVISION_CHAPTERS = '+pages+';\n')
 subprocess.run([sys.executable,'build.py'],cwd='edition',check=True)
 
+# Online-only write endpoint. Keep the offline ZIP free of server dependencies.
+for filename in ('api/final-score.js','package.json','package-lock.json'):
+ (P/filename).parent.mkdir(parents=True,exist_ok=True)
+ shutil.copyfile(Path('score-service')/filename,P/filename)

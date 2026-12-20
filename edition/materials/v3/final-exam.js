@@ -46,7 +46,40 @@ const finalExam=(()=>{
    <p>${t('Units 1–5 · Focus on Units 3–5','第 1–5 单元 · 重点为第 3–5 单元')} &nbsp; · &nbsp; 20 MCQ + 4 FRQ · ${t('90 minutes','90 分钟')}</p></div>
    <a href="${link}" class="course-btn">${action} ${campus.arrow}</a></section>`;
  }
+ function identify(resume=false){
+  return `<article class="fe-sheet fe-entry">
+   <div class="fe-tag"><span>Specialty Limited</span> ${t('Can only attempt once','仅可作答一次')}</div>
+   <h1 lang="en">${name}</h1>
+   <p>${resume?t('Enter your name to resume. Your timer is still running.','请输入姓名继续考试。倒计时仍在进行。'):t('Enter your full name as your teacher knows it. Your 90 minutes start when you confirm.','请填写老师熟悉的英文名和姓氏。确认后开始 90 分钟倒计时。')}</p>
+   <div class="fe-fields">
+    <label>${t('English nickname','英文名')}<input id="fe-nickname" required maxlength="32" autocomplete="nickname" spellcheck="false" placeholder="Alex"></label>
+    <label>${t('Surname','姓氏（拼音或英文）')}<input id="fe-surname" required maxlength="32" autocomplete="family-name" spellcheck="false" placeholder="Chen"></label>
+   </div>
+   <aside>${t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}</aside>
+   <div class="fe-actions">${resume?'':button('cancel',t('Cancel','取消'))}${button('begin',resume?t('Resume exam','继续考试'):t('Use my one attempt','确认开始唯一一次作答'),true)}</div>
+  </article>`;
+ }
+ function identity(){
+  const fields=[$('#fe-nickname'),$('#fe-surname')];
+  if(!fields.every(Boolean))return;
+  for(const field of fields){
+   field.value=field.value.normalize().trim().replace(/\s+/g,' ');
+   const valid=/^\p{Script=Latin}[\p{Script=Latin}\p{M}]*(?:[ ’'-]\p{Script=Latin}[\p{Script=Latin}\p{M}]*)*$/u.test(field.value);
+   field.setCustomValidity(valid?'':t('Use letters, spaces, hyphens or apostrophes.','请使用英文字母、空格、连字符或撇号。'));
+   if(!field.reportValidity())return;
+  }
+  return {nickname:fields[0].value,surname:fields[1].value,id:crypto.randomUUID()};
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing&&e.target.closest?.('.fe-fields')){
+   e.preventDefault();
+   if(e.target.id==='fe-nickname')$('#fe-surname').focus();
+   else $('.fe-entry [data-fe=begin]').click();
+  }
+ });
+
  function intro(){
+  if(confirmation)return identify();
   return `<article class="fe-sheet">
    <div class="fe-tag"><span>Specialty Limited</span> ${t('Can only attempt once','仅可作答一次')}</div>
    <h1 lang="en">${name}</h1>
@@ -58,7 +91,7 @@ const finalExam=(()=>{
    </div>
    <p>${t('You have 90 minutes for both sections. The timer keeps running if you leave. It turns red at 05:00 and submits your saved answers at 00:00. Each FRQ is worth 15 points. Have a calculator and paper ready.','两部分共 90 分钟。离开页面后继续计时，剩余 5 分钟时倒计时变红，归零时自动提交已保存的答案。每道简答题为 15 分。英文试题，请备好计算器和草稿纸。')}</p>
    <aside>${t('Starting uses your only attempt in this browser. Your work saves here as you go. Return on the same device and browser to resume. Submission locks your answers and opens the MCQ results and FRQ self-scoring guides.','开始后将使用此浏览器唯一一次作答机会。进度自动保存在本机。请使用同一设备和浏览器继续。交卷后答案锁定，并开放选择题成绩与简答题自评指南。')}</aside>
-   ${confirmation?`<div class="fe-actions">${button('cancel',t('Cancel','取消'))}${button('begin',t('Use my one attempt','确认开始唯一一次作答'),true)}</div>`:`<div class="fe-actions">${button('start',t('Start exam','开始考试'),true)}</div>`}
+   <div class="fe-actions">${button('start',t('Start exam','开始考试'),true)}</div>
   </article>`;
  }
 
@@ -81,13 +114,47 @@ const finalExam=(()=>{
   return old?15*marks/previousMax[i-20]:marks;
  }
  const graded=(s,i)=>questions[i].parts.every((_,j)=>(prior(s,i)?s.previousGrades:s.grades)[i+'-'+j]!=null);
+ // A pending score can be reconstructed after a reload from the locked sitting.
+ // No response text, answer selections, attachments or notes leave the browser.
+ const receiptKey=key+'.receipt';
+ let sending=false,retry,delayed=false;
+ function notice(){
+  return `<small class="fe-delivery" role="status" ${delayed?'':'hidden'}>${t('Score delivery pending. Reconnect and keep Olive open to retry.','成绩待同步。请恢复网络连接并保持页面打开以便重试。')}</small>`;
+ }
+ async function sendScore(){
+  if(offline||sending||location.hostname!=='wlsa-ap1-olive.vercel.app')return;
+  clearTimeout(retry);
+  let s;
+  try{s=read()}catch{return}
+  if(!s?.submitted||!s.student)return;
+  const revision=s.revision||0,receipt=s.student.id+':'+revision;
+  if(localStorage.getItem(receiptKey)===receipt)return;
+  sending=true;
+  try{
+   const body=JSON.stringify({...s.student,revision,timedOut:!!s.timedOut,
+    correct:bank.mcq.filter((q,i)=>s.answers[i]===q.key).length,
+    frq:bank.frq.map((_,j)=>graded(s,j+20)?earned(s,j+20):null)});
+   const res=await fetch('/api/final-score',{method:'POST',headers:{'Content-Type':'application/json'},
+    body,keepalive:true,signal:AbortSignal.timeout(20000)});
+   if(res.status!==204)throw Error('Score delivery pending');
+   localStorage.setItem(receiptKey,receipt);
+   delayed=false;
+  }catch{delayed=true}
+  finally{
+   sending=false;
+   for(const el of $$('.fe-delivery'))el.hidden=!delayed;
+   retry=setTimeout(sendScore,delayed?30000:0);
+  }
+ }
+ window.addEventListener('online',sendScore);
+
  function results(s){
   const correct=bank.mcq.filter((q,i)=>s.answers[i]===q.key).length;
   const fr=sum(bank.frq.map((_,j)=>earned(s,j+20)));
   const count=bank.frq.filter((_,j)=>graded(s,j+20)).length;
   return `<div class="fe-results"><strong>${t('Submitted','已交卷')} · MCQ ${correct*2}/40</strong>
    <span>FRQ ${points(fr)}/60 · ${count}/4 ${t('self-scored','已自评')}</span>
-   <b>${count===4?t('Total ','总分 ')+points(correct*2+fr)+'/100':t('Total pending self-scoring','自评后显示总分')}</b></div>`;
+   <b>${count===4?t('Total ','总分 ')+points(correct*2+fr)+'/100':t('Total pending self-scoring','自评后显示总分')}</b>${notice()}</div>`;
  }
  const P=practiceUI.exam;
  function navigator(s,i,popup=true){
@@ -167,9 +234,9 @@ const finalExam=(()=>{
  }
  function sitting(s,i){
   const review=!!s.submitted,mc=i<20,q=i===22&&s.previousLab?bank.previousLab:i===22&&s.horizontalLab?bank.horizontalLab:questions[i],kind=mc?'MCQ':'FRQ';
-  const student=esc(P.studentName());
+  const student=esc(s.student?s.student.nickname+' '+s.student.surname:P.studentName());
   const host='<div id="exam-tool-host"></div>';
-  const save=`<span class="pt-exit">${student}<small id="fe-save" role="status">${review?'Answers locked':'Saved in this browser'}</small></span>`;
+  const save=`<span class="pt-exit">${student}</span>`;
   if(i===24)return `<div class="pt-work fe-reader" lang="en">${header(s,i)}
     <section class="bb-section-review">${checklist(s)}</section><div class="pt-bottom pt-check-footer">${save}<div class="pt-actions">${checkButtons()}</div></div>${host}</div>`;
   const step=stepFor(s,i),single=!q.reading.context.length;
@@ -259,7 +326,7 @@ const finalExam=(()=>{
       </g>
      </g>
     </svg>
-    <p>${state.timedOut?'Time is up. Your answers were submitted automatically and saved in this browser.':'Your exam has been submitted. All your answers are saved in this browser for review.'} You’ve used your one attempt.</p>
+    <p>${state.timedOut?'Time is up. Your answers were submitted automatically.':'Your exam has been submitted.'} You’ve used your one attempt.</p>${notice()}
     <p><button data-fe="results">View results</button> to check your multiple-choice answers and score your written responses.</p>
     <a class="fe-home" href="#home">Return to Home</a>
    </div>${confetti()}
@@ -283,6 +350,7 @@ const finalExam=(()=>{
     expire();
     return '<p role="status" id="fe-save">'+t('Time is up. Submitting…','时间到，正在交卷…')+'</p>';
    }
+   if(!state.student)return `<div class="fe-wrap">${back()}${identify(true)}</div>`;
   }else if(ending===state.started)return finishScreen();
   return sitting(state,state.submitted?position??0:state.at);
  }
@@ -304,7 +372,9 @@ const finalExam=(()=>{
    const expired=s?.deadline&&!s.submitted&&requested>=s.deadline;
    if(timeout&&!expired)return;
    const next=expired?{...s,at:0,submitted:s.deadline,timedOut:true}:edit(s);
+   if(grade)next.revision=(s.revision||0)+1;
    localStorage.setItem(key,JSON.stringify(next));
+   if(next.submitted&&next.student)sendScore();
    state=next;
    if(next.submitted&&!grade){
     ending=next.started;
@@ -320,7 +390,7 @@ const finalExam=(()=>{
     const score=$('.fe-score'),summary=$('.fe-results');
     if(score)score.textContent=scoreText(next,position);
     if(summary)summary.outerHTML=results(next);
-   }else status(t('Saved in this browser','已保存在此浏览器'));
+   }
   };
   const run=()=>window.navigator?.locks?window.navigator.locks.request(key,write):write();
   pending=pending.then(()=>{
@@ -355,7 +425,7 @@ const finalExam=(()=>{
     <div><strong>Final Exam Mock · 90 minutes · 100 points</strong>
      <p>Choose one answer for each of 20 multiple-choice questions worth 2 points each. Show all work for the four free-response questions. Each is worth 15 points. Label each part of your response.</p>
      <p>Use the question navigator to move between sections or check your work. The countdown runs across both sections, even if you leave. It turns red at 05:00 and submits your saved work at 00:00.</p>
-     <p>Answers are saved in this browser. You can only attempt this exam once.</p></div>
+     <p>Your progress saves automatically. You can only attempt this exam once.</p></div>
      <button class="btn" data-fe="dismiss">Close</button></div>`);
   }
  }
@@ -411,13 +481,16 @@ const finalExam=(()=>{
    confirmation=act!=='cancel';
    if(state)$('.pt-check-footer .pt-actions').innerHTML=checkButtons();
    else $('.fe-sheet').outerHTML=intro();
-   $('.fe-actions button,.pt-check-footer .pt-actions button')?.focus();
+   $('#fe-nickname,.fe-actions button,.pt-check-footer .pt-actions button')?.focus();
    return;
   }
-  if(act==='begin'&&confirmation&&!state){
+  if(act==='begin'&&(confirmation&&!state||state&&!state.submitted&&!state.student)){
+   const student=identity();
+   if(!student)return;
+   if(state)return change(s=>s.student?s:{...s,student});
    return change(()=>{
     const started=Date.now();
-    return {paperVersion:3,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
+    return {student,paperVersion:3,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
    },{start:true});
   }
   if(!state)return;
@@ -455,7 +528,6 @@ const finalExam=(()=>{
   if(!active()||!state||state.submitted)return;
   if(e.target.id!=='ptDraft')return;
   const value=frqEditor.read(e.target),i=state.at;
-  status(t('Saving…','正在保存…'));
   change(s=>{s.answers[i].draft=value;return s},{refresh:false});
  });
  window.addEventListener('storage',e=>{
@@ -501,6 +573,7 @@ const finalExam=(()=>{
   if(!bank||offline)return;
   const before=state;
   try{state=read()}catch{return}
+  if(state?.submitted&&state.student)sendScore();
   if(active()&&before&&!before.submitted&&state?.submitted){ending=state.started;render()}
   else tick();
  });

@@ -2,6 +2,11 @@
 const {chromium}=require('playwright-core'), assert=require('node:assert/strict');
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8816/';
 const key='wlsa-physics.final.units1-5.v1', answers='CDBADABBBADDDACCCBAC';
+async function enterName(page){
+ await page.context().route('**/api/final-score',route=>route.fulfill({status:204}));
+ await page.fill('#fe-nickname','  Alex  ');
+ await page.fill('#fe-surname','Chen');
+}
 async function test(browser,lang,width){
  const context=await browser.newContext({viewport:{width,height:870},reducedMotion:'reduce'});
  const page=await context.newPage(),errors=[];
@@ -19,7 +24,11 @@ async function test(browser,lang,width){
  await l('.fe-banner a').click();await l('.fe-list').waitFor();await fit();
  assert.deepEqual(await l('.fe-list b:last-child').allTextContents(),['40','15','15','15','15','100']);
  await click('start');await click('cancel');assert.equal(await data(),null);
- await click('start');await click('begin');await l('.pt-picks').waitFor();
+ await click('start');await click('begin');assert.equal(await data(),null);
+ await l('#fe-nickname').fill('Alex');await click('begin');assert.equal(await data(),null);
+ await l('#fe-surname').fill('123');await click('begin');assert.equal(await data(),null);
+ await enterName(page);await fit();await snap('entry');await click('begin');await l('.pt-picks').waitFor();
+ assert.equal(await l('.pt-bottom .pt-exit').innerText(),'Alex Chen');
  await click('directions');await click('dismiss');
  await click('more');await l('.mx-more').waitFor();await page.keyboard.press('Escape');
  await l('.pt-star').click();await l('.pt-star[aria-pressed=true]').waitFor();
@@ -51,6 +60,8 @@ async function test(browser,lang,width){
   await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).at===n,[key,i+1]);
  }
  for(let i=20;i<24;i++){
+  assert.equal(await l('.pt-bottom .pt-exit').innerText(),'Alex Chen');
+  assert(await l('.pt-bottom .pt-exit').isVisible());
   await fit();await snap(i);
   await l('#ptDraft').first().fill('Work <b> & '+i);
   assert.equal(await l('.fe-note,[data-fe-paper]').count(),0);

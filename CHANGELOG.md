@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 20:40 · Left-aligned working in Example 1.7
+
+- Aligned each row of the compact solution with the explanation above it. Paired equations now follow one another with a comma and wrap together with their punctuation on narrow screens.
+- Verified release 3e214fe43185b385 with python3 build.py, all Node tests, built JavaScript syntax checks, offline ZIP integrity and reassembly. Chrome checks passed for the English and Chinese readers on the local site and offline, all 158 revision exercises, and Example 1.7 at six widths from 320 to 1440 px.
+
 ## 2026-12-20 20:36 · Example 1.7 compact solution pilot
 
 - Kept the full carrier-jet explanation and added five rows of equations below it in the same answer panel. The calculation shows both component substitutions and boxes the resulting speed and angle. Paired equations stack on narrow screens. All other examples retain their original presentation.

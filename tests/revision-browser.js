@@ -132,10 +132,15 @@ async function checkFormulaLayout(p){
  assert.equal(await working.locator(':scope > div').count(),5);
  assert.match(await working.evaluate(e=>e.previousElementSibling.textContent),/horizontal/);
  await p.evaluate(()=>document.fonts.ready);
- assert(await working.evaluate(e=>[...e.querySelectorAll('.katex-html')].every(math=>{
-  const r=math.getBoundingClientRect(),cell=math.parentElement.parentElement.getBoundingClientRect();
-  return r.left>=cell.left-1&&r.right<=cell.right+1;
- })),'Each equation must fit its column');
+ assert(await working.evaluate(e=>[...e.children].every(row=>{
+  const bounds=e.getBoundingClientRect();
+  return [...row.children].every((cell,i)=>{
+   const r=cell.querySelector('.katex-html').getBoundingClientRect();
+   const comma=cell.querySelector('annotation').textContent.endsWith(',');
+   return comma===Boolean(cell.nextElementSibling)&&r.right<=bounds.right+1&&
+    (i===0?Math.abs(r.left-bounds.left)<1:r.left>=bounds.left-1);
+  });
+ })),'Rows start at the left edge, with commas between equations and no overflow');
  const tex=await working.locator('annotation').allTextContents();
  assert.match(tex[0],/\\Delta\\vec v/);
  assert.match(tex[5],/64\+25\(7\)=239/);

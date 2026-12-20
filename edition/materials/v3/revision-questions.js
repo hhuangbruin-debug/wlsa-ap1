@@ -28,9 +28,9 @@ function revisionQuestions(label,prepareQuiz){
   const block=el('div','rev-working');
   for(const pair of rows){
    const row=el('div');
-   for(const tex of pair){
+   for(const [i,tex] of pair.entries()){
     const cell=el('span');
-    katex.render(String.raw`\displaystyle `+tex,cell);
+    katex.render(String.raw`\displaystyle `+tex+(i<pair.length-1?',':''),cell);
     row.append(cell);
    }
    block.append(row);

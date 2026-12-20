@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:13 · Verified multiline equations on Olive
+
+- Olive now serves release `b7ba938728afb4b4` from `7bf45ef` on `codex/olive-original-parity`, deployment `dpl_AMVp9tUsb8wbXPSLxQYqFRht4a5k`. The original production release remains `3a66c114aa4e5096`. Integrated the concurrent workbook scoring and revision Concept Review updates before deployment.
+- The standard `python3 build.py`, all Node suites, generated JavaScript syntax checks and offline ZIP integrity passed. The seven offline parts match the 55,801,765-byte ZIP byte for byte. Chrome passed multiline equation entry, reopening, submission and AI handoff in English and Chinese on the preview and live Olive. English and Chinese practice and revision browser checks passed on the preview; extracted offline checks passed. All seven hosted download parts returned HTTP 200. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50574312686) passed.
+
 ## 2026-12-20 11:06 · Verified Concept Review on Olive
 
 - Olive serves release `0080632cdffb6101` from `d9dbf1a` on `codex/revision-answer-feedback`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573629665) passed. The original domain was untouched.
@@ -21,7 +26,7 @@
 
 - Pressing Enter in the formula editor now starts another math line. An Add line control does the same on touch devices. The editor scrolls long derivations while keeping the formula palette and save controls accessible.
 - Multiple lines save as one standard LaTeX array in the existing `['math', source]` draft format. Saved work renders as legible aligned steps, reopens for further editing, survives reload and submission, and reaches AI review as LaTeX. Existing single-line formulas and browser storage identifiers remain compatible. Formula presets selected after a line break fill the current line without deleting earlier steps.
-- Validation: the standard `python3 build.py` produced release `a0b85b85052beb35` before integration with concurrent OLIVE work. All 15 generated JavaScript files passed syntax checking; the offline ZIP passed integrity checking and its seven pieces matched byte for byte. All Node suites passed. Chrome passed the English and Chinese equation editor, including Enter, the Add line button, presets on later lines, reload, continued editing, submission and AI handoff. English and Chinese practice, prior saved work and revision browser checks passed from the offline edition. A long derivation remained scrollable at 390 px. GitHub Actions and OLIVE deployment are pending; the original production site remains unchanged.
+- Validation: the standard `python3 build.py` produced release `a0b85b85052beb35` before integration with concurrent OLIVE work. All 15 generated JavaScript files passed syntax checking; the offline ZIP passed integrity checking and its seven pieces matched byte for byte. All Node suites passed. Chrome passed the English and Chinese equation editor, including Enter, the Add line button, presets on later lines, reload, continued editing, submission and AI handoff. English and Chinese practice, prior saved work and revision browser checks passed from the offline edition. A long derivation remained scrollable at 390 px. The combined release and live verification are recorded above.
 
 ## 2026-12-20 11:01 · Workbook answer and scoring guide audit
 

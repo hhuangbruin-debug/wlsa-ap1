@@ -120,6 +120,8 @@
 .rev-task details[open]>summary {padding:13px 0 5px}
 .rev-task details.solution>summary {font-weight:750}
 .rev-working {container-type:inline-size;border-top:1px solid #a9ceca;margin:18px 0 4px;padding-top:16px;display:grid;gap:16px;break-inside:avoid}
+.rev-body .rev-working>h4 {font-size:.95em;margin:0;line-height:1.35}
+.rev-body .rev-working>p {margin:0;font-weight:700}
 .rev-working>div {display:flex;flex-wrap:wrap;align-items:baseline;gap:8px .75em;text-align:left}
 .rev-working>div>span {white-space:nowrap}
 @container (width < 16em) {

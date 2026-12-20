@@ -16,16 +16,20 @@ function revisionQuestions(label,prepareQuiz){
  }
  // Keep the concise working separate from the textbook's full explanation.
  const working={
-  'example-1-7':[
-   [String.raw`\vec a=\frac{\Delta\vec v}{\Delta t}`],
-   [String.raw`a_x=\frac{v_x-v_{x0}}{t}`,String.raw`a_y=\frac{v_y-v_{y0}}{t}`],
-   [String.raw`v_x=v_{x0}+a_xt`,String.raw`v_y=v_{y0}+a_yt`],
-   [String.raw`v_x=64+25(7)=239\,\mathrm{m/s}`,String.raw`v_y=19+11(7)=96\,\mathrm{m/s}`],
-   [String.raw`v=\sqrt{239^2+96^2}\approx\boxed{258\,\mathrm{m/s}}`,String.raw`\theta=\tan^{-1}\!\left(\frac{96}{239}\right)\approx\boxed{22^\circ}`]
-  ]
+  'example-1-7':{
+   rows:[
+    [String.raw`\vec a=\frac{\Delta\vec v}{\Delta t}`],
+    [String.raw`a_x=\frac{v_x-v_{x0}}{t}`,String.raw`a_y=\frac{v_y-v_{y0}}{t}`],
+    [String.raw`v_x=v_{x0}+a_xt`,String.raw`v_y=v_{y0}+a_yt`],
+    [String.raw`v_x=64+25(7)=239\,\mathrm{m/s}`,String.raw`v_y=19+11(7)=96\,\mathrm{m/s}`],
+    [String.raw`v=\sqrt{239^2+96^2}\approx\boxed{258\,\mathrm{m/s}}`,String.raw`\theta=\tan^{-1}\!\left(\frac{96}{239}\right)\approx\boxed{22^\circ}`]
+   ],
+   answer:'The jet’s final velocity is 258\u00a0m/s at 22° above the horizontal.'
+  }
  };
- function compactWorking(rows){
+ function compactWorking({rows,answer}){
   const block=el('div','rev-working');
+  block.append(el('h4','','5-line Working:'));
   for(const pair of rows){
    const row=el('div');
    for(const [i,tex] of pair.entries()){
@@ -35,6 +39,7 @@ function revisionQuestions(label,prepareQuiz){
    }
    block.append(row);
   }
+  block.append(el('p','',answer));
   return block;
  }
  // Split only markers in plain text, never KaTeX internals.

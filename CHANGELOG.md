@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 20:42 · Example 1.7 heading and final answer
+
+- Added the requested “5-line Working:” heading above the five calculation rows. The final sentence gives the jet’s speed and direction together, including the horizontal reference.
+- Verified release b9bba42ec6a0a3e3 with python3 build.py, all Node tests, built JavaScript syntax checks, ZIP integrity and reassembly. Chrome passed English and Chinese reader checks locally and offline, all 158 exercises, and layout checks at six widths from 320 to 1440 px.
+
 ## 2026-12-20 20:40 · Left-aligned working in Example 1.7
 
 - Aligned each row of the compact solution with the explanation above it. Paired equations now follow one another with a comma and wrap together with their punctuation on narrow screens.

@@ -129,10 +129,12 @@ async function checkFormulaLayout(p){
  await openFormula(jet);
  assert.match(await visibleMath(jet),/^v=.*239.*96.*258/);
  const working=p.locator('#example-1-7 details.solution > .rev-working:last-child');
+ assert.equal(await working.locator(':scope > h4:first-child').textContent(),'5-line Working:');
  assert.equal(await working.locator(':scope > div').count(),5);
+ assert.match(await working.locator(':scope > p:last-child').textContent(),/258\s+m\/s at 22° above the horizontal/);
  assert.match(await working.evaluate(e=>e.previousElementSibling.textContent),/horizontal/);
  await p.evaluate(()=>document.fonts.ready);
- assert(await working.evaluate(e=>[...e.children].every(row=>{
+ assert(await working.evaluate(e=>[...e.querySelectorAll(':scope > div')].every(row=>{
   const bounds=e.getBoundingClientRect();
   return [...row.children].every((cell,i)=>{
    const r=cell.querySelector('.katex-html').getBoundingClientRect();

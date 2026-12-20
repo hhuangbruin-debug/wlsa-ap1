@@ -8,6 +8,7 @@ from pathlib import Path
 
 import shutil
 from tools.practice_figures import build_figures
+from tools.radicals import equations
 from tools.frq_guides import compile_guides
 from tools.practice_extra import add_questions, compile_extras
 from tools.practice_text import read_transcripts, compile_transcripts
@@ -68,6 +69,18 @@ assert len(practice)==len({q["id"] for q in practice})==326
 assert all(q["src"]=="wb" and q["questionPdf"]==q["guidePdf"]=="workbook1.pdf" and q["id"].startswith("W") and q["a"] for q in practice)
 # Keep the source scans intact. Corrections are typeset with the lesson formulas.
 notes = {
+    "WK-5": {
+        "en": r"In the first second the body travels $24$ m. Over the next $10$ s its displacement is $24(10)-\frac12(6)(10)^2=-60$ m. Its final position is $24-60=-36$ m.",
+        "zh": r"第一秒内物体前进 $24$ 米，随后 $10$ 秒内的位移为 $24(10)-\frac12(6)(10)^2=-60$ 米，最终位置为 $24-60=-36$ 米。",
+    },
+    "WK-26": {
+        "en": r"The velocity increases while the acceleration is positive and decreases when it becomes negative. The acceleration changes sign at $t=4$ s, so the velocity is greatest then.",
+        "zh": r"加速度为正时速度增大，为负时速度减小。加速度在 $t=4$ 秒时由正变负，此时速度最大。",
+    },
+    "WD-8": {
+        "en": r"Each half of the string provides an upward force of $T\cos\theta$. Vertical equilibrium gives $2T\cos\theta=W$, so $T=\frac{W}{2\cos\theta}$.",
+        "zh": r"两段绳子的拉力各有竖直向上的分量 $T\cos\theta$。由竖直方向受力平衡得 $2T\cos\theta=W$，因此 $T=\frac{W}{2\cos\theta}$。",
+    },
     "WP-15": {
         "en": (
             r"B is false. The cars start at rest, so their final momenta are equal in magnitude and opposite in direction. "
@@ -97,7 +110,16 @@ notes = {
         "zh": r"选 A。静止平衡时 $kd=mg$，所以 $k=mg/d$。代入周期公式得 $T=2\pi\sqrt{m/k}=2\pi\sqrt{d/g}$，与振幅无关。",
     },
 }
+# Use the reviewed solutions instead of scans with incorrect reasoning or keys.
+reviewed = json.loads(Path("materials/workbook-solutions.json").read_text())
+assert reviewed.keys() <= {q["id"] for q in practice if q["kind"] == "MCQ"}
+assert reviewed.keys().isdisjoint(notes)
+notes.update(reviewed)
 for item in practice:
+    if item["id"] in reviewed:
+        item["reviewedGuide"] = True
+    if "legacyChoices" in item:
+        assert item["id"] in notes, "Relabeled choices need a matching scoring guide"
     if item["id"] in notes:
         notes[item["id"]]["ref"] = item["ref"]
 slices = sorted(
@@ -189,15 +211,13 @@ def center_vector_accents(markup):
     )
 
 
-eq = {key: center_vector_accents(value) for key, value in zip(eq, m)}
+eq = equations({key: center_vector_accents(value) for key, value in zip(eq, m)}, typeset)
 for group in [*data.values(), *english.values(), list(notes.values())]:
     for x in group:
         for k, v in x.items():
             x[k] = re.sub(
                 r"\$(.*?)\$",
-                lambda z: '<math xmlns="http://www.w3.org/1998/Math/MathML">'
-                + eq[z[1]]
-                + "</math>",
+                lambda z: eq[z[1]],
                 v,
             )
 
@@ -218,7 +238,7 @@ reference = subprocess.run(
 ).stdout
 
 reference = center_vector_accents(reference)
-workbook_math = eq | {key: center_vector_accents(value) for key, value in unit_math.items()}
+workbook_math = eq | equations({key: center_vector_accents(value) for key, value in unit_math.items()})
 extra_ids = {row['id'] for row in extra}
 extra_art = {key: artwork.pop(key) for key in list(artwork) if key.split(':')[0] in extra_ids}
 compiled = compile_transcripts(transcripts, workbook_math, artwork)

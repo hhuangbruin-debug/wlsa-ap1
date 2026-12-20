@@ -6,7 +6,41 @@
 
 - Pressing Enter in the formula editor now starts another math line. An Add line control does the same on touch devices. The editor scrolls long derivations while keeping the formula palette and save controls accessible.
 - Multiple lines save as one standard LaTeX array in the existing `['math', source]` draft format. Saved work renders as legible aligned steps, reopens for further editing, survives reload and submission, and reaches AI review as LaTeX. Existing single-line formulas and browser storage identifiers remain compatible. Formula presets selected after a line break fill the current line without deleting earlier steps.
-- Validation: the standard `python3 build.py` produced release `a0b85b85052beb35`. All 15 generated JavaScript files passed syntax checking; the offline ZIP passed integrity checking and its seven pieces matched byte for byte. All Node suites passed. Chrome passed the English and Chinese equation editor, including Enter, the Add line button, presets on later lines, reload, continued editing, submission and AI handoff. English and Chinese practice, prior saved work and revision browser checks passed from the offline edition. A long derivation remained scrollable at 390 px. GitHub Actions and OLIVE deployment are pending; the original production site remains unchanged.
+- Validation: the standard `python3 build.py` produced release `a0b85b85052beb35` before integration with concurrent OLIVE work. All 15 generated JavaScript files passed syntax checking; the offline ZIP passed integrity checking and its seven pieces matched byte for byte. All Node suites passed. Chrome passed the English and Chinese equation editor, including Enter, the Add line button, presets on later lines, reload, continued editing, submission and AI handoff. English and Chinese practice, prior saved work and revision browser checks passed from the offline edition. A long derivation remained scrollable at 390 px. GitHub Actions and OLIVE deployment are pending; the original production site remains unchanged.
+
+## 2026-12-20 11:01 · Workbook answer and scoring guide audit
+
+- Reviewed all 282 workbook MCQs and 44 FRQs. Corrected WK-23 from C to A and WK-70 from B to D under the workbook’s constant-deceleration assumption. Recalculate saved verdicts while retaining the response and original grade. A direct comparison with the prior label release confirmed identical prompts, choice text and order. Only those two keys changed in the workbook records.
+- Replaced 45 faulty, incomplete or unclear MCQ explanations in review and print. Updated WFD-1, WFC-3, WFC-4 and WFP-14 for rail forces, tangential acceleration, rounding and variable thrust. Verified that every part retains its point total.
+- The standard build, all Node suites, generated JavaScript syntax and ZIP integrity passed. The seven Olive offline parts matched the archive byte for byte. English and Chinese tests checked every response on both corrected keys, saved grades after reload, and all 45 review and print guides. Chrome verified WK-23, WK-70 and WP-34 locally and offline on desktop and mobile. The Olive build retains the latest revision equation rendering.
+
+## 2026-12-20 11:00 · Verified formula rendering on Olive
+
+- Olive serves release `89095f6e851601f7` from `7c9cfc6` on `codex/revision-vector-accents`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573135857) passed. The original domain was untouched.
+- Chrome verified vector placement and exponent clearance, exercise WG-23, revision navigation, saved responses and the formula editor on the shared address in English and Chinese. The downloaded revision data and stylesheet matched the build. The seven hosted parts reproduced the tested offline ZIP byte for byte.
+
+## 2026-12-20 10:59 · Continuous square roots in practice, mock exams, lessons and reference material
+
+- Replaced the visible native radical glyph and separate browser rule with KaTeX's SVG path for each root expression. Preserved the original MathML and highlight offsets, including in the timed exam. The reference sheet, scoring guides, formula lookup and classic edition use the same rendering online and offline.
+- Verified all 267 square roots in the combined data, 112 in classic and 138 in revision have matching typeset radicals. Chrome screenshots at 8× showed a continuous join in WG-23 B and D. Pixel checks confirmed space over the 2 at 2×. Old and new highlights survived a same-origin upgrade and reload in English and Chinese.
+- The standard build, six Node suites, generated JS syntax, offline integrity and seven-part comparison passed. Local Chrome passed the practice, equation editor and revision tests including extracted offline use. The lesson, formula and timed mock checks passed at 320, 390 and 1440 px.
+
+## 2026-12-20 10:54 · Rebuild revision formulas with the shared KaTeX version
+
+- Re-typeset all 3,365 archived equations from their embedded LaTeX in the ordinary build. The old textbook markup used different classes for accents, sizing and spacing from the editor stylesheet. The web and offline readers now use the same renderer as the editor. Preserved all source LaTeX, display modes, surrounding HTML, search text and 432 image placements across 376 pages. The existing torque correction still applies.
+- Added regression checks for stale markup, stylesheet parity, arrow alignment, exponent clearance and horizontal access to long equations. The build, all six Node suites, generated JavaScript syntax, ZIP integrity, extracted reader data and seven-part comparison passed.
+- Chrome checked 93 revision sections at 320, 390 and 1440 px, including 451 vector arrows and 138 radicals. No formula clipping or page overflow was detected. The formula reference, 43 topics, 28 models and a timed mock with radicals passed the layout checks at the same widths. English and Chinese reader, practice, formula editor and offline checks passed locally. No student storage changes.
+
+## 2026-12-20 10:49 · Verified corrected answer labels on Olive
+
+- Olive serves release `d18ee9e019e7823f` from `21d96a5`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50572173618) passed. The original production domain was untouched.
+- On the shared Olive address, Chrome verified all three corrected guides and the five-choice question in English and Chinese, including keyboard input, elimination, reload, grading, print content and a resumed timed exam. The seven hosted offline parts returned HTTP 200.
+
+## 2026-12-20 10:47 · Consecutive answer labels and matching workbook guides
+
+- Compared the workbook scans with the answer keys. WK-5, WK-26 and WD-8 now show A–D with keys C, B and C respectively. WK-51 retains all five choices A–E. The choice text, order and correct answers are unchanged. Review and print use matching typeset scoring guides for the three affected items.
+- Map earlier responses, saved keys and eliminations by position once, retaining scores, notes and storage identifiers. The build checks for gaps and invalid keys.
+- The standard build, all generated JavaScript syntax checks, six Node suites, offline ZIP integrity and the Olive seven-part comparison passed. Tests covered all 322 practice MCQs and every old letter for the three changed items. The separate Olive unit bank has 1,111 MCQs with A–D. Chrome passed English desktop and Chinese mobile checks for submission, reload, explanations, five-choice keyboard selection and resumed timed exams, including the extracted offline edition.
 
 ## 2026-12-20 10:33 · Confirm vector symbols on the shared OLIVE release
 

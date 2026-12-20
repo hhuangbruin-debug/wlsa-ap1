@@ -37,9 +37,9 @@
       "a": {
         "criteria": [
           "showing upward cable tension and downward gravitational force from Earth",
-          "showing downward friction from each guide rail"
+          "showing the inward normal forces and downward friction forces from both guide rails"
         ],
-        "example": "Draw $T$ up from the cable, $4000\\,\\mathrm{N}$ down from Earth, and two $100\\,\\mathrm{N}$ friction forces down from the rails. The horizontal rail forces balance."
+        "example": "Draw $T$ up from the cable, $4000\\,\\mathrm{N}$ down from Earth, and two $100\\,\\mathrm{N}$ friction forces down from the rails. Each rail also pushes horizontally toward the car. Draw these two normal forces equal in magnitude and opposite in direction."
       },
       "b": {
         "criteria": [
@@ -401,10 +401,10 @@
       "c": {
         "criteria": [
           "identifying the vertical and radial components of tension",
-          "combining perpendicular components to find tension"
+          "combining the force components consistently with the stated assumption about tangential acceleration"
         ],
-        "example": "The vertical component is $Mg$ and the radial component is $Mv_0^2/R$. Combining them gives $T=M\\sqrt{g^2+v_0^4/R^2}$.",
-        "note": "This uses the workbook’s instantaneous radial and vertical force model."
+        "example": "Just before the string breaks, the vertical and inward components are $Mg$ and $Mv_0^2/R$. If the string has no tangential component at that instant, $T=M\\sqrt{g^2+v_0^4/R^2}$.",
+        "note": "If the speed is still increasing at the break and tension provides the tangential force, include $Ma_t$ as a third perpendicular component. Then $T=M\\sqrt{g^2+v_0^4/R^2+a_t^2}$. The given speed alone cannot determine $a_t$. Accept a justified answer that identifies this missing information."
       }
     }
   },
@@ -422,14 +422,14 @@
         "criteria": [
           "calculating the radial force under the horizontal-cord assumption"
         ],
-        "example": "$T=mv^2/r$. Substituting gives $T=\\frac{0.200(3.7)^2}{0.500}\\approx5.5\\,\\mathrm{N}$."
+        "example": "$T=mv^2/r$. Substituting gives $T=\\frac{0.200(3.7)^2}{0.500}=5.476\\,\\mathrm{N}\\approx5.5\\,\\mathrm{N}$."
       },
       "c": {
         "criteria": [
           "computing the relative difference using a stated comparison value"
         ],
-        "example": "Relative to the measured tension, $100(5.5-5.8)/5.8\\approx-5.2$. The prediction is about 5.2% low.",
-        "note": "Using the mean of the two rounded tensions as the denominator gives a percent difference of about 5.3%."
+        "example": "The mean tension is $(5.8+5.476)/2=5.638\\,\\mathrm{N}$. The percent difference is $100\\times|5.8-5.476|/5.638\\approx5.7$ percent.",
+        "note": "Using the rounded prediction of 5.5 N gives 5.3% with the same method. The workbook’s signed comparison uses the measured tension as its reference and reports the prediction as 5.2% low. Accept that convention if the reference is stated."
       },
       "d": {
         "criteria": [
@@ -1207,14 +1207,14 @@
       "c": {
         "criteria": [
           {"and": [
-            "determining the height of the rocket at burnout",
+            "determining the powered height for constant thrust or explaining why variable thrust leaves it undetermined",
             "determining the speed of the rocket at burnout"
           ]},
           "evaluating the additional rise to zero speed",
-          "adding the powered and coasting heights"
+          "adding the two heights numerically or symbolically, consistent with the thrust model"
         ],
         "example": "Assuming constant thrust, $v=30.2(2)=60.4\\,\\mathrm{m/s}$ and $h_1=\\frac12(30.2)(2)^2=60.4\\,\\mathrm{m}$. The coast adds $h_2=v^2/(2g)\\approx186\\,\\mathrm{m}$. The total height is about $247\\,\\mathrm{m}$.",
-        "note": "The workbook rounds acceleration to $30\\,\\mathrm{m/s^2}$ and obtains $244\\,\\mathrm{m}$. Impulse alone does not determine the powered distance if thrust varies."
+        "note": "Rounding acceleration to 30 m/s² before computing both heights gives about 244 m. With variable thrust, the same impulse can give different heights at burnout. Also accept $h_{\\max}=h_{\\mathrm{burn}}+v_{\\mathrm{burn}}^2/(2g)$ with an explanation of why the thrust history is needed to evaluate $h_{\\mathrm{burn}}$."
       },
       "d": {
         "criteria": [

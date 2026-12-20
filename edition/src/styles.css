@@ -122,7 +122,7 @@ aside{position:sticky;top:calc(var(--nav) + 22px);padding:19px 12px}aside>a{padd
 math{font-family:LM,"Latin Modern Math","Cambria Math",math;font-size:1.12em;font-weight:400;line-height:1.18;color:var(--ink);vertical-align:baseline}
 .equations{display:flex;gap:13px 28px;align-items:center;flex-wrap:wrap;background:#f3f7ff;border:1px solid #dfebff;padding:18px 23px;border-radius:12px}
 .equations>span{display:flex;align-items:center;overflow-x:auto;padding:7px 0;max-width:100%}
-.equations math{font-size:1.36rem;math-style:normal;color:#122e62}
+.equations :is(math,.math-root){font-size:1.36rem;math-style:normal;color:#122e62}
 .note,.tip{margin:24px 0 0;padding:18px 21px;background:#fff8e9;border-radius:12px}
 .lesson .note h3{margin:0 0 6px;color:#98530a}.lesson .note svg{color:inherit}
 .end{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
@@ -221,7 +221,7 @@ main{padding:16px 0 34px}.hero{border-radius:17px;min-height:312px;align-items:s
 .row small{font-size:.81rem}.crumb{font-size:.8rem;gap:5px;margin:2px 0 15px}.banner{padding:17px;gap:5px;align-items:flex-start}.banner img{height:87px;max-width:26%}.banner h1{font-size:1.36rem}.banner b{font-size:.8rem}
 .line{flex-wrap:wrap}.actions{gap:7px}.btn,.mark.btn,.lesson .line .btn{padding:0 11px;height:39px;font-size:.88rem;gap:6px}.lesson .line .btn,.group .btn{font-size:.84rem;padding:0 9px;height:35px}
 .lesson h1{font-size:1.5rem;margin-top:16px}.lesson>small{font-size:.92rem}.lesson{padding:16px}.lesson p,.formula,.lesson li,.tip{font-size:1rem;line-height:1.82}
-.lesson h3{margin:22px 0 9px}.note,.tip{padding:14px 15px}.equations{padding:9px 13px;gap:6px 18px}.equations math{font-size:1.2rem}.formula{padding:14px 16px}.formula .line a{font-size:1rem}
+.lesson h3{margin:22px 0 9px}.note,.tip{padding:14px 15px}.equations{padding:9px 13px;gap:6px 18px}.equations :is(math,.math-root){font-size:1.2rem}.formula{padding:14px 16px}.formula .line a{font-size:1rem}
 .three{grid-template-columns:1fr}.filters{gap:5px;margin:14px 0 10px}.filters>div{gap:6px;width:100%}.filters select{font-size:.85rem;min-width:106px;padding-left:8px;padding-right:28px}.filters select:first-child{flex:1}
 .qrow{padding:0 9px 0 12px;gap:4px}.qrow a{gap:9px;padding:15px 0}.qrow .tag{padding:4px 6px;font-size:.756rem}.status{font-size:.767rem}.qrow strong{font-size:.94rem}.quiz .ask{font-size:1.055rem}.quiz .line b{font-size:.8rem}.choice{padding:12px;gap:11px}
 .exam{padding:18px 20px}.exam h2,.exam h3{font-size:1.14rem}.weightRow{padding:12px 14px;font-size:.886rem;gap:9px}.weightRow .tag{font-size:.75rem;padding:5px 6px}.weightRow strong{font-size:.82rem;min-width:0}

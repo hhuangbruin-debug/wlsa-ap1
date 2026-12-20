@@ -63,7 +63,7 @@
       "A": "$+99\\,\\mathrm{m}$",
       "B": "$+36\\,\\mathrm{m}$",
       "C": "$-36\\,\\mathrm{m}$",
-      "E": "$-99\\,\\mathrm{m}$"
+      "D": "$-99\\,\\mathrm{m}$"
     }
   },
   "WK-6": {
@@ -343,10 +343,10 @@
     "context": "A car starts from rest and accelerates as shown in the graph below.\n[[0,306,58,589,255|The acceleration graph joins 0 m/s² at 0 s, 4 m/s² at 2 s, −4 m/s² at 6 s, and 0 m/s² at 8 s with straight lines.]]",
     "stem": "At what time would the car be moving with the greatest velocity?",
     "choices": {
-      "B": "2 seconds",
-      "C": "4 seconds",
-      "D": "6 seconds",
-      "E": "8 seconds"
+      "A": "2 seconds",
+      "B": "4 seconds",
+      "C": "6 seconds",
+      "D": "8 seconds"
     }
   },
   "WK-27": {
@@ -1185,8 +1185,8 @@
     "choices": {
       "A": "$2W\\cos\\theta$",
       "B": "$\\frac{1}{2}W\\cos\\theta$",
-      "D": "$\\frac{W}{2\\cos\\theta}$",
-      "E": "$\\frac{W}{\\cos\\theta}$"
+      "C": "$\\frac{W}{2\\cos\\theta}$",
+      "D": "$\\frac{W}{\\cos\\theta}$"
     }
   },
   "WD-9": {

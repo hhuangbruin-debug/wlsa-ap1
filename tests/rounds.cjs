@@ -250,6 +250,70 @@ for(const lang of ['zh','en']){
  env.study.revoke('prior');env=launch();assert.equal(env.study.events().length,2);
  assert(env.study.attempt('withdrawn').revoked);
  console.log(lang,'workbook corrections, archived scores, drafts and all nine select-two items passed');
+ // Workbook letter gaps changed, but choice order and saved scores must not.
+ for(const [id,oldLetters,oldKey,key] of [['WK-5','ABCE','C','C'],['WK-26','BCDE','C','B'],['WD-8','ABDE','D','C']]){
+  const ref=env.byId.get(id).ref;
+  for(const [i,letter] of [...'ABCD'].entries()){
+   saved.clear();
+   const answer=oldLetters[i],ok=letter===key;
+   const item={id,ref,answer,key:oldKey,ok,graded:true};
+   saved.set(logKey,JSON.stringify({attempts:[{uid:'old',mode:'single',finished:true,items:[item]}],
+    events:[{key:id,answer,ok,at:1000,attempt:'old'}]}));
+   saved.set('wlsa-ap1-practice-v1-single-'+id,JSON.stringify({uid:'resume',mode:'single',stage:'answer',index:0,
+    items:[{id,ref,answer,removed:[oldLetters[(i+1)%4]],note:'keep'}]}));
+   location.hash='#practice/item/'+id;env=launch();
+   const step=env.current().current;
+   assert.equal(step.answer,letter);assert.equal(step.removed[0],'ABCD'[(i+1)%4]);assert.equal(step.note,'keep');
+   env.choose(letter);env=launch();assert.equal(env.current().current.answer,letter);
+   env.click('forward');env.click('submit');env=launch();env.click('responses');
+   for(const uid of ['old','resume']){
+    const result=env.study.attempt(uid).items[0];
+    assert.equal(result.answer,letter);assert.equal(result.key,key);assert.equal(result.ok,ok);
+   }
+   assert.equal(env.study.events().length,2);
+   assert(env.study.events().every(e=>e.key===id&&e.answer===letter&&e.ok===ok));
+   for(const panel of env.html().split('<div class="pt-print">')){
+    assert(panel.includes('Correct answer · '+key));
+    assert.doesNotMatch(panel,/local-practice\/slices|undefined/);
+   }
+  }
+ }
+ console.log(lang,'consecutive workbook labels, saved choices, keys, eliminations and print guides passed');
+ // A key correction changes the verdict, never the student's selected answer.
+ for(const [id,oldKey,key] of [['WK-23','C','A'],['WK-70','B','D']]){
+  const {ref,choices}=env.byId.get(id);
+  for(const answer of choices){
+   saved.clear();
+   const item={id,ref,answer,key:oldKey,ok:answer===oldKey,graded:true};
+   saved.set(logKey,JSON.stringify({attempts:[{uid:'old',mode:'single',finished:true,items:[item]}],
+    events:[{key:id,answer,ok:item.ok,at:1000,attempt:'old'}]}));
+   location.hash='#practice/item/'+id;env=launch();
+   env.choose(answer);env.click('forward');env.click('submit');env=launch();
+   const prior=env.study.attempt('old').items[0];
+   assert.equal(prior.answer,answer);assert.equal(prior.key,key);assert.equal(prior.originalKey,oldKey);
+   assert.equal(prior.ok,answer===key);
+   if(item.ok!==prior.ok)assert.equal(prior.originalOk,item.ok);
+   assert.equal(env.study.events().length,2);
+   assert(env.study.events().every(e=>e.key===id&&e.answer===answer&&e.ok===(answer===key)));
+  }
+ }
+ saved.clear();location.hash='#practice';env=launch();
+ const solutions=JSON.parse(fs.readFileSync('edition/materials/workbook-solutions.json','utf8'));
+ for(const id of Object.keys(solutions)){
+  const q=env.byId.get(id);
+  assert(q.reviewedGuide,id);
+  env.visit('practice/item/'+id);
+  for(const letter of q.key)env.choose(letter);
+  env.click('forward');env.click('submit');env.click('responses');
+  assert.equal(env.current().items[0].ok,true,id);
+  const panels=env.html().split('<div class="pt-print">');
+  assert.equal(panels.length,2,id);
+  for(const panel of panels){
+   assert(panel.includes('Correct answer · '+q.key),id);
+   assert.doesNotMatch(panel,/local-practice\/slices|undefined/,id);
+  }
+ }
+ console.log(lang,'reviewed workbook solutions, print guides and rescoring passed');
 // FRQ totals are derived from validated criteria and stay separate from MCQ accuracy.
  saved.clear();location.hash='#practice';env=launch();
  const guides=JSON.parse(fs.readFileSync('edition/materials/frq-guides.json','utf8'));

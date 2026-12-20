@@ -1,3 +1,14 @@
+// Match pre-relabeling answers by position. A saved letter can have a different
+// meaning now, so mark both new and converted records before the next save.
+function restoreChoiceLabels(e,q){
+ if(!q?.legacyChoices||e.choiceLabels===q.choices)return;
+ const letter=c=>q.choices[q.legacyChoices.indexOf(c)]??c;
+ if(typeof e.answer==='string')e.answer=[...e.answer].map(letter).join('');
+ if(e.id&&typeof e.key==='string')e.key=[...e.key].map(letter).join('');
+ if(Array.isArray(e.removed))e.removed=e.removed.map(letter);
+ e.choiceLabels=q.choices
+}
+
 const study = (()=>{
  const t=trLevel, title=t('Student dashboard','学习中心'), storage='wlsa-ap1-sources-log-v1',day=86400000;
  const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -11,11 +22,12 @@ const study = (()=>{
  // An event's key is an item ID. A submitted item's key is its answer key.
  // Keep the original responses and first verdict even after repeated reloads.
  function reconcile(e,q,item=false){
+  restoreChoiceLabels(e,q);
   if(q.promptVersion && e.promptVersion!==q.promptVersion){
    e.unscored=true;
    return
   }
-  if(q.id!=='WE-35'&&q.id!=='WS-19')return;
+  if(!['WK-23','WK-70','WE-35','WS-19'].includes(q.id))return;
   if(typeof e.answer!=='string'||e.answer.length!==1||!q.choices.includes(e.answer))return;
   const ok=e.answer===q.key;
   if(e.ok!==ok){e.originalOk??=e.ok;e.ok=ok}
@@ -58,7 +70,11 @@ const study = (()=>{
   window.addEventListener('hashchange',()=>{tick();active=0})
  }
  const record=(i,key,k,ok,answer='')=>{
-  tick();revision++;log.events.push({i,ref:T[i].ref,key,k,ok,answer,promptVersion:known.get(key)?.promptVersion,at:Date.now(),seconds:active});active=0;saveLog()
+  const q=known.get(key);
+  tick();revision++;
+  log.events.push({i,ref:T[i].ref,key,k,ok,answer,choiceLabels:q?.legacyChoices?q.choices:undefined,
+   promptVersion:q?.promptVersion,at:Date.now(),seconds:active});
+  active=0;saveLog()
  };
  const counted=e=>!e.unscored;
  const auto=e=>e.k===0&&counted(e), pct=events=>events.length?Math.round(100*events.filter(e=>e.ok).length/events.length):null;
@@ -157,7 +173,7 @@ const study = (()=>{
  function post(a,e){
   const q=known.get(e.id),ref=practiceRef(q,e.ref);
   log.events.push({i:T.findIndex(x=>x.ref===ref),ref,key:e.id,k:q.kind==='MCQ'?0:1,
-   ok:e.ok,answer:e.answer||'',promptVersion:e.promptVersion,at:Date.now(),seconds:Math.round(e.seconds||0),attempt:a.uid})
+   ok:e.ok,answer:e.answer||'',choiceLabels:e.choiceLabels,promptVersion:e.promptVersion,at:Date.now(),seconds:Math.round(e.seconds||0),attempt:a.uid})
  }
  function submit(a){
   sync();

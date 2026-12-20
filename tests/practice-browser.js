@@ -25,11 +25,13 @@ async function checkRadicals(browser,width,height,lang,url){
  page.setDefaultTimeout(8000);
  try{
   await page.goto(url+'?lang='+lang+'#practice/item/WG-23');
-  await page.locator('[data-option=D] msqrt').waitFor();
+  await page.locator('[data-option=D] .sqrt').waitFor();
   await page.evaluate(()=>document.fonts.ready);
   for(const option of ['B','D']){
-   const root=page.locator('[data-option='+option+'] msqrt');
-   assert.equal(await root.textContent(),'2');
+   const root=page.locator('[data-option='+option+'] .sqrt');
+   assert.equal(await root.locator('svg path').count(),1,'Radical needs a single continuous SVG');
+   assert.equal(await page.locator('[data-option='+option+'] msqrt').textContent(),'2');
+   assert.equal(await root.locator(".svg-align .mord").last().textContent(),'2');
    const png=await root.screenshot();
    const gap=await page.evaluate(async data=>{
     const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
@@ -37,11 +39,11 @@ async function checkRadicals(browser,width,height,lang,url){
     const w=canvas.width=img.width,h=canvas.height=img.height;
     const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
     const pixels=ctx.getImageData(0,0,w,h).data;
-    // Scan just the right half to exclude the rising stroke of the radical.
+    // Scan the rightmost 30% to exclude the rising stroke of the radical.
     let bar=-1;
     for(let y=0;y<h;y++){
      let ink=0;
-     for(let x=Math.ceil(w*.58);x<w;x++)if(pixels[(y*w+x)*4]<160)ink++;
+     for(let x=Math.ceil(w*.70);x<w;x++)if(pixels[(y*w+x)*4]<160)ink++;
      if(y<h/3&&ink>=w*.16)bar=y;
      else if(ink&&bar>=0)return y-bar-1
     }

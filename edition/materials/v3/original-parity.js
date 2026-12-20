@@ -1746,17 +1746,6 @@ const examTools=(()=>{
  const colors=['yellow','blue','pink'];
  const lines=()=>[...context.content.querySelectorAll(lineSelector)].filter(x=>!x.querySelector(lineSelector));
  const pictures=()=>[...context.content.querySelectorAll(pictureSelector)];
- function parts(line){
-  let position=0;
-  const list=[];
-  function visit(n){
-   if(n.nodeType===3||n.localName==='math'){
-    const start=position;position+=n.textContent.length;
-    if(start!==position)list.push({node:n,start,end:position})
-   }else for(const child of n.childNodes)visit(child)
-  }
-  visit(line);return list
- }
  function save(){
   try{localStorage.setItem(context.storageKey,JSON.stringify(context.notes))}
   catch{
@@ -1775,15 +1764,7 @@ const examTools=(()=>{
   const range=sel.getRangeAt(0).cloneRange(),ranges=[];
   lines().forEach((line,i)=>{
    if(!range.intersectsNode(line))return;
-   function offset(node,n,fallback){
-    if(!line.contains(node))return fallback;
-    const before=document.createRange();before.selectNodeContents(line);
-    before.setEnd(node,n);return before.toString().length
-   }
-   const source=line.textContent;
-   let a=offset(range.startContainer,range.startOffset,0),b=offset(range.endContainer,range.endOffset,source.length);
-   for(const {node,start,end} of parts(line))if(node.localName==='math'&&start<b&&end>a){a=Math.min(a,start);b=Math.max(b,end)}
-   const text=source.slice(a,b);
+   const {start:a,end:b,text}=annotationLine(line).selection(range);
    if(text.trim())ranges.push({i,a,b,text})
   });
   if(!ranges.length)return;
@@ -1820,13 +1801,13 @@ const examTools=(()=>{
   });
   for(const [i,ranges] of groups){
    const line=nodes[i];if(!line)continue;
-   const pieces=parts(line),source=line.textContent;
+   const {parts:pieces,source}=annotationLine(line);
    for(const {a,b,text,h,index} of ranges.sort((r,s)=>s.a-r.a)){
     if(source.slice(a,b)!==text)continue;
-    for(const {node,start,end} of pieces){
+    for(const {node,start,end,math} of pieces){
      if(a>=end||b<=start)continue;
      const mark=el('mark','');styleInk(mark,h,index);
-     if(node.localName==='math'){node.before(mark);mark.append(node);continue}
+     if(math){node.before(mark);mark.append(node);continue}
      const lo=Math.max(0,a-start),hi=Math.min(b-start,node.length);
      if(lo>=hi)continue;
      const piece=node.splitText(lo);
@@ -2064,7 +2045,13 @@ const mockExam=(()=>{
  let demo=null, stored=null, initialHelp=false;
  let selected='A', mode='both',strict=true, a, log, inTest=false, navOpen=false;
  function read(k,fallback){
-  try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}
+  try{
+   const value=JSON.parse(localStorage.getItem(k))??fallback;
+   for(const sitting of k===historyKey?value:[value]){
+    for(const e of sitting?.mcq||[])restoreChoiceLabels(e,bank.get(e.id))
+   }
+   return value
+  }catch{return fallback}
  }
  function write(k,val){
   try{localStorage.setItem(k,JSON.stringify(val))}
@@ -2143,6 +2130,7 @@ const mockExam=(()=>{
   if(f.mcq.length!==42||f.frq.some(k=>!k))return flash(tr('Choose a fixed form.','请改选固定试卷。'));
   const entries=ids=>ids.map(id=>({id,answer:'',flag:false,removed:[],elimination:true}));
   a={id:f.id,uid:Date.now().toString(36),local:!!f.local,at:Date.now(),mode,strict,mcq:entries(f.mcq),frq:entries(f.frq),name:($('#exam-name')?.value.trim()||'Student').slice(0,42)};
+  for(const e of a.mcq)restoreChoiceLabels(e,bank.get(e.id));
   initSection(mode==='frq'?1:0);initialHelp=true;
   if(location.hash==='#mock/exam')redraw();else location.hash='mock/exam'
  }
@@ -2513,7 +2501,8 @@ const mockExam=(()=>{
  function pause(){a.paused=left();persist()}
  function keys(){
   closeMenus();
-  modal(`<h2>Keyboard Shortcuts</h2><dl>${Object.entries({'A – D':'Select answer','Ctrl + Alt + B / X':'Back / Next','Ctrl + Alt + G':'Question menu','Ctrl + Alt + V':'Mark for review','Ctrl + Alt + T':'Show / hide timer','Ctrl + Alt + O':'Answer elimination','Ctrl + Alt + 1–4':'Eliminate choice','Ctrl + Alt + C / R':'Calculator / Reference','Ctrl + H / L':'Notes / Line reader'}).map(([k,v])=>'<dt>'+v+'</dt><dd>'+k+'</dd>').join('')}</dl><div><button class="btn blue" data-mx="close">Close</button></div>`)
+  const five=a.mcq.some(e=>bank.get(e.id)?.choices.length===5);
+  modal(`<h2>Keyboard Shortcuts</h2><dl>${Object.entries({[five?'A – E':'A – D']:'Select answer','Ctrl + Alt + B / X':'Back / Next','Ctrl + Alt + G':'Question menu','Ctrl + Alt + V':'Mark for review','Ctrl + Alt + T':'Show / hide timer','Ctrl + Alt + O':'Answer elimination',[five?'Ctrl + Alt + 1–5':'Ctrl + Alt + 1–4']:'Eliminate choice','Ctrl + Alt + C / R':'Calculator / Reference','Ctrl + H / L':'Notes / Line reader'}).map(([k,v])=>'<dt>'+v+'</dt><dd>'+k+'</dd>').join('')}</dl><div><button class="btn blue" data-mx="close">Close</button></div>`)
  }
  function scanView(){
   const entry=review?review.s[sections[review.i]][review.j]:current(),q=bank.get(entry.id);
@@ -2591,11 +2580,11 @@ const mockExam=(()=>{
   if(e.ctrlKey&&e.altKey){
    const fn=({b:back,x:forward,g:commands.nav,v:flag,t:hide,o:elimination})[k];
    if(fn){e.preventDefault();fn()}
-   else if(/^[1-4]$/.test(k)){e.preventDefault();changeOption('ABCD'[+k-1],true)}
+   else if(/^[1-5]$/.test(k)){e.preventDefault();changeOption('ABCDE'[+k-1],true)}
    return
   }
   if(e.ctrlKey||e.altKey||e.metaKey||$('.mx-pop'))return;
-  if(/^[abcd]$/.test(k)){e.preventDefault();changeOption(k.toUpperCase(),false)}
+  if(/^[abcde]$/.test(k)){e.preventDefault();changeOption(k.toUpperCase(),false)}
   if(e.target.hasAttribute?.('data-option')&&k.startsWith('arrow')){
    const os=$$('.mx-work [data-option]'),i=os.indexOf(e.target);
    const o=os[(i+(['arrowright','arrowdown'].includes(k)?1:-1)+os.length)%os.length];

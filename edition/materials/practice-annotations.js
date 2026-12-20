@@ -1,3 +1,37 @@
+// A radical has both accessible MathML and a visual KaTeX layer. Both
+// readers store offsets in the original MathML text, counting it only once.
+function annotationLine(line){
+ const parts=[];
+ let source='';
+ function visit(node){
+  const math=node.localName==='math'||node.classList?.contains('math-root');
+  if(node.nodeType===3||math){
+   const start=source.length;
+   source+=(node.classList?.contains('math-root')?node.querySelector('math'):node).textContent;
+   if(start<source.length)parts.push({node,start,end:source.length,math})
+  }else for(const child of node.childNodes)visit(child)
+ }
+ visit(line);
+ function offset(node,n,isEnd){
+  if(!line.contains(node))return isEnd?source.length:0;
+  const formula=parts.find(part=>part.math&&part.node.contains(node));
+  if(formula)return isEnd?formula.end:formula.start;
+  const before=document.createRange();
+  before.selectNodeContents(line);before.setEnd(node,n);
+  const fragment=before.cloneContents();
+  fragment.querySelectorAll('.math-root .katex-html').forEach(el=>el.remove());
+  return fragment.textContent.length
+ }
+ function selection(range){
+  let start=offset(range.startContainer,range.startOffset,false);
+  let end=offset(range.endContainer,range.endOffset,true);
+  for(const part of parts)if(part.math&&part.start<end&&part.end>start){
+   start=Math.min(start,part.start);end=Math.max(end,part.end)
+  }
+  return {start,end,text:source.slice(start,end)}
+ }
+ return {parts,source,selection}
+}
 // APStudy controls use the existing practice draft. Each entry can have
 // several text ranges or a single legacy rectangle on a diagram.
 function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,closeReference,finishHighlight}){
@@ -27,20 +61,6 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
    <path fill="none" stroke-width="1.05" d="M7.4 8.9h5.2M10 6.3v5.2"/></svg>`
  }
 
- // Offsets count text only. A formula moves as one unit so the mark never
- // splits a fraction, radical or superscript into invalid MathML.
- function lineParts(line){
-  const parts=[];
-  let offset=0;
-  function visit(node){
-   if(node.nodeType===Node.TEXT_NODE||node.localName==='math'){
-    const start=offset;
-    offset+=node.textContent.length;
-    parts.push({node,start,end:offset,math:node.localName==='math'})
-   }else for(const child of node.childNodes)visit(child)
-  }
-  visit(line);return parts
- }
  function restore(id){
   if(step()?.id!==id)return;
   const parents=new Set();
@@ -58,7 +78,7 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
   const all=lines();
   for(const [n,ranges] of byLine){
    const line=all[n];if(!line)continue;
-   const source=line.textContent,parts=lineParts(line);
+   const {source,parts}=annotationLine(line);
    // Work backwards so a split leaves earlier offsets on the original node.
    for(const r of ranges.sort((a,b)=>b.start-a.start)){
     if(!r.text||source.slice(r.start,r.end)!==r.text)continue;
@@ -86,19 +106,7 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
   if(!owner(range.startContainer)||!owner(range.endContainer))return;
   lines().forEach((line,index)=>{
    if(!range.intersectsNode(line))return;
-   function at(node,offset,fallback){
-    if(!line.contains(node))return fallback;
-    const before=document.createRange();
-    before.selectNodeContents(line);before.setEnd(node,offset);return before.toString().length
-   }
-   let start=at(range.startContainer,range.startOffset,0);
-   let end=at(range.endContainer,range.endOffset,line.textContent.length);
-   for(const part of lineParts(line)){
-    if(part.math&&part.start<end&&part.end>start){
-     start=Math.min(start,part.start);end=Math.max(end,part.end)
-    }
-   }
-   const text=line.textContent.slice(start,end);
+   const {start,end,text}=annotationLine(line).selection(range);
    if(text.trim())ranges.push({line:index,start,end,text})
   });
   if(!ranges.length)return;

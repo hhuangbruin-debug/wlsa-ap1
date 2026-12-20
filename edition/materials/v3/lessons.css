@@ -84,8 +84,8 @@
 .book-relation {display:flex; gap:5px 14px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:6px 0}
 .book-relation>div,.book-math>div {max-width:100%;overflow:auto hidden; padding:3px 0}
 .book-relation>span {font-size:.935rem; color:var(--pencil); line-height:1.45; font-weight:530}
-.book-lesson math {font-size:1.17em; color:#112d52}
-.book-relation math,.book-math math {display:block;width:max-content; math-style:normal;font-size:1.34rem;text-align:left}
+.book-lesson :is(math,.math-root) {font-size:1.17em; color:#112d52}
+:is(.book-relation,.book-math) :is(math,.math-root) {display:block;width:max-content; math-style:normal;font-size:1.34rem;text-align:left}
 .book-steps {list-style:none; margin:0;padding:0; min-width:0}
 .book-steps li {padding:0 0 24px; margin-bottom:24px; border-bottom:1px solid var(--rule)}
 .book-steps li:last-child {margin:0;padding:0;border:0}
@@ -194,7 +194,7 @@ dialog:has(.book-zoom) {width:min(97vw,1150px); max-height:94svh; margin:auto}
  .book-trail .print {display:none}
  .book-trail .mark {width:40px;overflow:hidden;white-space:nowrap;gap:0;font-size:0;flex:none}
  .book-figure span {top:-12px;right:-10px}
- .book-relation math,.book-math math {font-size:1.2rem}
+ :is(.book-relation,.book-math) :is(math,.math-root) {font-size:1.2rem}
  .book-relation {gap:2px 10px}
  .book-math {padding-left:11px}
  .book-steps li {padding-bottom:18px;margin-bottom:18px}
@@ -248,7 +248,7 @@ dialog:has(.book-zoom) {width:min(97vw,1150px); max-height:94svh; margin:auto}
  .book-relation {padding:3pt 0;gap:0 4pt}
  .book-relation>span {font-size:10pt}
  .book-relation>div,.book-math>div {padding:1pt 0;overflow:visible}
- .book-relation math,.book-math math {font-size:12.5pt}
+ :is(.book-relation,.book-math) :is(math,.math-root) {font-size:12.5pt}
  .book-math {gap:2pt;margin:5pt 0; padding-left:10pt}
  .book-steps li,.book-steps li:last-child {margin:0;padding:7pt 0}
  .book-steps h3 span {width:18pt;line-height:18pt;font-size:10pt}

@@ -3,6 +3,39 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
 const prior=process.env.REVISION_PRIOR_DIST;
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8723/';
 const offline=process.env.PRACTICE_OFFLINE;
+async function checkFormulaLayout(p){
+ await p.evaluate(()=>{location.hash='#revision/1/1.1'});
+ const vectors=p.locator('#rev-source-5 .katex .accent-body svg path');
+ await vectors.first().waitFor();
+ await p.evaluate(()=>document.fonts.ready);
+ const positions=await vectors.evaluateAll(paths=>paths.flatMap(path=>{
+  const letter=path.closest('.vlist').querySelector('.mathnormal');
+  if(!letter||!['A','B'].includes(letter.textContent))return [];
+  const arrow=path.getBoundingClientRect(),box=letter.getBoundingClientRect();
+  return [{letter:letter.textContent,above:arrow.bottom<box.top+box.height*.2,
+   centered:Math.abs(arrow.left+arrow.width/2-box.left-box.width/2)<box.width*.4}];
+ }));
+ assert(positions.length>=7 && positions.every(v=>v.above&&v.centered),'Arrows must clear the A and B glyphs in text and display math');
+ await p.evaluate(()=>{location.hash='#revision/P/P.7'});
+ const formula=p.locator('.rev-body .katex-display').filter({hasText:'4(2)(-2)'}).first();
+ await formula.waitFor();
+ await p.evaluate(()=>document.fonts.ready);
+ const layout=await formula.evaluate(el=>{
+  const root=el.querySelector('.sqrt'),power=root.querySelector('.msupsub .mord');
+  const bar=root.querySelector('svg').getBoundingClientRect();
+  const style=getComputedStyle(power),ctx=document.createElement('canvas').getContext('2d');
+  ctx.font=style.fontSize+' '+style.fontFamily;
+  const baseline=power.closest('.vlist').querySelector('.pstrut').getBoundingClientRect().bottom;
+  const top=baseline-ctx.measureText(power.textContent).actualBoundingBoxAscent;
+  el.scrollLeft=el.scrollWidth;
+  const end=el.querySelector('.katex-html').getBoundingClientRect().right;
+  el.scrollLeft=0;
+  return {power:power.textContent,clearance:top-bar.top,accessible:end<=el.getBoundingClientRect().right+1};
+ });
+ assert.equal(layout.power,'2');
+ assert(layout.clearance>1,'Exponent must clear the square-root bar');
+ assert(layout.accessible,'The full quadratic formula must be reachable on narrow screens');
+}
 (async()=>{
 const browser=await chromium.launch({channel:'chrome'});
 try {
@@ -10,7 +43,7 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage();
  p.setDefaultTimeout(15000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
  let old=Boolean(prior);
- await context.route(site+'**',async route=>{
+ if(prior)await context.route(site+'**',async route=>{
   if(!old)return route.continue();
   const f=path.join(prior,decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\/$/,'/index.html'));
   if(fs.existsSync(f)&&fs.statSync(f).isFile())await route.fulfill({path:f});else await route.continue();
@@ -46,6 +79,7 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  assert.deepEqual(after,before,'Reading notes must not modify old saved data');
  assert.equal(await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('wlsa-ap1-frq-images',1);q.onsuccess=()=>r(q.result)});return new Promise(r=>{const q=db.transaction('images').objectStore('images').get('existing-photo');q.onsuccess=()=>{db.close();r(q.result)}})}),'data:image/png;base64,cHJlc2VydmVk');
  assert.equal(await l('#revisionChapter option').count(),10);
+ await checkFormulaLayout(p);
  const next=l('.rev-tools a').last();const previous=p.url();await next.click();assert.notEqual(p.url(),previous);await l('.rev-paper').waitFor();
  await l('.rev-contents-panel summary').click();await l('.rev-layout.is-folded').waitFor();
  await l('#revisionSearch').fill('momentum');await l('#revisionSearchResults a').first().waitFor();
@@ -74,7 +108,7 @@ for(const lang of offline?['en','zh']:[]){
  const p=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(require('node:url').pathToFileURL(offline).href+'?lang='+lang+'#revision');
  await p.locator('.rev-paper').waitFor();await p.locator('#revisionSearch').fill('force');await p.locator('#revisionSearchResults a').first().waitFor();
- assert.equal(await p.locator('#revisionChapter option').count(),10);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
+ assert.equal(await p.locator('#revisionChapter option').count(),10);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
 }
 } finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

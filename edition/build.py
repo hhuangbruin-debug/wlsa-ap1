@@ -8,6 +8,7 @@ from pathlib import Path
 
 import shutil
 from tools.practice_figures import build_figures
+from tools.final_paper import compile_paper
 from tools.radicals import equations
 from tools.frq_guides import compile_guides
 from tools.practice_extra import add_questions, compile_extras
@@ -344,7 +345,7 @@ def bilingual(target, names):
 bilingual("runtime.js", ["lab", "app"])
 bilingual("refresh.js", ["updates"])
 # Keep the single sitting at one origin. The offline edition links to Olive.
-(P / "final-paper.js").write_text(subprocess.check_output(["node", "tools/final-paper.cjs"], text=True))
+(P / "final-paper.js").write_text("window.WLSA_FINAL="+packed(compile_paper(dest / "figures"))+";\n")
 files = ["final-paper.js", "edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "equations.js", "mathlive.js", "runtime.js", "refresh.js", "vercel.json"]
 version = hashlib.sha256(
     html.encode() + b"".join((P / name).read_bytes() for name in files)

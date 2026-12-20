@@ -123,13 +123,14 @@ function render(stay=false){
  let x=id(page),k=x?.id[0];
  let fn={mock:mockExam.view,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
+ finalExam.unmount();
  mockExam.unmount();
  frame();
  root.innerHTML=(typeof fn==='function'?fn:home)();
  if(page==='mock')mockExam.mount();
  campus.mount(stay||(page==='mock'&&route[1]==='final'));
  finalExam.mount();
- const reader=practiceUI.inReader()||mockExam.testing();
+ const reader=practiceUI.inReader()||mockExam.testing()||!!$('.fe-reader');
  document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
  dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);
  document.title=(page==='mock'?'Mock Exam':reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';

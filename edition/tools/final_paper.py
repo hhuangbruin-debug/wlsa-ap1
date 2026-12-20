@@ -1,0 +1,200 @@
+"""Compile the separate semester exam with the practice text and drawing tools."""
+import hashlib
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from .figure_type import typeset
+from .figures_graphs import plot, trace
+from .figures_kinematics import Drawing
+from .practice_text import blocks, inline_text, task_blocks
+from .radicals import equations
+
+
+def block(d, x, y, label):
+    d.path(f"M{x-18} {y-17}h36v34h-36Z", 1.7, fill="white")
+    d.text(x, y+6, label, 19)
+
+
+def dimension(d, a, b, label, vertical=False):
+    x, y = a
+    u, v = b
+    if vertical:
+        d.arrow(x, y-16, x, v, 1, 7)
+        d.arrow(x, y+16, x, 2*y-v, 1, 7)
+        d.text(x, y+6, label)
+    else:
+        mid = (x+u)/2
+        gap = 27 if len(label)>4 else 16
+        d.arrow(mid-gap, y, x, y, 1, 7)
+        d.arrow(mid+gap, y, u, y, 1, 7)
+        d.text(mid, y+6, label)
+
+
+def drawings():
+    d = Drawing(448, 294)
+    d.arrow(62, 272, 62, 33)
+    d.arrow(46, 168, 389, 168)
+    d.text(62, 22, "$F$ (N)", 19)
+    d.text(417, 174, "$x$ (m)", 19)
+    d.text(48, 190, 0)
+    for n in (2, 4, 6):
+        x = 62+50*n
+        d.line(x, 164, x, 172)
+        d.text(x, 153 if n!=2 else 190, n)
+    for n in (-2, 3):
+        y = 168-40*n
+        d.line(58, y, 66, y)
+        d.text(47, y+6, str(n).replace("-", "−"), anchor="end")
+    d.path("M62 48H162V168 M62 248H362V168 M262 168V248", 1.1, dash="5 5")
+    trace(d, [(62,168),(162,48),(262,168)])
+    trace(d, [(262,248),(362,248)])
+    yield "work", d, "Force (N) versus position (m). Straight lines connect (0, 0), (2, 3) and (4, 0). From 4 to 6 m the force is −2 N."
+
+    d = Drawing(478, 244)
+    d.path("M48 114H334V124H48Z", 1.6, fill="#eee")
+    d.path("M48 119L35 143H61Z", 1.5, fill="white")
+    d.circle(48,119,3)
+    d.line(26,143,70,143)
+    d.text(48,168,"Pivot")
+    d.arrow(140,114,140,22,2.3,12)
+    d.text(157,34,"$F$",21)
+    d.arrow(324,119,403.674,165,2.3,12)
+    d.text(420,175,"$F$",21)
+    d.line(334,119,432,119,1.2,dash="5 4")
+    d.path("M366 119A42 42 0 0 1 360.373 140",1.25)
+    d.text(391,142,"30°")
+    for x,y,y2 in [(48,95,113),(140,124,210),(324,124,210),(48,176,210)]:
+        d.line(x,y,x,y2,1)
+    d.line(48,95,48,78,1)
+    dimension(d,(48,83),(140,83),"$L$")
+    dimension(d,(48,204),(324,204),"3$L$")
+    yield "beam", d, "Pivot at left. An upward force F acts at L. At 3L a force F points 30° below the rightward horizontal."
+
+    d = plot("$U$ (J)", "$x$ (m)", 8, 8, [2,4,6,8],
+             [(0,6),(2,4),(4,4),(6,8),(8,0)], [(2,4),(4,4),(6,8)])
+    for x,y,label in [(1,5,"P"), (3,4,"Q"), (5,6,"R"), (7,4,"S")]:
+        d.circle(76+39*x,240-22.5*y)
+        d.text(76+39*x+(12 if label=="S" else 0),226-22.5*y,label,19)
+    yield "potential", d, "Potential energy (J) versus position (m). Segments connect (0,6), (2,4), (4,4), (6,8), (8,0). P, Q, R and S are the successive midpoints."
+
+    d = Drawing(520, 242)
+    d.path("M29 66H134C199 66 180 177 255 177H495",2)
+    block(d,113,49,"A")
+    block(d,286,160,"B")
+    d.line(29,177,237,177,1,dash="5 5")
+    dimension(d,(58,121.5),(58,66),"1.8 m",True)
+    for x in range(342,495,7):
+        d.line(x,178,x-6,186,1)
+    d.text(417,163,"Rough strip")
+    for x in (340,495):
+        d.line(x,188,x,218,1)
+    dimension(d,(340,211),(495,211),"4.0 m")
+    yield "ramp",d,"Block A starts 1.8 m above block B on a smooth track. The horizontal rough strip beyond B is 4.0 m long."
+
+    d = Drawing(418,286)
+    d.arrow(66,244,66,34)
+    d.arrow(55,228,373,228)
+    d.text(66,22,"$F$ (N)",19)
+    d.text(390,254,"$t$ (s)",19)
+    d.text(52,251,0)
+    d.text(51,60,10,anchor="end")
+    d.path("M66 54H206V228",1.1,dash="5 5")
+    for x,value in [(206,"0.50"),(346,"1.0")]:
+        d.line(x,225,x,233)
+        d.text(x,255,value)
+    trace(d,[(66,228),(206,54),(346,228)])
+    yield "pulse",d,"Horizontal force on B (N) versus time (s). Straight segments join (0,0), (0.50,10) and (1.0,0)."
+
+    d = Drawing(500,264)
+    d.path("M25 25V84H217V216M25 216H479",2)
+    d.path("M25 67h11l5-11 10 22 10-22 10 22 10-22 10 22 5-11h12",1.6)
+    block(d,126,67,"$m$")
+    d.arrow(155,54,206,54,1.8)
+    d.path("M217 67Q335 67 453 199",1.7,dash="5 5")
+    d.path("M453 199V216",1,dash="3 3")
+    d.circle(453,216,2.4)
+    dimension(d,(189,150),(189,84),"$h$",True)
+    for x in (217,453):
+        d.line(x,222,x,252,1)
+    dimension(d,(217,242),(453,242),"$D$")
+    yield "launch",d,"A compressed spring launches a block to the right from a table of height h. Range D is measured from below the edge to first impact."
+
+    d = Drawing(396,332)
+    d.circle(198,112,92,"#eee",1.8)
+    d.circle(198,112,46,"white",1.8)
+    d.line(106,112,106,264,1.8)
+    d.line(244,112,244,264,1.8)
+    d.arrow(198,112,106,112,1.25,8)
+    d.arrow(198,112,244,112,1.25,8)
+    d.text(130,101,"$xR$",20)
+    d.text(220,101,"$R$",20)
+    d.circle(198,112,4)
+    block(d,106,281,"A")
+    block(d,244,281,"B")
+    d.arrow(63,250,63,308,2,11)
+    d.arrow(287,308,287,250,2,11)
+    yield "drums",d,"Front view. Block A hangs at the left tangent of the larger drum, radius xR. Block B hangs at the right tangent of the smaller drum, radius R. The axle is shared."
+
+
+def compile_paper(destination):
+    paper = json.loads(Path("materials/v3/final-paper.json").read_text())
+    mcq,frq = paper["mcq"],paper["frq"]
+    assert Counter(q["unit"] for q in mcq)=={1:1,2:1,3:6,4:6,5:6}
+    assert Counter(q["key"] for q in mcq)==dict.fromkeys("ABCD",5)
+    assert all(len(q["options"])==len(set(q["options"]))==4 and q["solution"] for q in mcq)
+    assert [sum(len(p["points"]) for p in q["parts"]) for q in frq]==[15,12,13,20]
+    figures = {}
+    for name,d,alt in drawings():
+        svg = ET.fromstring(d.svg())
+        for el in svg.iter():
+            for attr in ("fill","stroke"):
+                color = el.get(attr, "none")
+                assert color in ("white","none") or re.fullmatch(r"#([0-9a-f]{1,2})\1\1",color)
+        payload = typeset(svg)
+        filename = hashlib.sha256(payload).hexdigest()[:20]+".svg"
+        (destination / filename).write_bytes(payload)
+        figures[name] = dict(file=filename,alt=alt,slice=1001,width=int(svg.get("width")),height=int(svg.get("height")))
+
+    # Use the same MathML, radical, task and table renderers as workbook questions.
+    def math_keys(item):
+        if isinstance(item, str):
+            yield from re.findall(r"\$(.+?)\$", item)
+        elif isinstance(item, (list, dict)):
+            for child in (item.values() if isinstance(item, dict) else item):
+                yield from math_keys(child)
+
+    keys = sorted(set(math_keys(paper)))
+    eq = equations(json.loads(subprocess.check_output(["node","tools/practice_math.cjs"],input=json.dumps(keys),text=True)))
+    for i,q in enumerate(mcq+frq):
+        q["id"] = f"FINAL-{i+1}"
+        context = [figures[q["figure"]]] if q["figure"] else []
+        row = q["reading"] = dict(context=context)
+        if i<20:
+            if context:
+                setup,ask = q["ask"].rsplit(". ",1)
+                context.extend(blocks([setup+"."],eq,None))
+            else:
+                ask = q["ask"]
+            row["stem"] = blocks([ask],eq,None)
+            row["choices"] = {k:blocks([v],eq,None) for k,v in zip("ABCD",q.pop("options"))}
+            q["choices"] = "ABCD"
+            q["kind"] = "MCQ"
+            q["solution"] = inline_text(q["solution"],eq)
+        else:
+            context[0] = dict(context[0],caption="Figure 1")
+            context.extend(blocks([q["stem"]],eq,None))
+            tasks = []
+            for j,part in enumerate(q["parts"]):
+                prompt = re.sub(r"JUSTIFY (.*?)without referring to any formulas",r"**JUSTIFY \1without referring to any formulas**",part["ask"])
+                lines = [prompt]
+                if "table" in part:
+                    lines += ["|"+"|".join(map(str,r))+"|" for r in zip(*part["table"])]
+                tasks.append(("abcde"[j],lines))
+                part["solution"] = inline_text(part["solution"],eq)
+                part["points"] = [inline_text(c,eq) for c in part["points"]]
+            row["stem"] = task_blocks(tasks,eq,None)
+    return paper

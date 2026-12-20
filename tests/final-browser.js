@@ -19,50 +19,67 @@ async function test(browser,lang,width){
  await l('.fe-banner a').click();await l('.fe-list').waitFor();await fit();
  assert.deepEqual(await l('.fe-list b:last-child').allTextContents(),['40','15','15','15','15','100']);
  await click('start');await click('cancel');assert.equal(await data(),null);
- await click('start');await click('begin');await l('.fe-options').waitFor();
- await click('flag');await l('.fe-flag[aria-pressed=true]').waitFor();
+ await click('start');await click('begin');await l('.pt-picks').waitFor();
+ await click('directions');await click('dismiss');
+ await click('more');await l('.mx-more').waitFor();await page.keyboard.press('Escape');
+ await l('.pt-star').click();await l('.pt-star[aria-pressed=true]').waitFor();
+ await l('[data-strike=A]').click();
+ await l('.pt-removed [data-strike=A]').waitFor();
+ await l('[data-strike=A]').click();
+ await l('.pt-removed').waitFor({state:'detached'});
+ await l('.pt-grid [data-scale="25"]').click();
+ await l('.pt-grid [data-zoom="125"]').waitFor();
+ await l('.pt-grid [data-scale="0"]').click();
+ await l('[data-exam-tool=calculator]').click();
+ await l('[data-exam-tool=calculator][aria-expanded=true]').waitFor();
+ await l('.et-calculator button[aria-label^=Close]').click();
  const started=(await data()).started;
  for(let i=0;i<20;i++){
-  assert.equal(await l('.fe-options button').count(),4);
-  assert.equal(await l('.fe-body aside').count(),0);
+  assert.equal(await l('[data-option]').count(),4);
+  assert.equal(await l('.pt-response').count(),0);
   await fit();
+  if(await l('.pt-grid figure').count()){
+   await page.waitForFunction(()=>document.querySelector('.pt-grid figure img')?.naturalWidth>0);
+   await l('.pt-grid [data-act=zoom]').click();
+   await l('.pt-viewer[open] [data-do=close]').click();
+  }
   if([0,2,11,17].includes(i))await snap(i);
-  const btn=l('.fe-options button').nth('ABCD'.indexOf(answers[i]));
-  await btn.click();await l('.fe-options [aria-pressed=true]').waitFor();
-  if(i===0){await page.reload();assert.equal(await l('.fe-options [aria-pressed=true] b').innerText(),'C');assert((await data()).flags[0]);}
+  const btn=l('[data-option]').nth('ABCD'.indexOf(answers[i]));
+  await btn.click();await l('[data-option][aria-checked=true]').waitFor();
+  if(i===0){await page.reload();assert.equal(await l('[data-option][aria-checked=true] .pt-letter').innerText(),'C');assert((await data()).flags[0]);}
   await click('next');
   await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).at===n,[key,i+1]);
  }
  for(let i=20;i<24;i++){
   await fit();await snap(i);
-  await l('textarea').first().fill('Work <b> & '+i);
+  await l('#ptDraft').first().fill('Work <b> & '+i);
   await l('[data-fe-paper]').check();
   await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).answers[n].paper,[key,i]);
   if(i===21){
-   assert.equal(await l('.fe-part p strong').count(),2);
-   await page.reload();assert.equal(await l('textarea').first().inputValue(),'Work <b> & 21');
+   assert.equal(await l('.pt-controls .pt-sheet strong').filter({hasText:'JUSTIFY'}).count(),2);
+   await page.reload();assert.equal(await l('#ptDraft').first().innerText(),'Work <b> & 21');
   }
   if(i!==23){await click('next');await page.waitForFunction(([k,n])=>JSON.parse(localStorage.getItem(k)).at===n,[key,i+1]);}
  }
  const other=await context.newPage();
- await other.goto(url+'/final');await other.locator('textarea').first().waitFor();
- await click('check');await l('[data-fe=confirm]').waitFor();await fit();
- assert(await l('.fe-nav button').first().isVisible());
- await l('.fe-nav button').first().click();
- await l('.fe-options [aria-pressed=true]').waitFor();
- await click('check');
+ await other.goto(url+'/final');await other.locator('#ptDraft').first().waitFor();
+ await l('.pt-navigator').click();await click('check');await l('[data-fe=confirm]').waitFor();await fit();await snap('check');
+ assert(await l('.bb-review-card .bb-square').first().isVisible());
+ await l('.bb-review-card .bb-square').first().click();
+ await l('[data-option][aria-checked=true]').waitFor();
+ await l('.pt-navigator').click();await click('check');
  await click('confirm');await click('cancel');assert(!(await data()).submitted);
  await click('confirm');await click('submit');await l('.fe-over').waitFor();
  await l('.fe-finished').waitFor();await fit();
  assert.equal(await l('.fe-confetti').isVisible(),false);
  await other.locator('.fe-finished').waitFor({timeout:5500});
  await click('results');await l('.fe-results').waitFor();
- assert.equal(await other.locator('textarea,[data-fe=begin]').count(),0);
+ assert.equal(await other.locator('#ptDraft,[data-fe=begin]').count(),0);
  await other.close();
  assert.match(await l('.fe-results').innerText(),/40\/40/);
- assert.equal(await l('.fe-options button:disabled').count(),4);
+ assert.equal(await l('[data-option]:disabled').count(),4);
  for(let i=20;i<24;i++){
-  await l('[data-fe=go][data-index="'+i+'"]').click();
+  await l('.pt-navigator').click();await l('[data-fe=go][data-index="'+i+'"]').click();
   assert.equal(await l('.fe-answer').first().innerText(),'Work <b> & '+i);
   const scores=l('[data-fe-score]');
   for(let j=0;j<await scores.count();j++){
@@ -70,7 +87,7 @@ async function test(browser,lang,width){
    await scores.nth(j).selectOption(String(n));
    await page.waitForFunction(([k,id,n])=>JSON.parse(localStorage.getItem(k)).grades[id]===n,[key,i+'-'+j,n]);
   }
-  assert.match(await l('.fe-nav [aria-current]').innerText(),/15\/15/);
+  assert.match(await l('.fe-score').innerText(),/15\/15/);
   await fit();if(i===23)await snap('guide');
  }
  assert.match(await l('.fe-results').innerText(),/100\/100/);
@@ -80,13 +97,13 @@ async function test(browser,lang,width){
  assert.equal((await data()).started,started);
  assert.match(await l('.fe-results').innerText(),/100\/100/);
  // Retain raw marks and calculate a fractional score before rounding the total.
- await l('[data-index="21"]').click();
+ await l('.pt-navigator').click();await l('[data-index="21"]').click();
  await l('[data-fe-score="21-0"]').selectOption('2');
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('98.75/100'));
- await l('[data-index="22"]').click();
+ await l('.pt-navigator').click();await l('[data-index="22"]').click();
  await l('[data-fe-score="22-0"]').selectOption('3');
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('97.6/100'));
- await l('[data-index="23"]').click();
+ await l('.pt-navigator').click();await l('[data-index="23"]').click();
  await l('[data-fe-score="23-0"]').selectOption('3');
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('96.85/100'));
  assert.deepEqual(errors,[]);

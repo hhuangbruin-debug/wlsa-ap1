@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 14:09 · Olive final exam practice layout and countdown
+
+- The [WLSA semester final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) uses the regular practice reader, CSS, math typesetting, answer choices, rich response editor, figure zoom and resizable panes. The seven monochrome diagrams use the practice drawing tools. Existing browser records, part-by-part responses, scores and deadlines are retained.
+- One clock counts down from 90:00 across both sections. It becomes visible and red at 05:00 even if previously hidden. At 00:00 the browser locks saved answers and dismisses open editor dialogs before showing the completion screens. The normal practice stopwatch is unchanged.
+- Ran `python3 build.py`, seven Node suites, syntax checks for all 16 generated scripts, ZIP integrity and byte comparison of the seven download parts. Chrome checks passed for regular practice and revision navigation, including offline revision pages. English desktop and Chinese mobile tests passed locally and on Olive for all 24 questions, the 100-point result, zoom, elimination, calculator controls, saved drafts, two tabs, submission, countdown and confetti. The isolated browser clock covered 89:59, 05:01, 05:00 and expiry with the equation editor open. Saved equations survived reload and switching to normal practice in local testing.
+- Olive only, release `43a3af7202495202`, deployment `dpl_7PiGv4mgXcC2fpb3ppsqS1hRjMeR`. The hosted preview ZIP matched the local build. Olive runtime, exam data, all seven SVG figures and download manifest matched. Remote main remained at `d10fbf9`. The CLI deployment did not trigger GitHub Actions. The [last prior run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) passed. Victor’s production domain is unchanged.
+
 ## 2026-12-20 13:41 · Olive final exam timing, scoring and completion
 
 - [Specialty Limited final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) now awards 2 points for each correct MCQ and scales each written question to 15 points, for 100 points total. Raw rubric entries and answers are preserved. FRQ 4 retains the two-drum rotational dynamics problem.

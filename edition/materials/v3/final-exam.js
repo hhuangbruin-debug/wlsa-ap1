@@ -6,7 +6,7 @@ const finalExam=(()=>{
  const offline=typeof embedded!=='undefined';
  const questions=bank?[...bank.mcq,...bank.frq]:[];
  const label=i=>i<20?'MCQ '+(i+1):'FRQ '+(i-19);
- const letters='ABCD';
+ const lettersForParts='ABCDE';
  const sum=a=>a.reduce((x,y)=>x+y,0);
  const rawMax=q=>sum(q.parts.map(p=>p.points.length));
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -43,15 +43,19 @@ const finalExam=(()=>{
     ${bank.frq.map((q,i)=>`<div><b>FRQ ${i+1}</b><span>${t(q.kind,['数学运算','定性与定量表征转换','实验设计与分析','综合数学推导 · 转动动力学'][i])}</span><b>15</b></div>`).join('')}
     <div><b>${t('Total','总计')}</b><span>${t('Points','分值')}</span><b>100</b></div>
    </div>
-   <p>${t('You have 90 minutes for both sections. The timer keeps running if you leave. It turns red at 5:00 and submits your saved answers at 0:00. Each FRQ is scaled to 15 points. Have a calculator and paper ready.','两部分共 90 分钟。离开页面后继续计时，剩余 5 分钟时倒计时变红，归零时自动提交已保存的答案。每道简答题按比例折算为 15 分。英文试题，请备好计算器和草稿纸。')}</p>
+   <p>${t('You have 90 minutes for both sections. The timer keeps running if you leave. It turns red at 05:00 and submits your saved answers at 00:00. Each FRQ is scaled to 15 points. Have a calculator and paper ready.','两部分共 90 分钟。离开页面后继续计时，剩余 5 分钟时倒计时变红，归零时自动提交已保存的答案。每道简答题按比例折算为 15 分。英文试题，请备好计算器和草稿纸。')}</p>
    <aside>${t('Starting uses your only attempt in this browser. Your work saves here as you go. Return on the same device and browser to resume. Submission locks your answers and opens the MCQ results and FRQ self-scoring guides.','开始后将使用此浏览器唯一一次作答机会。进度自动保存在本机。请使用同一设备和浏览器继续。交卷后答案锁定，并开放选择题成绩与简答题自评指南。')}</aside>
    ${confirmation?`<div class="fe-actions">${button('cancel',t('Cancel','取消'))}${button('begin',t('Use my one attempt','确认开始唯一一次作答'),true)}</div>`:`<div class="fe-actions">${button('start',t('Start exam','开始考试'),true)}</div>`}
   </article>`;
  }
 
+ // Earlier editions stored a separate plain-text answer for each part.
+ function draft(a){
+  return a.draft??lettersForParts.split('').map((letter,j)=>a[j]?'('+letter+') '+a[j]:'').filter(Boolean).join('\n\n');
+ }
  function complete(s,i){
   const a=s.answers[i];
-  return i<20?!!a:a.paper||questions[i].parts.every((_,j)=>a[j]?.trim());
+  return i<20?!!a:!!a.paper||!!frqEditor.plain(draft(a)).trim();
  }
  function earned(s,i){
   return sum(questions[i].parts.map((_,j)=>s.grades[i+'-'+j]||0));
@@ -68,75 +72,108 @@ const finalExam=(()=>{
    <span>FRQ ${points(fr)}/60 · ${count}/4 ${t('self-scored','已自评')}</span>
    <b>${count===4?t('Total ','总分 ')+points(correct*2+fr)+'/100':t('Total pending self-scoring','自评后显示总分')}</b></div>`;
  }
- function navigator(s,i){
-  const done=s.submitted;
+ const P=practiceUI.exam;
+ function navigator(s,i,popup=true){
   const tile=(q,k)=>{
-   const status=done?k<20?s.answers[k]===q.key?'correct':'missed':graded(s,k)?'scored':'pending':complete(s,k)?'answered':'blank';
-   const flag=!done&&s.flags[k];
-   const note=done?k<20?status==='correct'?' ✓':' ×':graded(s,k)?' · '+points(scaled(s,k))+'/15':'':flag?' ⚑':complete(s,k)?' ✓':'';
-   return `<button data-fe="go" data-index="${k}" class="${status}" aria-label="${label(k)}, ${status}${flag?', flagged':''}" ${i===k?'aria-current="step"':''}>${k<20?k+1:label(k)}${note}</button>`;
+   const here=i===k,flag=s.flags[k],answered=complete(s,k);
+   const result=!s.submitted?'':k<20?s.answers[k]===q.key?'correct':'incorrect':
+    !graded(s,k)?'pending':earned(s,k)===rawMax(q)?'correct':earned(s,k)?'partial':'incorrect';
+   const status=result||(answered?'answered':'unanswered');
+   return `<button type="button" class="bb-square is-${answered?'answered':'unanswered'}${here?' is-current':''}${flag?' is-marked':''}${result?' is-'+result:''}"
+    data-fe="go" data-index="${k}" aria-label="${label(k)}, ${status}${flag?', marked for review':''}" ${here?'aria-current="step"':''}>
+    ${here?P.pin(18):''}<span class="bb-square-number">${k%20+1}</span>${flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
   };
-  return `<div role="navigation" aria-label="Exam questions" class="fe-nav"><b>MCQ</b><div>${questions.slice(0,20).map(tile).join('')}</div>
-   <b>FRQ</b><div>${bank.frq.map((q,j)=>tile(q,j+20)).join('')}</div></div>`;
+  const sections=[bank.mcq,bank.frq].map((items,j)=>{
+   const heading=j?'Section II: Free Response':'Section I: Multiple Choice';
+   const grid=`<div class="bb-question-grid">${items.map((q,k)=>tile(q,20*j+k)).join('')}</div>`;
+   return popup?`<section class="bb-nav-section"><h2 class="bb-nav-section-title">${heading}</h2>${grid}</section>`:
+    `<section class="bb-review-group"><h3>${heading}</h3><div class="bb-review-grid">${grid}</div></section>`;
+  }).join('');
+  if(!popup)return sections;
+  return `<section class="bb-nav-popover" role="dialog" aria-label="Question navigation">
+   <div class="bb-nav-heading"><strong>All questions</strong><button data-fe="close" aria-label="Close question navigation">${ic('X',21)}</button></div>
+   <div class="bb-legend"><span>${P.pin(19)}Current</span><span><i class="bb-legend-unanswered"></i>Unanswered</span><span><i class="bb-legend-flag"></i>For Review</span></div>
+   <div class="bb-nav-sections">${sections}</div>
+   ${s.submitted?'':'<button class="bb-go-review" data-fe="check">Go to Review Page</button>'}</section>`;
  }
  function checklist(s){
   const remaining=questions.filter((_,k)=>!complete(s,k)).length;
   const flagged=s.flags.filter(Boolean).length;
-  return `<h1>${t('Check your work','检查作答')}</h1>
-   <p>${t(remaining+' incomplete · '+flagged+' flagged. Select a question to go back.',remaining+' 题未完成 · '+flagged+' 题已标记。点击题号可返回。')}</p>
-   ${navigator(s,24)}
-   <aside>${t('Submission is final. Check your written work and graphs on paper too. You cannot change answers or start over after submitting.','交卷后不可修改答案或重考。请同时检查纸上的解答和图表。')}</aside>
-   <div class="fe-actions">${confirmation?button('cancel',t('Cancel','取消'))+button('submit',t('Submit and lock answers','确认交卷并锁定答案'),true):button('last',t('Back to FRQ 4','返回简答题 4'))+button('confirm',t('Submit exam','交卷'),true)}</div>`;
+  return `<div class="bb-review-intro"><h1>Check Your Work</h1>
+    <p>${remaining} unanswered · ${flagged} marked for review. Select a question number to go back.</p></div>
+   <section class="bb-review-card">
+    <div class="bb-review-card-header"><h2>All questions</h2><div class="bb-legend"><span><i class="bb-legend-unanswered"></i>Unanswered</span><span><i class="bb-legend-flag"></i>For Review</span></div></div>
+    ${navigator(s,24,false)}
+   </section>
+   <p class="fe-confirm">Check all parts of your written responses and any graphs on paper. Submitting locks this attempt permanently.</p>`;
  }
- function choice(q,i,s){
-  const answer=s.answers[i];
-  return `<div class="fe-options">${q.options.map((v,j)=>{
-   const l=letters[j];
-   return `<button data-fe="choose" data-letter="${l}" aria-pressed="${answer===l}" ${s.submitted?'disabled':''} class="${s.submitted&&l===q.key?'correct':''}"><b>${l}</b><span>${v}</span></button>`;
-  }).join('')}</div>${s.submitted?`<aside><b>Your answer  ${answer||'—'} &nbsp; · &nbsp; Correct answer  ${q.key} &nbsp; · &nbsp; ${q.key===answer?2:0}/2 points</b><p>${q.solution}</p></aside>`:''}`;
+ function checkButtons(){
+  return confirmation?
+   `<button class="btn quiet" data-fe="cancel">${t('Cancel','取消')}</button><button class="btn blue" data-fe="submit">${t('Submit and lock answers','确认交卷并锁定答案')}</button>`:
+   `<button class="btn quiet" data-fe="last">${t('Back','返回')}</button><button class="btn blue" data-fe="confirm">${t('Submit exam','交卷')}</button>`;
+ }
+ function stepFor(s,i){
+  return {answer:s.answers[i],graded:!!s.submitted,elimination:s.elimination!==false,removed:s.removed?.[i]||''};
  }
  function response(q,i,s){
   const a=s.answers[i];
-  return `<p class="fe-note">${s.submitted?'Award one raw mark per criterion met. Equivalent reasoning earns credit.':'Write on paper or type below. Use paper for graphs. Show your reasoning and include units.'} ${rawMax(q)} raw marks scale to 15 points.${s.submitted?' Current score: '+earned(s,i)+'/'+rawMax(q)+' raw → '+points(scaled(s,i))+'/15 points.':''}</p>
-  ${q.parts.map((p,j)=>{
-   const l='abcde'[j],id=i+'-'+j;
-   const table=p.table?`<div class="fe-table"><table>${p.table.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table></div>`:'';
-   return `<section class="fe-part"><div class="fe-row"><strong>Part (${l})</strong><span>${p.points.length} raw marks</span></div>
-    <p>${p.ask}</p>${table}
-    ${s.submitted?`<div class="fe-answer">${esc(a[j]|| (a.paper?'On paper':'No typed response'))}</div>
-     <aside><b>Example response</b><p>${p.solution}</p>
-     <ol>${p.points.map(c=>`<li>${c}</li>`).join('')}</ol>
-     <label>Raw marks earned <select data-fe-score="${id}"><option value="">Choose</option>${Array.from({length:p.points.length+1},(_,n)=>`<option ${s.grades[id]===n?'selected':''}>${n}</option>`).join('')}</select> / ${p.points.length}</label></aside>`:
-     `<textarea rows="4" maxlength="5000" data-fe-part="${j}" aria-label="Response to part ${l}" placeholder="Your response to part (${l})">${esc(a[j]||'')}</textarea>`}
-   </section>`;
-  }).join('')}
-  ${s.submitted?'':`<label class="fe-paper"><input type="checkbox" data-fe-paper ${a.paper?'checked':''}> I completed this question on paper.</label>`}`;
+  const note=`${rawMax(q)} raw marks scale to 15 points.`;
+  if(!s.submitted)return `<p class="fe-note">Show your work and label each part. ${note}</p>${frqEditor.view(draft(a))}
+   <label class="fe-paper"><input type="checkbox" data-fe-paper ${a.paper?'checked':''}> I completed this question on paper.</label>`;
+  return `<div class="pt-response"><h2>Your response</h2>
+    <div class="pt-past-draft fe-answer">${frqEditor.format(draft(a))}</div>
+    ${a.paper?'<p>See work on paper.</p>':''}
+    <h2>Scoring guide</h2><p>Award one raw mark per criterion met. Equivalent reasoning earns credit. ${note}</p>
+    <strong class="fe-score">${scoreText(s,i)}</strong>
+    ${q.parts.map((p,j)=>{
+     const id=i+'-'+j;
+     return `<section class="fe-part"><b>Part ${lettersForParts[j]} · Example response</b><p>${p.solution}</p>
+      <ol>${p.points.map(c=>`<li>${c}</li>`).join('')}</ol>
+      <label>Raw marks earned <select data-fe-score="${id}"><option value="">Choose</option>${Array.from({length:p.points.length+1},(_,n)=>`<option ${s.grades[id]===n?'selected':''}>${n}</option>`).join('')}</select> / ${p.points.length}</label></section>`;
+    }).join('')}</div>`;
+ }
+ const scoreText=(s,i)=>earned(s,i)+'/'+rawMax(questions[i])+' raw → '+points(scaled(s,i))+'/15 points';
+ function header(s,i){
+  if(s.submitted)return `<div class="pt-top pt-review-bar">${results(s)}<a href="#mock" class="btn quiet">Exit review</a></div>`;
+  const tool=(name,label)=>`<button type="button" data-exam-tool="${name}" aria-expanded="false" aria-label="${label}">${P.icons[name]}<span>${label}</span></button>`;
+  return `<div class="pt-top" role="region" aria-label="Final exam tools">
+   <div class="pt-section-info"><h1>${i===24?'Final Exam':i<20?'Section I':'Section II'}</h1>
+    <button data-fe="directions" class="csa-directions-trigger" aria-expanded="false">Directions${P.caret}</button></div>
+   ${timer(s)}<div class="pt-battery" aria-hidden="true"></div>
+   <div class="pt-tools">${tool('notes','Highlights & Notes')}${tool('calculator','Calculator')}${tool('reference','Reference')}
+    <div class="bb-more bb-more-csa"><button class="bb-more-trigger" data-fe="more" aria-label="More" aria-expanded="false">${P.icons.more}<span>More</span></button></div>
+   </div></div>`;
  }
  function sitting(s,i){
-  const q=questions[i];
-  if(i===24)return checklist(s);
-  const done=s.submitted;
-  return `${done?results(s):''}
-    <details class="fe-jump" ${done?'open':''}><summary>${t('Question navigator','题目导航')} · ${questions.filter((_,j)=>complete(s,j)).length}/24 ${t('answered','已答')}</summary>${navigator(s,i)}</details>
-    <div class="fe-row"><strong>${label(i)} ${i<20?'/ 20 · 2 points':'/ 4 · 15 points'}</strong>
-     ${done?'':`<button class="fe-flag" data-fe="flag" aria-pressed="${!!s.flags[i]}">⚑ ${s.flags[i]?t('Flagged','已标记'):t('Flag for review','标记此题')}</button>`}</div>
-    <div lang="en" class="fe-body">
-     ${q.title?`<h2>${q.title}</h2>`:''}<p>${q.ask||q.stem}</p>
-     ${q.figure?bank.figures[q.figure]:''}
-     ${i<20?choice(q,i,s):response(q,i,s)}
-    </div>
-    <div class="fe-actions">${i?button('prev',t('Previous','上一题')):''}
-     ${done?'':button('check',t('Check all','检查全卷'))}
-     ${i<23?button('next',i===19?t('Go to FRQs','进入简答题'):t('Next','下一题'),true):done?button('first',t('Back to results','返回成绩'),true):''}</div>`;
+  const review=!!s.submitted,mc=i<20,q=questions[i],kind=mc?'MCQ':'FRQ';
+  const student=esc(P.studentName());
+  const host='<div id="exam-tool-host"></div>';
+  const save=`<span class="pt-exit">${student}<small id="fe-save" role="status">${review?'Answers locked':'Saved in this browser'}</small></span>`;
+  if(i===24)return `<div class="pt-work fe-reader" lang="en">${header(s,i)}
+    <section class="bb-section-review">${checklist(s)}</section><div class="pt-bottom pt-check-footer">${save}<div class="pt-actions">${checkButtons()}</div></div>${host}</div>`;
+  const step=stepFor(s,i),single=!q.reading.context.length;
+  const mark=review?`<span class="pt-outcome">${mc?(step.answer===q.key?'Correct · 2/2':'Incorrect · 0/2'):'Free Response · 15 points'}</span>`:
+   P.reviewMark(q,'final',s.flags[i]);
+  const stem=P.reading(q,'stem');
+  const body=mc?`<div class="pt-prompt${single?' pt-sheet':''}">${stem}</div>${P.choices(q,step)}
+    ${review?`<div class="pt-response"><p>Your answer <strong>${step.answer||'—'}</strong> · Correct answer <strong>${q.key}</strong></p><p>${q.solution}</p></div>`:''}`:
+    `<article class="pt-sheet">${stem}</article>${response(q,i,s)}`;
+  return `<div class="pt-work fe-reader" lang="en" data-question="${q.id}" data-kind="${kind}">
+   ${header(s,i)}
+   ${P.questionGrid({q,mc,single,step,review,number:i%20+1,mark,body})}
+   <div class="pt-bottom">${save}
+    ${P.navButton({index:i%20,items:mc?bank.mcq:bank.frq},kind)}
+    <div class="pt-actions">${i?'<button class="btn quiet" data-fe="prev">Back</button>':''}
+     ${review&&i===23?'<a class="btn blue" href="#mock">Done</a>':'<button class="btn blue" data-fe="next">Next</button>'}</div></div>${host}</div>`;
  }
  const duration=90*60*1000;
- let clockTask,expiring=false,ending=null,showing=false;
+ let clockTask,expiring=false,ending=null,showing=false,hidden=false,mounted=false;
  const seconds=s=>Math.max(0,Math.ceil((s.deadline-Date.now())/1000));
- const clockText=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ const clockText=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
  function timer(s){
   const n=seconds(s);
-  return `<div class="fe-timebar"><span>${t('Time remaining','剩余时间')}</span>
-   <strong role="timer" class="fe-clock${n<=300?' urgent':''}">${clockText(n)}</strong></div>`;
+  return `<div class="pt-clock"><span role="timer" aria-label="Time remaining" class="fe-clock${n<=300?' urgent':''}">${clockText(n)}</span>
+   <button data-fe="hide" aria-pressed="${hidden}">${hidden?'Show':'Hide'}</button></div>`;
  }
  function expire(){
   if(expiring)return;
@@ -152,7 +189,12 @@ const finalExam=(()=>{
   const n=seconds(state);
   const clock=$('.fe-clock');
   if(clock){
-   clock.textContent=clockText(n);
+   if(n<=300)hidden=false;
+   clock.textContent=hidden?'--:--':clockText(n);
+   const toggle=clock.nextElementSibling;
+   toggle.hidden=n<=300;
+   toggle.textContent=hidden?'Show':'Hide';
+   toggle.setAttribute('aria-pressed',String(hidden));
    clock.classList.toggle('urgent',n<=300);
   }
   if(n===0){expire();return}
@@ -221,15 +263,13 @@ const finalExam=(()=>{
     return '<p role="status" id="fe-save">'+t('Time is up. Submitting…','时间到，正在交卷…')+'</p>';
    }
   }else if(ending===state.started)return finishScreen();
-  return `<div class="fe-wrap"><div class="fe-row">${back()}<small role="status" id="fe-save">${state.submitted?t('Answers locked','答案已锁定'):t('Saved in this browser','已保存在此浏览器')}</small></div>
-   ${state.submitted?'':timer(state)}
-   <article class="fe-sheet">${sitting(state,state.submitted?position??0:state.at)}</article></div>`;
+  return sitting(state,state.submitted?position??0:state.at);
  }
 
  // Serialize read-modify-write across tabs. A stale draft must never replace a submission.
  const status=text=>{const node=$('#fe-save');if(node)node.textContent=text};
  let pending=Promise.resolve(), dirty=false;
- function change(edit,{start=false,grade=false,refresh=true,stay=false,timeout=false}={}){
+ function change(edit,{start=false,grade=false,refresh=true,timeout=false}={}){
   const started=state?.started;
   const requested=Date.now();
   const write=()=>{
@@ -253,15 +293,12 @@ const finalExam=(()=>{
     return;
    }
    if(!active()){tick();return}
-   if(refresh)render(stay);
-   else{
-    status(t('Saved in this browser','已保存在此浏览器'));
-    const jump=$('.fe-jump');
-    if(jump){
-     jump.querySelector('summary').textContent=t('Question navigator','题目导航')+' · '+questions.filter((_,j)=>complete(next,j)).length+'/24 '+t('answered','已答');
-     jump.querySelector('.fe-nav').outerHTML=navigator(next,next.at);
-    }
-   }
+   if(refresh)render();
+   else if(grade){
+    const score=$('.fe-score'),summary=$('.fe-results');
+    if(score)score.textContent=scoreText(next,position);
+    if(summary)summary.outerHTML=results(next);
+   }else status(t('Saved in this browser','已保存在此浏览器'));
   };
   const run=()=>window.navigator?.locks?window.navigator.locks.request(key,write):write();
   pending=pending.then(()=>{
@@ -274,19 +311,85 @@ const finalExam=(()=>{
   });
   return pending;
  }
+ function toolStatus(){
+  for(const b of $$('[data-exam-tool]'))b.setAttribute('aria-expanded',String(examTools.isOpen(b.dataset.examTool)));
+ }
+ function closeMenu(){
+  $('.fe-reader .mx-pop')?.remove();
+  $('.fe-reader [data-fe][aria-expanded=true]')?.setAttribute('aria-expanded','false');
+ }
+ function menu(b){
+  const open=b.getAttribute('aria-expanded')==='true';
+  closeMenu();
+  if(open)return;
+  b.setAttribute('aria-expanded','true');
+  if(b.dataset.fe==='more'){
+   b.parentNode.insertAdjacentHTML('beforeend',`<div class="mx-pop mx-more" role="menu">
+    <button data-exam-tool="line" role="menuitem">${examTools.isOpen('line')?'Hide ':''}Line Reader</button>
+    ${state.at===24?'':'<button data-fe="check" role="menuitem">Check Your Work</button>'}
+    <button data-fe="exit" role="menuitem">Save and Exit</button></div>`);
+  }else{
+   $('.fe-reader .pt-top').insertAdjacentHTML('beforeend',`<div class="mx-pop mx-directions" role="dialog" aria-label="Directions">
+    <div><strong>Final Exam Mock · 90 minutes · 100 points</strong>
+     <p>Choose one answer for each of 20 multiple-choice questions worth 2 points each. Show all work for the four free-response questions. Each is scaled to 15 points. Label each part of your response.</p>
+     <p>Use the question navigator to move between sections or check your work. The countdown runs across both sections, even if you leave. It turns red at 05:00 and submits your saved work at 00:00.</p>
+     <p>Answers are saved in this browser. You can only attempt this exam once.</p></div>
+     <button class="btn" data-fe="dismiss">Close</button></div>`);
+  }
+ }
+ document.addEventListener('pointerdown',e=>{
+  if(active()&&!e.target.closest('.mx-pop,[data-fe=more],[data-fe=directions]'))closeMenu();
+ });
+ document.addEventListener('keydown',e=>{
+  if(!active())return;
+  if(e.key==='Escape')closeMenu();
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('input,textarea,[contenteditable],select,.et-portal')||dlg.open||$('.mx-pop,.bb-nav-popover'))return;
+  if(/^[a-d]$/i.test(e.key))$('.fe-reader [data-option="'+e.key.toUpperCase()+'"]')?.click();
+ });
+ function updateChoice(i,d){
+  const letter=d.option||d.strike;
+  change(s=>{
+   if(d.act==='elimination')s.elimination=s.elimination===false;
+   else{
+    s.removed??={};
+    const removed=s.removed[i]||'';
+    s.removed[i]=d.strike&&!removed.includes(letter)?removed+letter:removed.replace(letter,'');
+    if(d.option)s.answers[i]=letter;
+    else if(s.answers[i]===letter)s.answers[i]='';
+   }
+   return s;
+  },{refresh:false}).then(()=>{
+   if(!active()||!state||state.submitted||state.at!==i)return;
+   const step=stepFor(state,i);
+   $('.fe-reader .pt-eliminate')?.setAttribute('aria-pressed',String(step.elimination));
+   const picks=$('.fe-reader .pt-picks');
+   if(picks){
+    picks.outerHTML=P.choices(questions[i],step);
+    if(letter)$('.fe-reader [data-'+(d.option?'option':'strike')+'="'+letter+'"]')?.focus({preventScroll:true});
+   }
+  });
+ }
  document.addEventListener('click',e=>{
   if(!active()||!bank)return;
-  const b=e.target.closest?.('[data-fe]');
-  if(!b||b.disabled)return;
-  const act=b.dataset.fe;
+  const b=e.target.closest?.('button');
+  if(!b||b.disabled||!b.closest('.fe-reader,.fe-sheet,.fe-end,.pt-viewer'))return;
+  const d=b.dataset,act=d.fe;
+  if(d.scale!==undefined)return P.changeScale(b);
+  if(d.act==='zoom')return P.zoom(b.closest('figure'));
+  if(d.examTool&&mounted){closeMenu();examTools.toggle(d.examTool);toolStatus();return}
+  if(act==='more'||act==='directions')return menu(b);
+  if(act==='dismiss')return closeMenu();
+  if(act==='exit'){if(!frqEditor.busy())location.hash='mock';return}
+  if(act==='hide'){hidden=!hidden;tick();return}
+  if(act==='close')return P.closeNav(true);
   if(act==='results'&&state?.submitted){
    ending=null;position=0;render();return;
   }
   if(['start','confirm','cancel'].includes(act)){
    confirmation=act!=='cancel';
-   if(state)$('.fe-sheet').innerHTML=checklist(state);
+   if(state)$('.pt-check-footer .pt-actions').innerHTML=checkButtons();
    else $('.fe-sheet').outerHTML=intro();
-   $('.fe-actions button')?.focus();
+   $('.fe-actions button,.pt-check-footer .pt-actions button')?.focus();
    return;
   }
   if(act==='begin'&&confirmation&&!state){
@@ -297,9 +400,11 @@ const finalExam=(()=>{
   }
   if(!state)return;
   const i=state.submitted?position??0:state.at;
+  if(d.tool==='navigator')return P.toggleNav(null,navigator(state,i));
   const target=({next:i+1,prev:i-1,first:0,go:Number(b.dataset.index),check:24,last:23})[act];
   if(Number.isInteger(target)&&target>=0&&target<=(state.submitted?23:24)){
    if(state.submitted){position=target;render();return}
+   if(frqEditor.busy())return;
    return change(s=>({...s,at:target}));
   }
   if(state.submitted)return;
@@ -307,18 +412,15 @@ const finalExam=(()=>{
    position=0;
    change(s=>({...s,submitted:Date.now(),at:0}));
   }
-  if(act==='flag')change(s=>{s.flags[i]=!s.flags[i];return s},{stay:true});
-  if(act==='choose'&&i<20){
-   const l=b.dataset.letter;
-   change(s=>{s.answers[i]=l;return s},{stay:true});
-  }
+  if(d.star&&b.closest('.fe-reader .pt-strip'))change(s=>{s.flags[i]=!s.flags[i];return s},{refresh:false}).then(()=>b.setAttribute('aria-pressed',String(state.flags[i])));
+  if(i<20&&(d.option||d.strike||d.act==='elimination'))updateChoice(i,d);
  });
  document.addEventListener('input',e=>{
   if(!active()||!state||state.submitted)return;
-  const node=e.target,part=node.dataset?.fePart;
-  const field=part??(node.hasAttribute?.('data-fe-paper')?'paper':null);
+  const node=e.target;
+  const field=node.id==='ptDraft'?'draft':node.hasAttribute?.('data-fe-paper')?'paper':null;
   if(field===null)return;
-  const value=field==='paper'?node.checked:node.value,i=state.at;
+  const value=field==='paper'?node.checked:frqEditor.read(node),i=state.at;
   status(t('Saving…','正在保存…'));
   change(s=>{s.answers[i][field]=value;return s},{refresh:false});
  });
@@ -329,7 +431,7 @@ const finalExam=(()=>{
   change(s=>{
    if(value==='')delete s.grades[id];else s.grades[id]=Number(value);
    return s;
-  },{grade:true,stay:true});
+  },{grade:true,refresh:false});
  });
  window.addEventListener('storage',e=>{
   if(e.key!==key||!bank)return;
@@ -344,6 +446,18 @@ const finalExam=(()=>{
   if(!bank||offline)return;
   if(!active()&&showing){ending=null;showing=false}
   if(!state)try{state=read()}catch{return}
+  const reader=active()&&$('.fe-reader');
+  if(reader){
+   const grid=reader.querySelector('.pt-grid');
+   if(state.submitted)frqEditor.restoreImages(grid);
+   else{
+    P.showBattery();
+    if(grid?.classList.contains('pt-frq'))frqEditor.mount(grid);
+    const session='final-'+state.started;
+    examTools.mount({session,key:session+'-'+state.at,content:grid||$('.bb-section-review'),host:$('#exam-tool-host'),onChange:toolStatus});
+    mounted=true;toolStatus();
+   }
+  }
   const screen=active()&&$('.fe-over');
   if(screen){
    showing=true;
@@ -364,5 +478,10 @@ const finalExam=(()=>{
   if(active()&&before&&!before.submitted&&state?.submitted){ending=state.started;render()}
   else tick();
  });
- return {panel,view,mount};
+ function unmount(){
+  if(!mounted)return;
+  for(const modal of $$('dialog.pt-equation-dialog[open],dialog.pt-symbols[open]'))modal.close();
+  examTools.unmount();mounted=false;
+ }
+ return {panel,view,mount,unmount};
 })();

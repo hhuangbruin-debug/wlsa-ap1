@@ -663,7 +663,7 @@ const practiceUI=(()=>{
     ${paintMarks(q.id,i)}</span></span>`
  }
  function reading(q,field,interactive=true){
-  const row=PRACTICE_TEXT[q.id],option=field.length===1;
+  const row=q.reading||PRACTICE_TEXT[q.id],option=field.length===1;
   const blocks=option?row.choices[field]:row[field];
   if(!blocks.length)return '';
   let body='';
@@ -717,6 +717,22 @@ const practiceUI=(()=>{
   if(!delta)body.parentElement.scrollTo(0,0);
   fig.querySelector('.pt-figure-tools span').textContent=scale+'%';
   for(const b of fig.querySelectorAll('[data-scale]'))b.disabled=scale===200&&b.dataset.scale==='25'||scale===50&&b.dataset.scale==='-25'
+ }
+ function questionGrid({q,mc,single,step,review,number,mark,guide="",body}){
+  return `<div class="pt-grid${mc?'':' pt-frq'}${single?' pt-single':''}">
+    ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="Question">
+     <article class="pt-sheet">${reading(q,'context')}</article>${guide}
+    </div><div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize question panel"><span></span></div>`}
+    <div class="pt-controls" tabindex="0" role="region" aria-label="Response">
+     <div class="pt-pane">
+      <div class="pt-strip"><strong>${number}</strong>${mark}
+       ${mc&&!review?`<button class="pt-eliminate" data-act="elimination" aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="${!!step.elimination}"><span>ABC</span></button>`:''}
+      </div>
+      ${body}
+      ${single?guide:''}
+     </div>
+    </div>
+   </div>`
  }
  function choices(q,step){
   const title=q.key.length===2?t('Select two answers','选择两项'):t('Select one answer','选择一项');
@@ -1419,7 +1435,7 @@ const practiceUI=(()=>{
   more:'<svg class="bb-more-icon" aria-hidden="true" width="4" height="14" viewBox="0 0 4 14" fill="currentColor"><circle cx="2" cy="3" r="1.15"/><circle cx="2" cy="7" r="1.15"/><circle cx="2" cy="11" r="1.15"/></svg>'
  };
  const caret='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"/></svg>';
- const reviewMark=(q,ref)=>`<button class="pt-star" data-star="${q.id}" data-focus="${ref}" aria-pressed="${!!current().current.flag}"><svg aria-hidden="true" width="14" height="19" viewBox="0 0 17 22"><path d="M1 1h15v19l-7.5-5.43L1 20V1z" fill="white" stroke="currentColor" stroke-width="2"/></svg><span>${t('Mark for Review','标记待复习')}</span></button>`;
+ const reviewMark=(q,ref,flag=current().current.flag)=>`<button class="pt-star" data-star="${q.id}" data-focus="${ref}" aria-pressed="${!!flag}"><svg aria-hidden="true" width="14" height="19" viewBox="0 0 17 22"><path d="M1 1h15v19l-7.5-5.43L1 20V1z" fill="white" stroke="currentColor" stroke-width="2"/></svg><span>${t('Mark for Review','标记待复习')}</span></button>`;
  const toolButton=(what,icon)=>`<button type="button" data-tool="${what}" ${what==='notes'?'aria-keyshortcuts="Control+H" aria-expanded="false"':what==='calc'?`aria-expanded="${!!calculator?.open}"`:what==='reference'?'aria-expanded="false"':'aria-haspopup="dialog"'}>${icon}<span>${toolNames[what]}</span></button>`;
  let battery;
  function showBattery(){
@@ -1490,9 +1506,9 @@ const practiceUI=(()=>{
    ${legend(a,true)}${tiles(a,true)}
    <button type="button" class="bb-go-review" data-act="${a.finished?'record':'check'}">${a.finished?'View results':'Go to Review Page'}</button></section>`
  }
- function navButton(a){
+ function navButton(a,kind=byId.get(a.current.id).kind){
   const position=`${a.index+1} of ${a.items.length}`;
-  return `<div class="pt-nav-anchor"><button type="button" class="pt-navigator bb-nav-toggle${byId.get(a.current.id).kind==='FRQ'?' is-free-response':''}" data-tool="navigator"
+  return `<div class="pt-nav-anchor"><button type="button" class="pt-navigator bb-nav-toggle${kind==='FRQ'?' is-free-response':''}" data-tool="navigator"
    aria-expanded="false" aria-haspopup="dialog" aria-label="Question ${position}">
    <svg class="bb-nav-toggle-arrow" viewBox="5 5 14 14" width="16" height="16" aria-hidden="true"><path d="M11.29 8.70998L6.7 13.3C6.31 13.69 6.31 14.32 6.7 14.71C7.09 15.1 7.72 15.1 8.11 14.71L12 10.83L15.88 14.71C16.27 15.1 16.9 15.1 17.29 14.71C17.68 14.32 17.68 13.69 17.29 13.3L12.7 8.70998C12.32 8.31998 11.68 8.31998 11.29 8.70998Z"/></svg>
    <span class="bb-nav-toggle-label"><span class="bb-nav-toggle-content"><span>Question</span><span>${position}</span></span></span></button></div>`
@@ -1505,14 +1521,14 @@ const practiceUI=(()=>{
   button.querySelector('svg').classList.remove('is-open');
   if(focus)button.focus({preventScroll:true})
  }
- function toggleNav(a){
+ function toggleNav(a,markup){
   const button=$('.pt-navigator');
   if(!button)return;
   if(button.getAttribute('aria-expanded')==='true')return closeNav(true);
   annotations.hideTools();window.getSelection()?.removeAllRanges();
   button.setAttribute('aria-expanded','true');
   button.querySelector('svg').classList.add('is-open');
-  button.insertAdjacentHTML('afterend',navPanel(a));
+  button.insertAdjacentHTML('afterend',markup||navPanel(a));
   const active=button.nextElementSibling.querySelector('[aria-current=step]');
   active?.focus({preventScroll:true});active?.scrollIntoView({block:'nearest'})
  }
@@ -1664,23 +1680,10 @@ const practiceUI=(()=>{
   if(!review)showBattery();
   return `<div class="pt-work" lang="en" data-question="${q.id}" data-kind="${q.kind}">
    ${chrome(a,section(q))}
-   <div class="pt-grid${mc?'':' pt-frq'}${single?' pt-single':''}">
-    ${single?'':`<div class="pt-doc" tabindex="0" role="region" aria-label="Question">
-     <article class="pt-sheet">${reading(q,'context')}</article>${guide}
-    </div><div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize question panel"><span></span></div>`}
-    <div class="pt-controls" tabindex="0" role="region" aria-label="Response">
-     <div class="pt-pane">
-      <div class="pt-strip"><strong>${a.index+1}</strong>${mark}
-       ${mc&&!review?`<button class="pt-eliminate" data-act="elimination" aria-label="Answer elimination mode" title="Toggle answer elimination" aria-pressed="${!!step.elimination}"><span>ABC</span></button>`:''}
-      </div>
-      ${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}</div>${choices(q,step)}`:
+   ${questionGrid({q,mc,single,step,review,number:a.index+1,mark,guide,body:`${step.unscored?region(q):mc?`<div class="pt-prompt${single?' pt-sheet':''}">${step.previousDraft&&!review?'<p class="pt-repaired">This question has changed. Please select an answer to the revised question.</p>':''}${reading(q,'stem')}</div>${choices(q,step)}`:
        `<article class="pt-sheet">${reading(q,'stem')}</article>${review?'':frqEditor.view(step.draft||'')}`}
       ${review?`<div class="pt-response">${feedback}${regraded}${responseActions}
-        ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}</div>`:''}
-      ${single?guide:''}
-     </div>
-    </div>
-   </div>
+        ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}</div>`:''}`})}
    ${bottom(a)}
    <div class="pt-print">${guide&&FRQ_GUIDES[q.id]?frqGuides.question(q,prompt):prompt}${guide?explanation(q,step,true):''}</div>
   </div>`
@@ -1774,7 +1777,7 @@ const practiceUI=(()=>{
   return directory()
  }
  function zoom(fig){
-  const q=byId.get(current().current.id);
+  const q=fig?null:byId.get(current().current.id);
   dlg.classList.add('pt-viewer');
   const title=fig?.closest('.pt-captioned')?.getAttribute('aria-label')||t('Figure','图形');
   dlg.setAttribute('aria-label',fig?title:t('Enlarged question','放大原题'));
@@ -1790,7 +1793,7 @@ const practiceUI=(()=>{
   if(e.target.id==='ptNote'&&current()?.current){current().current.note=e.target.value;saveCurrent()}
   if(e.target.id==='ptName'){saveLocal('studentName',e.target.value);$('.pt-exit').textContent=e.target.value||'Student'}
   if(e.target.id==='ptQuery'){browse.term=e.target.value;updateList()}
-  if(e.target.id==='ptDraft'&&current()?.current){
+  if(page==='practice'&&e.target.id==='ptDraft'&&current()?.current){
    saveDraft(byId.get(current().current.id),frqEditor.read(e.target))
   }
  });
@@ -1806,7 +1809,7 @@ const practiceUI=(()=>{
  document.addEventListener('click',e=>{
   const button=e.target.closest('button');if(!button||button.disabled)return;
   const d=button.dataset;
-  if(d.star&&button.closest('.pt-strip')&&current()?.current){
+  if(page==='practice'&&d.star&&button.closest('.pt-strip')&&current()?.current){
    const step=current().current;
    step.flag=!step.flag;button.setAttribute('aria-pressed',String(step.flag));saveCurrent();return
   }
@@ -1951,5 +1954,5 @@ const practiceUI=(()=>{
  });
  return {view,inReader,refreshFRQScore,calculatorTools,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
   nextStep,focus,leave,
-  exam:{reading,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
+  exam:{studentName:()=>load('studentName','')||'Student',questionGrid,zoom,reviewMark,navButton,toggleNav,closeNav,reading,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
 })();

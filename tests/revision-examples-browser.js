@@ -31,6 +31,17 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
       if(!blocks.length||!blocks.every(b=>b.closest('details.solution:not([open]),.reason[hidden]')))throw Error('Reveal failed '+example.id);
      }else if(blocks.length)throw Error('Unexpected working outside numbered example');
      const quiz=card.querySelector('.mcq');
+     if(example?.id==='example-4-5'){
+      const letters=[...example.querySelectorAll('.example-question strong')].map(e=>e.textContent);
+      if(quiz||letters.join('')!=='A.B.C.D.'||blocks.length!==4)throw Error('Expected four written prompts in 4.5');
+     }
+     if(example?.id==='example-4-13'){
+      const choices=[...quiz.querySelectorAll('label span')].map(e=>e.textContent.trim());
+      if(quiz.dataset.answer!=='0'||choices.join('|')!=='Interval I only|Interval II only|Both intervals|Neither interval')throw Error('Wrong interval choices in 4.13');
+      quiz.querySelector('input[value="1"]').click();
+      quiz.querySelector('button.check').click();
+      if(!quiz.querySelector('.rev-wrong')||quiz.querySelector('.reason').hidden)throw Error('Missing feedback for Interval II');
+     }
      if(quiz){
       mcqs++;
       if(quiz.querySelectorAll('label').length!==4)throw Error('Missing options');

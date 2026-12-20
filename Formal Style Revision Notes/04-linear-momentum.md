@@ -379,132 +379,87 @@ $$
 
 ##### Worked Example
 
-Car X is designed to include a crumple zone so that the front of the car collapses during impact. Car Y has the same mass but is designed without a crumple zone.
+<!-- example-4-5 -->
 
-Both cars undergo a safety test in which they are driven into a solid concrete wall at the same speed. Analysis of the crash shows that the front of Car X collapses by 1.40 m, while the front of Car Y collapses by 15.0 cm.
+Cars X and Y have equal mass. Car X has a crumple zone. Car Y does not. In separate tests, each car travels toward a rigid wall at the same speed and comes to rest without rebounding.
 
-**(A)** Is the change in momentum of Car X greater than, less than, or the same as the change in momentum of Car Y? Justify your answer.
+During impact, the center of mass of Car X moves 1.40 m and that of Car Y moves 15.0 cm. Assume that each car’s acceleration is constant during its collision.
 
-**(B)** Is the average force on Car X greater than, less than, or the same as the average force on Car Y? Justify your answer.
+**A.** Compare the magnitudes of the changes in momentum of the two cars. Justify your answer.
 
-**(C)** Is the time taken for Car X to come to rest greater than, less than, or the same as the time taken for Car Y to come to rest? Justify your answer.
+**B.** For which car, if either, is the magnitude of the average net force greater during the collision? Justify your answer.
 
-**(D)** Use the information provided to justify whether crumple zones make cars safer in the event of a collision.
+**C.** Which car, if either, takes longer to come to rest? Justify your answer.
+
+**D.** Each car carries one passenger. The passengers have equal masses and are restrained so that each slows down with the car. Explain how the crumple zone affects the average net force on the passenger.
 
 **Answer:**
 
-**(A)**
+**A. Change in momentum**
 
-**Step 1: Analyze the scenario**
-
-  - The change in momentum is equal to the product of the mass and the change in velocity
+Take the direction toward the wall as positive. Each car has mass *m*, approaches at speed *u*, and comes to rest without rebounding. The final momentum is zero in each test.
 
 $$
-\Delta\vec{p}\,=\,m\Delta\vec{\textbf{v}}
+\Delta p_X=\Delta p_Y=0-mu=-mu
 $$
 
-  - The final velocity of both cars is zero, so the change in momentum depends on the initial momentum of the car only
+The changes in momentum have **equal magnitudes**. The stopping distance does not enter this comparison.
+
+**B. Average net force**
+
+Let *d* be the distance the center of mass moves during impact. Each car has constant acceleration, so the net force on each car is constant and equals its average over the collision.
 
 $$
-\Delta\vec{p}\,=\,m\bigl(0\,-\,V_{0}\bigr)\,=\,-\,m V_{0}
+0=u^2+2ad
 $$
 
-**Step 2: Deduce and justify the relationship**
-
-  - The change in momentum of Car X is **the same** as the change in momentum of Car Y
-  - Justification:
-    - Both cars have the same mass and initial velocity
-
-Therefore, $\Delta\vec{p}_{\mathrm{X}}=\Delta\vec{p}_{\mathrm{Y}}$ **(B)**
-
-**Step 1: Analyze the scenario**
-
-  - According to the work-energy theorem, the change in kinetic energy equals the work required to stop the car
-
 $$
-\Delta K\,=\,\,W=\,\frac{1}{2}\,m\bigl(V^{2}\,-\,\,V_{0}^{\;\,2}\bigr)
+a=-\frac{u^2}{2d}
 $$
 
-  - The work done is equal to the product of the average force on the car and the distance moved while the force is applied
+The net force points away from the wall. Its magnitude is
 
 $$
-W=\,F_{\mathrm{avg}}d\,=\,\frac{1}{2}m\big(0\,-\,{\bf\nabla}v_{0}{}^{2}\big)\,=\,-\,\frac{1}{2}\,m v_{0}{}^{2}
+F_{\rm avg}=m\lvert a\rvert=\frac{mu^2}{2d}
 $$
 
-  - The average force on the car is therefore equal to
+The cars have equal masses and initial speeds, so the car with the shorter stopping distance experiences the greater force. Converting 15.0 cm to 0.150 m gives
 
 $$
-F_{\mathrm{avg}}=\,-\,\frac{m V_{0}^{~2}}{2d}
+\frac{F_Y}{F_X}=\frac{d_X}{d_Y}=\frac{1.40}{0.150}\approx9.33
 $$
 
-  - During the collision, the front of the car collapses, so the distance *d* is equal to the length of material that deforms
+**Car Y** experiences an average net force about 9.33 times as large as that on Car X.
 
-**Step 2: Deduce and justify the relationship**
+**C. Stopping time**
 
-  - The average force on Car X is **less than** the average force on Car Y
-  - Justification:
-    - The front of Car X collapses by ${\mathit{d}}_{\mathrm{X}}=\;1.40\;\mathrm{m}$, whereas Car Y collapses by
+Both cars require the same impulse magnitude to stop. A smaller average net force must act for a longer time to deliver that impulse.
 
 $$
-d_{\mathrm{v}}=0.15\,\mathrm{m}
+F_X\Delta t_X=F_Y\Delta t_Y=mu
 $$
 
-    - Therefore, Car X stops over a greater distance than Car Y, by a factor of
-
 $$
-\frac{d_X}{d_Y}=\frac{1.40}{0.15}=9.3
+\frac{\Delta t_X}{\Delta t_Y}=\frac{F_Y}{F_X}\approx9.33
 $$
 
-    - Both cars have the same mass and initial speed
-    - Therefore, the force on Car X is smaller than the force on Car Y by a factor of
+**Car X** takes about 9.33 times as long to stop as Car Y.
+
+**D. Force on the passenger**
+
+Both passengers lose the same amount of forward momentum because they have equal masses and the same change in velocity. Each passenger slows down with the car, so the stopping times from part C also apply to the passengers.
 
 $$
-\frac{F_X}{F_Y}=\frac{d_Y}{d_X}=\frac{0.15}{1.40}=0.11
+F_{\rm passenger}=\frac{m_{\rm passenger}u}{\Delta t}
 $$
 
-**(C)**
-
-**Step 1: Analyze the scenario**
-
 $$
-\Delta\vec p=\vec F_{\mathrm{avg}}\Delta t
+\frac{F_{\rm passenger,X}}{F_{\rm passenger,Y}}=\frac{\Delta t_Y}{\Delta t_X}\approx0.107
 $$
 
-  - For a given change in momentum, the greater the net external force on a car, the shorter the collision time
+The crumple zone gives the passenger more time to stop. The magnitude of the average net force on the passenger in Car X is about **10.7%** of that on the passenger in Car Y.
 
-**Step 2: Deduce and justify the relationship**
-
-  - The time taken for Car X to come to rest is **greater than** the time taken for Car Y to come to rest
-  - Justification:
-    - In part (A), we established the change in momentum is the same for both cars
-    - In part (B), we established Car X experiences a smaller average force than Car Y
-    - Therefore, Car X stops over a longer time than Car Y, by a factor of
-
-$$
-\frac{\Delta t_X}{\Delta t_Y}=\frac{F_Y}{F_X}=\frac{1.40}{0.15}=9.3
-$$
-
-**(D)**
-
-**Step 1: Analyze the scenario**
-
-  - As the car comes to a stop over the time period ∆*t*, the driver will continue moving forward at the same speed ${\mathit{V}}_{0}$ as the car before the crash, unless they are
-  - wearing a seat belt
-  - Assuming this is the case, the average force exerted by the seat belt on the driver is equal to the rate of change of momentum of the driver
-
-$$
-\vec{F}_{\mathrm{avg}}=\frac{\Delta\vec{p}}{\Delta t}\,=\,-\,\frac{m V_{0}}{\Delta t}
-$$
-
-  - Where *m* is the mass of the driver
-
-**Step 2: Write a conclusion and justification for your claim**
-
-  - Crumple zones **do** make cars safer in the event of a collision
-  - Justification:
-    - The car with the crumple zone (Car X) was shown to increase both the distance and the time over which the collision occurred by a factor of 9.3 when compared to the car without a crumple zone (Car Y)
-  - As a result, the force on the car, and therefore the driver, in Car X was about 9.3 times lower than the force on the driver in Car Y
-  - This suggests the likelihood of injury is much lower in cars which have crumple zones
+<!-- /example-4-5 -->
 
 ##### Examiner Tips and Tricks
 
@@ -1403,46 +1358,64 @@ Make sure you understand that the center of mass of a system:
 
 ##### Worked Example
 
-A dart of mass *m* moving horizontally with constant speed becomes embedded in a block of mass *M*, as shown in the diagram. The dart and block move together with speed *v* immediately after the collision. The block is suspended from two light strings and swings up to a maximum height *h* above the block’s initial position.
+<!-- example-4-13 -->
+
+A dart of mass *m* traveling horizontally embeds in a stationary block of mass *M* suspended by two light, vertical strings. Immediately after impact, the dart and block move together at speed *v* and then swing upward to a maximum height *h* above their initial position.
 
 > **Figure:** A dart with mass m moves toward a wooden block of mass M suspended by two light strings, causing the block to swing and rise to height h after impact.
 
-In which of the following systems is linear momentum conserved?
+Consider the dart and block as a single system. During the brief collision, the strings remain nearly vertical. Air resistance is negligible.
 
-**A.** The dart-block system in the horizontal direction
+**Interval I** begins at first contact and ends when the dart and block begin moving together.
 
-**B.** The dart-block-string system
+**Interval II** begins immediately after the collision and ends at the highest point of the swing.
 
-**C.** The dart-block-Earth system
+During which interval, if either, is the horizontal component of the system’s momentum approximately conserved?
 
-**D.** The dart-block-string-Earth system
+A.  Interval I only
+B.  Interval II only
+C.  Both intervals
+D.  Neither interval
 
 **Answer:**
 
-The correct answer is A
+**The correct answer is A. Interval I only.**
 
-**Step 1: Analyze the scenario**
+The system consists of the dart and block. Their forces on each other are internal. Only an external horizontal impulse can change the system’s total horizontal momentum.
 
-- This scenario, known as the ballistic pendulum, can be analyzed in three stages:
-  - Stage 1: before the collision
-  - Stage 2: after the collision
-  - Stage 3: at the maximum height
-- According to the impulse–momentum theorem, external forces cause an impulse to act which results in a change in momentum
-- Therefore, linear momentum is conserved only in a system on which the net external force is zero
+$$
+\Delta p_x=J_{{\rm ext},x}
+$$
 
-**Step 2: Eliminate incorrect options**
+**Interval I — Collision**
 
-- The Earth exerts an external (gravitational) force when there is a change in height, so conservation of momentum cannot be used
-  - This eliminates options **C** and **D**
-- The Earth and the support the strings hang from are outside the dart-block-string system, so the gravitational force and the force exerted by the support are external forces
-  - As the block swings up, these forces do not balance, so momentum is not conserved
-  - This eliminates option **B**
+Gravity acts vertically. The strings remain nearly vertical during the brief impact, so the horizontal impulse from tension is negligible. Taking the dart’s direction as positive and calling its incoming speed *u*, the momentum balance is
 
-**Step 3: Deduce the correct option**
+$$
+mu\approx(m+M)v
+$$
 
-- Before the collision, the dart is moving horizontally, and just after the collision, the dart and the block continue to move horizontally momentarily
-- Therefore, the conservation of momentum principle can be applied to the dart- block system in the horizontal direction only
-  - Therefore, option **A** is correct
+The dart embeds in the block. Kinetic energy decreases, but the system’s horizontal momentum is approximately conserved.
+
+**Interval II — Upward swing**
+
+As the strings tilt, their tensions have horizontal components directed back toward the starting position. These forces act on the system from outside. At the highest point the dart and block are momentarily at rest.
+
+$$
+p_{x,i}=(m+M)v
+$$
+
+$$
+p_{x,f}=0
+$$
+
+$$
+\Delta p_x=-(m+M)v\ne0
+$$
+
+The horizontal momentum changes during the swing. Only the collision satisfies the conservation condition.
+
+<!-- /example-4-13 -->
 
 ##### Examiner Tips and Tricks
 

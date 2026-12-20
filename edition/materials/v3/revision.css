@@ -27,7 +27,7 @@
 .rev-part {min-width:0;scroll-margin-top:calc(var(--nav) + 18px)}
 .rev-body h3 {font-size:1.35rem;line-height:1.35;margin:26px 0 11px;color:#163b56}.rev-body h4,.rev-body h5 {font-size:1.1rem;line-height:1.4;margin:23px 0 8px;color:#164368}
 .rev-body p,.rev-body ul,.rev-body ol {margin:10px 0}.rev-body ul,.rev-body ol {padding-left:1.5em}.rev-body li {margin:.4em 0}.rev-body li>ul,.rev-body li>ol {margin:5px 0}
-.rev-body .rev-examiner-tip {margin:34px 0;padding:0 23px 22px;background:linear-gradient(135deg,#fff1d5 0%,#fff8e9 45%,#fffdf8 100%);border:1px solid #d8ae68;border-left:6px solid #a96712;border-radius:12px;box-shadow:0 10px 25px #67481722;break-inside:avoid;font-size:1.08em}
+.rev-body .rev-examiner-tip {position:static;margin:34px 0;padding:0 23px 22px;background:linear-gradient(135deg,#fff1d5 0%,#fff8e9 45%,#fffdf8 100%);border:1px solid #d8ae68;border-left:6px solid #a96712;border-radius:12px;box-shadow:0 10px 25px #67481722;break-inside:avoid;font-size:1.08em}
 .rev-body .rev-examiner-tip h3 {display:flex;align-items:center;gap:10px;margin:0 -23px 17px;padding:15px 22px;background:#f8e4b9;border-bottom:1px solid #e2bd7b;color:#593708;font:750 .93rem/1.4 Inter,sans-serif;letter-spacing:.075em;text-transform:uppercase}
 .rev-body .rev-tip-icon {width:21px;height:21px;flex:none;color:#965d10}
 .rev-body .rev-examiner-tip p:first-of-type {margin-top:0}.rev-body .rev-examiner-tip p:last-child {margin-bottom:0}

@@ -895,45 +895,45 @@
       "part": "A",
       "rows": [
         ["\\Delta p=p_f-p_i"],
-        "Both cars have the same mass and approach speed.",
-        ["p_{iX}=p_{iY}=mv"],
-        ["p_{fX}=p_{fY}=0"],
-        ["\\boxed{\\Delta p_X=\\Delta p_Y=-mv}"]
+        ["p_{i,X}=p_{i,Y}=mu"],
+        ["p_{f,X}=p_{f,Y}=0"],
+        ["\\Delta p_X=\\Delta p_Y=0-mu"],
+        ["\\boxed{\\lvert\\Delta p_X\\rvert=\\lvert\\Delta p_Y\\rvert=mu}"]
       ],
-      "answer": "The momentum changes are equal because both cars stop."
+      "answer": "The momentum changes have equal magnitudes because both cars stop from the same speed."
     },
     {
       "part": "B",
       "rows": [
-        "Model each collapse distance as the stopping distance and take the deceleration as uniform.",
-        ["0=v^2-2ad", "F=ma"],
-        ["F=\\frac{mv^2}{2d}"],
-        ["\\frac{F_X}{F_Y}=\\frac{d_Y}{d_X}=\\frac{0.150}{1.40}"],
-        ["\\boxed{F_X/F_Y\\approx0.107}"]
+        ["v_f^2=u^2+2ad"],
+        ["0=u^2+2ad", "F_{\\rm avg}=m\\lvert a\\rvert"],
+        ["F_{\\rm avg}=\\frac{mu^2}{2d}"],
+        ["\\frac{F_Y}{F_X}=\\frac{d_X}{d_Y}=\\frac{1.40}{0.150}"],
+        ["\\boxed{F_Y\\approx9.33F_X}"]
       ],
-      "answer": "Under this model, the average force on X is about 11% of that on Y."
+      "answer": "Car Y stops over the shorter distance and experiences the greater average net force."
     },
     {
       "part": "C",
       "rows": [
-        "For uniform deceleration, the average speed is half the approach speed.",
-        ["d=\\tfrac12vt"],
-        ["t=2d/v"],
-        ["\\frac{t_X}{t_Y}=\\frac{1.40}{0.150}"],
-        ["\\boxed{t_X/t_Y\\approx9.33}"]
+        ["F_{\\rm avg}\\Delta t=\\lvert\\Delta p\\rvert"],
+        ["F_X\\Delta t_X=F_Y\\Delta t_Y"],
+        ["\\frac{\\Delta t_X}{\\Delta t_Y}=\\frac{F_Y}{F_X}"],
+        ["\\frac{\\Delta t_X}{\\Delta t_Y}=\\frac{1.40}{0.150}"],
+        ["\\boxed{\\Delta t_X\\approx9.33\\Delta t_Y}"]
       ],
-      "answer": "Under the same assumption, X takes about 9.3 times as long to stop."
+      "answer": "Car X takes about 9.33 times as long to stop as Car Y."
     },
     {
       "part": "D",
       "rows": [
-        "The crumple zone deforms over a greater distance.",
-        "Deformation transfers kinetic energy into internal energy.",
-        "If the restrained passenger slows with the car, the stopping time increases.",
-        ["\\lvert J\\rvert=m_{\\rm passenger}v"],
-        ["\\lvert\\bar F\\rvert=\\lvert J\\rvert/\\Delta t"]
+        ["\\lvert\\Delta p_{\\rm passenger}\\rvert=m_{\\rm passenger}u"],
+        "Each passenger stops in the same time as the corresponding car.",
+        ["F_{\\rm passenger}=\\frac{m_{\\rm passenger}u}{\\Delta t}"],
+        ["\\frac{F_{\\rm passenger,X}}{F_{\\rm passenger,Y}}=\\frac{\\Delta t_Y}{\\Delta t_X}"],
+        ["\\frac{0.150}{1.40}\\approx\\boxed{0.107}"]
       ],
-      "answer": "A longer stop reduces the average force on the restrained passenger and can reduce injury risk."
+      "answer": "The longer stop in Car X reduces the average net force on its passenger to about 10.7% of that in Car Y."
     }
   ],
   "example-4-6": [
@@ -1094,12 +1094,12 @@
     {
       "rows": [
         ["\\Delta p_x=J_{{\\rm ext},x}"],
-        "During impact the strings are nearly vertical.",
-        "Gravity and tension supply negligible horizontal impulse.",
-        ["mu+0=(m+M)v"],
-        "During the swing, tension has a horizontal component."
+        "In Interval I, gravity and the nearly vertical strings give negligible horizontal impulse.",
+        ["p_{x,i}\\approx p_{x,f}=(m+M)v"],
+        "In Interval II, the tilted strings pull back until the system comes to rest.",
+        ["\\Delta p_x=0-(m+M)v\\ne0"]
       ],
-      "answer": "A. Horizontal momentum is conserved during the brief impact. Horizontal momentum of the dart and block changes during the swing."
+      "answer": "A. The dart and block conserve horizontal momentum approximately during Interval I only."
     }
   ],
   "example-4-14": [

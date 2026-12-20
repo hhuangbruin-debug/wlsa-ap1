@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 21:13 · Revised momentum examples 4.5 and 4.13
+
+- Updated the prompts, full explanations, search text and five-step working for both examples. Example 4.5 now uses A. through D. for its four written parts and specifies the stopping distances, deceleration and passenger assumptions. Example 4.13 retains its diagram and tests impact versus swing with four selectable intervals and answer A.
+- The build reads these examples from the formal notes. The edition-10 archive and the other 374 revision pages are unchanged. Examiner tips now scroll with the text so they do not obscure the dart diagram.
+- Verified release 8645a20f4a17c8c8 with python3 build.py, all Node tests, syntax checks on all built JavaScript, ZIP testing and byte-for-byte reassembly. Chrome passed the English and Chinese reader checks, 158 exercise interactions and the lab drill. Checked both prompts, answer reveals, wrong and correct interval feedback, and equation fit at 320, 390 and 1440 px locally and offline.
+
 ## 2026-12-20 21:05 · Corrected the full solutions for Examples 5.13 and 6.2
 
 - Restored TR = Iα and a = mg/(m + M/2) in the pulley solution. The wheel solution now uses elapsed time t and final angular speed ωf consistently and distinguishes negative power on the wheel from positive dissipation. Updated the formal notes, reader and search text while preserving the edition-10 archive.

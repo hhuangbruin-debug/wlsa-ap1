@@ -155,6 +155,10 @@ async function checkFormulaLayout(p){
  assert.match(tex[6],/19\+11\(7\)=96/);
  assert.match(tex[7],/\\boxed\{258/);
  assert.match(tex[8],/\\boxed\{22\^\\circ/);
+ await p.evaluate(()=>{location.hash='#revision/4/4.3/10'});
+ const dart=p.locator('#example-4-13');
+ await dart.waitFor({state:'attached'});
+ assert.equal(await p.locator('#rev-source-10 .rev-examiner-tip').first().evaluate(el=>getComputedStyle(el).position),'static','Examiner advice must scroll above the dart diagram');
  await p.evaluate(()=>{location.hash='#revision/P/P.7'});
  const formula=p.locator('.rev-body .katex-display').filter({hasText:'4(2)(-2)'}).first();
  await openFormula(formula);

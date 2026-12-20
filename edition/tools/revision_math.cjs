@@ -39,16 +39,18 @@ function mapFormulas(html, render) {
 
 if (require.main === module) {
   // Keep supplemental answers separate from the archived text and search index.
+  const updateMomentumExample = require('./revision_momentum.cjs');
   const working = require('../materials/v3/revision-working.json');
   const chapters = JSON.parse(fs.readFileSync(0, 'utf8'));
   for (const chapter of chapters) for (const page of chapter.pages) {
     page.html = mapFormulas(solutionText(page.id, page.html), (tex, options) =>
       katex.renderToString(motionTex(chapter.id, tex, page.id), options));
+    page.searchText = searchNotation(chapter.id, page.searchText, page.id);
+    if (chapter.id === '4') updateMomentumExample(page);
     for (const [, id] of page.html.matchAll(/class="worked" id="([^"]+)"/g)) {
       if (!working[id]) throw Error('Missing compact working for ' + id);
       (page.working ??= {})[id] = working[id];
     }
-    page.searchText = searchNotation(chapter.id, page.searchText, page.id);
   }
   process.stdout.write(JSON.stringify(chapters));
 }

@@ -15,6 +15,15 @@ const source=original.chapters,destination=built.window.REVISION_CHAPTERS;
 assert.equal(source.length,10);
 assert.equal(source.reduce((sum,c)=>sum+c.pages.length,0),376);
 assert.equal(destination.length,source.length);
+// The updated examples each share their page with older examples. Compare
+// everything outside those two blocks against the original textbook.
+function withoutRevision(text,number,html){
+ if(!number)return text;
+ const start=text.indexOf(html?'<div class="worked" id="example-4-'+number+'">':'Example 4.'+number+' Question');
+ const end=number===13?text.length:text.indexOf(html?'<h3>Examiner Tips and Tricks':'Examiner Tips and Tricks',start);
+ assert(start>=0&&end>start);
+ return text.slice(0,start)+text.slice(end);
+}
 let images=0,formulas=0;
 for(let ci=0;ci<source.length;ci++){
  const a=source[ci],b=destination[ci];
@@ -22,10 +31,14 @@ for(let ci=0;ci<source.length;ci++){
  assert.equal(b.pages.length,a.pages.length);
  for(let pi=0;pi<a.pages.length;pi++){
   const before=a.pages[pi],after=b.pages[pi];
-  assert.equal(after.searchText,searchNotation(a.id,before.searchText,before.id));
+  const number=a.id==='4'&&({6:5,10:13})[pi+1];
+  const index=searchNotation(a.id,before.searchText,before.id);
+  assert.equal(withoutRevision(after.searchText,number),withoutRevision(index,number));
   assert.equal(after.title,before.title);
   const expected=solutionText(before.id,before.html).replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/');
-  assert.equal(mapFormulas(after.html,formulaSource),mapFormulas(expected,(tex,opts)=>formulaSource(motionTex(a.id,tex,before.id),opts)));
+  const originalHtml=withoutRevision(expected,number,true),builtHtml=withoutRevision(after.html,number,true);
+  assert.equal(mapFormulas(builtHtml,formulaSource),mapFormulas(originalHtml,(tex,opts)=>formulaSource(motionTex(a.id,tex,before.id),opts)));
+  assert.deepEqual([...after.html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]),[...expected.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]));
   formulas+=(after.html.match(/class="katex"/g)||[]).length;
   assert(!/class="(?:base|strut|overlay|sizing |mord accent[ "])/.test(after.html),'Stale KaTeX markup in '+after.title);
   for(const [,src] of after.html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)){
@@ -33,7 +46,7 @@ for(let ci=0;ci<source.length;ci++){
    assert(src.startsWith('revision-notes/'),src);
    assert(fs.statSync(path.join('dist',src)).size>0,src);
   }
-  assert.equal((after.html.match(/<svg\b/g)||[]).length,(before.html.match(/<svg\b/g)||[]).length);
+  assert.equal((builtHtml.match(/<svg\b/g)||[]).length,(originalHtml.match(/<svg\b/g)||[]).length);
  }
 }
 // Each numbered example has a supplement, including the lab in Chapter 9.
@@ -75,6 +88,21 @@ for(const c of destination.slice(1,8))for(const p of c.pages){
  assert(!p.html.includes('<mi>V</mi>'),p.title);
  assert(!/V(?![a-z]{2})/.test(p.searchText),p.title);
  if(c.id==='1')assert(!/<mi>[XY]<\/mi>/.test(p.html),p.title);
+}
+const crumplePage=page(4,6),dart=page(4,10);
+const carPrompt=crumplePage.html.split('id="example-4-5"')[1].split('class="example-answer"')[0];
+assert.deepEqual([...carPrompt.matchAll(/<strong>([A-D]\.)<\/strong>/g)].map(m=>m[1]),['A.','B.','C.','D.']);
+assert(!carPrompt.includes('mcq-options'));
+assert(crumplePage.searchText.includes('each car’s acceleration is constant'));
+assert(crumplePage.searchText.includes('10.7%')&&!crumplePage.searchText.includes('9.3 times lower'));
+assert(crumplePage.working['example-4-5'].every(p=>!p.answer.includes('collapse distance')));
+assert(dart.searchText.includes('Interval I begins at first contact'));
+assert(dart.searchText.includes('The correct answer is A. Interval I only.'));
+assert(!dart.searchText.includes('dart-block-string-Earth'));
+assert(dart.working['example-4-13'][0].answer.includes('Interval I only'));
+for(const [p,tex] of [[crumplePage,String.raw`\frac{F_Y}{F_X}=\frac{d_X}{d_Y}=\frac{1.40}{0.150}\approx9.33`],
+ [dart,String.raw`\Delta p_x=-(m+M)v\ne0`]]){
+ assert(p.searchText.includes(tex)&&p.html.includes(tex));
 }
 for(const [p,expected] of [
  [page(5,21),[String.raw`TR=I\alpha`,String.raw`a=\frac{mg}{m+\tfrac12 M}`]],

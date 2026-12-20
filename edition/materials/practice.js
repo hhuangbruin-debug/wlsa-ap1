@@ -1340,7 +1340,7 @@ const practiceUI=(()=>{
   if(current()?.finished)return;
   current().current.marks=list;saveCurrent()
  }
- const annotations=createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,finishHighlight,
+ const annotations=createPracticeAnnotations({current:()=>inReader()?current():null,highlights,setMarks,saveCurrent,esc,finishHighlight,
   closeReference:()=>{closeCalc();if(sheet?.open)toggleReference()}
  });
  const restoreTextMarks=annotations.restore;

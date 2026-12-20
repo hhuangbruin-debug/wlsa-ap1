@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 19:55 · One selection toolbar in mock exams
+
+- Removed the duplicate droplet toolbar. The timed final and regular mocks now use the practice reader’s color, underline, delete and note controls. An unfinished practice round no longer responds to selections in an exam. Each reader retains its own saved annotations, including earlier solid underlines.
+- Reproduced both toolbars on the plank question before the fix. Added a regression test with an unfinished practice round. Verified one toolbar, keyboard navigation, saved highlights, underlines, note editing, reload and deletion in English at 1440 px and Chinese at 390 px. Confirmed the practice draft stayed unchanged.
+- Ran python3 build.py, the Node suites, syntax checks for all dist JavaScript, offline ZIP integrity and reassembly checks, and Chrome tests for practice (including offline), both mock modes, AI lock and the complete final. GitHub Pages release `710e4f3a8bb7a786`.
+
 ## 2026-12-20 16:37 · Physics reasoning and visual choices in the semester final
 
 - Reworked the 20 MCQs for new sittings after reviewing the structure of the supplied question bank. The new items emphasize physical predictions, evidence, comparison, proportional reasoning and quantitative analysis. Thirteen presentations include monochrome diagrams or graphs, two use data tables and five use text alone. Two questions offer graphical alternatives. The original reference PDFs are excluded from the repository.

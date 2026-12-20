@@ -32,20 +32,12 @@ function annotationLine(line){
  }
  return {parts,source,selection}
 }
-// APStudy controls use the existing practice draft. Each entry can have
-// several text ranges or a single legacy rectangle on a diagram.
-function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,closeReference,finishHighlight}){
+// Both readers use the same controls. The active reader owns the selection and its storage.
+const annotationToolbar=(()=>{
  const colors=['yellow','blue','pink'];
  const styles={single:'Solid',dashed:'Dashed',dotted:'Dotted',none:'None'};
  const colorOf=h=>h?(colors.includes(h.color)||h.color==='none'?h.color:'yellow'):'none';
- const lineOf=h=>h?.line==='solid'?'single':Object.hasOwn(styles,h?.line)?h.line:'none';
- const quote=h=>h.quote||h.ranges.map(r=>r.text).join(' ').trim().slice(0,500);
- const step=()=>current()?.current;
- const entries=()=>highlights(step()?.id);
- const lines=()=>$$('.pt-grid .pt-reading :is(.pt-line,th,td)');
- const available=()=>!!step()&&current().stage==='answer'&&!current().finished&&!dlg.open&&!!$('.pt-grid');
- let keyboardOpener=null;
- let lastColor='yellow',lastLine='none',popup=null,drawer=null,frame=0,held=false;
+ const lineOf=h=>h?.line===true||h?.line==='solid'?'single':Object.hasOwn(styles,h?.line)?h.line:'none';
  const trash=card=>`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none"
    stroke="${card?'#1e1e1e':'#202020'}" stroke-width="${card?1.25:1.35}" stroke-linecap="round" stroke-linejoin="round">
    <path d="${card?'M3.1 5.8h13.8M6.9 5.8V3.6c0-.8.6-1.45 1.4-1.45h3.3c.8 0 1.4.65 1.4 1.45v2.2':'M2.5 5.8h15M7 5.8V3.5c0-.9.6-1.5 1.5-1.5h3c.9 0 1.5.6 1.5 1.5v2.3'}"/>
@@ -61,6 +53,74 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
    <path fill="none" stroke-width="1.05" d="M7.4 8.9h5.2M10 6.3v5.2"/></svg>`
  }
 
+ function mount(el,{getMark,position,editNote,apply,defaultColor=()=>'yellow'}){
+  function renderTools(menu=false,focus=''){
+   const h=getMark(),color=colorOf(h),line=lineOf(h),label=h?.note?'Edit note':'Add note';
+   el.innerHTML=`<div class="bb-selection-row" role="toolbar" aria-label="Annotate selected text">
+    <div class="bb-highlight-colors" role="group" aria-label="Highlight color">
+    ${colors.map(c=>`<button class="bb-selection-command" type="button" title="Highlight ${c}" aria-label="Highlight ${c}" aria-pressed="${c===color}" data-highlight="${c}"><span class="bb-highlight-swatch" data-color="${c}" aria-hidden="true">${c===color?ink:''}</span></button>`).join('')}</div>
+    ${h?.box?'':`<div class="bb-underline-control">
+     <button class="bb-selection-command bb-underline-command" type="button" data-annotation-command="underline" aria-label="Underline style: ${styles[line]}" title="Underline style" aria-haspopup="menu" aria-expanded="${menu}">
+      <span class="bb-underline-glyph" aria-hidden="true">U</span><svg class="bb-underline-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m1 3 4 4 4-4" stroke="currentColor" stroke-width="1"/></svg>
+     </button>
+     ${menu?`<div class="bb-underline-menu" role="menu" aria-label="Underline style">${Object.entries(styles).map(([k,name])=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${line===k}" aria-label="${name}" title="${name}" data-line="${k}"><span class="bb-underline-sample" data-underline="${k}" aria-hidden="true">${k==='none'?'None':'U'}</span></button>`).join('')}</div>`:''}
+    </div>`}
+    <button class="bb-selection-command bb-remove-command" type="button" aria-label="Remove annotation" title="Remove annotation" ${h?'':'disabled'}>${trash(false)}</button>
+    <button class="bb-selection-command bb-note-command" type="button" data-annotation-command="note" aria-label="${label}" title="${label}">${paper(color==='none'?defaultColor():color)}</button></div>`;
+   position();if(focus)el.querySelector(focus)?.focus({preventScroll:true})
+  }
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});
+  el.addEventListener('keydown',e=>{
+   const menu=el.querySelector('.bb-underline-menu');
+   if(e.key==='Escape'&&menu){e.stopPropagation();return renderTools(false,'.bb-underline-command')}
+   if(!['ArrowLeft','ArrowRight',...(menu?['ArrowUp','ArrowDown','Home','End']:[])].includes(e.key))return;
+   e.preventDefault();e.stopPropagation();
+   const buttons=[...el.querySelectorAll(menu?'[data-line]':'.bb-selection-command:enabled')];
+   const delta=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
+   buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(buttons.indexOf(e.target)+delta+buttons.length)%buttons.length].focus()
+  });
+  el.addEventListener('click',e=>{
+   const button=e.target.closest('button');if(!button||button.disabled)return;
+   const {highlight,line,annotationCommand:cmd}=button.dataset;
+   if(cmd==='underline'){
+    const open=!el.querySelector('.bb-underline-menu');
+    return renderTools(open,open?'[aria-checked=true]':'.bb-underline-command')
+   }
+   if(cmd==='note')return editNote();
+   let update=null;
+   if(highlight){
+    const color=colorOf(getMark())===highlight&&!getMark()?.box?'none':highlight;
+    update={color}
+   }else if(line){
+    if(line==='none'&&!getMark())return renderTools(false,'.bb-underline-command');
+    update={line}
+   }
+   apply(update);
+   if(!el.isConnected)return;
+   renderTools(false,line?'.bb-underline-command':!e.detail?'[data-highlight="'+highlight+'"]':'')
+  });
+  renderTools()
+ }
+ return {mount,colorOf,lineOf,trash}
+})();
+function positionUnderlineMenu(el,top,h,y,bottom){
+  const menu=el.querySelector('.bb-underline-menu');
+  const down=bottom-top-h-2,up=top-y-2;
+  const flip=!!menu&&menu.scrollHeight>down&&up>down;
+  el.toggleAttribute('data-menu-above',flip);
+  if(menu)menu.style.maxHeight=Math.max(36,Math.floor(flip?up:down))+'px'
+}
+// APStudy controls use the existing practice draft. Each entry can have
+// several text ranges or a single legacy rectangle on a diagram.
+function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,closeReference,finishHighlight}){
+ const {colorOf,lineOf,trash}=annotationToolbar;
+ const quote=h=>h.quote||h.ranges.map(r=>r.text).join(' ').trim().slice(0,500);
+ const step=()=>current()?.current;
+ const entries=()=>highlights(step()?.id);
+ const lines=()=>$$('.pt-grid .pt-reading :is(.pt-line,th,td)');
+ const available=()=>!!step()&&current().stage==='answer'&&!current().finished&&!dlg.open&&!!$('.pt-grid');
+ let keyboardOpener=null;
+ let lastColor='yellow',lastLine='none',popup=null,drawer=null,frame=0,held=false;
  function restore(id){
   if(step()?.id!==id)return;
   const parents=new Set();
@@ -189,11 +249,7 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
   const above=rect.top-y-4,below=bottom-rect.bottom-4;
   const top=Math.max(y,Math.min(bottom-h,above<h&&below>above?rect.bottom+4:rect.top-h-4));
   el.style.left=Math.round(left)+'px';el.style.top=Math.round(top)+'px';
-  const menu=el.querySelector('.bb-underline-menu');
-  const down=bottom-top-h-2,up=top-y-2;
-  const flip=!!menu&&menu.scrollHeight>down&&up>down;
-  el.toggleAttribute('data-menu-above',flip);
-  if(menu)menu.style.maxHeight=Math.max(36,Math.floor(flip?up:down))+'px'
+  positionUnderlineMenu(el,top,h,y,bottom)
  }
 
  function showNotes(index=-1){
@@ -277,50 +333,13 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
   el.className='bb-selection-tools';el.style.visibility='hidden';
   const observer=new ResizeObserver(position);
   popup={target,controller,observer,el};
-  function renderTools(menu=false,focus=''){
-   const h=entries()[target.index],color=colorOf(h),line=lineOf(h),label=h?.note?'Edit note':'Add note';
-   el.innerHTML=`<div class="bb-selection-row" role="toolbar" aria-label="Annotate selected text">
-    <div class="bb-highlight-colors" role="group" aria-label="Highlight color">
-    ${colors.map(c=>`<button class="bb-selection-command" type="button" title="Highlight ${c}" aria-label="Highlight ${c}" aria-pressed="${c===color}" data-highlight="${c}"><span class="bb-highlight-swatch" data-color="${c}" aria-hidden="true">${c===color?ink:''}</span></button>`).join('')}</div>
-    <div class="bb-underline-control">
-     <button class="bb-selection-command bb-underline-command" type="button" data-annotation-command="underline" aria-label="Underline style: ${styles[line]}" title="Underline style" aria-haspopup="menu" aria-expanded="${menu}">
-      <span class="bb-underline-glyph" aria-hidden="true">U</span><svg class="bb-underline-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m1 3 4 4 4-4" stroke="currentColor" stroke-width="1"/></svg>
-     </button>
-     ${menu?`<div class="bb-underline-menu" role="menu" aria-label="Underline style">${Object.entries(styles).map(([k,name])=>`<button type="button" role="menuitemradio" tabindex="-1" aria-checked="${line===k}" aria-label="${name}" title="${name}" data-line="${k}"><span class="bb-underline-sample" data-underline="${k}" aria-hidden="true">${k==='none'?'None':'U'}</span></button>`).join('')}</div>`:''}
-    </div>
-    <button class="bb-selection-command bb-remove-command" type="button" aria-label="Remove annotation" title="Remove annotation" ${h?'':'disabled'}>${trash(false)}</button>
-    <button class="bb-selection-command bb-note-command" type="button" data-annotation-command="note" aria-label="${label}" title="${label}">${paper(color==='none'?lastColor:color)}</button></div>`;
-   if(h)for(const mark of $$('.pt-grid [data-ink="'+target.index+'"]'))mark.setAttribute('data-annotation-active','');
-   position();if(focus)el.querySelector(focus)?.focus({preventScroll:true})
+  function place(){
+   if(target.index>=0)for(const mark of $$('.pt-grid [data-ink="'+target.index+'"]'))mark.setAttribute('data-annotation-active','');
+   position()
   }
-  el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});
-  el.addEventListener('keydown',e=>{
-   const menu=el.querySelector('.bb-underline-menu');
-   if(e.key==='Escape'&&menu){e.stopPropagation();return renderTools(false,'.bb-underline-command')}
-   if(!['ArrowLeft','ArrowRight',...(menu?['ArrowUp','ArrowDown','Home','End']:[])].includes(e.key))return;
-   e.preventDefault();e.stopPropagation();
-   const buttons=[...el.querySelectorAll(menu?'[data-line]':'.bb-selection-command:enabled')];
-   const delta=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
-   buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(buttons.indexOf(e.target)+delta+buttons.length)%buttons.length].focus()
-  });
-  el.addEventListener('click',e=>{
-   const button=e.target.closest('button');if(!button||button.disabled)return;
-   const {highlight,line,annotationCommand:cmd}=button.dataset;
-   if(cmd==='underline'){
-    const open=!el.querySelector('.bb-underline-menu');
-    return renderTools(open,open?'[aria-checked=true]':'.bb-underline-command')
-   }
-   if(cmd==='note')return editNote(target);
-   let update=null;
-   if(highlight){
-    const color=colorOf(entries()[target.index])===highlight?'none':highlight;
-    if(color!=='none')lastColor=color;
-    update={color}
-   }else if(line){
-    lastLine=line;
-    if(line==='none'&&target.index<0)return renderTools(false,'.bb-underline-command');
-    update={line}
-   }
+  function apply(update){
+   if(update?.color&&update.color!=='none')lastColor=update.color;
+   if(update?.line)lastLine=update.line;
    const active=drawer?.el.querySelector('[data-editing=true] textarea');
    window.getSelection()?.removeAllRanges();finishHighlight();
    change(target,update);
@@ -330,10 +349,10 @@ function createPracticeAnnotations({current,highlights,setMarks,saveCurrent,esc,
     if(!popup)return
    }
    if(target.index<0)return hideTools();
-   renderTools(false,line?'.bb-underline-command':!e.detail?'[data-highlight="'+highlight+'"]':'')
-  });
+  }
   function cardTitle(input){return input.closest('article').querySelector('h3').title}
-  $('.pt-work').append(el);renderTools();
+  $('.pt-work').append(el);
+  annotationToolbar.mount(el,{getMark:()=>entries()[target.index],position:place,editNote:()=>editNote(target),apply,defaultColor:()=>lastColor});
   observer.observe(el);observer.observe(target.owner);
   document.addEventListener('scroll',position,{signal,capture:true});
   window.addEventListener('resize',position,{signal});

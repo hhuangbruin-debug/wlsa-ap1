@@ -1544,6 +1544,7 @@ const examTools=(()=>{
    if(cmd==='notes'&&selection){focus(palette?.querySelector('button'));return}
    toggle(cmd);
   }else if(k==='escape'&&(selection||highlightMode||active||line)){
+   if(palette?.querySelector('.bb-underline-menu')&&palette.contains(e.target))return;
    e.preventDefault();e.stopImmediatePropagation();
    if(selection){dismissSelection();window.getSelection()?.removeAllRanges()}
    else if(highlightMode)finishDrawing();
@@ -1743,7 +1744,6 @@ const examTools=(()=>{
  // resizing a pane never invalidate a saved highlight. Keep MathML intact.
  const lineSelector='.pt-reading .pt-line,.pt-reading td,.pt-reading th,[data-exam-text]';
  const pictureSelector='.pt-scan,.et-annotatable';
- const colors=['yellow','blue','pink'];
  const lines=()=>[...context.content.querySelectorAll(lineSelector)].filter(x=>!x.querySelector(lineSelector));
  const pictures=()=>[...context.content.querySelectorAll(pictureSelector)];
  function save(){
@@ -1829,27 +1829,18 @@ const examTools=(()=>{
   palette.style.visibility=rect?'visible':'hidden';if(!rect)return;
   palette.style.left=clamp((rect.left+rect.right-palette.offsetWidth)/2,8,innerWidth-palette.offsetWidth-8)+'px';
   const top=rect.top-palette.offsetHeight-7;
-  palette.style.top=clamp(top>8?top:rect.bottom+7,8,innerHeight-palette.offsetHeight-8)+'px'
+  const y=clamp(top>8?top:rect.bottom+7,8,innerHeight-palette.offsetHeight-8);
+  palette.style.top=y+'px';
+  positionUnderlineMenu(palette,y,palette.offsetHeight,8,innerHeight-8)
  }
  function showPalette(target){
   dismissSelection();selection=target;
-  const h=context.notes.marks[target.index];
-  palette=el('div','et-palette');
-  palette.setAttribute('role','toolbar');palette.setAttribute('aria-label','Highlights & Notes');
-  palette.innerHTML=colors.map(c=>'<button type="button" data-color="'+c+'" aria-label="Highlight '+c+'" aria-pressed="'+(h?.color===c)+'" title="Highlight '+c+'"><span></span></button>').join('')+
-   (h?.box?'':'<button type="button" data-et="underline" title="Underline" aria-label="Underline" aria-pressed="'+!!h?.line+'"><u>U</u></button>')+
-   button('trash','Remove annotation')+button('note','Add or edit note');
-  palette.querySelector('[data-et=trash]').disabled=!h;
-  palette.onpointerdown=e=>e.preventDefault();
-  palette.onclick=e=>{
-   const b=e.target.closest('button');if(!b||b.disabled)return;
-   const {color,et}=b.dataset;
-   if(color)saveMark({color:h?.color===color&&!h.box?'none':color});
-   else if(et==='note')saveMark({edit:true});
-   else if(et==='underline')saveMark({line:!h?.line});
-   else if(et==='trash')saveMark({remove:true})
-  };
-  portal.append(palette);positionPalette()
+  palette=el('div','bb-selection-tools');
+  portal.append(palette);
+  annotationToolbar.mount(palette,{
+   getMark:()=>context.notes.marks[target.index],position:positionPalette,
+   editNote:()=>saveMark({edit:true}),apply:update=>saveMark(update||{remove:true})
+  })
  }
  // When highlights overlap, keep the unselected parts of older marks.
  function subtract(ranges,cuts){
@@ -1865,10 +1856,10 @@ const examTools=(()=>{
  function saveMark({color,line,edit,remove}){
   let {index,ranges}=selection;
   const marks=context.notes.marks;
-  window.getSelection()?.removeAllRanges();dismissSelection();
+  window.getSelection()?.removeAllRanges();
   if(index===-1){
    for(const previous of marks)if(previous.ranges&&previous.note)ranges=subtract(ranges,previous.ranges);
-   if(!ranges.length)return openPanel('notes');
+   if(!ranges.length){dismissSelection();return openPanel('notes')}
    for(let i=marks.length-1;i>=0;i--){
     if(!marks[i].ranges)continue;
     marks[i].ranges=subtract(marks[i].ranges,ranges);
@@ -1876,10 +1867,14 @@ const examTools=(()=>{
    }
    index=marks.push({ranges,color:line?'none':'yellow',line:false,note:''})-1
   }
-  const h=marks[index];if(!h)return;
+  const h=marks[index];if(!h)return dismissSelection();
   if(color)h.color=color;
-  if(line!==undefined)h.line=line;
-  if(remove||!edit&&h.color==='none'&&!h.line&&!h.note)marks.splice(index,1);
+  if(line!==undefined)h.line=line==='none'?false:line;
+  const discard=remove||!edit&&h.color==='none'&&!h.line&&!h.note;
+  if(discard)marks.splice(index,1);
+  // Keep keyboard focus in the same toolbar and anchor it to the restored mark.
+  if(discard||edit)dismissSelection();
+  else{selection.index=index;delete selection.range}
   save();restore();
   if(edit){
    const panel=openPanel('notes',false);
@@ -1985,7 +1980,7 @@ const examTools=(()=>{
   document.addEventListener('selectionchange',check,{signal});
   document.addEventListener('pointerdown',e=>{
    annotationGesture=false;
-   if(e.target.closest('.et-palette,[data-exam-tool=notes]'))return;
+   if(palette?.contains(e.target)||e.target.closest('[data-exam-tool=notes]'))return;
    dismissSelection();held=content.contains(e.target);
    const figure=e.target.closest(pictureSelector);
    if(held&&highlightMode&&figure&&e.button===0){

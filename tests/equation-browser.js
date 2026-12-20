@@ -45,6 +45,12 @@ async function check(browser,base,lang){
   await dialog.locator('[data-eq-tab=formulas]').click();
   assert.equal(await dialog.locator('[data-formula]').count(),65);
   assert.equal(await dialog.locator('.katex-error').count(),0);
+  const fractionCard=await dialog.locator('[data-formula]').first().evaluate(card=>({
+   cardHeight:card.getBoundingClientRect().height,
+   formulaHeight:card.querySelector('.pt-formula-math').getBoundingClientRect().height
+  }));
+  assert(fractionCard.formulaHeight>=50,'Fraction preview needs full vertical space');
+  assert(fractionCard.cardHeight>=fractionCard.formulaHeight+35,'Fraction preview must fit inside its card');
   await dialog.locator('[aria-label="Search formulas"]').fill('Translational kinetic energy');
   await dialog.locator('[data-formula]').click();
   assert.equal(await dialog.locator('[data-insert]').isEnabled(),true);

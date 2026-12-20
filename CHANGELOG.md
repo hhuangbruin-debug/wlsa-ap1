@@ -2,11 +2,29 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:13 · Integrate the visual formula editor with the current OLIVE release
+
+- Merged the collaborator's 09:50 OLIVE release into the visual equation builder branch. Preserved its revision equation emphasis and steady MCQ answer controls while adding the editable formula palette. Added a browser assertion that fraction previews have enough vertical space inside their cards.
+- Validation: the standard `python3 build.py` pipeline produced release `befa5b57841d72cf`; all 15 generated JavaScript files passed syntax checking. The offline ZIP passed integrity checking and its seven parts matched the complete archive byte for byte. All Node suites passed; Chrome passed the English and Chinese equation builder, practice, saved work, and revision browser checks from the rebuilt offline edition. GitHub Actions and the combined OLIVE release are pending. The original production site remains unchanged.
+
 ## 2026-12-20 10:02 · Visual AP Physics 1 equation builder
 
 - Replaced the raw LaTeX input popup with a visual math field, symbol and layout tiles, and a searchable set of 65 editable formulas organized by topic. Removed number tiles and gave the toolbar an explicit `f(x)` icon. The formula list follows the current College Board AP Physics 1 reference information and adds common classroom relations.
 - Matched the practice interface with a plain white panel, thin borders, neutral tiles, and no blurred backdrop. Enlarged math layout in the formula list and saved responses, separated initial velocity subscripts for readability, and included local MathLive fonts and scripts in the standard site and offline build.
 - Validation: `npm ci` and the ordinary `python3 build.py` passed. All generated JavaScript passed `node --check`; the offline ZIP passed integrity checking and its seven download pieces matched byte for byte. All Node suites passed. Chrome checked the visual builder, empty-layout validation, formula bank rendering, edit/reload/submit/AI flow, mobile fit, and the optional keyboard in English and Chinese from the offline package. The full practice browser regression and saved-attempt/revision regression passed in both languages before the final keyboard-toggle adjustment; the equation flow passed again after it. GitHub Actions and OLIVE deployment are pending. The original production site remains untouched.
+
+## 2026-12-20 09:50 · Formula and MCQ feedback release verified on OLIVE
+
+- Assigned deployment `dpl_66vQ9oeh2WngPH2BwWsvSncLcNDf`, release `0b4dd04ae4ca3bc4`, from source commit `9477372` to `wlsa-ap1-olive.vercel.app`. The olive alias now serves that release; the original `wlsa-ap1.vercel.app` still serves `3a66c114aa4e5096`.
+- GitHub Actions [50566793498](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50566793498) passed for the source commit. Chrome verified the live alias in English and Chinese: highlighted equations stay readable on hover, the arithmetic example is plain, and MCQ selection keeps a steady blue border without remounting its button. The concurrent equation editor passed English and Chinese candidate checks.
+- The candidate's seven hosted offline pieces assembled byte for byte to the locally tested 54,414,754-byte ZIP (SHA-256 `f7845c6c5800d19a8aeda048e9fd7f757e6b43cb5beb6dd7f6bfc5eae39842a7`). The previous olive deployment remains available for rollback.
+
+## 2026-12-20 09:46 · Make textbook equations readable and MCQ selection steady
+
+- Scoped the shared blue hover styling to buttons. The revision reader now emphasizes the source's 45 reference equations and 56 selected reusable AP Physics 1 relationships; 247 arithmetic, intermediate, and out-of-scope formula cards display as ordinary math. The archived textbook text, equations, and figures are unchanged.
+- Matched the selected MCQ answer to Bluebook's steady blue border and letter marker. Answer and elimination updates keep their existing buttons mounted, avoiding the focus pop-in; the broad button press scaling was removed. Saved answer formats and scoring remain unchanged.
+- Based the equation emphasis on the College Board AP Physics 1 course framework and exam reference sheet. Integrated these changes on top of the newest olive parity branch, including its concurrent equation-editor release.
+- Validation: `python3 build.py` with Pandoc 3.9, generated JavaScript syntax, all six Node suites, offline ZIP integrity, the full English desktop/Chinese mobile practice browser checks, and the English/Chinese online plus English offline equation-editor checks passed. Chrome checked formula hover contrast, the numeric example's plain styling, stable MCQ button identity and blue border in both languages online and at 390 px in the extracted offline edition. Olive deployment and post-release checks remain pending.
 
 ## 2026-12-20 09:39 · Equation editor verified on OLIVE
 

@@ -51,7 +51,7 @@ progress::-moz-progress-bar{background:var(--accent)}
 .resume-actions a:hover,.course-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px #122e731e}
 .resume-actions a:first-child:hover,.course-btn:not(.secondary):hover{background:#213e8d}
 .resume-actions a+ a:hover,.course-btn.secondary:hover{background:white;border-color:#8aa8db}
-.resume-actions a:active,.course-btn:active,button:active:not(:disabled){transform:scale(.98)}
+.resume-actions a:active,.course-btn:active{transform:scale(.98)}
 
 
 
@@ -124,8 +124,8 @@ body>footer,body>footer .studentByline,body>footer p{font-size:.79rem}
 
 /* Keep study pages distinct from the test reader. */
 body:not(.full-reader) main{--pt-border:1px solid var(--line);--pt-muted:var(--sub)}
-body:not(.full-reader) main .blue{color:#fff;background:var(--wlsa);border-color:var(--wlsa);box-shadow:none}
-body:not(.full-reader) main .blue:hover{background:#213e8d}
+body:not(.full-reader) main .btn.blue{color:#fff;background:var(--wlsa);border-color:var(--wlsa);box-shadow:none}
+body:not(.full-reader) main .btn.blue:hover{background:#213e8d}
 main :is(.book-directory,.book-lesson,.book-list){--pen:var(--ink);--pencil:var(--sub);--cobalt:var(--wlsa);--rule:var(--line);--faint:#f3f7ff}
 .book-top,.pt-hub .pt-heading{margin-top:0}
 main .book-chapters a[aria-current],main .book-chapters a:hover,main .book-steps h3 span,main .book-system,
@@ -388,7 +388,7 @@ dialog.hoop-big{width:min(1240px,97vw);max-width:97vw;max-height:97dvh;height:mi
 .mx-work .pt-picks .pt-options-row{gap:15px;margin-top:14px}
 .mx-work .pt-choice{gap:6px}
 .mx-work .pt-choice button[data-option]:hover:not([aria-checked=true]){background:#efefef}
-.mx-work .pt-choice button[data-option][aria-checked=true]{border-color:#334bc8;box-shadow:inset 0 0 0 1px #334bc8}
+.mx-work .pt-choice button[data-option][aria-checked=true]{border-color:#334bc8;box-shadow:inset 0 0 0 2px #334bc8}
 .mx-work .pt-choice button[data-option][aria-checked=true] .pt-letter{background:#334bc8;border-color:#334bc8}
 .mx-work .pt-bottom{padding-inline:42px;min-height:62px;padding-top:2px}
 .mx-work .pt-bottom .pt-actions{gap:12px}

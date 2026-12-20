@@ -5,6 +5,19 @@ const revisionUI=(()=>{
  let contentsOpen=true;
  const label=(en,zh)=>isEnglish?en:zh;
  const esc=s=>String(s).replace(/[&"<]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;'}[c]));
+ // Blue boxes in the archived textbook include worked arithmetic and intermediate
+ // steps. These page/formula positions are the reusable AP Physics 1 relations.
+ // Green source boxes are its reference equations and are kept prominent.
+ const examBlue=new Set([
+  '1/4/1','1/4/2','1/6/2','1/9/1','1/27/1','1/27/2','1/28/1','1/29/1','1/54/1',
+  '2/4/1','2/7/1','2/8/1','2/19/2','2/22/1','2/24/2','2/30/1','2/33/4',
+  '3/7/2','3/11/1','3/11/3','3/16/2','3/17/1','3/18/1',
+  '4/6/1','4/8/1','4/9/3','4/13/1',
+  '5/4/2','5/6/1','5/7/1','5/8/1','5/13/1','5/13/2','5/16/1','5/19/1','5/26/2',
+  '6/3/1','6/5/1','6/8/1','6/9/3','6/10/2','6/12/1','6/13/2','6/15/1','6/16/1','6/21/1','6/23/1',
+  '7/6/1','7/10/1','7/12/1','7/16/1',
+  '8/7/1','8/8/1','8/15/1','8/16/2','8/17/1'
+ ]);
  function load(){
   if(loading)return;
   loading=true;
@@ -16,13 +29,22 @@ const revisionUI=(()=>{
  }
  function routeFor(chapter,section,sourcePage){return '#revision/'+encodeURIComponent(chapter)+'/'+encodeURIComponent(section)+(sourcePage?'/'+sourcePage:'')}
  function firstSection(chapter){return chapter.sections.find(s=>s.id!=='Start'&&chapter.pages.some(p=>p.section===s.id))||chapter.sections[0]}
- function cleaned(html){
+ function cleaned(html,chapterId,pageNumber){
   const template=document.createElement('template');
   template.innerHTML=html;
   // Demos and upload controls belong to the original interactive site.
   // Its explanatory text, equations, figures, questions, and solutions remain.
   template.content.querySelectorAll('.lab,[data-lab],.frq-photo-entry,button,input,select,textarea').forEach(x=>x.remove());
   template.content.querySelectorAll('a.ced-image-zoom').forEach(a=>a.replaceWith(...a.childNodes));
+  let blueNumber=0;
+  template.content.querySelectorAll('.formula').forEach(box=>{
+   const reference=box.classList.contains('green');
+   const blue=box.classList.contains('blue');
+   if(blue)blueNumber++;
+   const exam=reference||(blue&&examBlue.has(`${chapterId}/${pageNumber}/${blueNumber}`));
+   box.classList.remove('blue','green','red');
+   box.classList.add(exam?'rev-exam-equation':'rev-working-equation');
+  });
   // The source's torque-work equation has r where its own definition says τ.
   // Keep the archived source intact and correct this one displayed equation.
   template.content.querySelectorAll('.formula .katex-display').forEach(formula=>{
@@ -74,7 +96,7 @@ const revisionUI=(()=>{
       <article class="rev-paper" lang="en">
        <div class="rev-meta">${esc(chapter.title)} · ${label('Section','节')} ${esc(section.id)}</div>
        <h2>${esc(section.id)} · ${esc(section.title)}</h2>
-       <div class="rev-body">${entries.map(({p,i})=>`<div class="rev-part" id="rev-source-${i+1}">${cleaned(p.html)}</div>`).join('')}</div>
+       <div class="rev-body">${entries.map(({p,i})=>`<div class="rev-part" id="rev-source-${i+1}">${cleaned(p.html,chapter.id,i+1)}</div>`).join('')}</div>
        <div class="rev-bottom"><a href="${before}">‹ ${label('Previous section','上一节')}</a><a href="${after}">${label('Next section','下一节')} ›</a></div>
       </article>
     </div>

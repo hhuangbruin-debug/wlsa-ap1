@@ -2,10 +2,15 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:26 · Verified aligned revision contents on Olive
+
+- Olive now serves release `a76e3830b1085e90` from `9bc422f`, deployment `dpl_D8BZ1ajHnL7t31UunaHyAa3dYtn6`. The original production release remains `3a66c114aa4e5096`. Integrated the newer mock-exam scoring guide release before publishing.
+- The standard `python3 build.py`, all Node suites (including forms A–H and random mock guides), generated JavaScript syntax checks, offline ZIP integrity and seven-part byte comparison passed. English and Chinese offline revision checks covered quiz feedback, folding, navigation, search and preserved work. Chrome verified aligned contents and folding at 390, 900, 1201 and 1440 px on the preview, and at phone and desktop widths on live Olive. All seven hosted offline parts returned HTTP 200. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50575269947) passed.
+
 ## 2026-12-20 11:20 · Align revision chapter contents
 
 - Stretched chapter links across the contents panel to override the site's generic centered navigation rule. Aligned section keys and titles in consistent columns, including wrapped titles, and use the wider two-column contents layout at tablet widths. The fold control and section routes remain the same.
-- Validation before integrating concurrent OLIVE work: `python3 build.py` produced release `7fc2ff485fd9d6fa`; all Node suites, generated JavaScript syntax, offline ZIP integrity and seven-part byte comparison passed. The extracted offline edition passed English and Chinese revision navigation, quiz, saved-work and search checks. Chrome confirmed aligned link and title positions, working folding, and no horizontal overflow at 390, 900, 1201 and 1440 px in both languages. Deployment checks will follow after integrating the newer mock-exam release.
+- Validation before integrating concurrent OLIVE work: `python3 build.py` produced release `7fc2ff485fd9d6fa`; all Node suites, generated JavaScript syntax, offline ZIP integrity and seven-part byte comparison passed. The extracted offline edition passed English and Chinese revision navigation, quiz, saved-work and search checks. Chrome confirmed aligned link and title positions, working folding, and no horizontal overflow at 390, 900, 1201 and 1440 px in both languages. The combined live release is recorded above.
 
 ## 2026-12-20 11:20 · Verified mock guides on Olive
 

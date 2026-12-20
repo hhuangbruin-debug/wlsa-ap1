@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:49 · Verified corrected answer labels on Olive
+
+- Olive serves release `d18ee9e019e7823f` from `21d96a5`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50572173618) passed. The original production domain was untouched.
+- On the shared Olive address, Chrome verified all three corrected guides and the five-choice question in English and Chinese, including keyboard input, elimination, reload, grading, print content and a resumed timed exam. The seven hosted offline parts returned HTTP 200.
+
 ## 2026-12-20 10:47 · Consecutive answer labels and matching workbook guides
 
 - Compared the workbook scans with the answer keys. WK-5, WK-26 and WD-8 now show A–D with keys C, B and C respectively. WK-51 retains all five choices A–E. The choice text, order and correct answers are unchanged. Review and print use matching typeset scoring guides for the three affected items.

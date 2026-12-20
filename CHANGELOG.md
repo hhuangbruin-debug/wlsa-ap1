@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 16:01 · Verified GitHub Pages and Olive release `c4b821a59d080139`
+
+- Merged `34e8c61` into Henry’s main branch by fast-forward. [Push checks](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50599145217) and [manual Pages deployment](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50599156775) succeeded. Confirmed [the live final](https://hhuangbruin-debug.github.io/wlsa-ap1/?lang=en#mock/final) and Olive preview alias `dpl_HFxUaXFZ4SMvgay1LqGwc7cT5mBM` serve the expected release. Victor’s domain was untouched.
+- Tested the live Pages and Olive exams in isolated English desktop and Chinese mobile profiles. Verified all 24 questions, grading out of 100, locked results, the five-minute warning, expiry, completion screens, AI lock and review. Checked Pages practice, revision and a library image in each language. Compared the live runtime, paper and CSS to the local build. Verified the downloaded Pages ZIP and all 1,570 entries against the local archive after normalizing embedded image order in two HTML files.
+- Intercepted synthetic score submissions in browser tests. Verified the live service accepted Pages preflight, rejected invalid payloads from both allowed origins and denied a different origin. Tested successful writes and revisions with a simulated private store to avoid adding test records.
+
 ## 2026-12-20 15:58 · Henry’s GitHub Pages release of the Olive mock exam
 
 - Integrated the combined Olive edition from `d109973` with Henry’s latest `main` at `d10fbf9`. The timed final runs at the Pages project path with a fresh browser-local sitting. Library scans use Olive’s public image route. The private write-only score service accepts requests from Olive and Henry’s Pages origin. FRQ text, attachments and MCQ choices stay on the student’s device.

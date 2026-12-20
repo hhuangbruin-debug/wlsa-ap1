@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const {parseFragment} = require('parse5');
 const katex = require('katex');
-const {motionTex, searchNotation} = require('./revision_notation.cjs');
+const {motionTex, searchNotation, solutionText} = require('./revision_notation.cjs');
 
 function findAnnotation(node) {
   if (node.tagName === 'annotation' &&
@@ -42,12 +42,13 @@ if (require.main === module) {
   const working = require('../materials/v3/revision-working.json');
   const chapters = JSON.parse(fs.readFileSync(0, 'utf8'));
   for (const chapter of chapters) for (const page of chapter.pages) {
-    page.html = mapFormulas(page.html, (tex, options) => katex.renderToString(motionTex(chapter.id, tex), options));
+    page.html = mapFormulas(solutionText(page.id, page.html), (tex, options) =>
+      katex.renderToString(motionTex(chapter.id, tex, page.id), options));
     for (const [, id] of page.html.matchAll(/class="worked" id="([^"]+)"/g)) {
       if (!working[id]) throw Error('Missing compact working for ' + id);
       (page.working ??= {})[id] = working[id];
     }
-    page.searchText = searchNotation(chapter.id, page.searchText);
+    page.searchText = searchNotation(chapter.id, page.searchText, page.id);
   }
   process.stdout.write(JSON.stringify(chapters));
 }

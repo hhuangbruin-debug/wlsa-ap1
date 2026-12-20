@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 21:05 · Corrected the full solutions for Examples 5.13 and 6.2
+
+- Restored TR = Iα and a = mg/(m + M/2) in the pulley solution. The wheel solution now uses elapsed time t and final angular speed ωf consistently and distinguishes negative power on the wheel from positive dissipation. Updated the formal notes, reader and search text while preserving the edition-10 archive.
+- Compared every revision page with the prior build. Only the two requested pages changed. Verified release e749439e3c6d1734 with python3 build.py, all Node tests, built JavaScript syntax checks, ZIP integrity and reassembly, and Chrome checks of the English and Chinese readers locally and offline. Verified both full solutions at 320, 390 and 1440 px, plus all 158 chapter exercises and the lab drill.
+
 ## 2026-12-20 20:59 · Five-step working for all numbered revision examples
 
 - Added 132 compact solutions for 103 examples, including 15 multipart problems, 41 choice questions and the experimental design drill. Each full explanation stays first. Each part has five rows under “5-step working:” and a final answer. Text and equations share the existing answer reveal and stay out of search results.

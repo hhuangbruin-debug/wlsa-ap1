@@ -209,15 +209,15 @@ $$
   - Therefore, the average power supplied to the wheel is:
 
 $$
-P_{\mathrm{avg}}=\frac{W}{\Delta t}\,=\,\frac{\tau\Delta\,\theta}{\Delta\,t}\,=\,\frac{\,I\alpha\,\Delta\,\theta}{\Delta\,t}
+\bar P_{\rm wheel}=\frac{W}{t}=\frac{\tau\Delta\theta}{t}
 $$
 
 **Step 3: Write an expression for the angular acceleration of the wheel**
 
-  - The rotational kinematic equation relating *ω*, ${\mathcal{O}}_{0}$, *α* and *t* is:
+  - The rotational kinematic equation relating *ω*, $\omega_f$, *α* and *t* is:
 
 $$
-\omega\,=\,\omega_{0}\,+\,\alpha l
+\omega_f=\omega+\alpha t
 $$
 
   - Substituting an initial angular speed of *ω* and a final angular speed of zero:
@@ -228,10 +228,10 @@ $$
 
 **Step 4: Write an expression for the angular displacement of the wheel**
 
-  - The rotational kinematic equation relating *ω*, ${\mathcal{O}}_{0}$, *θ* and *t* is:
+  - The rotational kinematic equation relating *ω*, $\omega_f$, *θ* and *t* is:
 
 $$
-\Delta\,\theta=\,\frac{1}{2}\bigl(\omega_{0}\,+\,\omega\bigr)t
+\Delta\theta=\tfrac12(\omega+\omega_f)t
 $$
 
   - Substituting an initial angular speed of *ω* and a final angular speed of zero:
@@ -245,21 +245,21 @@ $$
   - Substituting these equations into the expression for power:
 
 $$
-{p}_{\mathrm{avg}}=\frac{I\alpha\Delta\theta}{\Delta t}
+\bar P_{\rm wheel}=\frac{I\alpha\Delta\theta}{t}
 $$
 
 $$
-P_{\mathrm{{avg}}}={\frac{I\!\!(-{\frac{\omega}{t}})\!\!({\frac{1}{2}}\,\omega t)}{t}}
+\bar P_{\rm wheel}=\frac{I(-\omega/t)(\omega t/2)}{t}
 $$
 
 $$
-P_{\mathrm{avg}}=-\frac{I\omega^2}{2\Delta t}
+\bar P_{\rm wheel}=\frac{\Delta K_{\rm rot}}{t}=-\frac{I\omega^2}{2t}
 $$
 
-- The negative sign shows that energy is removed from the wheel, so the average
+- The braking torque does negative work on the wheel. The average power dissipated is the positive rate at which the wheel loses energy.
 
 $$
-P_{\mathrm{avg}}=\frac{\Delta K_{\mathrm{rot}}}{\Delta t}=\frac{I\omega^{2}}{2\Delta t}
+\bar P_{\rm dissipated}=-\bar P_{\rm wheel}=\frac{I\omega^2}{2t}
 $$
 
 ##### Torque-angular position graph

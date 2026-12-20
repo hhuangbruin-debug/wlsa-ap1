@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const mapFormulas=require('../edition/tools/revision_math.cjs');
-const {motionTex,searchNotation}=require('../edition/tools/revision_notation.cjs');
+const {motionTex,searchNotation,solutionText}=require('../edition/tools/revision_notation.cjs');
 const formulaSource=(tex,{displayMode})=>JSON.stringify([tex,displayMode]);
 const original={};
 vm.runInNewContext(fs.readFileSync('revision-notes/book-data.js','utf8')
@@ -22,10 +22,10 @@ for(let ci=0;ci<source.length;ci++){
  assert.equal(b.pages.length,a.pages.length);
  for(let pi=0;pi<a.pages.length;pi++){
   const before=a.pages[pi],after=b.pages[pi];
-  assert.equal(after.searchText,searchNotation(a.id,before.searchText));
+  assert.equal(after.searchText,searchNotation(a.id,before.searchText,before.id));
   assert.equal(after.title,before.title);
-  const expected=before.html.replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/');
-  assert.equal(mapFormulas(after.html,formulaSource),mapFormulas(expected,(tex,opts)=>formulaSource(motionTex(a.id,tex),opts)));
+  const expected=solutionText(before.id,before.html).replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/');
+  assert.equal(mapFormulas(after.html,formulaSource),mapFormulas(expected,(tex,opts)=>formulaSource(motionTex(a.id,tex,before.id),opts)));
   formulas+=(after.html.match(/class="katex"/g)||[]).length;
   assert(!/class="(?:base|strut|overlay|sizing |mord accent[ "])/.test(after.html),'Stale KaTeX markup in '+after.title);
   for(const [,src] of after.html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)){
@@ -76,6 +76,17 @@ for(const c of destination.slice(1,8))for(const p of c.pages){
  assert(!/V(?![a-z]{2})/.test(p.searchText),p.title);
  if(c.id==='1')assert(!/<mi>[XY]<\/mi>/.test(p.html),p.title);
 }
+for(const [p,expected] of [
+ [page(5,21),[String.raw`TR=I\alpha`,String.raw`a=\frac{mg}{m+\tfrac12 M}`]],
+ [page(6,6),[String.raw`\omega_f=\omega+\alpha t`,
+  String.raw`\bar P_{\rm wheel}=\frac{\Delta K_{\rm rot}}{t}=-\frac{I\omega^2}{2t}`,
+  String.raw`\bar P_{\rm dissipated}=-\bar P_{\rm wheel}=\frac{I\omega^2}{2t}`]]
+]){
+ const formulas=[];
+ mapFormulas(p.html,tex=>{formulas.push(tex);return ''});
+ for(const tex of expected)assert(formulas.includes(tex)&&p.searchText.includes(tex),tex);
+}
+assert(page(6,6).html.includes('The braking torque does negative work on the wheel.'));
 for(const n of [4,27]){
  const {html,searchText}=page(1,n);
  assert(searchText.includes('v_x=v_{x0}+a_xt'));

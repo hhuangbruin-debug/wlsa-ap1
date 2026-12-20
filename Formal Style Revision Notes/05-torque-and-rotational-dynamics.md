@@ -1569,7 +1569,7 @@ $$
 $$
 
 $$
-T R=I a
+TR=I\alpha
 $$
 
 **Step 4: Write the expression in terms of linear acceleration**
@@ -1619,7 +1619,7 @@ m g\,=\,a\biggl(m\,+\,\frac{1}{2}\,M\biggr)
 $$
 
 $$
-a\,=\,\frac{m_{\mathcal C}}{\displaystyle m\,+\,\frac{1}{2}\,M}
+a=\frac{mg}{m+\tfrac12 M}
 $$
 
 ##### Examiner Tips and Tricks

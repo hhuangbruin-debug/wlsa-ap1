@@ -2,6 +2,21 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:06 · Verified Concept Review on Olive
+
+- Olive serves release `0080632cdffb6101` from `d9dbf1a` on `codex/revision-answer-feedback`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573629665) passed. The original domain was untouched.
+- Live Chrome checks passed for all eight questions in both locales, including answer reveal, grading and retry. The feedback fit 320, 390 and 1440 px layouts. The live runtime and download manifest match the build, and all seven preview download parts reproduced the tested offline ZIP.
+
+## 2026-12-20 11:04 · Restore revision quiz answers and feedback
+
+- The textbook reader removed quiz controls along with the source site's demo and upload controls. Restored all eight Chapter 1 Concept Review questions with separate A–D rows, independent radio groups, Check answer and Show answer. Each question displays the key and original explanation. Changing the choice clears stale feedback. No change to practice scores or storage.
+- Integrated the latest workbook guide release. The standard build, all six Node suites, generated JavaScript syntax checks, ZIP integrity and seven-part archive comparison passed. Chrome verified all eight questions in English and Chinese locally and from the extracted offline edition, including empty selection, reveal, hide, incorrect and correct answers, keyboard retry and typeset explanations. Reader navigation, saved responses and reload checks passed.
+
+## 2026-12-20 11:03 · Verified workbook audit on Olive
+
+- Olive serves release `f52c3adb66c763f2` from `5d127cc`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573362779) passed. The original production domain was untouched.
+- Chrome checked both corrected and formerly accepted answers, WP-34, review and print content, and all four revised FRQ guides in English and Chinese on the preview and Olive. The seven files downloaded from Olive reassembled into the same 55,798,739-byte ZIP as the tested build, verified by SHA-256.
+
 ## 2026-12-20 11:01 · Write multiple equation lines in free responses
 
 - Pressing Enter in the formula editor now starts another math line. An Add line control does the same on touch devices. The editor scrolls long derivations while keeping the formula palette and save controls accessible.

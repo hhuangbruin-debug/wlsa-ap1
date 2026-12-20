@@ -29,12 +29,60 @@ const revisionUI=(()=>{
  }
  function routeFor(chapter,section,sourcePage){return '#revision/'+encodeURIComponent(chapter)+'/'+encodeURIComponent(section)+(sourcePage?'/'+sourcePage:'')}
  function firstSection(chapter){return chapter.sections.find(s=>s.id!=='Start'&&chapter.pages.some(p=>p.section===s.id))||chapter.sections[0]}
- function cleaned(html,chapterId,pageNumber){
+ function prepareQuiz(quiz,id){
+  const check=quiz.querySelector('button.check');
+  check.textContent=label('Check answer','检查答案');
+  const reveal=document.createElement('button');
+  reveal.type='button';
+  reveal.className='rev-reveal';
+  reveal.textContent=label('Show answer','查看答案');
+  reveal.setAttribute('aria-controls',id+'-explanation');
+  reveal.setAttribute('aria-expanded','false');
+  check.after(reveal);
+  quiz.querySelector('.reason').id=id+'-explanation';
+  quiz.querySelectorAll('input[type=radio]').forEach(input=>input.name=id);
+ }
+ function quizFeedback(quiz,action){
+  const feedback=quiz.querySelector('.feedback'),reason=quiz.querySelector('.reason');
+  const reveal=quiz.querySelector('.rev-reveal');
+  const selected=quiz.querySelector('input:checked');
+  const correct=quiz.querySelector('input[value="'+quiz.dataset.answer+'"]');
+  const key=correct.closest('label').querySelector('b').textContent;
+  const needsChoice=action==='check'&&!selected;
+  const show=action==='reveal'||(action==='check'&&selected!==null);
+  const graded=action==='check'&&show;
+  quiz.querySelectorAll('label').forEach(row=>{
+   row.classList.toggle('rev-right',show&&row.contains(correct));
+   row.classList.toggle('rev-wrong',graded&&selected!==correct&&row.contains(selected));
+  });
+  reason.hidden=!show;
+  reveal.setAttribute('aria-expanded',String(show));
+  reveal.textContent=show?label('Hide answer','隐藏答案'):label('Show answer','查看答案');
+  feedback.hidden=!show&&!needsChoice;
+  feedback.textContent=needsChoice?label('Choose an answer first.','请先选择一个选项。'):'';
+  if(needsChoice)feedback.scrollIntoView({block:'nearest'});
+  if(!show)return;
+  const verdict=graded?(selected===correct?label('Correct. ','回答正确。'):label('Incorrect. ','回答错误。')):'';
+  feedback.textContent=verdict+label('The answer is '+key+'.','正确答案是 '+key+'。');
+  reason.scrollIntoView({block:'nearest'});
+ }
+ function cleaned(html,chapterId,pageNumber,title){
   const template=document.createElement('template');
   template.innerHTML=html;
   // Demos and upload controls belong to the original interactive site.
   // Its explanatory text, equations, figures, questions, and solutions remain.
-  template.content.querySelectorAll('.lab,[data-lab],.frq-photo-entry,button,input,select,textarea').forEach(x=>x.remove());
+  const content=template.content;
+  content.querySelectorAll('.lab,[data-lab],.frq-photo-entry,select,textarea').forEach(x=>x.remove());
+  content.querySelectorAll('button,input').forEach(control=>{
+   if(!control.matches('fieldset.mcq[data-answer] > button.check,fieldset.mcq[data-answer] > label > input[type=radio]'))control.remove();
+  });
+  const quizzes=content.querySelectorAll('fieldset.mcq[data-answer]');
+  if(quizzes.length){
+   const heading=document.createElement('h3');
+   heading.textContent=title;
+   content.prepend(heading);
+   quizzes.forEach((quiz,i)=>prepareQuiz(quiz,'rev-'+chapterId+'-'+pageNumber+'-'+i));
+  }
   template.content.querySelectorAll('a.ced-image-zoom').forEach(a=>a.replaceWith(...a.childNodes));
   let blueNumber=0;
   template.content.querySelectorAll('.formula').forEach(box=>{
@@ -96,13 +144,14 @@ const revisionUI=(()=>{
       <article class="rev-paper" lang="en">
        <div class="rev-meta">${esc(chapter.title)} · ${label('Section','节')} ${esc(section.id)}</div>
        <h2>${esc(section.id)} · ${esc(section.title)}</h2>
-       <div class="rev-body">${entries.map(({p,i})=>`<div class="rev-part" id="rev-source-${i+1}">${cleaned(p.html,chapter.id,i+1)}</div>`).join('')}</div>
+       <div class="rev-body">${entries.map(({p,i})=>`<div class="rev-part" id="rev-source-${i+1}">${cleaned(p.html,chapter.id,i+1,p.title)}</div>`).join('')}</div>
        <div class="rev-bottom"><a href="${before}">‹ ${label('Previous section','上一节')}</a><a href="${after}">${label('Next section','下一节')} ›</a></div>
       </article>
     </div>
   </section>`;
  }
  document.addEventListener('change',e=>{
+  if(e.target.matches('.rev-body .mcq input[type=radio]'))quizFeedback(e.target.closest('.mcq'),'reset');
   if(e.target.id==='revisionChapter'){
    const chapter=window.REVISION_CHAPTERS.find(c=>c.id===e.target.value);
    if(chapter)location.hash=routeFor(chapter.id,firstSection(chapter).id);
@@ -122,6 +171,12 @@ const revisionUI=(()=>{
   box.hidden=false;box.innerHTML=hits.length?hits.map(({c,p,i})=>`<a href="${routeFor(c.id,p.section,i+1)}"><b>${esc(c.id)} · ${esc(p.section)} · ${esc(p.title)}</b><small>${esc(p.searchText.slice(0,150))}</small></a>`).join(''):`<p>${label('No matching sections.','没有匹配的章节。')}</p>`;
  });
  document.addEventListener('click',e=>{
+  const button=e.target.closest('.rev-body .mcq button');
+  if(button){
+   const action=button.classList.contains('check')?'check':button.getAttribute('aria-expanded')==='true'?'reset':'reveal';
+   quizFeedback(button.closest('.mcq'),action);
+   return;
+  }
   const img=e.target.closest('.rev-body figure img');
   if(!img)return;
   const zoom=document.createElement('dialog');zoom.className='rev-zoom';zoom.setAttribute('aria-label',img.alt||'Diagram');

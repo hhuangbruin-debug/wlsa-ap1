@@ -3,6 +3,51 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
 const prior=process.env.REVISION_PRIOR_DIST;
 const site=process.env.PRACTICE_URL||'http://127.0.0.1:8723/';
 const offline=process.env.PRACTICE_OFFLINE;
+async function checkConceptReview(p,lang){
+ await p.evaluate(()=>{location.hash='#revision/1/Review/63'});
+ const questions=p.locator('.rev-body fieldset.mcq');
+ await questions.first().waitFor();
+ assert.equal(await questions.count(),8);
+ const first=questions.first(),check=first.locator('button.check');
+ assert.equal(await check.innerText(),lang==='en'?'Check answer':'检查答案');
+ await check.click();
+ assert.match(await first.locator('.feedback').innerText(),/Choose an answer|先选择/);
+ assert(await first.locator('.reason').isHidden());
+ const reveal=first.locator('.rev-reveal');
+ await reveal.click();
+ assert(await first.locator('.reason').isVisible());
+ assert.equal(await first.locator('input:checked').count(),0);
+ await reveal.click();
+ assert(await first.locator('.reason').isHidden());
+ const keys='CADBDCBA';
+ for(const [i,key] of [...keys].entries()){
+  const q=questions.nth(i),options=q.locator('label'),feedback=q.locator('.feedback');
+  const correct='ABCD'.indexOf(key),wrong=(correct+1)%4;
+  assert.equal(await options.count(),4);
+  assert(await options.evaluateAll(rows=>rows.every((row,j)=>!j||row.getBoundingClientRect().top>=rows[j-1].getBoundingClientRect().bottom)));
+  await options.nth(wrong).click();
+  await q.locator('button.check').click();
+  assert.match(await feedback.innerText(),/Incorrect|回答错误/);
+  assert.equal(await q.locator('.rev-right b').innerText(),key);
+  assert.equal(await q.locator('.rev-wrong b').innerText(),'ABCD'[wrong]);
+  assert(await q.locator('.reason').isVisible());
+  assert((await q.locator('.reason').innerText()).length>30);
+  await options.nth(wrong).locator('input').press('ArrowUp');
+  assert(await q.locator('.reason').isHidden());
+  assert(await feedback.isHidden());
+  assert(await options.nth(correct).locator('input').isChecked());
+  await q.locator('button.check').press('Enter');
+  assert.match(await feedback.innerText(),/Correct\.|回答正确/);
+  assert((await feedback.innerText()).includes(key));
+  assert.equal(await q.locator('.rev-wrong').count(),0);
+ }
+ assert.equal(await questions.locator('input:checked').count(),8);
+ assert.equal(await questions.locator('.reason:visible').count(),8);
+ assert.equal(await questions.locator('.reason .katex-html').count(),1);
+ assert.equal(await p.locator('.rev-body .frq-photo-entry,.rev-body input:not([type=radio])').count(),0);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ console.log(lang,'all eight review questions, reveal, grading, explanations and keyboard retry passed');
+}
 async function checkFormulaLayout(p){
  await p.evaluate(()=>{location.hash='#revision/1/1.1'});
  const vectors=p.locator('#rev-source-5 .katex .accent-body svg path');
@@ -79,7 +124,7 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  assert.deepEqual(after,before,'Reading notes must not modify old saved data');
  assert.equal(await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('wlsa-ap1-frq-images',1);q.onsuccess=()=>r(q.result)});return new Promise(r=>{const q=db.transaction('images').objectStore('images').get('existing-photo');q.onsuccess=()=>{db.close();r(q.result)}})}),'data:image/png;base64,cHJlc2VydmVk');
  assert.equal(await l('#revisionChapter option').count(),10);
- await checkFormulaLayout(p);
+ await checkConceptReview(p,lang);await checkFormulaLayout(p);
  const next=l('.rev-tools a').last();const previous=p.url();await next.click();assert.notEqual(p.url(),previous);await l('.rev-paper').waitFor();
  await l('.rev-contents-panel summary').click();await l('.rev-layout.is-folded').waitFor();
  await l('#revisionSearch').fill('momentum');await l('#revisionSearchResults a').first().waitFor();
@@ -108,7 +153,7 @@ for(const lang of offline?['en','zh']:[]){
  const p=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(require('node:url').pathToFileURL(offline).href+'?lang='+lang+'#revision');
  await p.locator('.rev-paper').waitFor();await p.locator('#revisionSearch').fill('force');await p.locator('#revisionSearchResults a').first().waitFor();
- assert.equal(await p.locator('#revisionChapter option').count(),10);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
+ assert.equal(await p.locator('#revisionChapter option').count(),10);await checkConceptReview(p,lang);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
 }
 } finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:19 · Visual formula editor verified on OLIVE
+
+- Assigned preview deployment `dpl_Ey8wSyrkiYdP8AyV4ZWYWEQQqFD9` from source commit `314c1fc` to `wlsa-ap1-olive.vercel.app`. The alias serves release `befa5b57841d72cf`; the original production domain still serves `3a66c114aa4e5096`.
+- GitHub Actions [50569207421](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50569207421) passed for the merged source and [50569590324](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50569590324) passed after the browser-test adjustment. Chrome verified the live OLIVE equation builder, all 65 formula cards, saved edits, submitted display and AI handoff in English and Chinese. The online candidate passed the full English/Chinese practice and revision browser checks before alias assignment; all seven hosted offline archive parts returned HTTP 200 after assignment.
+- The previous OLIVE deployment remains available for rollback. The discontinued preview and GitHub Pages were not used.
+
 ## 2026-12-20 10:13 · Integrate the visual formula editor with the current OLIVE release
 
 - Merged the collaborator's 09:50 OLIVE release into the visual equation builder branch. Preserved its revision equation emphasis and steady MCQ answer controls while adding the editable formula palette. Added a browser assertion that fraction previews have enough vertical space inside their cards.

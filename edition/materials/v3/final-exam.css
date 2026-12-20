@@ -14,17 +14,11 @@
 .fe-sheet p{line-height:1.65;margin:.85em 0}
 .fe-list{margin:22px 0;font-size:.94rem}
 .fe-list>div{display:grid;grid-template-columns:75px 1fr auto;gap:10px;border-bottom:1px solid #e0e9f1;padding:11px 0}
-.fe-list>div:last-child,.fe-part strong{color:#086864}
-.fe-sheet aside,.fe-results,.fe-paper{background:#eef6fa;color:#20466a;border-radius:10px;padding:16px 19px;line-height:1.58}
+.fe-list>div:last-child{color:#086864}
+.fe-sheet aside,.fe-results{background:#eef6fa;color:#20466a;border-radius:10px;padding:16px 19px;line-height:1.58}
 .fe-results{margin-bottom:18px;background:#e2f5ee;color:#10534b}
 .fe-actions{margin-top:22px;justify-content:flex-end}
 .fe-actions button{padding-inline:14px}
-.fe-paper{display:flex;gap:10px;align-items:center;cursor:pointer}
-.fe-paper input{width:18px;height:18px}
-.fe-part aside{font-size:.97rem}
-.fe-part ol{padding-left:24px;margin:14px 0}
-.fe-part li{margin:6px 0}
-.fe-part select{color:#162f5b;background:#fff;border:1px solid #adbfda;padding:7px;border-radius:6px}
 @media(max-width:720px){
  .fe-actions{gap:7px}
  .fe-actions button{padding:0 11px;font-size:.85rem;flex:auto}
@@ -78,9 +72,6 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-reader .mx-more{right:0;top:100%;padding:7px;border-radius:7px;display:grid;min-width:200px}
 .fe-reader .mx-directions .btn{align-self:flex-end;margin-right:20px}
 .fe-reader #fe-save{display:block;font-size:12px;font-weight:400}
-.fe-reader .fe-note{margin:18px 0 10px;font:14px/1.5 "Practice Roboto",sans-serif}
-.fe-reader .fe-paper{margin:12px 0}
-.fe-reader .fe-part{padding:20px 0;border-top:1px solid #999;margin-top:20px}
 .fe-reader .fe-results{margin:0;flex:1;background:none;padding:0;justify-content:flex-start}
 .fe-reader .fe-confirm{margin:24px auto;width:min(810px,94%);padding-bottom:22px}
 @media(max-width:720px){
@@ -88,3 +79,11 @@ body:has(.fe-end)>:is(header,footer){display:none}
  .fe-reader .pt-review-bar{height:auto;min-height:66px}
  .fe-reader .pt-review-bar .btn{min-width:auto;padding-inline:10px}
 }
+.fe-guide .sg-part{padding-top:20px;border-top:1px solid #bbb;margin-top:20px}
+.fe-guide .sg-title{padding-bottom:12px}
+.fe-guide .sg-title h2{font-weight:700}
+.fe-guide ol{margin:12px 0;padding-left:24px}
+.fe-guide li{margin:10px 0}
+.fe-guide .sg-example{margin-bottom:10px}
+.fe-guide .sg-example .pt-line{margin-top:8px}
+.fe-reader .pt-subparts .pt-captioned{margin:18px auto}

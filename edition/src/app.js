@@ -130,6 +130,7 @@ function render(stay=false){
  if(page==='mock')mockExam.mount();
  campus.mount(stay||(page==='mock'&&route[1]==='final'));
  finalExam.mount();
+ aiStudy.sync();
  const reader=practiceUI.inReader()||mockExam.testing()||!!$('.fe-reader');
  document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
  dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);

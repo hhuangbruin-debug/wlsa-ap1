@@ -382,3 +382,5 @@ footer .studentByline{font-size:.86rem}
 
 .originalLinks{margin:16px 0;flex-wrap:wrap}.originalLinks a{font-size:.92rem}
 .ai-page{max-width:850px;margin:2rem auto;padding:clamp(1.2rem,4vw,2.5rem)}.ai-page section{display:grid;gap:1rem;margin-top:1.2rem}.ai-page section[hidden]{display:none}.ai-page label{display:grid;gap:.45rem;font-weight:600}.ai-page label:has(input[type=checkbox]){display:flex;align-items:start}.ai-page textarea,.ai-page select,.ai-page input[type=file]{width:100%;font:inherit;padding:.7rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}.ai-tabs{display:flex;gap:.7rem}.ai-tabs button,#ai-selection{border:1px solid var(--line);border-radius:8px;background:white;padding:.6rem 1rem;cursor:pointer}.ai-page .btn{justify-self:start}.ai-page button:disabled{opacity:.5;cursor:not-allowed}.ai-notice{padding:1rem;background:#edf3ff;border-radius:8px}.ai-privacy{font-size:.9rem;color:var(--sub);margin-top:1.5rem}#ai-result{white-space:pre-wrap;font:inherit;line-height:1.6}
+
+:is(.ai-page,#ai-locked,[data-ai-grade],a[href="#ai"])[hidden]{display:none!important}

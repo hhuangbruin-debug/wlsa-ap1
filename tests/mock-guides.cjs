@@ -18,8 +18,8 @@ for(const lang of ['en','zh']){
  const root={focus:noop},el={setAttribute:noop},saved=new Map();
  const store={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)};
  let exam;
- vm.runInNewContext(source.replaceAll('return {view,mount,unmount,testing}',()=>{
-  return 'expose({forms,bank,reviewItem,reviewGuide,mockGuideCorrections,grade(s){a=s;finish(100);return total(log[0])}});return {view,mount,unmount,testing}';
+ vm.runInNewContext(source.replaceAll('return {view,mount,unmount,testing,blocksAI}',()=>{
+  return 'expose({forms,bank,reviewItem,reviewGuide,mockGuideCorrections,grade(s){a=s;finish(100);return total(log[0])}});return {view,mount,unmount,testing,blocksAI}';
  }),{
   document:{documentElement:{},querySelector:s=>s==='main'?root:s==='#lab'?null:el,querySelectorAll:()=>[],addEventListener:noop},
   window:{addEventListener:noop,scrollTo:noop,localStorage:store,sessionStorage:store},history:{replaceState:noop},

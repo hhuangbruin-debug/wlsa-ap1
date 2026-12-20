@@ -21,6 +21,15 @@ const finalExam=(()=>{
   if(raw===null)return null;
   const s=JSON.parse(raw);
   if(!s?.started||!Array.isArray(s.answers)||s.answers.length!==24||!s.flags||!s.grades||!Number.isInteger(s.at)||s.at<0||s.at>24)throw Error('Invalid sitting');
+  if(!s.paperVersion){
+   // Keep an existing lab response paired with the data the student saw.
+   s.previousLab=!!(s.submitted||complete(s,22));
+   s.paperVersion=2;
+   if(s.submitted&&Object.keys(s.grades).length){
+    s.previousGrades=s.grades;
+    s.grades={};
+   }
+  }
   return s;
  }
  function panel(){
@@ -43,7 +52,7 @@ const finalExam=(()=>{
     ${bank.frq.map((q,i)=>`<div><b>FRQ ${i+1}</b><span>${t(q.kind,['数学运算','定性与定量表征转换','实验设计与分析','综合数学推导 · 转动动力学'][i])}</span><b>15</b></div>`).join('')}
     <div><b>${t('Total','总计')}</b><span>${t('Points','分值')}</span><b>100</b></div>
    </div>
-   <p>${t('You have 90 minutes for both sections. The timer keeps running if you leave. It turns red at 05:00 and submits your saved answers at 00:00. Each FRQ is scaled to 15 points. Have a calculator and paper ready.','两部分共 90 分钟。离开页面后继续计时，剩余 5 分钟时倒计时变红，归零时自动提交已保存的答案。每道简答题按比例折算为 15 分。英文试题，请备好计算器和草稿纸。')}</p>
+   <p>${t('You have 90 minutes for both sections. The timer keeps running if you leave. It turns red at 05:00 and submits your saved answers at 00:00. Each FRQ is worth 15 points. Have a calculator and paper ready.','两部分共 90 分钟。离开页面后继续计时，剩余 5 分钟时倒计时变红，归零时自动提交已保存的答案。每道简答题为 15 分。英文试题，请备好计算器和草稿纸。')}</p>
    <aside>${t('Starting uses your only attempt in this browser. Your work saves here as you go. Return on the same device and browser to resume. Submission locks your answers and opens the MCQ results and FRQ self-scoring guides.','开始后将使用此浏览器唯一一次作答机会。进度自动保存在本机。请使用同一设备和浏览器继续。交卷后答案锁定，并开放选择题成绩与简答题自评指南。')}</aside>
    ${confirmation?`<div class="fe-actions">${button('cancel',t('Cancel','取消'))}${button('begin',t('Use my one attempt','确认开始唯一一次作答'),true)}</div>`:`<div class="fe-actions">${button('start',t('Start exam','开始考试'),true)}</div>`}
   </article>`;
@@ -57,16 +66,20 @@ const finalExam=(()=>{
   const a=s.answers[i];
   return i<20?!!a:!!a.paper||!!frqEditor.plain(draft(a)).trim();
  }
- function earned(s,i){
-  return sum(questions[i].parts.map((_,j)=>s.grades[i+'-'+j]||0));
- }
- // Preserve the original per-criterion scores. Round only for display.
- const scaled=(s,i)=>15*earned(s,i)/rawMax(questions[i]);
+ // Preserve historical results until that question is scored against the new guide.
+ const previousMax=[15,12,13,20];
+ const hasMark=(grades,i)=>questions[i].parts.some((_,j)=>grades?.[i+'-'+j]!=null);
+ const prior=(s,i)=>hasMark(s.previousGrades,i)&&!hasMark(s.grades,i);
  const points=n=>Number(n.toFixed(2));
- const graded=(s,i)=>questions[i].parts.every((_,j)=>s.grades[i+'-'+j]!=null);
+ function earned(s,i){
+  const old=prior(s,i),grades=old?s.previousGrades:s.grades;
+  const marks=sum(questions[i].parts.map((_,j)=>grades[i+'-'+j]||0));
+  return old?15*marks/previousMax[i-20]:marks;
+ }
+ const graded=(s,i)=>questions[i].parts.every((_,j)=>(prior(s,i)?s.previousGrades:s.grades)[i+'-'+j]!=null);
  function results(s){
   const correct=bank.mcq.filter((q,i)=>s.answers[i]===q.key).length;
-  const fr=sum(bank.frq.map((_,j)=>scaled(s,j+20)));
+  const fr=sum(bank.frq.map((_,j)=>earned(s,j+20)));
   const count=bank.frq.filter((_,j)=>graded(s,j+20)).length;
   return `<div class="fe-results"><strong>${t('Submitted','已交卷')} · MCQ ${correct*2}/40</strong>
    <span>FRQ ${points(fr)}/60 · ${count}/4 ${t('self-scored','已自评')}</span>
@@ -117,22 +130,25 @@ const finalExam=(()=>{
  }
  function response(q,i,s){
   const a=s.answers[i];
-  const note=`${rawMax(q)} raw marks scale to 15 points.`;
-  if(!s.submitted)return `<p class="fe-note">Show your work and label each part. ${note}</p>${frqEditor.view(draft(a))}
-   <label class="fe-paper"><input type="checkbox" data-fe-paper ${a.paper?'checked':''}> I completed this question on paper.</label>`;
+  if(!s.submitted)return frqEditor.view(draft(a));
   return `<div class="pt-response"><h2>Your response</h2>
     <div class="pt-past-draft fe-answer">${frqEditor.format(draft(a))}</div>
-    ${a.paper?'<p>See work on paper.</p>':''}
-    <h2>Scoring guide</h2><p>Award one raw mark per criterion met. Equivalent reasoning earns credit. ${note}</p>
-    <strong class="fe-score">${scoreText(s,i)}</strong>
+    ${a.paper?'<p>See work on paper.</p>':''}</div>
+    <article class="sg-guide fe-guide"><div class="sg-title"><h2>Scoring Guide</h2><strong class="fe-score">${scoreText(s,i)}</strong></div>
+    <p>Select the points earned for each part. Each criterion is worth 1 point. Equivalent reasoning earns credit.</p>
     ${q.parts.map((p,j)=>{
-     const id=i+'-'+j;
-     return `<section class="fe-part"><b>Part ${lettersForParts[j]} · Example response</b><p>${p.solution}</p>
-      <ol>${p.points.map(c=>`<li>${c}</li>`).join('')}</ol>
-      <label>Raw marks earned <select data-fe-score="${id}"><option value="">Choose</option>${Array.from({length:p.points.length+1},(_,n)=>`<option ${s.grades[id]===n?'selected':''}>${n}</option>`).join('')}</select> / ${p.points.length}</label></section>`;
-    }).join('')}</div>`;
+     const id=i+'-'+j,letter=lettersForParts[j];
+     return `<section class="sg-part"><div class="sg-rubric"><h3>Part ${letter}</h3>
+      <div class="sg-scores" data-fe-score="${id}" role="group" aria-label="Part ${letter} points">
+       ${Array.from({length:p.points.length+1},(_,n)=>`<button type="button" data-fe-mark="${n}" aria-pressed="${s.grades[id]===n}" class="${s.grades[id]===n?'sg-highlight':''}">${n}</button>`).join('')}
+      </div>
+      <ol>${p.points.map(c=>`<li>${q.reading.exampleGraph?'1 point is earned for ':''}${c}</li>`).join('')}</ol>
+      ${p.note?`<p class="sg-note"><strong>Scoring Note</strong> ${p.note}</p>`:''}</div>
+      <div class="sg-example"><h4>Example Response</h4><span class="pt-line">${p.solution}</span>
+      ${j===2&&q.reading.exampleGraph?P.reading(q,'exampleGraph'):''}</div></section>`;
+    }).join('')}</article>`;
  }
- const scoreText=(s,i)=>earned(s,i)+'/'+rawMax(questions[i])+' raw → '+points(scaled(s,i))+'/15 points';
+ const scoreText=(s,i)=>points(earned(s,i))+'/15 points'+(prior(s,i)?' · Previous guide. Selecting a mark starts a new self-score for this question.':'');
  function header(s,i){
   if(s.submitted)return `<div class="pt-top pt-review-bar">${results(s)}<a href="#mock" class="btn quiet">Exit review</a></div>`;
   const tool=(name,label)=>`<button type="button" data-exam-tool="${name}" aria-expanded="false" aria-label="${label}">${P.icons[name]}<span>${label}</span></button>`;
@@ -145,7 +161,7 @@ const finalExam=(()=>{
    </div></div>`;
  }
  function sitting(s,i){
-  const review=!!s.submitted,mc=i<20,q=questions[i],kind=mc?'MCQ':'FRQ';
+  const review=!!s.submitted,mc=i<20,q=i===22&&s.previousLab?bank.previousLab:questions[i],kind=mc?'MCQ':'FRQ';
   const student=esc(P.studentName());
   const host='<div id="exam-tool-host"></div>';
   const save=`<span class="pt-exit">${student}<small id="fe-save" role="status">${review?'Answers locked':'Saved in this browser'}</small></span>`;
@@ -289,6 +305,7 @@ const finalExam=(()=>{
     ending=next.started;
     position=0;
     clearTimeout(clockTask);
+    aiStudy.sync();
     if(active()||page==='mock'&&!route[1])render();
     return;
    }
@@ -331,7 +348,7 @@ const finalExam=(()=>{
   }else{
    $('.fe-reader .pt-top').insertAdjacentHTML('beforeend',`<div class="mx-pop mx-directions" role="dialog" aria-label="Directions">
     <div><strong>Final Exam Mock · 90 minutes · 100 points</strong>
-     <p>Choose one answer for each of 20 multiple-choice questions worth 2 points each. Show all work for the four free-response questions. Each is scaled to 15 points. Label each part of your response.</p>
+     <p>Choose one answer for each of 20 multiple-choice questions worth 2 points each. Show all work for the four free-response questions. Each is worth 15 points. Label each part of your response.</p>
      <p>Use the question navigator to move between sections or check your work. The countdown runs across both sections, even if you leave. It turns red at 05:00 and submits your saved work at 00:00.</p>
      <p>Answers are saved in this browser. You can only attempt this exam once.</p></div>
      <button class="btn" data-fe="dismiss">Close</button></div>`);
@@ -395,7 +412,7 @@ const finalExam=(()=>{
   if(act==='begin'&&confirmation&&!state){
    return change(()=>{
     const started=Date.now();
-    return {started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
+    return {paperVersion:2,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
    },{start:true});
   }
   if(!state)return;
@@ -407,7 +424,21 @@ const finalExam=(()=>{
    if(frqEditor.busy())return;
    return change(s=>({...s,at:target}));
   }
-  if(state.submitted)return;
+  if(state.submitted){
+   if(d.feMark===undefined)return;
+   const row=b.closest('[data-fe-score]'),id=row.dataset.feScore;
+   return change(s=>{
+    const n=Number(d.feMark);
+    if(s.grades[id]===n)delete s.grades[id];else s.grades[id]=n;
+    return s;
+   },{grade:true,refresh:false}).then(()=>{
+    for(const btn of row.querySelectorAll('button')){
+     const saved=state.grades[id]===Number(btn.dataset.feMark);
+     btn.classList.toggle('sg-highlight',saved);
+     btn.setAttribute('aria-pressed',String(saved));
+    }
+   });
+  }
   if(act==='submit'&&confirmation&&i===24){
    position=0;
    change(s=>({...s,submitted:Date.now(),at:0}));
@@ -417,26 +448,16 @@ const finalExam=(()=>{
  });
  document.addEventListener('input',e=>{
   if(!active()||!state||state.submitted)return;
-  const node=e.target;
-  const field=node.id==='ptDraft'?'draft':node.hasAttribute?.('data-fe-paper')?'paper':null;
-  if(field===null)return;
-  const value=field==='paper'?node.checked:frqEditor.read(node),i=state.at;
+  if(e.target.id!=='ptDraft')return;
+  const value=frqEditor.read(e.target),i=state.at;
   status(t('Saving…','正在保存…'));
-  change(s=>{s.answers[i][field]=value;return s},{refresh:false});
- });
- document.addEventListener('change',e=>{
-  const id=e.target.dataset?.feScore;
-  if(!active()||!state?.submitted||!id)return;
-  const value=e.target.value;
-  change(s=>{
-   if(value==='')delete s.grades[id];else s.grades[id]=Number(value);
-   return s;
-  },{grade:true,refresh:false});
+  change(s=>{s.answers[i].draft=value;return s},{refresh:false});
  });
  window.addEventListener('storage',e=>{
   if(e.key!==key||!bank)return;
   const before=state;
   try{state=read()}catch{return}
+  aiStudy.sync();
   if(state?.submitted&&before&&!before.submitted)ending=state.started;
   if(showing&&ending&&active()&&before?.submitted)return;
   if(page==='mock'&&(!route[1]||active()))render(!ending);
@@ -483,5 +504,6 @@ const finalExam=(()=>{
   for(const modal of $$('dialog.pt-equation-dialog[open],dialog.pt-symbols[open]'))modal.close();
   examTools.unmount();mounted=false;
  }
- return {panel,view,mount,unmount};
+ const blocksAI=()=>!!state&&!state.submitted&&!!state.deadline;
+ return {panel,view,mount,unmount,blocksAI};
 })();

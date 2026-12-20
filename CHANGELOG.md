@@ -2,6 +2,14 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 14:21 · Olive mock exam AI controls and final exam lab
+
+- Disabled Ask AI text selection, study and grading controls, and requests during active mock exams. The lock follows timed attempts across Olive tabs in the same browser. Existing AI drafts remain available after submission.
+- The [WLSA semester final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) now awards 15 raw marks per FRQ and 2 points per MCQ. Removed the scaling line and paper-completion checkbox, and used lowercase “justify” in FRQ 2. Prior submissions and existing lab responses keep the original lab data. Recorded marks are preserved until a student chooses to reassess the question.
+- Reworked FRQ 3 using the supplied Unit 4 progress check and scoring guide as structural references. The spring-launcher experiment now covers data collection, linear graph design, a second experiment, axis selection, graphing and a best-fit slope calculation. The 4, 3, 5 and 3 marks for Parts A–D include scoring notes, example responses and a plotted solution.
+- Ran `python3 build.py`, seven Node suites, syntax checks for 16 generated scripts, ZIP integrity and byte comparison. English and Chinese checks covered revision pages, offline navigation, mock forms, the 90-minute clock, automatic submission, raw scores, AI restrictions across tabs, draft restoration and historical lab work. Desktop and mobile checks passed locally, on the preview and on Olive. Verified the preview’s seven download parts against the local ZIP and compared the live runtime, stylesheet, exam data, SVGs and manifest with the build.
+- Olive release `e62ead90d1bb377b`, deployment `dpl_5Dzna2M3Ws2VozVCNjhisLjc84ye`. Remote main remained at `d10fbf9`. The CLI deployment did not start GitHub Actions. The [latest prior run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) passed. Victor’s domain was unchanged.
+
 ## 2026-12-20 14:09 · Olive final exam practice layout and countdown
 
 - The [WLSA semester final](https://wlsa-ap1-olive.vercel.app/?lang=en#mock/final) uses the regular practice reader, CSS, math typesetting, answer choices, rich response editor, figure zoom and resizable panes. The seven monochrome diagrams use the practice drawing tools. Existing browser records, part-by-part responses, scores and deadlines are retained.

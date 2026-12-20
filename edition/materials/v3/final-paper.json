@@ -322,7 +322,7 @@
       "figure": "pulse",
       "parts": [
         {
-          "ask": "Which cart has the greater magnitude of acceleration at 0.25 s? JUSTIFY your answer in words without referring to any formulas.",
+          "ask": "Which cart has the greater magnitude of acceleration at 0.25 s? In words, **justify** your answer without referring to any formulas.",
           "solution": "A accelerates more strongly. The carts push on each other equally hard in opposite directions. The lighter cart has less inertia, so its velocity changes more rapidly.",
           "points": [
             "Select A.",
@@ -334,8 +334,9 @@
           "ask": "Sketch the horizontal force of B on A from 0 to 1.0 s. Label the axes and the coordinates of the point of largest force magnitude. A precise description of the line segments is also acceptable.",
           "solution": "Plot force in N against time in s. Draw straight segments from (0, 0) to (0.50, −10) and back to (1.0, 0).",
           "points": [
-            "Reflect the complete pulse below the time axis, retaining its endpoints and straight sides.",
-            "Label both axes and the minimum at 0.50 s and −10 N."
+            "Label time in seconds on the horizontal axis and force in newtons on the vertical axis.",
+            "Draw straight segments below the time axis, beginning at the origin and ending at 1.0 s with zero force.",
+            "Indicate the minimum at 0.50 s and −10 N."
           ]
         },
         {
@@ -345,14 +346,16 @@
             "Use signed area under the force graph.",
             "Obtain +5.0 N·s.",
             "Obtain +2.5 m/s for B from momentum change.",
-            "Apply the opposite impulse to A or conserve system momentum to obtain +1.0 m/s."
+            "Apply the opposite impulse to A or conserve the momentum of the two-cart system.",
+            "Obtain +1.0 m/s for A or a value consistent with the impulse calculated."
           ]
         },
         {
-          "ask": "A new bumper produces a triangular pulse with the same positive area but twice the duration. Compare the new peak force and the final speed of B with their original values. JUSTIFY both comparisons in words without referring to any formulas.",
+          "ask": "A new bumper produces a triangular pulse with the same positive area but twice the duration. Compare the new peak force and the final speed of B with their original values. In words, **justify** both comparisons without referring to any formulas.",
           "solution": "The peak is half as high. Doubling the width of a triangle while preserving its area requires halving its height. The same area represents the same push accumulated over contact, so the same cart starting from rest gains the same momentum and finishes at the same speed.",
           "points": [
-            "Predict half the peak force and relate it verbally to the wider triangle of equal area.",
+            "Predict that the peak force is halved.",
+            "Explain in words why doubling the width while keeping the area of a triangle constant halves its height.",
             "Predict unchanged final speed.",
             "Explain in words how equal accumulated impulse gives equal final momentum for the same initially stationary cart."
           ]
@@ -362,63 +365,81 @@
     {
       "title": "Measuring a launcher spring",
       "kind": "Experimental design and analysis",
-      "stem": "A spring fixed on a level table launches a small block of known mass $m$ horizontally. The block is released from rest at compression $x$, loses contact at the spring’s natural length, then leaves the edge at height $h$ above the floor. Assume negligible friction and air resistance unless stated. You have a meterstick, tape, paper, carbon paper and a plumb line.",
+      "stem": "A group of students wishes to determine the spring constant $k_1$ of a spring attached to a horizontal table, as shown in Figure 1. A small block of known mass $m$ is held against the compressed spring and released from rest. The block leaves the spring when the spring returns to its unstretched length. The block then leaves the table horizontally and lands on the floor. Friction and air resistance are negligible.\nThe students have a meterstick, a plumb line, tape, paper, and carbon paper. They do not have any equipment that measures time or speed. The acceleration due to gravity $g$ is known.",
       "figure": "launch",
       "parts": [
         {
-          "ask": "Design a procedure to determine the spring constant from the horizontal range. Identify the quantities measured, how each is measured, what you vary, and how you reduce uncertainty.",
+          "ask": "Describe an experimental procedure to collect data that would allow the students to determine the value of $k_1$ by making a linear graph. Provide enough detail so that the experiment could be replicated, including any steps necessary to reduce experimental uncertainty.",
           "solution": "Use the plumb line to mark the floor below the edge. Measure the vertical drop to the floor and the spring’s unloaded length. Tape down paper with carbon paper on top. Measure each compression relative to the unloaded spring. Release without pushing and measure from the floor mark to the first impact. Use at least five different compressions at fixed height and mass. Repeat each launch and average its range.",
           "points": [
-            "Measure vertical drop and mark the projection of the edge.",
-            "Measure compression relative to the unloaded spring and vary it over several values.",
-            "Measure horizontal range to first impact with a repeatable release.",
-            "Describe repeated trials and averaging, or another specific uncertainty reduction."
+            "measuring the launch height and locating the point on the floor directly below the edge of the table.",
+            "measuring the compression relative to the unstretched spring for several different compressions.",
+            "releasing the block from rest and measuring the horizontal distance to the first point of contact with the floor for each compression.",
+            "describing a specific step that reduces experimental uncertainty, such as averaging the ranges for repeated launches at each compression."
           ]
         },
         {
-          "ask": "Starting from energy and projectile motion, derive an equation relating horizontal range $D$ to compression. Identify two quantities to graph so the best-fit slope yields the spring constant.",
-          "solution": "At launch $\\frac12 kx^2=\\frac12 mv^2$. The flight time is $t=\\sqrt{2h/g}$ and $D=vt$. Therefore $D^2=(2hk/mg)x^2$. Plot $D^2$ vertically against $x^2$ horizontally. For slope $s$, $k=smg/(2h)$. Alternatively, plot $D$ against $x$ and square that slope in the expression for $k$.",
+          "ask": "For the data collected in the procedure from part (a), **describe** how the students could create a linear graph and how that graph could be used to determine the value of $k_1$.",
+          "solution": "At launch $\\frac12 k_1x^2=\\frac12 mv^2$. The flight time is $t=\\sqrt{2h/g}$ and $D=vt$. Therefore $D^2=(2hk_1/mg)x^2$. Plot $D^2$ vertically against $x^2$ horizontally. For slope $s$, $k_1=smg/(2h)$.",
           "points": [
-            "Relate spring energy to launch kinetic energy.",
-            "Use vertical free fall to find flight time.",
-            "Relate range to horizontal speed and eliminate speed and time.",
-            "Give linear axes and a matching slope relation for the spring constant."
-          ]
+            "indicating quantities that yield a linear graph using the data collected in Part A.",
+            "relating the launch speed to the spring compression and the time of flight to the launch height, explicitly or through a correct graph equation.",
+            "correctly relating the slope of the best-fit line to the spring constant for the axes indicated."
+          ],
+          "note": "A graph of $D$ as a function of $x$ is also acceptable. For this graph, $k_1=mg s^2/(2h)$, where $s$ is the slope. Accept other equivalent linear graphs with consistent slope relationships."
         },
         {
-          "ask": "Another group uses $m=0.20$ kg, $h=0.80$ m and $g=10$ m/s². Using the table below, plot $D^2$ versus $x^2$ on paper. Draw a best-fit line and determine the spring constant. Report the slope and units of your result.",
-          "solution": "The points lie near a straight line through the origin. Two widely spaced points on the fit are approximately (20, 1600) and (140, 11200) in squared centimeters. The slope is about 80, dimensionless. Thus $k\\approx80(0.20)(10)/(2\\times0.80)=100$ N/m.",
+          "ask": "The students find that the relationship between $D$ and $N$ is given by the following equation.",
+          "solution": "The horizontal axis represents $N$. The corresponding values of $1/D^2$, in m⁻², are 0.980, 1.52, 1.98, 2.44, and 3.08. The straight line has a nonzero vertical intercept.",
           "points": [
-            "Plot the five points with labeled axes, correct units and a consistent scale.",
-            "Draw a representative line and estimate a dimensionless slope near 80 from widely separated points on it.",
-            "Obtain approximately 100 N/m with units, or a consistent result using the measured slope."
+            "indicating $N$ or the total added mass $Nm_0$ on the horizontal axis.",
+            "labeling the horizontal axis with the quantity indicated in Part C (i) and units, if appropriate.",
+            "using a linear scale that allows the points to occupy at least half the width of the grid.",
+            "plotting the five data points correctly for the quantities indicated in Part C (i).",
+            "drawing a straight line that reasonably represents the trend of the data."
           ],
           "table": [
             [
-              "$x^2$ (cm²)",
-              16,
-              36,
-              64,
-              100,
-              144
+              "$N$",
+              0,
+              1,
+              2,
+              3,
+              4
             ],
             [
-              "$D^2$ (cm²)",
-              1300,
-              2810,
-              5190,
-              7910,
-              11600
+              "$D$ (m)",
+              "1.01",
+              "0.81",
+              "0.71",
+              "0.64",
+              "0.57"
             ]
-          ]
+          ],
+          "setup": [
+            "The following day, the students replace the spring with another spring of unknown spring constant $k_2$. They attach $N$ identical masses, each of mass $m_0=0.100$ kg, to a small block of unknown mass $M$, as shown in Figure 2.",
+            "For each trial, the students compress the spring a distance $x_0=0.100$ m and release the block from rest. The students measure the horizontal distance $D$ from the point directly below the edge of the table to the point where the block first contacts the floor. The height of the table is $h=0.800$ m. The results are shown in the table."
+          ],
+          "equation": "$\\dfrac{1}{D^2}=\\dfrac{gM}{2hk_2x_0^2}+\\dfrac{g m_0}{2hk_2x_0^2}N$",
+          "tasks": [
+            "The students create a graph with $1/D^2$ plotted on the vertical axis.",
+            "(i) Indicate which measured or calculated quantity could be plotted on the horizontal axis to yield a linear graph whose slope can be used to calculate an experimental value for $k_2$.",
+            "Vertical axis: $1/D^2$ (m⁻²)",
+            "Horizontal axis: __________",
+            "(ii) On a copy of the grid in Figure 3, **plot** the data points for the quantities indicated in Part C (i). Clearly **scale** and label the horizontal axis, including units, if appropriate.",
+            "(iii) Draw a straight best-fit line for the data graphed in Part C (ii)."
+          ],
+          "note": "The number of attached masses is dimensionless. If total added mass is used, the horizontal axis should be labeled in units of mass."
         },
         {
-          "ask": "For one launch the block encounters friction on the tabletop. If a student applies the frictionless model to that single launch, is the inferred spring constant too large or too small? Explain.",
-          "solution": "Friction dissipates some of the stored energy before launch. The smaller launch speed shortens the range at unchanged flight time. The model attributes that shortfall to a weaker spring, underestimating the spring constant.",
+          "ask": "Calculate an experimental value for the spring constant $k_2$ using the best-fit line that you drew in Figure 3 in Part C (iii). Use $g=10.0$ m/s².",
+          "solution": "Two points on the line are approximately $(0,0.98)$ and $(4,3.02)$. The slope is $s=(3.02-0.98)/(4-0)=0.510$ m⁻². Therefore, $k_2=\\dfrac{g m_0}{2h x_0^2s}=\\dfrac{(10.0)(0.100)}{2(0.800)(0.100)^2(0.510)}\\approx123$ N/m.",
           "points": [
-            "Explain why friction reduces launch speed or range at fixed compression.",
-            "Conclude that the inferred spring constant is too small."
-          ]
+            "calculating a slope from two sufficiently separated points on the best-fit line.",
+            "correctly relating $k_2$ to the slope for the horizontal axis used in Part C.",
+            "calculating a value for $k_2$ between 115 N/m and 135 N/m, inclusive, with appropriate units."
+          ],
+          "note": "Use points on the best-fit line. A data point may be used if it lies on the line. For a graph against added mass in kilograms, the slope is approximately 5.11 m⁻²/kg and $k_2=g/(2hx_0^2s)$."
         }
       ]
     },
@@ -433,17 +454,15 @@
           "solution": "No slip gives $a_A=xR\\alpha$ down and $a_B=R\\alpha$ up. Hence $mg-T_A=mxR\\alpha$ and $T_B-mg=mR\\alpha$. Thus $T_A=m(g-xR\\alpha)$ and $T_B=m(g+R\\alpha)$.",
           "points": [
             "Use the same angular acceleration and the correct radius for each block.",
-            "Apply Newton’s second law to A with consistent signs.",
-            "Apply Newton’s second law to B with consistent signs.",
-            "Isolate both tensions correctly."
+            "Apply Newton’s second law to A to obtain its tension with consistent signs.",
+            "Apply Newton’s second law to B to obtain its tension with consistent signs."
           ]
         },
         {
           "ask": "Apply the rotational form of Newton’s second law to the drums. Eliminate both tensions and derive the upward acceleration of B in terms of $x$ and $g$ only.",
           "solution": "The tensions produce opposing torques. $xRT_A-RT_B=2mR^2\\alpha$. Substitution gives $x(g-xR\\alpha)-(g+R\\alpha)=2R\\alpha$. Collecting terms gives $(x-1)g=(x^2+3)R\\alpha$. Thus $a_B=\\frac{x-1}{x^2+3}g$.",
           "points": [
-            "Use opposing torques with the respective lever arms.",
-            "Equate net torque to the given inertia times angular acceleration.",
+            "Equate the net torque from both tensions, with opposite signs and correct lever arms, to the given inertia times the angular acceleration.",
             "Substitute the tension expressions consistently.",
             "Collect the acceleration terms including the squared radius ratio.",
             "Isolate the correct upward acceleration of B."
@@ -454,8 +473,7 @@
           "solution": "Setting $8(x-1)=x^2+3$ gives $x^2-8x+11=0$. Completing the square gives $(x-4)^2=5$, so $x=4\\pm\\sqrt5$. Both exceed 1. B has the same acceleration in both designs, but $a_A=xa_B$, so the larger ratio gives A more speed in the same time.",
           "points": [
             "Form the quadratic from the target acceleration.",
-            "Obtain the smaller admissible root.",
-            "Obtain the larger admissible root.",
+            "Obtain both admissible roots.",
             "Use the no-slip speed or acceleration ratio to justify selecting the larger root."
           ]
         },
@@ -463,11 +481,9 @@
           "ask": "Find the largest possible upward acceleration of B and the value of $x$ that achieves it. Prove that no other allowed ratio can do better. Use algebra only, without calculus.",
           "solution": "Write $x^2+3=6(x-1)+(x-3)^2$. Since $x>1$, the ratio $a_B/g$ equals $1/(6+(x-3)^2/(x-1))$. The added term is nonnegative and vanishes only at $x=3$. Hence the maximum is $g/6$. An equivalent proof uses the discriminant of the quadratic in $x$ for a prescribed acceleration.",
           "points": [
-            "Set up a valid algebraic bound or a quadratic for a trial acceleration.",
-            "Complete a square or obtain a correct discriminant condition.",
-            "Establish a global bound on the allowed domain.",
-            "Give the maximum acceleration of $g/6$.",
-            "Identify the unique attainable equality case $x=3$."
+            "Complete a square or use a discriminant to establish an algebraic bound valid for every allowed radius ratio.",
+            "Obtain the maximum upward acceleration of $g/6$.",
+            "Show that equality is attained only at $x=3$."
           ]
         },
         {
@@ -480,5 +496,70 @@
         }
       ]
     }
-  ]
+  ],
+  "previousLab": {
+    "title": "Measuring a launcher spring",
+    "kind": "Experimental design and analysis",
+    "stem": "A spring fixed on a level table launches a small block of known mass $m$ horizontally. The block is released from rest at compression $x$, loses contact at the spring’s natural length, then leaves the edge at height $h$ above the floor. Assume negligible friction and air resistance unless stated. You have a meterstick, tape, paper, carbon paper and a plumb line.",
+    "figure": "launch",
+    "parts": [
+      {
+        "ask": "Design a procedure to determine the spring constant from the horizontal range. Identify the quantities measured, how each is measured, what you vary, and how you reduce uncertainty.",
+        "solution": "Use the plumb line to mark the floor below the edge. Measure the vertical drop to the floor and the spring’s unloaded length. Tape down paper with carbon paper on top. Measure each compression relative to the unloaded spring. Release without pushing and measure from the floor mark to the first impact. Use at least five different compressions at fixed height and mass. Repeat each launch and average its range.",
+        "points": [
+          "Measure vertical drop and mark the projection of the edge.",
+          "Measure compression relative to the unloaded spring and vary it over several values.",
+          "Measure horizontal range to first impact with a repeatable release.",
+          "Describe repeated trials and averaging, or another specific uncertainty reduction."
+        ]
+      },
+      {
+        "ask": "Starting from energy and projectile motion, derive an equation relating horizontal range $D$ to compression. Identify two quantities to graph so the best-fit slope yields the spring constant.",
+        "solution": "At launch $\\frac12 kx^2=\\frac12 mv^2$. The flight time is $t=\\sqrt{2h/g}$ and $D=vt$. Therefore $D^2=(2hk/mg)x^2$. Plot $D^2$ vertically against $x^2$ horizontally. For slope $s$, $k=smg/(2h)$. Alternatively, plot $D$ against $x$ and square that slope in the expression for $k$.",
+        "points": [
+          "Relate spring energy to launch kinetic energy.",
+          "Use vertical free fall to find flight time.",
+          "Relate range to horizontal speed and eliminate speed and time.",
+          "Give linear axes and a matching slope relation for the spring constant."
+        ]
+      },
+      {
+        "ask": "Another group uses $m=0.20$ kg, $h=0.80$ m and $g=10$ m/s². Using the table below, plot $D^2$ versus $x^2$ on paper. Draw a best-fit line and determine the spring constant. Report the slope and units of your result.",
+        "solution": "The points lie near a straight line through the origin. Two widely spaced points on the fit are approximately (20, 1600) and (140, 11200) in squared centimeters. The slope is about 80, dimensionless. Thus $k\\approx80(0.20)(10)/(2\\times0.80)=100$ N/m.",
+        "points": [
+          "Label both axes with quantities and units and use a consistent scale.",
+          "Plot all five points accurately.",
+          "Draw a straight line representing the trend of the data.",
+          "Use two widely separated points on the line to find a dimensionless slope near 80.",
+          "Obtain approximately 100 N/m with units, or a consistent result using the measured slope."
+        ],
+        "table": [
+          [
+            "$x^2$ (cm²)",
+            16,
+            36,
+            64,
+            100,
+            144
+          ],
+          [
+            "$D^2$ (cm²)",
+            1300,
+            2810,
+            5190,
+            7910,
+            11600
+          ]
+        ]
+      },
+      {
+        "ask": "For one launch the block encounters friction on the tabletop. If a student applies the frictionless model to that single launch, is the inferred spring constant too large or too small? Explain.",
+        "solution": "Friction dissipates some of the stored energy before launch. The smaller launch speed shortens the range at unchanged flight time. The model attributes that shortfall to a weaker spring, underestimating the spring constant.",
+        "points": [
+          "Explain why friction reduces launch speed or range at fixed compression.",
+          "Conclude that the inferred spring constant is too small."
+        ]
+      }
+    ]
+  }
 }

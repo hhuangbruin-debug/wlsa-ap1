@@ -34,7 +34,7 @@ def dimension(d, a, b, label, vertical=False):
         d.text(mid, y+6, label)
 
 
-def drawings():
+def drawings(trials):
     d = Drawing(448, 294)
     d.arrow(62, 272, 62, 33)
     d.arrow(46, 168, 389, 168)
@@ -140,15 +140,58 @@ def drawings():
     yield "drums",d,"Front view. Block A hangs at the left tangent of the larger drum, radius xR. Block B hangs at the right tangent of the smaller drum, radius R. The axle is shared."
 
 
+    d = Drawing(454, 185)
+    d.path("M22 45V144H419V176",2)
+    d.path("M22 113h14l6-13 12 26 12-26 12 26 12-26 12 26 6-13h16",1.6)
+    d.path("M124 82h98v62h-98Z",1.8,fill="#eee")
+    d.text(173,120,"$M$",20)
+    for x in (124,158,192):
+        d.path(f"M{x} 52h30v30h-30Z",1.5,fill="white")
+        d.subscript(x+15,72,"m",0,16)
+    d.text(173,35,"$N$ = 3",18)
+    d.arrow(242,113,314,113,2,10)
+    d.text(361,134,"Table",17)
+    yield "loaded",d,"The block of mass M carries three identical added masses. The compressed spring launches the block horizontally."
+
+    for solved in (False, True):
+        d = Drawing(508,355)
+        for i in range(26):
+            x = 90+16*i
+            d.line(x,16,x,296,1.2 if i%5==0 else .7,dash="" if i%5==0 else "3 3",color="#555")
+            if solved and i%5==0:
+                d.text(x,318,i//5,17)
+        for j in range(36):
+            y = 296-8*j
+            d.line(90,y,490,y,1.2 if j%5==0 else .7,dash="" if j%5==0 else "3 3",color="#555")
+            if j%5==0:
+                d.text(82,y+5,f"{j/10:.1f}",16,anchor="end")
+        d.path("M90 16V296H490",1.6)
+        d.text(20,129,"1",18)
+        d.line(6,135,34,135,1)
+        d.text(20,154,"$D$²",18)
+        d.text(17,179,"(m",15)
+        d.text(32,173,"−2",11)
+        d.text(42,179,")",15)
+        if solved:
+            d.text(290,342,"$N$",18)
+            d.line(90,296-80*.98,482,296-80*(.98+.51*4.9),2.2)
+            for n,dist in trials:
+                d.circle(90+80*n,296-80/dist**2,3.8)
+            yield "fit",d,"Reciprocal range squared versus number of added masses. The fitted line rises from 0.98 at zero to 3.02 at four."
+        else:
+            yield "grid",d,"Blank grid. The vertical axis is reciprocal range squared in inverse square meters, from 0 to 3.5 in increments of 0.5. The horizontal axis has five major intervals."
+
+
 def compile_paper(destination):
     paper = json.loads(Path("materials/v3/final-paper.json").read_text())
     mcq,frq = paper["mcq"],paper["frq"]
     assert Counter(q["unit"] for q in mcq)=={1:1,2:1,3:6,4:6,5:6}
     assert Counter(q["key"] for q in mcq)==dict.fromkeys("ABCD",5)
     assert all(len(q["options"])==len(set(q["options"]))==4 and q["solution"] for q in mcq)
-    assert [sum(len(p["points"]) for p in q["parts"]) for q in frq]==[15,12,13,20]
+    assert [sum(len(p["points"]) for p in q["parts"]) for q in frq+[paper["previousLab"]]]==[15]*5
     figures = {}
-    for name,d,alt in drawings():
+    trials = [(n,float(dist)) for n,dist in list(zip(*frq[2]["parts"][2]["table"]))[1:]]
+    for name,d,alt in drawings(trials):
         svg = ET.fromstring(d.svg())
         for el in svg.iter():
             for attr in ("fill","stroke"):
@@ -157,7 +200,7 @@ def compile_paper(destination):
         payload = typeset(svg)
         filename = hashlib.sha256(payload).hexdigest()[:20]+".svg"
         (destination / filename).write_bytes(payload)
-        figures[name] = dict(file=filename,alt=alt,slice=1001,width=int(svg.get("width")),height=int(svg.get("height")))
+        figures[name] = dict(file=filename,alt=alt,slice=1001+len(figures),width=int(svg.get("width")),height=int(svg.get("height")))
 
     # Use the same MathML, radical, task and table renderers as workbook questions.
     def math_keys(item):
@@ -169,7 +212,7 @@ def compile_paper(destination):
 
     keys = sorted(set(math_keys(paper)))
     eq = equations(json.loads(subprocess.check_output(["node","tools/practice_math.cjs"],input=json.dumps(keys),text=True)))
-    for i,q in enumerate(mcq+frq):
+    for i,q in enumerate(mcq+frq+[paper["previousLab"]]):
         q["id"] = f"FINAL-{i+1}"
         context = [figures[q["figure"]]] if q["figure"] else []
         row = q["reading"] = dict(context=context)
@@ -186,15 +229,25 @@ def compile_paper(destination):
             q["solution"] = inline_text(q["solution"],eq)
         else:
             context[0] = dict(context[0],caption="Figure 1")
-            context.extend(blocks([q["stem"]],eq,None))
-            tasks = []
+            context.extend(blocks(q["stem"].splitlines(),eq,None))
+            row["stem"] = []
             for j,part in enumerate(q["parts"]):
-                prompt = re.sub(r"JUSTIFY (.*?)without referring to any formulas",r"**JUSTIFY \1without referring to any formulas**",part["ask"])
-                lines = [prompt]
-                if "table" in part:
-                    lines += ["|"+"|".join(map(str,r))+"|" for r in zip(*part["table"])]
-                tasks.append(("abcde"[j],lines))
-                part["solution"] = inline_text(part["solution"],eq)
+                lines = [part["ask"]]
+                table = ["|"+"|".join(map(str,r))+"|" for r in zip(*part.get("table",[]))]
+                if "setup" in part:
+                    row["stem"].append(dict(figures["loaded"],caption="Figure 2"))
+                    row["stem"].extend(blocks(part["setup"]+table,eq,None))
+                    lines.append(part["equation"])
+                    lines.extend(part["tasks"])
+                    lines.insert(-1, "[[0,0,0,0,0|grid]]")
+                    row["exampleGraph"] = [figures["fit"]]
+                else:
+                    lines.extend(table)
+                def diagram(result, name):
+                    result.append(dict(figures[name],caption="Figure 3"))
+                row["stem"].extend(task_blocks([("abcde"[j],lines)],eq,diagram))
+                for field in ("solution","note"):
+                    if field in part:
+                        part[field] = inline_text(part[field],eq)
                 part["points"] = [inline_text(c,eq) for c in part["points"]]
-            row["stem"] = task_blocks(tasks,eq,None)
     return paper

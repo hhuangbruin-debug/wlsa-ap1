@@ -2612,7 +2612,13 @@ const mockExam=(()=>{
  document.addEventListener('visibilitychange',()=>{if(inTest&&!document.hidden)tick()});
  window.addEventListener('storage',e=>{
   if(e.key===historyKey)log=read(historyKey,[]);
-  if(e.key===liveKey){if(a?.preview){stored=read(liveKey,null);return}a=read(liveKey,null);if(page==='mock'&&!review)redraw()}
+  if(e.key===liveKey){
+   if(a?.preview)stored=read(liveKey,null);
+   else{a=read(liveKey,null);if(page==='mock'&&!review)redraw()}
+   aiStudy.sync();
+  }
  });
- return {view,mount,unmount,testing}
+ // Exam previews are local to the reader. Timed attempts also cover other tabs.
+ const blocksAI=()=>inTest||!!a&&(a.paused!=null||a.until>Date.now()||a.mode==='both'&&a.section===0);
+ return {view,mount,unmount,testing,blocksAI}
 })();

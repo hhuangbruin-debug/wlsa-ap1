@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:00 · Verified formula rendering on Olive
+
+- Olive serves release `89095f6e851601f7` from `7c9cfc6` on `codex/revision-vector-accents`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573135857) passed. The original domain was untouched.
+- Chrome verified vector placement and exponent clearance, exercise WG-23, revision navigation, saved responses and the formula editor on the shared address in English and Chinese. The downloaded revision data and stylesheet matched the build. The seven hosted parts reproduced the tested offline ZIP byte for byte.
+
 ## 2026-12-20 10:59 · Continuous square roots in practice, mock exams, lessons and reference material
 
 - Replaced the visible native radical glyph and separate browser rule with KaTeX's SVG path for each root expression. Preserved the original MathML and highlight offsets, including in the timed exam. The reference sheet, scoring guides, formula lookup and classic edition use the same rendering online and offline.

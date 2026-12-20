@@ -168,12 +168,14 @@ const finalExam=(()=>{
  }
  const P=practiceUI.exam;
  function navigator(s,i,popup=true){
+  const outcomes=new Set();
   const tile=(q,k)=>{
    const here=i===k,flag=s.flags[k],answered=complete(s,k);
    const result=!s.submitted?'':k<20?s.answers[k]===q.key?'correct':'incorrect':
     !graded(s,k)?'pending':earned(s,k)===rawMax(q)?'correct':earned(s,k)?'partial':'incorrect';
+   if(result)outcomes.add(result);
    const status=result||(answered?'answered':'unanswered');
-   return `<button type="button" class="bb-square is-${answered?'answered':'unanswered'}${here?' is-current':''}${flag?' is-marked':''}${result?' is-'+result:''}"
+   return `<button type="button" class="bb-square is-${status}${result==='correct'?' is-answered':''}${here?' is-current':''}${flag?' is-marked':''}"
     data-fe="go" data-index="${k}" aria-label="${label(k)}, ${status}${flag?', marked for review':''}" ${here?'aria-current="step"':''}>
     ${here?P.pin(18):''}<span class="bb-square-number">${k%20+1}</span>${flag?'<span class="bb-corner-flag" aria-hidden="true"></span>':''}</button>`;
   };
@@ -184,9 +186,12 @@ const finalExam=(()=>{
     `<section class="bb-review-group"><h3>${heading}</h3><div class="bb-review-grid">${grid}</div></section>`;
   }).join('');
   if(!popup)return sections;
+  const labels={correct:'Full credit',incorrect:'No credit',partial:'Partial credit',pending:'Self-check pending'};
+  const legend=s.submitted?[...outcomes].map(result=>`<span><i class="bb-legend-result is-${result}"></i>${labels[result]}</span>`).join(''):
+   '<span><i class="bb-legend-unanswered"></i>Unanswered</span><span><i class="bb-legend-flag"></i>For Review</span>';
   return `<section class="bb-nav-popover" role="dialog" aria-label="Question navigation">
    <div class="bb-nav-heading"><strong>All questions</strong><button data-fe="close" aria-label="Close question navigation">${ic('X',21)}</button></div>
-   <div class="bb-legend"><span>${P.pin(19)}Current</span><span><i class="bb-legend-unanswered"></i>Unanswered</span><span><i class="bb-legend-flag"></i>For Review</span></div>
+   <div class="bb-legend bb-feedback-legend"><span>${P.pin(19)}Current</span>${legend}</div>
    <div class="bb-nav-sections">${sections}</div>
    ${s.submitted?'':'<button class="bb-go-review" data-fe="check">Go to Review Page</button>'}</section>`;
  }
@@ -209,28 +214,44 @@ const finalExam=(()=>{
  function stepFor(s,i){
   return {answer:s.answers[i],graded:!!s.submitted,elimination:s.elimination!==false,removed:s.removed?.[i]||''};
  }
- function response(q,i,s){
-  const a=s.answers[i];
-  if(!s.submitted)return frqEditor.view(draft(a));
-  return `<div class="pt-response"><h2>Your response</h2>
-    <div class="pt-past-draft fe-answer">${frqEditor.format(draft(a))}</div>
-    ${a.paper?'<p>See work on paper.</p>':''}</div>
-    <article class="sg-guide fe-guide"><div class="sg-title"><h2>Scoring Guide</h2><strong class="fe-score">${scoreText(s,i)}</strong></div>
-    <p>Select the points earned for each section of the guide. Each criterion is worth 1 point. Equivalent reasoning earns credit.</p>
-    ${q.parts.map((p,j)=>{
-     const id=i+'-'+j,heading=p.heading||'Part '+lettersForParts[j];
-     return `<section class="sg-part"><div class="sg-rubric"><h3>${heading}</h3>
-      <div class="sg-scores" data-fe-score="${id}" role="group" aria-label="${heading} points">
-       ${Array.from({length:p.points.length+1},(_,n)=>`<button type="button" data-fe-mark="${n}" aria-pressed="${s.grades[id]===n}" class="${s.grades[id]===n?'sg-highlight':''}">${n}</button>`).join('')}
-      </div>
-      <ol>${p.points.map(c=>`<li>${q.reading.exampleGraph?'1 point is earned for ':''}${c}</li>`).join('')}</ol>
-      ${p.note?`<p class="sg-note"><strong>Scoring Note</strong> ${p.note}</p>`:''}</div>
-      <div class="sg-example"><h4>Example Response</h4><span class="pt-line">${p.solution}</span>
-      ${j===2&&q.reading.exampleGraph?P.reading(q,'exampleGraph'):''}</div></section>`;
-    }).join('')}
-    ${q.source&&q.prompt?`<p class="sg-note fe-source">The pulley arrangement and velocity question are adapted from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">published solution</a>. This version uses a separate pull cord and adds the force calculation.</p>`:q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}</article>`;
+ const scoreText=(s,i)=>points(earned(s,i))+'/15 points';
+ function scoreState(s,i){
+  if(prior(s,i))return 'Previous guide. Checking a criterion starts a new self-check.';
+  return graded(s,i)?'Self-check saved':hasMark(s,s.grades,i)?'In progress':'Not self-checked';
  }
- const scoreText=(s,i)=>points(earned(s,i))+'/15 points'+(prior(s,i)?' · Previous guide. Selecting a mark starts a new self-score for this question.':'');
+ function feedback(q,i,s){
+  const a=s.answers[i],title=`FRQ ${i-19} · ${q.title}`;
+  const score=`<output class="fe-score" aria-live="polite">${scoreText(s,i)}</output>`;
+  const finish=`<button type="button" class="btn blue" data-fe="finish-check" ${graded(s,i)?'disabled':''}>${graded(s,i)?'Self-check saved':'Finish self-check'}</button>`;
+  const response=`<div class="pt-self-check-heading"><h2>Your response</h2><span>${title}</span></div>
+   <div class="pt-frq-score"><div><span>FRQ score</span><strong>${score}</strong></div>
+    <span class="pt-score-state">${scoreState(s,i)}</span></div>
+   <div class="pt-response">
+    <div class="pt-past-draft fe-answer" role="region" aria-label="Your submitted work">${frqEditor.format(draft(a))}</div>
+    ${a.paper?'<p>See work on paper.</p>':''}
+    <div class="pt-response-actions">${finish}</div>
+   </div>
+   <details class="pt-self-check-question"><summary>View original question</summary>
+    <div class="pt-paper">${P.reading(q,'context',false)}<article class="fe-prompts">${P.reading(q,'stem',false)}</article></div>
+   </details>`;
+  const sections=q.parts.map((p,j)=>{
+   const id=i+'-'+j,mark=s.grades[id],checks=s.criteria?.[id];
+   const part={label:p.heading||'Part '+lettersForParts[j],criteria:p.points,fullSentences:!q.reading.exampleGraph,
+    note:p.note,example:`<span class="pt-line">${p.solution}</span>${j===2&&q.reading.exampleGraph?P.reading(q,'exampleGraph'):''}`};
+   // Older numeric marks do not tell us which criteria earned partial credit.
+   const old=checks===undefined&&mark>0&&mark<p.points.length;
+   if(old)part.note=`<span class="fe-previous-score">You saved ${mark} of ${p.points.length} points. Checking a box replaces this part’s score. </span>${p.note||''}`;
+   return frqGuides.partMarkup(id,part,{score:mark,checks,previousScore:mark},false,false);
+  }).join('');
+  const guide=`<section class="pt-solution" id="ptSolution"><article class="sg-guide fe-guide">
+   <div class="sg-tools">${score}<p>Check each criterion your response meets. Each check earns 1 point and saves automatically. The green number shows a preview. Select “Finish self-check” to record zero for any unscored parts.</p></div>
+   <div class="sg-header"><div class="sg-heading"><span class="sg-brand"><b>WLSA</b>AP Physics 1</span><span>Scoring Guide</span></div>
+    <div class="sg-title"><h2>${title}</h2><span class="sg-source">Final Exam Mock · 15 points</span></div></div>
+   <div class="sg-body">${sections}</div>
+    ${q.source&&q.prompt?`<p class="sg-note fe-source">The pulley arrangement and velocity question are adapted from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">published solution</a>. This version uses a separate pull cord and adds the force calculation.</p>`:q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}
+   <div class="sg-finish">${score}${finish}</div></article></section>`;
+  return P.selfCheckGrid(response,guide);
+ }
  function header(s,i){
   if(s.submitted)return `<div class="pt-top pt-review-bar">${results(s)}<a href="#mock" class="btn quiet">Exit review</a></div>`;
   const tool=(name,label)=>`<button type="button" data-exam-tool="${name}" aria-expanded="false" aria-label="${label}">${P.icons[name]}<span>${label}</span></button>`;
@@ -253,24 +274,41 @@ const finalExam=(()=>{
   const mark=review?`<span class="pt-outcome">${mc?(step.answer===q.key?'Correct · 2/2':'Incorrect · 0/2'):'Free Response · 15 points'}</span>`:
    P.reviewMark(q,'final',s.flags[i]);
   const stem=P.reading(q,'stem');
-  const body=mc?`<div class="pt-prompt${single?' pt-sheet':''}">${stem}</div>${P.choices(q,step)}
+  const selfCheck=review&&!mc;
+  const body=selfCheck?null:mc?`<div class="pt-prompt${single?' pt-sheet':''}">${stem}</div>${P.choices(q,step)}
     ${review?`<div class="pt-response"><p>Your answer <strong>${step.answer||'—'}</strong> · Correct answer <strong>${q.key}</strong></p><p>${q.solution}</p></div>`:''}`:
-    `<article class="pt-sheet fe-prompts">${stem}</article>${response(q,i,s)}`;
-  return `<div class="pt-work fe-reader" lang="en" data-question="${q.id}" data-kind="${kind}">
+    `<article class="pt-sheet fe-prompts">${stem}</article>${frqEditor.view(draft(s.answers[i]))}`;
+  return `<div class="pt-work fe-reader${selfCheck?' pt-self-check':''}" lang="en" data-question="${q.id}" data-kind="${kind}">
    ${header(s,i)}
-   ${P.questionGrid({q,mc,single,step,review,number:i%20+1,mark,body})}
+   ${selfCheck?feedback(q,i,s):P.questionGrid({q,mc,single,step,review,number:i%20+1,mark,body})}
    <div class="pt-bottom">${save}
     ${P.navButton({index:i%20,items:mc?bank.mcq:bank.frq},kind)}
     <div class="pt-actions">${i?'<button class="btn quiet" data-fe="prev">Back</button>':''}
      ${review&&i===23?'<a class="btn blue" href="#mock">Done</a>':'<button class="btn blue" data-fe="next">Next</button>'}</div></div>${host}</div>`;
  }
- const duration=90*60*1000;
+ const duration=90*60*1000,warningSeconds=5*60;
+ const warningKey=key+'.five-minute-dismissed';
+ let dismissedFor;
+ try{dismissedFor=sessionStorage.getItem(warningKey)}catch{}
+ function updateWarning(clock,urgent){
+  const header=clock.closest('.pt-top'),warning=header.querySelector('.fe-time-warning');
+  if(!urgent||dismissedFor===String(state.started)){
+   warning?.remove();
+   return;
+  }
+  if(warning)return;
+  header.insertAdjacentHTML('beforeend',`<aside class="fe-time-warning" aria-label="Five-minute warning">
+   <div role="alert"><h2>5 Minutes Left in the Exam</h2>
+    <p>Your answers will be submitted automatically when time runs out.</p></div>
+   <button type="button" data-fe="dismiss-warning" aria-label="Dismiss five-minute warning">${ic('X',22)}</button>
+  </aside>`);
+ }
  let clockTask,expiring=false,ending=null,showing=false,hidden=false,mounted=false;
  const seconds=s=>Math.max(0,Math.ceil((s.deadline-Date.now())/1000));
  const clockText=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
  function timer(s){
   const n=seconds(s);
-  return `<div class="pt-clock"><span role="timer" aria-label="Time remaining" class="fe-clock${n<=300?' urgent':''}">${clockText(n)}</span>
+  return `<div class="pt-clock"><span role="timer" tabindex="-1" aria-label="Time remaining" class="fe-clock${n<=warningSeconds?' urgent':''}">${clockText(n)}</span>
    <button data-fe="hide" aria-pressed="${hidden}">${hidden?'Show':'Hide'}</button></div>`;
  }
  function expire(){
@@ -287,13 +325,15 @@ const finalExam=(()=>{
   const n=seconds(state);
   const clock=$('.fe-clock');
   if(clock){
-   if(n<=300)hidden=false;
+   const urgent=n<=warningSeconds;
+   if(urgent)hidden=false;
    clock.textContent=hidden?'--:--':clockText(n);
    const toggle=clock.nextElementSibling;
-   toggle.hidden=n<=300;
+   toggle.hidden=urgent;
    toggle.textContent=hidden?'Show':'Hide';
    toggle.setAttribute('aria-pressed',String(hidden));
-   clock.classList.toggle('urgent',n<=300);
+   clock.classList.toggle('urgent',urgent);
+   updateWarning(clock,urgent&&n>0);
   }
   if(n===0){expire();return}
   clockTask=setTimeout(tick,Math.max(1,state.deadline-Date.now()-(n-1)*1000));
@@ -397,8 +437,14 @@ const finalExam=(()=>{
    if(!active()){tick();return}
    if(refresh)render();
    else if(grade){
-    const score=$('.fe-score'),summary=$('.fe-results');
-    if(score)score.textContent=scoreText(next,position);
+    const summary=$('.fe-results');
+    for(const score of $$('.fe-score'))score.textContent=scoreText(next,position);
+    const status=$('.fe-reader .pt-score-state');
+    if(status)status.textContent=scoreState(next,position);
+    for(const btn of $$('[data-fe="finish-check"]')){
+     btn.disabled=graded(next,position);
+     btn.textContent=btn.disabled?'Self-check saved':'Finish self-check';
+    }
     if(summary)summary.outerHTML=results(next);
    }
   };
@@ -482,6 +528,13 @@ const finalExam=(()=>{
   if(act==='more'||act==='directions')return menu(b);
   if(act==='dismiss')return closeMenu();
   if(act==='exit'){if(!frqEditor.busy())location.hash='mock';return}
+  if(act==='dismiss-warning'){
+   dismissedFor=String(state.started);
+   try{sessionStorage.setItem(warningKey,dismissedFor)}catch{}
+   b.closest('.fe-time-warning').remove();
+   $('.fe-clock')?.focus({preventScroll:true});
+   return;
+  }
   if(act==='hide'){hidden=!hidden;tick();return}
   if(act==='close')return P.closeNav(true);
   if(act==='results'&&state?.submitted){
@@ -513,19 +566,13 @@ const finalExam=(()=>{
    return change(s=>({...s,at:target}));
   }
   if(state.submitted){
-   if(d.feMark===undefined)return;
-   const row=b.closest('[data-fe-score]'),id=row.dataset.feScore;
-   return change(s=>{
-    const n=Number(d.feMark);
-    if(s.grades[id]===n)delete s.grades[id];else s.grades[id]=n;
+   if(i<20)return;
+   if(d.viewScore!==undefined)return frqGuides.preview(b.closest('[data-guide-part]'),Number(d.viewScore));
+   if(act==='finish-check')return change(s=>{
+    question(s,i).parts.forEach((_,j)=>{s.grades[i+'-'+j]??=0});
     return s;
-   },{grade:true,refresh:false}).then(()=>{
-    for(const btn of row.querySelectorAll('button')){
-     const saved=state.grades[id]===Number(btn.dataset.feMark);
-     btn.classList.toggle('sg-highlight',saved);
-     btn.setAttribute('aria-pressed',String(saved));
-    }
-   });
+   },{grade:true});
+   return;
   }
   if(act==='submit'&&confirmation&&i===24){
    position=0;
@@ -533,6 +580,24 @@ const finalExam=(()=>{
   }
   if(d.star&&b.closest('.fe-reader .pt-strip'))change(s=>{s.flags[i]=!s.flags[i];return s},{refresh:false}).then(()=>b.setAttribute('aria-pressed',String(state.flags[i])));
   if(i<20&&(d.option||d.strike||d.act==='elimination'))updateChoice(i,d);
+ });
+ document.addEventListener('change',e=>{
+  if(!active()||!state?.submitted||!e.target.matches('.fe-guide [data-criterion]'))return;
+  const section=e.target.closest('[data-guide-part]'),id=section.dataset.guidePart;
+  const checks=[...section.querySelectorAll('[data-criterion]:checked')].map(input=>Number(input.dataset.criterion));
+  frqGuides.preview(section,checks.length);
+  const previous=section.querySelector('.fe-previous-score');
+  if(previous){
+   const note=previous.closest('.sg-note');
+   previous.remove();
+   if(note.childNodes.length===2&&!note.lastChild.textContent.trim())note.remove();
+  }
+  change(s=>{
+   s.criteria??={};
+   s.criteria[id]=checks;
+   s.grades[id]=checks.length;
+   return s;
+  },{grade:true,refresh:false});
  });
  document.addEventListener('input',e=>{
   if(!active()||!state||state.submitted)return;

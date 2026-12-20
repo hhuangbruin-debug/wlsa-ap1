@@ -62,16 +62,17 @@ async function check(browser,lang,width){
  await l('.fe-guide .sg-example img').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('.fe-guide .sg-example img')?.naturalWidth>0);
  await shot('solution');
- await select('.fe-prompts .pt-line',1);
+ await click('.pt-self-check-question summary');await select('.fe-prompts .pt-line',1);
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));s.paperVersion=2;
   s.answers[22]={draft:'My second lab'};s.grades={'22-0':4,'22-1':3,'22-2':5,'22-3':3};
   localStorage.setItem(k,JSON.stringify(s));
  },key);
  await page.reload();await click('.pt-navigator');await click('[data-index="22"]');
+ await click('.pt-self-check-question summary');
  assert.match(await l('.fe-answer').innerText(),/My second lab/);
  assert.match(await l('.fe-prompts').innerText(),/carbon paper/);
- assert.match(await l('.fe-score').innerText(),/15\/15/);
+ assert.match(await l('.fe-score').first().innerText(),/15\/15/);
  // An older answer must retain its own apparatus, table and recorded partial score.
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));delete s.paperVersion;
@@ -79,9 +80,10 @@ async function check(browser,lang,width){
   localStorage.setItem(k,JSON.stringify(s));
  },key);
  await page.reload();await click('.pt-navigator');await click('[data-index="22"]');
+ await click('.pt-self-check-question summary');
  assert.match(await l('.fe-answer').innerText(),/My original lab/);
  assert.match(await l('.pt-data-table').innerText(),/1300/);
- assert.match(await l('.fe-score').innerText(),/13.85\/15/);
+ assert.match(await l('.fe-score').first().innerText(),/13.85\/15/);
  await page.goto(url+'mock');await click('[data-mx=start]');
  await assistant.locator('#ai-locked').waitFor();
  await click('[data-mx=closepop]');

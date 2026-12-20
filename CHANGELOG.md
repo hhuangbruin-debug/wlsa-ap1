@@ -2,6 +2,18 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 15:31 · Five-minute warning and practice-style answer review on Olive
+
+- At 05:00 the final mock shows the red timer and an APStudy-style “5 Minutes Left in the Exam” notice with a close button and an automatic submission reminder. Closing it persists across navigation and reloads in the same tab. The notice does not pause the clock or take focus from the editor.
+- Answer review shows white digits on red no-credit tiles, including unanswered questions. Added a results legend and kept hidden score-delivery notices out of the layout. FRQ review uses the practice response and guide panes, green preview row, criterion checkboxes and example responses. Checkboxes save one point each. Finishing the self-check assigns zero to unscored parts. Earlier aggregate scores remain intact until edits. No questions, deadlines, student identifiers or exam weights changed.
+- Ran `python3 build.py`, Node suites, score-service checks, full JavaScript syntax checks in dist, offline reader tests and ZIP integrity checks. Verified the assembled preview download against the local archive. Tested English desktop and Chinese mobile locally, on preview and on Olive. Covered 05:01, 05:00, 04:59, dismissal, reload, expiry, result tile contrast, guide preview, scores from zero to full credit, older saved marks, AI lock and results. Checked the regular practice interface locally. Synthetic score requests were intercepted. Compared live assets with the build.
+- Olive only, release `aafca86a48fbdbbc`, deployment `dpl_8rhJreitEJ3zkSeoRq8xQNymTHkE`. Remote main stayed at `d10fbf9`. The [latest existing GitHub Actions run](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50576049820) concluded with success. No push or production promotion.
+
+## 2026-12-20 15:19 · Restored Olive’s prior FRQ 4 layout
+
+- Reverted the brief right-pane change and restored Olive release `7433e0f2a2945f97`. Both setup paragraphs are back with the diagram on the left. The original production site was unchanged.
+- Verified the live release and compared the live and rebuilt exam files byte for byte with the previous deployment. The rebuild, JavaScript syntax checks and offline ZIP checks passed.
+
 ## 2026-12-20 15:09 · Combined question navigator and continuous lab layout on Olive
 
 - Compared the final with the native Bluebook exam preview. Both sections share one navigator with all 24 questions, solid outlines, current question pin and review flags. Students can jump directly between MCQs and FRQs. The page borders and question strip use solid rules. Physics graphs retain their measurement guides.

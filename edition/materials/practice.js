@@ -1688,14 +1688,24 @@ const practiceUI=(()=>{
    <div class="pt-print">${guide&&FRQ_GUIDES[q.id]?frqGuides.question(q,prompt):prompt}${guide?explanation(q,step,true):''}</div>
   </div>`
  }
+ function selfCheckGrid(response,guide){
+  return `<div class="pt-grid pt-frq pt-self-check-grid">
+    <div class="pt-controls" tabindex="0" role="region" aria-label="Submitted response">
+     <div class="pt-pane">
+      ${response}
+     </div>
+    </div>
+    <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize response panel"><span></span></div>
+    <div class="pt-doc" tabindex="0" role="region" aria-label="Scoring guide">
+     ${guide}
+    </div>
+   </div>`
+ }
  function frqFeedback(a,q){
   const step=a.current,s=frqGuides.score(step),prompt=paper(q);
   return `<div class="pt-work pt-self-check" lang="en" data-question="${q.id}" data-kind="FRQ">
    ${chrome(a,section(q))}
-   <div class="pt-grid pt-frq pt-self-check-grid">
-    <div class="pt-controls" tabindex="0" role="region" aria-label="Submitted response">
-     <div class="pt-pane">
-      <div class="pt-self-check-heading"><h2>Your response</h2><span>${q.id} · ${q.label}</span></div>
+   ${selfCheckGrid(`<div class="pt-self-check-heading"><h2>Your response</h2><span>${q.id} · ${q.label}</span></div>
       ${frqScoreCard(step,a.revoked)}
       <div class="pt-response">
        <div class="pt-past-draft" role="region" aria-label="Your submitted work">${frqEditor.format(step.draft)}</div>
@@ -1705,14 +1715,7 @@ const practiceUI=(()=>{
        </div>
        ${step.note?`<p>Notes · ${esc(step.note)}</p>`:''}
       </div>
-      <details class="pt-self-check-question"><summary>View original question</summary>${prompt}</details>
-     </div>
-    </div>
-    <div class="pt-separator" role="separator" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" aria-label="Resize response panel"><span></span></div>
-    <div class="pt-doc" tabindex="0" role="region" aria-label="Scoring guide">
-     ${solution(q,step)}
-    </div>
-   </div>
+      <details class="pt-self-check-question"><summary>View original question</summary>${prompt}</details>`,solution(q,step))}
    ${bottom(a)}
    <div class="pt-print">${frqGuides.question(q,prompt)}${explanation(q,step,true)}</div>
   </div>`
@@ -1798,7 +1801,7 @@ const practiceUI=(()=>{
   }
  });
  document.addEventListener('change',e=>{
-  if(e.target.dataset.criterion!==undefined)return frqGuides.update(current(),e.target);
+  if(page==='practice'&&e.target.dataset.criterion!==undefined)return frqGuides.update(current(),e.target);
   const f=e.target.dataset.filter;
   if(f==='src')return switchBank(e.target.value);
   if(f==='level'||f==='focus'){browse[f]=e.target.value;updateList(true);$('[data-filter="'+f+'"]')?.focus({preventScroll:true})}
@@ -1954,5 +1957,5 @@ const practiceUI=(()=>{
  });
  return {view,inReader,refreshFRQScore,calculatorTools,saveClock,sourceNote,citation,sourceName,topicLink,unitLinks,saved,capacity,savedCount:()=>stars.size,mastered:x=>mastery(x.ref),masteredCount,
   nextStep,focus,leave,
-  exam:{studentName:()=>load('studentName','')||'Student',questionGrid,zoom,reviewMark,navButton,toggleNav,closeNav,reading,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
+  exam:{studentName:()=>load('studentName','')||'Student',questionGrid,selfCheckGrid,zoom,reviewMark,navButton,toggleNav,closeNav,reading,choices,explanation,figure,icons,caret,changeScale,showBattery,pin}}
 })();

@@ -128,8 +128,19 @@ async function test(browser,lang,width){
  for(let i=20;i<24;i++){
   await l('.pt-navigator').click();await l('[data-fe=go][data-index="'+i+'"]').click();
   assert.equal(await l('.fe-answer').first().innerText(),'Work <b> & '+i);
-  const scores=l('[data-fe-score]');
-  assert.equal(await l('.fe-guide ol li').count(),15);
+  const scores=l('[data-guide-part]');
+  assert(!(await l('.fe-delivery').isVisible()));
+  assert.equal(await l('.pt-doc .fe-guide [data-criterion]').count(),15);
+  assert.equal(await l('.pt-controls .fe-answer').count(),1);
+  assert(await l('.pt-doc').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+  if(i===20){
+   await snap('rubric');
+   await scores.first().locator('[data-view-score="1"]').click();
+   assert.equal((await data()).grades['20-0'],undefined);
+   await l('[data-fe=finish-check]').first().click();
+   await l('[data-fe=finish-check]:disabled').first().waitFor();
+   assert.equal((await data()).grades['20-0'],0);
+  }
   if(i===22)await l('.fe-guide .sg-example figure img').waitFor({state:'attached'});
   if(i===23){
    assert.equal(await scores.count(),2);
@@ -138,13 +149,13 @@ async function test(browser,lang,width){
   }
   let maximum=0;
   for(let j=0;j<await scores.count();j++){
-   const n=await scores.nth(j).locator('button').count()-1;
+   const n=await scores.nth(j).locator('[data-view-score]').count()-1;
    maximum+=n;
-   await scores.nth(j).locator('button').last().click();
+   for(const box of await scores.nth(j).locator('[data-criterion]').all())await box.check();
    await page.waitForFunction(([k,id,n])=>JSON.parse(localStorage.getItem(k)).grades[id]===n,[key,i+'-'+j,n]);
   }
   assert.equal(maximum,15);
-  assert.match(await l('.fe-score').innerText(),/15\/15/);
+  assert.match(await l('.fe-score').first().innerText(),/15\/15/);
   await fit();if(i===23)await snap('guide');
  }
  assert.match(await l('.fe-results').innerText(),/100\/100/);
@@ -155,13 +166,27 @@ async function test(browser,lang,width){
  assert.match(await l('.fe-results').innerText(),/100\/100/);
  // One missing criterion always deducts exactly one point.
  await l('.pt-navigator').click();await l('[data-index="21"]').click();
- await l('[data-fe-score="21-0"] [data-fe-mark="2"]').click();
+ await l('[data-guide-part="21-0"] [data-criterion="2"]').uncheck();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('99/100'));
  await l('.pt-navigator').click();await l('[data-index="22"]').click();
- await l('[data-fe-score="22-0"] [data-fe-mark="3"]').click();
+ await l('[data-guide-part="22-0"] [data-criterion="3"]').uncheck();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('98/100'));
  await l('.pt-navigator').click();await l('[data-index="23"]').click();
- await l('[data-fe-score="23-0"] [data-fe-mark="7"]').click();
+ await l('[data-guide-part="23-0"] [data-criterion="7"]').uncheck();
+ await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('97/100'));
+ // Earlier numeric scores remain valid until their own criteria are edited.
+ await page.evaluate(k=>{
+  const s=JSON.parse(localStorage.getItem(k));delete s.criteria;
+  localStorage.setItem(k,JSON.stringify(s));
+ },key);
+ await page.reload();await l('.pt-navigator').click();await l('[data-index="21"]').click();
+ const partial=l('[data-guide-part="21-0"]');
+ assert.equal(await partial.locator('.sg-highlight').innerText(),'2');
+ assert.equal(await partial.locator('[data-criterion]:checked').count(),0);
+ assert.match(await l('.fe-results').innerText(),/97\/100/);
+ await partial.locator('[data-criterion]').first().check();
+ await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('96/100'));
+ await partial.locator('[data-criterion]').nth(1).check();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('97/100'));
  // An existing five-part submission must keep all five marks and the original prompt.
  await page.evaluate(k=>{
@@ -170,9 +195,10 @@ async function test(browser,lang,width){
   localStorage.setItem(k,JSON.stringify(s));
  },key);
  await page.reload();await l('.pt-navigator').click();await l('[data-index="23"]').click();
- assert.equal(await l('[data-fe-score]').count(),5);
+ assert.equal(await l('[data-guide-part]').count(),5);
+ await l('.pt-self-check-question summary').click();
  assert.match(await l('.pt-controls').innerText(),/optimal design/);
- assert.match(await l('.fe-score').innerText(),/15\/15/);
+ assert.match(await l('.fe-score').first().innerText(),/15\/15/);
  assert.match(await l('.fe-results').innerText(),/98\/100/);
  assert.deepEqual(errors,[]);
  await context.close();

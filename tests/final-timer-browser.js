@@ -27,12 +27,33 @@ async function check(browser,lang,width){
  await page.reload();
  assert.equal(await l('.fe-clock').textContent(),'05:01');
  assert.equal(await l('.fe-clock.urgent').count(),0);
+ const warning=l('.fe-time-warning');
+ assert.equal(await warning.count(),0);
  await click('hide');assert.equal(await l('.fe-clock').textContent(),'--:--');
  await page.clock.setFixedTime(s.deadline-300000);
  await l('.fe-clock.urgent').waitFor();
  assert.equal(await l('.fe-clock').textContent(),'05:00');
  assert.equal(await l('.fe-clock').evaluate(n=>getComputedStyle(n).color),'rgb(189, 16, 36)');
- await l('.pt-navigator').click();await click('check');await l('[data-index="23"]').click();
+ await warning.waitFor();
+ assert.equal(await warning.locator('h2').textContent(),'5 Minutes Left in the Exam');
+ assert.equal(await warning.locator('[role=alert]').count(),1);
+ const rect=await warning.boundingBox(),clock=await l('.fe-clock').boundingBox();
+ assert(rect.y>=clock.y+clock.height&&rect.x>=0&&rect.x+rect.width<=width);
+ await shot('warning');
+ await page.clock.setFixedTime(s.deadline-299000);
+ await page.waitForFunction(()=>document.querySelector('.fe-clock').textContent==='04:59');
+ assert.equal(await warning.count(),1);
+ await l('.pt-navigator').click();await click('check');
+ await warning.waitFor();
+ if(lang==='en'){
+  await click('dismiss-warning');
+  assert(await l('.fe-clock').evaluate(n=>n===document.activeElement));
+  await page.reload();await l('.fe-clock').waitFor();
+  assert.equal(await warning.count(),0);
+ }
+ await l('[data-index="23"]').click();
+ await l('#ptDraft').waitFor();
+ assert.equal(await warning.count(),lang==='en'?0:1);
  await l('#ptDraft').fill('Last response');
  await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).answers[23].draft==='Last response',key);
  assert(await l('.fe-clock').evaluate(n=>n.getBoundingClientRect().top>=0&&n.getBoundingClientRect().top<120));
@@ -43,7 +64,7 @@ async function check(browser,lang,width){
  await l('.pt-equation-dialog[open]').waitFor();
  await page.clock.setFixedTime(s.deadline);
  await l('.fe-over').waitFor();
- assert.equal(await l('dialog[open]').count(),0);
+ assert.equal(await l('dialog[open],.fe-time-warning').count(),0);
  const saved=await data();
  assert.equal(saved.submitted,s.deadline);
  assert(saved.timedOut);
@@ -64,9 +85,17 @@ async function check(browser,lang,width){
  await page.goto(url);await l('.fe-results').waitFor();
  assert.match(await l('.fe-results').innerText(),/2\/40/);
  assert.equal(await l('#ptDraft,.fe-clock,[data-fe=start]').count(),0);
+ await l('.pt-navigator').click();await l('[data-index="19"]').click();
+ await l('.pt-navigator').click();
+ const misses=l('.bb-nav-popover .is-incorrect .bb-square-number');
+ assert.equal(await misses.count(),19);
+ assert(await misses.evaluateAll(ns=>ns.every(n=>getComputedStyle(n).color==='rgb(255, 255, 255)')));
+ assert.equal(await l('.bb-square.is-incorrect.is-unanswered').count(),0);
+ assert.equal(await l('.bb-square[aria-current=step]').innerText(),'20');
+ await shot('diagnosis');
  assert.deepEqual(errors,[]);
  await page.close();
- console.log(lang,width,'red threshold, sticky timer, expiry, saved answers, transition, falling confetti and return passed');
+ console.log(lang,width,'red threshold, five-minute popup, sticky timer, expiry, saved answers, transition, falling confetti and return passed');
 }
 async function recovery(browser){
  const page=await browser.newPage();

@@ -76,6 +76,7 @@ body:has(.fe-end)>:is(header,footer){display:none}
 .fe-fields input{display:block;width:100%;box-sizing:border-box;line-height:1.4;font-family:inherit;font-size:16px;padding:12px;margin-top:7px;border:1px solid #8397ac;border-radius:7px;background:white;color:#182f50}
 .fe-fields input:focus{outline:2px solid #2454b7;outline-offset:2px}
 .fe-entry aside{font-size:.93rem}
+.fe-reader .fe-delivery[hidden],.fe-end .fe-delivery[hidden]{display:none}
 .fe-delivery:not([hidden]){display:block;color:#922e18}
 .pt-work.fe-reader .pt-bottom .pt-exit{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.16;text-decoration:none}
 @media(max-width:450px){
@@ -90,14 +91,11 @@ body:has(.fe-end)>:is(header,footer){display:none}
  .fe-reader .pt-review-bar{height:auto;min-height:66px}
  .fe-reader .pt-review-bar .btn{min-width:auto;padding-inline:10px}
 }
-.fe-guide .sg-part{padding-top:20px;border-top:1px solid #bbb;margin-top:20px}
-.fe-guide .sg-title{padding-bottom:12px}
-.fe-guide .sg-title h2{font-weight:700}
-.fe-guide ol{margin:12px 0;padding-left:24px}
-.fe-guide li{margin:10px 0}
-.fe-guide .sg-example{margin-bottom:10px}
-.fe-guide .sg-example .pt-line{margin-top:8px}
 .fe-reader .pt-subparts .pt-captioned{margin:18px auto}
+.fe-guide .sg-example .pt-line{line-height:1.55;padding-block:3px;overflow-wrap:anywhere}
+.fe-guide .sg-criteria span{min-width:0;overflow-x:auto}
+.fe-reader .bb-nav-popover .bb-feedback-legend{gap:8px 15px}
+.fe-reader .bb-legend-result.is-pending{border-style:solid}
 .fe-guide .fe-source{margin:18px 0;font-size:14px;line-height:1.5}
 .fe-guide .fe-source a{text-decoration:underline;color:var(--exam-blue)}
 .fe-reader .fe-experiment{height:0;border:0;border-top:1px solid #555;margin:32px 0 22px}
@@ -137,3 +135,17 @@ body:has(.fe-end)>:is(header,footer){display:none}
  .fe-reader .bb-nav-popover .bb-legend{gap:12px}
  .fe-reader .pt-single.pt-frq .pt-subparts{padding-left:24px}
 }
+
+/* APStudy's nonmodal five-minute notice sits just below the final exam header. */
+.fe-reader .pt-top>.fe-time-warning{
+ position:absolute;z-index:29;top:100%;left:50%;transform:translateX(-50%);
+ display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px;
+ box-sizing:border-box;width:min(25rem,100% - 20px);padding:8px 6px 8px 12px;
+ border-radius:0 0 6px 6px;background:#1e1e1e;color:white;text-align:left;
+ font:400 14px/1.35 "Practice Roboto",Arial,sans-serif;box-shadow:0 5px 12px #0003
+}
+.fe-reader .fe-time-warning h2{margin:0;font:700 16px/1.3 "Practice Roboto",Arial,sans-serif;color:inherit;letter-spacing:normal}
+.fe-reader .fe-time-warning p{margin:3px 0 0;color:inherit;font:inherit}
+.fe-reader .fe-time-warning button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.fe-reader .fe-time-warning button:hover{background:#ffffff25}
+.fe-reader .fe-time-warning button:focus-visible{outline:2px solid white;outline-offset:-3px}

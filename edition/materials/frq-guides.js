@@ -34,9 +34,9 @@ const frqGuides=(()=>{
   return `The response accurately includes <strong>${count}</strong> of the following criteria.`
  }
  function partMarkup(key,part,mark,readOnly,print){
-  const max=part.criteria.length,label=name(key);
+  const max=part.criteria.length,label=part.label||name(key);
   const saved=print?null:selection(max,mark?.score,mark?.checks);
-  const shown=saved?.score??max;
+  const shown=saved?.score??mark?.previousScore??max;
   const disabled=readOnly?' disabled':'';
   const cells=Array.from({length:max+1},(_,n)=>{
    const highlight=n===shown?' class="sg-highlight"':'';
@@ -46,7 +46,7 @@ const frqGuides=(()=>{
   const criteria=part.criteria.map((text,i)=>{
    const control=print?'<span class="sg-box"></span>':
     `<input type="checkbox" data-criterion="${i}" aria-label="${label}, criterion ${i+1}"${saved?.checks.includes(i)?' checked':''}${disabled}>`;
-   return `<label>${control}<span>1 point is earned for ${text}</span></label>`
+   return `<label>${control}<span>${part.fullSentences?'':'1 point is earned for '}${text}</span></label>`
   }).join('');
   return `<section class="sg-part" data-guide-part="${key}" aria-label="${label}">
    <div class="sg-rubric">
@@ -114,5 +114,5 @@ const frqGuides=(()=>{
   window.addEventListener('afterprint',()=>sheet.classList.remove('sg-only'),{once:true});
   window.print()
  }
- return {render,update,printGuide,question,score,total,selection}
+ return {render,update,partMarkup,preview,printGuide,question,score,total,selection}
 })();

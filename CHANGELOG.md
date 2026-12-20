@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:04 · Restore revision quiz answers and feedback
+
+- The textbook reader removed quiz controls along with the source site's demo and upload controls. Restored all eight Chapter 1 Concept Review questions with separate A–D rows, independent radio groups, Check answer and Show answer. Each question displays the key and original explanation. Changing the choice clears stale feedback. No change to practice scores or storage.
+- Integrated the latest workbook guide release. The standard build, all six Node suites, generated JavaScript syntax checks, ZIP integrity and seven-part archive comparison passed. Chrome verified all eight questions in English and Chinese locally and from the extracted offline edition, including empty selection, reveal, hide, incorrect and correct answers, keyboard retry and typeset explanations. Reader navigation, saved responses and reload checks passed.
+
 ## 2026-12-20 11:03 · Verified workbook audit on Olive
 
 - Olive serves release `f52c3adb66c763f2` from `5d127cc`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573362779) passed. The original production domain was untouched.

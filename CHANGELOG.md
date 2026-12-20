@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:03 · Verified workbook audit on Olive
+
+- Olive serves release `f52c3adb66c763f2` from `5d127cc`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573362779) passed. The original production domain was untouched.
+- Chrome checked both corrected and formerly accepted answers, WP-34, review and print content, and all four revised FRQ guides in English and Chinese on the preview and Olive. The seven files downloaded from Olive reassembled into the same 55,798,739-byte ZIP as the tested build, verified by SHA-256.
+
 ## 2026-12-20 11:01 · Workbook answer and scoring guide audit
 
 - Reviewed all 282 workbook MCQs and 44 FRQs. Corrected WK-23 from C to A and WK-70 from B to D under the workbook’s constant-deceleration assumption. Recalculate saved verdicts while retaining the response and original grade. A direct comparison with the prior label release confirmed identical prompts, choice text and order. Only those two keys changed in the workbook records.

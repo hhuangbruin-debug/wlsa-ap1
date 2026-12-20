@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:19 · Mock exam answer and scoring guide audit
+
+- Reviewed the 336 multiple-choice and 32 free-response placements in Forms A through H. No answer letters needed changing. Checked all 1,111 random-bank keys against the original marked answers and all 46 eligible written-response point allocations against the source guides. The question banks, choices, order, saved answers and score weights are unchanged.
+- Updated five workbook-based mock reviews and replaced ten unit-bank MCQ explanations and eight written-response guides. Fixes include the half-period in D6, launch speed in C’s third FRQ, signed velocity changes in E’s third FRQ, and the scale of the cylinder inertia in random mode. Corrected guides follow each question in both ordinary and enlarged review.
+- Built with `python3 build.py`. All seven Node suites, generated JavaScript syntax, archive integrity and the seven-part comparison passed. New regression checks grade both correct and incorrect answers across all fixed forms. Chrome checked English desktop and Chinese mobile review, enlargement and saved self-scores locally, using stand-in images for the remote library. Extracted offline Forms A and B passed in both languages. The full mock implementation is on the Olive branch.
+
 ## 2026-12-20 11:13 · Verified multiline equations on Olive
 
 - Olive now serves release `b7ba938728afb4b4` from `7bf45ef` on `codex/olive-original-parity`, deployment `dpl_AMVp9tUsb8wbXPSLxQYqFRht4a5k`. The original production release remains `3a66c114aa4e5096`. Integrated the concurrent workbook scoring and revision Concept Review updates before deployment.

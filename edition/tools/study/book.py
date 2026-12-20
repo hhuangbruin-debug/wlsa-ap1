@@ -139,8 +139,7 @@ def rich(text, eq):
         if not i % 2:
             out.append(escape(UNIT.sub("\u00a0", token), quote=True))
             continue
-        body = eq[token]
-        value = '<math xmlns="http://www.w3.org/1998/Math/MathML">' + body + "</math>"
+        value = eq[token]
         if parts[i + 1].startswith(tuple("，。？！、）")):
             # Native MathML can otherwise put the comma at the start of a line.
             value = '<span class="book-term">' + value + parts[i + 1][0] + "</span>"

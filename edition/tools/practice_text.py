@@ -69,7 +69,7 @@ def inline_text(s, equations):
 
     parts = EQUATION.split(s)
     return "".join(
-        '<math xmlns="http://www.w3.org/1998/Math/MathML">' + equations[item] + "</math>"
+        equations[item]
         if i % 2 else text(item)
         for i, item in enumerate(parts)
     )

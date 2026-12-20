@@ -80,10 +80,11 @@ r=subprocess.run(['pandoc','-f','markdown','-t','html','--mathml','--wrap=none']
 assert not r.stderr,r.stderr
 m=re.findall(r'<semantics>(.*?)<annotation',r.stdout)
 assert len(m)==len(eq)
-eq=dict(zip(eq,m))
+from edition.tools.radicals import equations
+eq=equations(dict(zip(eq,m)))
 for group in [*data.values(),*english.values()]:
  for x in group:
-  for k,v in x.items():x[k]=re.sub(r'\$(.*?)\$',lambda z:'<math xmlns="http://www.w3.org/1998/Math/MathML">'+eq[z[1]]+'</math>',v)
+  for k,v in x.items():x[k]=re.sub(r'\$(.*?)\$',lambda z:eq[z[1]],v)
 def packed(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
 paths=json.loads(Path('materials/levels.json').read_text())
 assert len(paths['data'])==len(refs)
@@ -98,6 +99,11 @@ def uri(p):
  return 'data:'+t+';base64,'+base64.b64encode(p.read_bytes()).decode()
 assets={str(p.relative_to(P)):uri(p) for s in ['art','fonts'] for p in (P/s).glob('*') if p.suffix in ['.svg','.webp','.otf','.woff2']}
 html=Path('materials/index.html').read_text().replace('{{COUNT}} 道原创训练题',str(len(data['mcq'])+len(data['frq']))+' 道原创训练题')
+# Keep the standalone classic download self-contained, including radical fonts.
+katex=Path('edition/node_modules/katex')
+katex_css=(katex/'dist/katex.min.css').read_text()
+katex_css=re.sub(r'url\(fonts/([^)]+\.woff2)\)',lambda match:'url('+uri(katex/'dist/fonts'/match[1])+')',katex_css)
+html=html.replace('</head>','<style>'+katex_css+'</style></head>')
 # Stamp all linked code, question data, and the ZIP together. Use one digest per release.
 # Localize static labels before execution, including SVG text and accessible names.
 pattern=re.compile('|'.join(map(re.escape,sorted(ui,key=len,reverse=True))))
@@ -132,6 +138,7 @@ for script in ['icons','data','runtime']:
  html=html.replace(f'<script src="{script}.js"></script>','<script>'+(P/(script+'.js')).read_text()+'</script>')
 assert '<script src=' not in html
 with zipfile.ZipFile(P/'AP_Physics_1_2027.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
+ z.write(katex/'LICENSE','licenses/katex.txt')
  z.write(P/'AP_Physics_1_Bilingual_Reference.pdf','AP_Physics_1_Bilingual_Reference.pdf')
  z.writestr('AP_Physics_1_Henry_Huang.html',html)
  for p in (P/'fonts').glob('*.txt'):z.write(p,'licenses/'+p.name)

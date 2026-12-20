@@ -8,6 +8,7 @@ from pathlib import Path
 
 import shutil
 from tools.practice_figures import build_figures
+from tools.radicals import equations
 from tools.frq_guides import compile_guides
 from tools.practice_extra import add_questions, compile_extras
 from tools.practice_text import read_transcripts, compile_transcripts
@@ -203,15 +204,13 @@ def center_vector_accents(markup):
     )
 
 
-eq = {key: center_vector_accents(value) for key, value in zip(eq, m)}
+eq = equations({key: center_vector_accents(value) for key, value in zip(eq, m)}, typeset)
 for group in [*data.values(), *english.values(), list(notes.values())]:
     for x in group:
         for k, v in x.items():
             x[k] = re.sub(
                 r"\$(.*?)\$",
-                lambda z: '<math xmlns="http://www.w3.org/1998/Math/MathML">'
-                + eq[z[1]]
-                + "</math>",
+                lambda z: eq[z[1]],
                 v,
             )
 
@@ -232,7 +231,7 @@ reference = subprocess.run(
 ).stdout
 
 reference = center_vector_accents(reference)
-workbook_math = eq | {key: center_vector_accents(value) for key, value in unit_math.items()}
+workbook_math = eq | equations({key: center_vector_accents(value) for key, value in unit_math.items()})
 extra_ids = {row['id'] for row in extra}
 extra_art = {key: artwork.pop(key) for key in list(artwork) if key.split(':')[0] in extra_ids}
 compiled = compile_transcripts(transcripts, workbook_math, artwork)

@@ -3,7 +3,7 @@
 const katex = require('katex');
 const tex = String.raw;
 const math = expression => katex.renderToString(expression, {
-  output: 'mathml', strict: 'error', throwOnError: true, trust: false
+  output: expression.includes('\\sqrt') ? 'htmlAndMathml' : 'mathml', strict: 'error', throwOnError: true, trust: false
 });
 const group = (title, content) =>
   `<details><summary>${title}</summary>${content}</details>`;

@@ -1746,17 +1746,6 @@ const examTools=(()=>{
  const colors=['yellow','blue','pink'];
  const lines=()=>[...context.content.querySelectorAll(lineSelector)].filter(x=>!x.querySelector(lineSelector));
  const pictures=()=>[...context.content.querySelectorAll(pictureSelector)];
- function parts(line){
-  let position=0;
-  const list=[];
-  function visit(n){
-   if(n.nodeType===3||n.localName==='math'){
-    const start=position;position+=n.textContent.length;
-    if(start!==position)list.push({node:n,start,end:position})
-   }else for(const child of n.childNodes)visit(child)
-  }
-  visit(line);return list
- }
  function save(){
   try{localStorage.setItem(context.storageKey,JSON.stringify(context.notes))}
   catch{
@@ -1775,15 +1764,7 @@ const examTools=(()=>{
   const range=sel.getRangeAt(0).cloneRange(),ranges=[];
   lines().forEach((line,i)=>{
    if(!range.intersectsNode(line))return;
-   function offset(node,n,fallback){
-    if(!line.contains(node))return fallback;
-    const before=document.createRange();before.selectNodeContents(line);
-    before.setEnd(node,n);return before.toString().length
-   }
-   const source=line.textContent;
-   let a=offset(range.startContainer,range.startOffset,0),b=offset(range.endContainer,range.endOffset,source.length);
-   for(const {node,start,end} of parts(line))if(node.localName==='math'&&start<b&&end>a){a=Math.min(a,start);b=Math.max(b,end)}
-   const text=source.slice(a,b);
+   const {start:a,end:b,text}=annotationLine(line).selection(range);
    if(text.trim())ranges.push({i,a,b,text})
   });
   if(!ranges.length)return;
@@ -1820,13 +1801,13 @@ const examTools=(()=>{
   });
   for(const [i,ranges] of groups){
    const line=nodes[i];if(!line)continue;
-   const pieces=parts(line),source=line.textContent;
+   const {parts:pieces,source}=annotationLine(line);
    for(const {a,b,text,h,index} of ranges.sort((r,s)=>s.a-r.a)){
     if(source.slice(a,b)!==text)continue;
-    for(const {node,start,end} of pieces){
+    for(const {node,start,end,math} of pieces){
      if(a>=end||b<=start)continue;
      const mark=el('mark','');styleInk(mark,h,index);
-     if(node.localName==='math'){node.before(mark);mark.append(node);continue}
+     if(math){node.before(mark);mark.append(node);continue}
      const lo=Math.max(0,a-start),hi=Math.min(b-start,node.length);
      if(lo>=hi)continue;
      const piece=node.splitText(lo);

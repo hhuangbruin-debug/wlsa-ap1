@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 
 from tools import frq_figures
+from tools.radicals import equations
 from tools.practice_text import EQUATION, blocks, inline_text
 
 
@@ -53,10 +54,10 @@ def compile_guides(questions):
                 assert "$" not in EQUATION.sub("", text) and "[[" not in text, (name, key)
                 formulas.update(EQUATION.findall(text))
 
-    math = json.loads(subprocess.run(
+    math = equations(json.loads(subprocess.run(
         ["node", "tools/practice_math.cjs"], input=json.dumps(sorted(formulas)),
         text=True, stdout=subprocess.PIPE, check=True,
-    ).stdout)
+    ).stdout))
     for guide in guides.values():
         for part in guide["parts"].values():
             part["criteria"] = [criterion_html(c, math) for c in part["criteria"]]

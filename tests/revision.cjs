@@ -39,6 +39,13 @@ assert(images>400);
 assert.equal(formulas,3365);
 assert.deepEqual(fs.readFileSync('dist/revision-notes/assets/katex.min.css'),
  fs.readFileSync('edition/node_modules/katex/dist/katex.min.css'),'Reader and editor must use the renderer’s stylesheet');
+// Every accessible square root must be paired with a visible KaTeX radical.
+for(const file of ['data.js','classic/data.js','revision-notes/data.js']){
+ const data=fs.readFileSync('dist/'+file,'utf8').replaceAll('\\"','"');
+ const roots=(data.match(/<msqrt\b/g)||[]).length;
+ assert(roots>0);
+ assert.equal((data.match(/class="mord sqrt\b/g)||[]).length,roots,'Unpaired square root in '+file);
+}
 const root=fs.readFileSync('dist/index.html','utf8');
 assert(root.includes('revision-notes/assets/katex.min.css'));
 assert(fs.readFileSync('dist/runtime.js','utf8').includes('#revision/'));

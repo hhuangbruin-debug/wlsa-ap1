@@ -47,7 +47,7 @@ function home(){
 }
 const heading=(h,p,act='')=>`<div class="heading"><div><h1>${h}</h1><p>${p}</p></div><div>${act}${stamp}</div></div>`;
 const crumb=arr=>`<div class="crumb"><a href="#home">复习总览</a>${arr.map(([url,label])=>ic('ChevronRight',14)+(url?`<a href="#${url}">${label}</a>`:label)).join('')}${stamp}</div>`;
-const eq=t=>`<div class="equations">${t.math.split(';</math>').join('').split(';<math').map((m,j)=>'<span>'+(j?'<math':'')+m+'</span>').join('')}</div>`;
+const eq=t=>`<div class="equations">${t.math.split(';</math>').join('').split(/;(?=<(?:math|span)\b)/).map(m=>'<span>'+m+'</span>').join('')}</div>`;
 const per=(arr,x)=>arr.filter(t=>unit(t)===unit(x)),rel=(arr,x)=>per(arr,x).sort((a,b)=>Number(b.ref===x.ref)-Number(a.ref===x.ref));
 const demo=x=>M.indexOf(x)%3===0;
 function tabs(items,active,fn){return `<div class="tabs">${Object.entries(items).map(([k,t])=>`<a class="${k==active?'on':''}" href="#${fn(k)}">${t}</a>`).join('')}</div>`}

@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:59 · Continuous square roots in practice, mock exams, lessons and reference material
+
+- Replaced the visible native radical glyph and separate browser rule with KaTeX's SVG path for each root expression. Preserved the original MathML and highlight offsets, including in the timed exam. The reference sheet, scoring guides, formula lookup and classic edition use the same rendering online and offline.
+- Verified all 267 square roots in the combined data, 112 in classic and 138 in revision have matching typeset radicals. Chrome screenshots at 8× showed a continuous join in WG-23 B and D. Pixel checks confirmed space over the 2 at 2×. Old and new highlights survived a same-origin upgrade and reload in English and Chinese.
+- The standard build, six Node suites, generated JS syntax, offline integrity and seven-part comparison passed. Local Chrome passed the practice, equation editor and revision tests including extracted offline use. The lesson, formula and timed mock checks passed at 320, 390 and 1440 px.
+
 ## 2026-12-20 10:54 · Rebuild revision formulas with the shared KaTeX version
 
 - Re-typeset all 3,365 archived equations from their embedded LaTeX in the ordinary build. The old textbook markup used different classes for accents, sizing and spacing from the editor stylesheet. The web and offline readers now use the same renderer as the editor. Preserved all source LaTeX, display modes, surrounding HTML, search text and 432 image placements across 376 pages. The existing torque correction still applies.

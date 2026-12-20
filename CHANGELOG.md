@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:20 · Verified mock guides on Olive
+
+- Olive serves `4a62f2a0d5f97806` from `bebd00f`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50574948445) passed. The original production site was unchanged.
+- On the preview and Olive, Chrome checked representative saved reviews from Forms A–H and random mode in English and Chinese. Remote question images loaded, ordinary and enlarged guides agreed, and self-assessed points survived reload. The seven hosted offline parts produced a 55,810,695-byte ZIP with the same SHA-256 as the tested local build.
+
 ## 2026-12-20 11:19 · Mock exam answer and scoring guide audit
 
 - Reviewed the 336 multiple-choice and 32 free-response placements in Forms A through H. No answer letters needed changing. Checked all 1,111 random-bank keys against the original marked answers and all 46 eligible written-response point allocations against the source guides. The question banks, choices, order, saved answers and score weights are unchanged.

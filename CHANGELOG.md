@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 09:39 · Equation editor verified on OLIVE
+
+- Promoted deployment `dpl_6AEvGsU7zA3nEPFYPJCTtrR55MrG` from source commit `e3000df` to `wlsa-ap1-olive.vercel.app`, release `e4b7f44029f1b5d3`.
+- GitHub Actions [50565933681](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50565933681) passed. On the live OLIVE alias, Chrome verified LaTeX insertion, editing, persistence after reload, submitted display, and AI review text in English and Chinese. The release JSON and offline download piece respond successfully.
+- The original `wlsa-ap1.vercel.app` still serves release `3a66c114aa4e5096`. The discontinued preview was not used.
+
 ## 2026-12-20 09:35 · Free response LaTeX equation editor
 
 - Added a separate Equation (LaTeX) toolbar button with a live preview, input validation, and the ability to reopen an inserted formula for editing. Formulas render with locally bundled KaTeX in both the website and offline edition.

@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 09:35 · Free response LaTeX equation editor
+
+- Added a separate Equation (LaTeX) toolbar button with a live preview, input validation, and the ability to reopen an inserted formula for editing. Formulas render with locally bundled KaTeX in both the website and offline edition.
+- Saved responses keep the original LaTeX in their compact draft structure. Submitted formulas expose that source in `data-latex` and MathML annotations; AI review receives the response as text with `$...$` formulas. Existing draft and image storage identifiers are unchanged.
+- Validation: `python3 build.py` passed; every generated JavaScript file passed `node --check`; the offline ZIP passed integrity checking and its seven download pieces matched byte for byte. All Node suites passed. Chrome passed equation insert, invalid-input rejection, reload, editing, submission, and AI handoff in English and Chinese and in the extracted offline edition. The full practice browser suite passed in English desktop, Chinese mobile, and Chinese offline; revision and saved-attempt regression checks passed in both languages. OLIVE deployment is pending.
+
 ## 2026-12-20 04:01 · Full-topic review verified on OLIVE
 
 - Promoted deployment `dpl_2kNDtkNaL3RBR2rRa9JroadM2Vwh`, release `296a9e6f5eaa8022`, from branch commit `254ece2` to `wlsa-ap1-olive.vercel.app`. GitHub Actions [50532575734](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50532575734) passed.

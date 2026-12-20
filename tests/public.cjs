@@ -74,7 +74,7 @@ for(const lang of ['zh','en']){
    const strip=visible.indexOf('class="pt-strip"'),stem=visible.indexOf('data-reading="stem"'),box=visible.indexOf('id="ptDraft"');
    assert(strip>=0&&strip<stem&&stem<box,q.id+' unexpected FRQ order');
    assert.deepEqual([...visible.matchAll(/data-edit="(\w+)"/g)].map(m=>m[1]),
-    ['bold','italic','underline','symbols','cut','copy','paste','undo','redo','superscript','subscript','indent','image'])
+    ['bold','italic','underline','symbols','equation','cut','copy','paste','undo','redo','superscript','subscript','indent','image'])
   }
  }
  assert.doesNotMatch(visit('practice'),/\p{Script=Han}/u,'English practice overview');

@@ -2,12 +2,14 @@
 // Store only text and a small vocabulary of formatting, never student HTML.
 const frqEditor=(()=>{
  const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const attribute=s=>escape(s).replaceAll('"','&quot;').replaceAll("'",'&#39;');
  const tags=new Set(['b','i','u','strong','em','sub','sup','div','p','blockquote','br']);
  const imageId=/^[a-f0-9-]{36}$/;
  function pack(node){
   if(node.nodeType===3)return node.data;
   const tag=node.localName;
   if(tag==='img'&&imageId.test(node.dataset.photo))return ['img',node.dataset.photo];
+  if(tag==='span'&&node.classList.contains('pt-equation')&&typeof node.dataset.latex==='string')return ['math',node.dataset.latex];
   let children=Array.from(node.childNodes,pack);
   if(tags.has(tag))return [tag,...children];
   // Some engines use styled spans instead of b, i or u.
@@ -22,6 +24,12 @@ const frqEditor=(()=>{
   if(!Array.isArray(item))return '';
   const [tag,...children]=item;
   if(tag==='img'&&imageId.test(children[0]))return '<img data-photo="'+children[0]+'" alt="'+photoAlt+'">';
+  if(tag==='math'&&typeof children[0]==='string'){
+   const tex=children[0];
+   let rendered=escape(tex);
+   try{if(window.katex)rendered=katex.renderToString(tex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000})}catch{}
+   return '<span class="pt-equation" data-latex="'+attribute(tex)+'" contenteditable="false" tabindex="0" title="Double-click or press Enter to edit equation" aria-label="Equation: '+attribute(tex)+'">'+rendered+'</span>'
+  }
   if(tag==='br')return '<br>';
   const content=children.map(format).join('');
   return tags.has(tag)?'<'+tag+'>'+content+'</'+tag+'>':content
@@ -30,6 +38,15 @@ const frqEditor=(()=>{
   if(!box.childNodes)return box.value;
   const children=Array.from(box.childNodes,pack);
   return children.every(c=>typeof c==='string')?children.join(''):['',...children]
+ }
+ function plain(item){
+  if(typeof item==='string')return item;
+  if(!Array.isArray(item))return '';
+  const [tag,...children]=item;
+  if(tag==='math')return '$'+String(children[0]||'')+'$';
+  if(tag==='img')return '[Attached work]';
+  if(tag==='br')return '\n';
+  return children.map(plain).join('')+(['div','p','blockquote'].includes(tag)?'\n':'')
  }
 
  // Keep photos out of the localStorage quota used for progress and grades.
@@ -81,6 +98,7 @@ const frqEditor=(()=>{
   italic:'<path stroke-linecap="butt" d="M9 3.6h7M4 16.4h7m1.5-12.8-5 12.8"/>',
   underline:'<path d="M5.5 3.5v6.8a4.5 4.5 0 0 0 9 0V3.5M3.6 17.5h12.8"/>',
   symbols:'<path stroke-width="1.8" d="M2.5 14v2.2h5v-1.6a6 6 0 1 1 5 0v1.6h5V14"/>',
+  equation:'<path d="M3 4h14M3 16h14M7.5 6.5 4 10l3.5 3.5M12.5 6.5 16 10l-3.5 3.5"/>',
   cut:'<g stroke-width="1.8"><circle cx="4.7" cy="15.6" r="2.8"/><circle cx="15.3" cy="15.6" r="2.8"/><path d="M6.6 13.6 16.2 1.4M13.4 13.6 3.8 1.4"/></g>',
   copy:'<path d="M5.5 4V2.5A1.5 1.5 0 0 1 7 1h9.5A1.5 1.5 0 0 1 18 2.5v11a1.5 1.5 0 0 1-1.5 1.5H15"/><rect x="2" y="4" width="12.5" height="15" rx="1.5"/><path d="M5 8h6.5M5 11.5h6.5M5 15h3"/>',
   paste:'<path d="M4.5 2.8H2.8Q1 2.8 1 4.6v10Q1 16 2.5 16h4M11 2.8h1.7q1.5 0 1.5 1.5v2M4.5 2.3h1.8a1.5 1.5 0 0 1 3 0H11V5H4.5z"/><rect x="6.5" y="6.5" width="12" height="12.5" rx="1.4"/><path d="M9.5 10h6m-6 3h6m-6 3h3"/>',
@@ -165,9 +183,40 @@ const frqEditor=(()=>{
   position();
   window.addEventListener('resize',position)
  }
+ function openFrqEquation(button,insert,existing){
+  const popup=document.createElement('dialog');
+  popup.className='pt-equation-dialog';
+  popup.setAttribute('aria-label',existing?'Edit equation':'Insert equation');
+  popup.innerHTML=`<form method="dialog"><div class="pt-equation-head"><h2>${existing?'Edit equation':'Insert equation'}</h2><button type="button" data-close aria-label="Close">${ic('X',20)}</button></div>
+   <label for="ptEquationSource">LaTeX formula</label><textarea id="ptEquationSource" rows="3" spellcheck="false" placeholder="\\frac{1}{2}mv^2"></textarea>
+   <p class="pt-equation-help">Enter LaTeX without $ signs. The formula and its source are saved with your response.</p>
+   <div class="pt-equation-preview" aria-label="Equation preview"></div><p class="pt-equation-error" role="alert"></p>
+   <div class="pt-equation-actions"><button type="button" data-cancel>Cancel</button><button type="submit" data-insert>${existing?'Save equation':'Insert equation'}</button></div></form>`;
+  const source=popup.querySelector('textarea'),preview=popup.querySelector('.pt-equation-preview');
+  const error=popup.querySelector('.pt-equation-error'),submit=popup.querySelector('[data-insert]');
+  source.value=existing?.dataset.latex||'';
+  function refresh(){
+   const tex=source.value.trim();
+   try{
+    if(!tex||tex.length>1000)throw Error(tex?'Keep the equation under 1,000 characters.':'Enter a formula to preview it.');
+    if(!window.katex)throw Error('Equation renderer is unavailable. Reload this page.');
+    preview.innerHTML=katex.renderToString(tex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000});
+    error.textContent='';submit.disabled=false
+   }catch(e){preview.replaceChildren();error.textContent=e.message;submit.disabled=true}
+  }
+  source.addEventListener('input',refresh);
+  popup.querySelector('[data-close]').onclick=()=>popup.close();
+  popup.querySelector('[data-cancel]').onclick=()=>popup.close();
+  popup.querySelector('form').onsubmit=e=>{
+   e.preventDefault();refresh();if(submit.disabled)return;
+   const tex=source.value.trim();popup.close();insert(tex,existing)
+  };
+  popup.onclose=()=>{popup.remove();if(button.isConnected)button.focus({preventScroll:true})};
+  document.body.append(popup);popup.showModal();source.focus();refresh()
+ }
  const groups=[
   [['bold','Bold (Ctrl+B)'],['italic','Italic (Ctrl+I)'],['underline','Underline (Ctrl+U)']],
-  [['symbols','Special characters']],
+  [['symbols','Special characters'],['equation','Equation (LaTeX)']],
   [['cut','Cut (Ctrl+X)'],['copy','Copy (Ctrl+C)'],['paste','Paste (Ctrl+V)']],
   [['undo','Undo (Ctrl+Z)'],['redo','Redo (Ctrl+Y)']],
   [['superscript','Superscript'],['subscript','Subscript']],
@@ -176,7 +225,7 @@ const frqEditor=(()=>{
  const toggles=['bold','italic','underline','superscript','subscript'];
  function control([key,label]){
   return `<button type="button" data-edit="${key}" title="${label}" aria-label="${label}" aria-controls="ptDraft"
-   ${toggles.includes(key)?'aria-pressed="false"':''} ${key==='symbols'?'aria-haspopup="dialog"':''}
+   ${toggles.includes(key)?'aria-pressed="false"':''} ${['symbols','equation'].includes(key)?'aria-haspopup="dialog"':''}
    ${key==='undo'||key==='redo'?'disabled':''}>${frqIcon(key)}</button>`
  }
  function view(draft){
@@ -231,6 +280,10 @@ const frqEditor=(()=>{
    if(!b||b.disabled)return;
    const command=b.dataset.edit;
    if(command==='symbols')return openFrqSymbols(b,s=>apply('insertText',s));
+   if(command==='equation')return openFrqEquation(b,(tex,existing)=>{
+    if(existing?.isConnected){existing.outerHTML=format(['math',tex]);box.dispatchEvent(new Event('input',{bubbles:true}))}
+    else if(apply('insertHTML',format(['math',tex])+' '))box.dispatchEvent(new Event('input',{bubbles:true}))
+   });
    if(command==='image')return picker.click();
    if(command==='paste'){
     try{apply('insertText',await navigator.clipboard.readText())}
@@ -263,10 +316,21 @@ const frqEditor=(()=>{
    else apply('insertText',e.dataTransfer.getData('text/plain'))
   });
   box.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&e.target.closest?.('.pt-equation')){
+    e.preventDefault();openFrqEquation(toolbar.querySelector('[data-edit=equation]'),(tex,existing)=>{
+     existing.outerHTML=format(['math',tex]);box.dispatchEvent(new Event('input',{bubbles:true}))
+    },e.target.closest('.pt-equation'));return
+   }
    if(e.isComposing)return;
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){
     e.preventDefault();apply('redo')
    }
+  });
+  box.addEventListener('dblclick',e=>{
+   const equation=e.target.closest('.pt-equation');
+   if(equation)openFrqEquation(toolbar.querySelector('[data-edit=equation]'),(tex,existing)=>{
+    existing.outerHTML=format(['math',tex]);box.dispatchEvent(new Event('input',{bubbles:true}))
+   },equation)
   });
   for(const event of ['focus','keyup','pointerup','input'])box.addEventListener(event,update);
   box.addEventListener('blur',update);
@@ -276,5 +340,5 @@ const frqEditor=(()=>{
   const box=document.activeElement;
   if(box?.id==='ptDraft')box.frqUpdate?.()
  });
- return {view,read,format,mount,restoreImages,busy(){if(pending)flash('Wait for the attachment to finish saving.');return pending>0}}
+ return {view,read,format,plain,mount,restoreImages,busy(){if(pending)flash('Wait for the attachment to finish saving.');return pending>0}}
 })();

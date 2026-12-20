@@ -171,7 +171,7 @@ const practiceUI=(()=>{
  window.addEventListener('focus',()=>{if(inReader()&&$('.pt-clock'))startClock(current())});
  function filled(value){
   if(typeof value==='string')return !!value.replace(/[\s\u200B\uFEFF]/g,'');
-  return Array.isArray(value)&&(value[0]==='img'||value.slice(1).some(filled))
+  return Array.isArray(value)&&(['img','math'].includes(value[0])||value.slice(1).some(filled))
  }
  function answered(step){
   const q=byId.get(step.id);

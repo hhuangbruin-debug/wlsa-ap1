@@ -30,6 +30,8 @@ assert len(unit_bank["items"]) == 1286 and len(unit_bank["forms"]) == 6
 (P / "local-exam-library/questions.js").write_text(bank_script)
 (P / "vercel.json").write_text(json.dumps({"rewrites":[{"source":"/local-exam-library/cards/:path*","destination":"https://wlsa-ap1.vercel.app/local-exam-library/cards/:path*"}]}))
 shutil.copyfile("src/styles.css", P / "edition.css")
+shutil.copyfile("node_modules/katex/dist/katex.min.js", P / "equations.js")
+shutil.copyfile("node_modules/katex/LICENSE", P / "equations-LICENSE.txt")
 
 
 def read(k, fields, n):
@@ -306,7 +308,7 @@ def bilingual(target, names):
 
 bilingual("runtime.js", ["lab", "app"])
 bilingual("refresh.js", ["updates"])
-files = ["edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "runtime.js", "refresh.js", "vercel.json"]
+files = ["edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "equations.js", "runtime.js", "refresh.js", "vercel.json"]
 version = hashlib.sha256(
     html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
@@ -344,7 +346,7 @@ html = html.replace(
     + json.dumps({k: v for k, v in assets.items() if k.startswith("art/")})
     + ";</script>",
 )
-for script in ["icons", "data", "runtime"]:
+for script in ["icons", "data", "equations", "runtime"]:
     html = html.replace(
         f'<script src="{script}.js"></script>',
         "<script>" + (P / (script + ".js")).read_text() + "</script>",
@@ -357,6 +359,7 @@ with zipfile.ZipFile(
     z.writestr("AP_Physics_1_Henry_Huang.html", html)
     for p in (P / "fonts").glob("*.txt"):
         z.write(p, "licenses/" + p.name)
+    z.write(P / "equations-LICENSE.txt", "licenses/katex.txt")
     with zipfile.ZipFile(P / "classic/AP_Physics_1_2027.zip") as original:
         for name in original.namelist():
             z.writestr("classic/"+name,original.read(name))

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 20:36 · Example 1.7 compact solution pilot
+
+- Kept the full carrier-jet explanation and added five rows of equations below it in the same answer panel. The calculation shows both component substitutions and boxes the resulting speed and angle. Paired equations stack on narrow screens. All other examples retain their original presentation.
+- Verified release 0004f8407104cb54 with python3 build.py, the Node test suite, syntax checks on all built JavaScript, ZIP integrity and byte-for-byte offline reassembly. Chrome passed English and Chinese reader checks online locally and from the extracted offline package, all 158 revision exercises, and the pilot at six widths from 320 to 1440 px.
+
 ## 2026-12-20 20:11 · Highlights and notes in answer review
 
 - Added the shared annotation toolbar to submitted MCQs and FRQs in practice, standard mocks and the final. It works on selectable question text, responses, written explanations, scoring criteria and examples. The Ask AI selection shortcut stays out of the review panes. The separate AI grading action in practice is unchanged.

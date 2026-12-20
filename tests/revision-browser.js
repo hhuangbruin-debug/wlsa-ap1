@@ -128,6 +128,20 @@ async function checkFormulaLayout(p){
  const jet=p.locator('#rev-source-56 .katex-display').filter({hasText:'239'}).filter({hasText:'258'}).first();
  await openFormula(jet);
  assert.match(await visibleMath(jet),/^v=.*239.*96.*258/);
+ const working=p.locator('#example-1-7 details.solution > .rev-working:last-child');
+ assert.equal(await working.locator(':scope > div').count(),5);
+ assert.match(await working.evaluate(e=>e.previousElementSibling.textContent),/horizontal/);
+ await p.evaluate(()=>document.fonts.ready);
+ assert(await working.evaluate(e=>[...e.querySelectorAll('.katex-html')].every(math=>{
+  const r=math.getBoundingClientRect(),cell=math.parentElement.parentElement.getBoundingClientRect();
+  return r.left>=cell.left-1&&r.right<=cell.right+1;
+ })),'Each equation must fit its column');
+ const tex=await working.locator('annotation').allTextContents();
+ assert.match(tex[0],/\\Delta\\vec v/);
+ assert.match(tex[5],/64\+25\(7\)=239/);
+ assert.match(tex[6],/19\+11\(7\)=96/);
+ assert.match(tex[7],/\\boxed\{258/);
+ assert.match(tex[8],/\\boxed\{22\^\\circ/);
  await p.evaluate(()=>{location.hash='#revision/P/P.7'});
  const formula=p.locator('.rev-body .katex-display').filter({hasText:'4(2)(-2)'}).first();
  await openFormula(formula);

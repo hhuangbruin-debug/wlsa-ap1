@@ -119,6 +119,14 @@
 .rev-task summary {padding:13px 16px;color:var(--ink)}
 .rev-task details[open]>summary {padding:13px 0 5px}
 .rev-task details.solution>summary {font-weight:750}
+.rev-working {container-type:inline-size;border-top:1px solid #a9ceca;margin:18px 0 4px;padding-top:16px;display:grid;gap:16px;break-inside:avoid}
+.rev-working>div {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;text-align:center;gap:10px}
+@container (width < 28em) {
+ .rev-working>div {grid-auto-flow:row}
+}
+@container (width < 16em) {
+ .rev-working>div {font-size:5.9cqi}
+}
 .rev-task-nav {display:flex;gap:8px;border-top:1px solid #dce6ef;margin-top:18px;padding-top:6px;padding-bottom:0}
 .rev-task-nav button {font:inherit;color:var(--ink);padding:10px 0;min-height:42px}
 .rev-task-nav button:hover {text-decoration:underline}

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 21:28 · Speedometer image credit
+
+- Moved the speedometer caption and its existing image credit beside the photo instead of leaving them on the following page. Preserved the existing fix that keeps examiner tips scrolling with the notes.
+- Ran `python3 build.py`, all Node `.cjs` suites, generated JavaScript syntax checks, ZIP integrity and split-file reassembly. Chrome verified tip scrolling and image credit in English at 1440 px and Chinese at 390 px, on the built site and in the extracted offline package. Pages deployment pending.
+
 ## 2026-12-20 21:19 · Five-step working for written examples only
 
 - Kept the full explanations and removed the extra five-step display from all 41 multiple-choice examples, including 4.13. Written examples retain 91 sets of working, including all four parts of 4.5.

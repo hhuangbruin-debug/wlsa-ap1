@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 10:33 · Confirm vector symbols on the shared OLIVE release
+
+- Fast-forwarded this branch to the collaborator's workbook release, which already includes the vector-arrow and ∵/∴ keys from `5fe5231`. The live OLIVE alias serves the matching release `70129cade4807209`; no further alias reassignment was needed. The original production site remains unchanged.
+- Validation: `python3 build.py` reproduced the live release ID. Chrome passed the live English and Chinese equation-editor checks, including vector arrows above letters, symbol-only ∵/∴ keys, formula saving, and AI handoff. All Node suites, generated JavaScript syntax, offline ZIP integrity, and seven-part byte comparison passed after integrating the collaborator's update.
+
 ## 2026-12-20 10:32 · Verified the workbook update on Olive
 
 - Olive serves release `70129cade4807209` from `c0c9ae8` on `codex/remove-workbook-callouts`. This branch includes the latest Olive exam library, timed exams and formula editor. The original production site was untouched.

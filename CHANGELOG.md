@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 09:50 · Formula and MCQ feedback release verified on OLIVE
+
+- Assigned deployment `dpl_66vQ9oeh2WngPH2BwWsvSncLcNDf`, release `0b4dd04ae4ca3bc4`, from source commit `9477372` to `wlsa-ap1-olive.vercel.app`. The olive alias now serves that release; the original `wlsa-ap1.vercel.app` still serves `3a66c114aa4e5096`.
+- GitHub Actions [50566793498](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50566793498) passed for the source commit. Chrome verified the live alias in English and Chinese: highlighted equations stay readable on hover, the arithmetic example is plain, and MCQ selection keeps a steady blue border without remounting its button. The concurrent equation editor passed English and Chinese candidate checks.
+- The candidate's seven hosted offline pieces assembled byte for byte to the locally tested 54,414,754-byte ZIP (SHA-256 `f7845c6c5800d19a8aeda048e9fd7f757e6b43cb5beb6dd7f6bfc5eae39842a7`). The previous olive deployment remains available for rollback.
+
 ## 2026-12-20 09:46 · Make textbook equations readable and MCQ selection steady
 
 - Scoped the shared blue hover styling to buttons. The revision reader now emphasizes the source's 45 reference equations and 56 selected reusable AP Physics 1 relationships; 247 arithmetic, intermediate, and out-of-scope formula cards display as ordinary math. The archived textbook text, equations, and figures are unchanged.

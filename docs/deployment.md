@@ -51,8 +51,8 @@ OLIVE and the original domain currently use separate localStorage and IndexedDB 
 
 ## Current presentation release
 
-Olive now serves the free-response LaTeX equation edition, release `e4b7f44029f1b5d3`, deployment `dpl_6AEvGsU7zA3nEPFYPJCTtrR55MrG`, from source commit `e3000df` on `codex/olive-original-parity`. The reader remains built into OLIVE; revision assets and the equation renderer are included by the ordinary `python3 build.py` pipeline and in the offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this edition.
+Olive now serves the readable-formula and steady-MCQ edition, release `0b4dd04ae4ca3bc4`, deployment `dpl_66vQ9oeh2WngPH2BwWsvSncLcNDf`, from source commit `9477372` on `codex/olive-formula-choice-fix`. The reader, FRQ equation renderer, original-interface parity features and full-topic review remain built into OLIVE. Revision assets and the equation renderer are included by the ordinary `python3 build.py` pipeline and in the offline ZIP. Do not use the snapshot-based `build_vercel_preview.py` pipeline for this edition.
 
-The previous full-topic release was `296a9e6f5eaa8022`, deployment `dpl_2kNDtkNaL3RBR2rRa9JroadM2Vwh`, and remains available for rollback. The original production site is unchanged.
+The previous FRQ equation-editor release was `e4b7f44029f1b5d3`, deployment `dpl_6AEvGsU7zA3nEPFYPJCTtrR55MrG`, and remains available for rollback. The original production site is unchanged.
 
 Verify the actual olive alias after uploading a candidate. Explicitly promote the intended tested deployment when needed, and check for concurrent releases before replacing the shared alias.

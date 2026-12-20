@@ -650,7 +650,8 @@ const practiceUI=(()=>{
    for(const block of [...row.context,...row.stem,...Object.values(row.choices).flat()]){
     if(block.file)urls.add(pictureUrl(block.file))
    }
-   if(a.finished&&!FRQ_GUIDES[id]&&!byId.get(id).legacyChoices)for(const [key] of byId.get(id).a)urls.add('local-practice/slices/'+key+'.webp')
+   const q=byId.get(id);
+   if(a.finished&&!FRQ_GUIDES[id]&&!q.legacyChoices&&!q.reviewedGuide)for(const [key] of q.a)urls.add('local-practice/slices/'+key+'.webp')
   }
   preloadQueue=[...upcoming].filter(url=>!visible.has(url)&&!warmed.has(url));
   warmNext()
@@ -786,7 +787,7 @@ const practiceUI=(()=>{
    return print?guide:guide+`<details class="sg-original"><summary>Original workbook solution · p. ${q.answerPage}</summary>${region(q,true)}</details>`
   }
   const note=LOCAL_EXPLANATIONS[q.id]?.en;
-  if(q.legacyChoices)return `<div class="pt-derivation"><b>Correct answer · ${q.key}</b><p>${note}</p></div>`;
+  if(q.legacyChoices||q.reviewedGuide)return `<div class="pt-derivation"><b>Correct answer · ${q.key}</b><p>${note}</p></div>`;
   if(!note)return region(q,true);
   if(q.src!=='wb')return '<div class="pt-derivation"><div class="pt-reading" lang="en">'+note+'</div><p class="pt-credit">'+credit(q)+'</p></div>';
   const label=q.id==='WP-15'?'Original workbook pages (retired question)':'Original scoring guide (incorrect answer label)';

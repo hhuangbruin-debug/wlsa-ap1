@@ -110,7 +110,14 @@ notes = {
         "zh": r"选 A。静止平衡时 $kd=mg$，所以 $k=mg/d$。代入周期公式得 $T=2\pi\sqrt{m/k}=2\pi\sqrt{d/g}$，与振幅无关。",
     },
 }
+# Use the reviewed solutions instead of scans with incorrect reasoning or keys.
+reviewed = json.loads(Path("materials/workbook-solutions.json").read_text())
+assert reviewed.keys() <= {q["id"] for q in practice if q["kind"] == "MCQ"}
+assert reviewed.keys().isdisjoint(notes)
+notes.update(reviewed)
 for item in practice:
+    if item["id"] in reviewed:
+        item["reviewedGuide"] = True
     if "legacyChoices" in item:
         assert item["id"] in notes, "Relabeled choices need a matching scoring guide"
     if item["id"] in notes:

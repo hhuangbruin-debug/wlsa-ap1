@@ -1,0 +1,137 @@
+{
+  "WK-4": {
+    "en": "The negative area under the velocity graph through 1 s is $-0.50\\,\\mathrm{m}$. From 1 to 2 s the positive triangle has area $\\frac12(1)(2)=1\\,\\mathrm{m}$. The displacement returns to zero partway through that interval."
+  },
+  "WK-18": {
+    "en": "The slope of the position graph equals the velocity. Position first rises at constant slope, rounds off at the instant the velocity crosses zero, then falls with a slope that approaches a constant negative value."
+  },
+  "WK-21": {
+    "en": "The area under the acceleration graph gives the change in velocity. From 0 to 3 s the acceleration drops from 5 to $2\\,\\mathrm{m/s^2}$. Starting from rest, the car reaches $\\frac12(5+2)(3)=10.5\\,\\mathrm{m/s}$."
+  },
+  "WK-23": {
+    "en": "Only I is true. At the top the ball stops momentarily. Drag vanishes, so gravity still accelerates it downward at $g$. Drag acts downward on the way up and upward on the way down. At each height below the top the ball therefore passes faster on the way up, making the ascent shorter."
+  },
+  "WK-25": {
+    "en": "Take downward as positive. The ball starts from rest and speeds up. As drag grows, the net downward force decreases. The velocity graph keeps rising with a decreasing slope as the ball approaches terminal speed."
+  },
+  "WK-49": {
+    "en": "At the apex, $0=v_0^2-2gh$, so $h=v_0^2/(2g)$. Doubling the launch speed multiplies the rise by four."
+  },
+  "WK-65": {
+    "en": "At the highest point, $0=v_0^2-2gh$. The rise $h=v_0^2/(2g)$ is independent of mass. Launch speeds $v$, $2v$ and $3v$ give heights in the ratio $1:4:9$, so the descending order is III, II, I."
+  },
+  "WK-67": {
+    "en": "With the same constant braking deceleration, $0=v_0^2-2|a|d$. The stopping distance $d=v_0^2/(2|a|)$ increases by a factor of four when the initial speed doubles."
+  },
+  "WK-70": {
+    "en": "Assume the same constant deceleration in both trials. From $0=v_0^2-2|a|d$, the stopping distance scales with the square of the initial speed. Thus $d_2=(1\\,\\mathrm{m})(1/0.5)^2=4\\,\\mathrm{m}$. A speed-dependent resistance would require more information."
+  },
+  "WK-76": {
+    "en": "Speed is the magnitude of the slope of the position graph. The steepest tangent occurs at 4 s. The negative slope there means the object is moving in the negative direction."
+  },
+  "WK-80": {
+    "en": "Take downward as positive. A falling object below terminal speed still has positive acceleration. As drag grows, its acceleration decreases toward zero while its velocity continues to increase."
+  },
+  "WD-3": {
+    "en": "Using $g\\approx10\\,\\mathrm{m/s^2}$, the downhill component of weight is $20\\sin30^\\circ=10\\,\\mathrm{N}$. The net downhill force is $ma=4\\,\\mathrm{N}$, so friction acts uphill with magnitude $10-4=6\\,\\mathrm{N}$."
+  },
+  "WD-9": {
+    "en": "The block on the table obeys $T=3ma$. The descending block obeys $mg-T=ma$. Adding the equations eliminates the tension and gives $mg=4ma$, so $a=g/4$."
+  },
+  "WD-10": {
+    "en": "The block has zero acceleration perpendicular to the incline. The normal force balances the perpendicular component of the weight, $N=(20\\,\\mathrm{N})\\cos37^\\circ\\approx16\\,\\mathrm{N}$."
+  },
+  "WD-15": {
+    "en": "Take torques about the left chain. If the person hangs a distance $x$ from that end, $250(4)=125(2)+500x$. This gives $x=1.5\\,\\mathrm{m}$, to the left of the midpoint."
+  },
+  "WD-18": {
+    "en": "For straight-line motion with $v=ct^2$, the slope of the speed graph is $2ct$. The net force magnitude $F=2mct$ increases linearly from zero. If the direction also changed, the speed graph alone would give only the tangential acceleration."
+  },
+  "WD-27": {
+    "en": "The vertical string carries the weight $W$. For two symmetric segments at angle $\\theta$ above horizontal, $2T\\sin\\theta=W$. The nearly horizontal segments in B each carry the greatest tension because only a small fraction of that tension acts upward."
+  },
+  "WD-38": {
+    "en": "At rest the applied force balances the spring force $kx$. The spring constant and stretch stay the same, so the required force remains 10 N when the mass doubles."
+  },
+  "WD-43": {
+    "en": "The push increases the normal force to $mg\\cos\\theta+F$. To prevent slipping, $\\mu(mg\\cos\\theta+F)\\ge mg\\sin\\theta$. When a push is necessary its minimum is $mg(\\sin\\theta-\\mu\\cos\\theta)/\\mu$. If friction alone suffices, the minimum is zero."
+  },
+  "WD-45": {
+    "en": "As $m_3$ rises, $m_2$ slides left, so friction on it acts right. Adding the three equations along the directions of motion cancels both tensions and gives $(m_1+m_2+m_3)a=m_1g-\\mu m_2g-m_3g$."
+  },
+  "WD-51": {
+    "en": "The ideal string has the same tension on both sides. The acceleration is $a=g(6-4)/(6+4)=0.2g$. For the rising cube, $T=4(g+a)=4.8g\\approx47\\,\\mathrm{N}$ with $g=9.8\\,\\mathrm{m/s^2}$."
+  },
+  "WC-7": {
+    "en": "The seat must exert enough inward friction to make the package turn with the car. When the available inward force is too small, the package slides outward relative to the car even as friction bends its path inward."
+  },
+  "WC-17": {
+    "en": "At the crest, $mg-N=mv^2/R$ while contact lasts. The normal force reaches zero at $v=\\sqrt{gR}$. Above that threshold the road curves away and the car can lose contact, leaving the driver in free fall."
+  },
+  "WC-19": {
+    "en": "The speed and the magnitude $v^2/r$ of the acceleration stay constant. Velocity follows the changing tangent. Acceleration and net force point inward and change direction around the circle."
+  },
+  "WC-22": {
+    "en": "All three cars have been racing for the same time. Starting at the left and traveling counterclockwise, they pass the bottom of the track first. Car C has covered the shortest distance so far and has the lowest average speed."
+  },
+  "WC-25": {
+    "en": "Tension points up and right along the string, while gravity points down. Energy gives $v^2=2gR\\sin\\theta$, so $T=mv^2/R+mg\\sin\\theta=3mg\\sin\\theta$. When $3\\sin^2\\theta=1$, the vertical forces cancel and the net acceleration points right."
+  },
+  "WC-27": {
+    "en": "At equal speeds the required inward force is the same at both positions. At the bottom $T_b-mg=mv^2/R$ and at the top $T_t+mg=mv^2/R$. Subtracting gives $T_b-T_t=2mg$. Maintaining constant speed throughout would require a tangential drive."
+  },
+  "WT-14": {
+    "en": "The original torque has magnitude $F\\ell$. In C the angle is measured from vertical, so the force perpendicular to the rod is $2F\\cos60^\\circ=F$. Applied at the end of the rod, it produces the same torque."
+  },
+  "WE-8": {
+    "en": "Friction removes the initial kinetic energy, so $\\mu mgd=\\frac12 mv^2$. For unchanged friction, doubling the speed quadruples the stopping distance to $4d$."
+  },
+  "WE-11": {
+    "en": "At equilibrium the initial elastic potential energy has become kinetic energy. From $\\frac12 kd^2=\\frac12 mv^2$, the speed is $d\\sqrt{k/m}$."
+  },
+  "WE-12": {
+    "en": "Viscous forces dissipate the bulk motion of the air. The energy of the organized flow becomes internal energy of the air and its surroundings."
+  },
+  "WE-31": {
+    "en": "The pendulum drops through $h=L(1-\\cos60^\\circ)=L/2$. Energy conservation gives $\\frac12 mv^2=mgh$, hence $v=\\sqrt{gL}$."
+  },
+  "WE-36": {
+    "en": "The block moves in a straight line at constant speed, so the velocity is constant. By Newton’s second law the net force is zero. Constant speed alone would allow a perpendicular force on a curved path."
+  },
+  "WP-1": {
+    "en": "The braking impulse has magnitude $Ft=mv$. Doubling the mass at the same initial speed doubles the required impulse. With the same braking force, the stopping time doubles to $2t$."
+  },
+  "WP-3": {
+    "en": "At fixed momentum magnitude $p$, the kinetic energy is $K=pv/2=p^2/(2m)$. Q can have more kinetic energy if it has greater speed and therefore smaller mass."
+  },
+  "WP-8": {
+    "en": "An ideal spring exerts forces of equal magnitude in opposite directions at its ends. The carts receive equal and opposite impulses, so the less massive cart has the larger change in speed."
+  },
+  "WP-11": {
+    "en": "At equal kinetic energy $K$, momentum magnitude is $p=\\sqrt{2mK}$. The heavier cart has greater momentum and would need a larger impulse from rest. Both carts can transfer the same amount of energy as they stop."
+  },
+  "WP-18": {
+    "en": "Gravity is perpendicular to the satellite’s instantaneous displacement and does zero work. It acts through Earth’s center, so its torque about that center is zero and angular momentum is conserved. The force magnitude is $Mv^2/R=GMM_E/R^2$."
+  },
+  "WP-34": {
+    "en": "Divide momentum conservation by the common mass. Ball Y has velocity components $(10-6\\cos53^\\circ,-6\\sin53^\\circ)\\approx(6.4,-4.8)\\,\\mathrm{m/s}$. Its speed is 8 m/s at $37^\\circ$ below the original direction, as shown in C."
+  },
+  "WP-38": {
+    "en": "Tension acts through the hole, giving zero torque about it. Angular momentum $L=mrv_t$ is conserved. Pulling the string inward does positive work and increases the kinetic energy."
+  },
+  "WP-42": {
+    "en": "The velocity component parallel to the wall stays the same. The normal component reverses, so the ball’s momentum changes by $2mv\\cos\\theta$ in magnitude. The wall receives an equal and opposite impulse."
+  },
+  "WG-2": {
+    "en": "As the asteroid moves farther from the Sun, $U=-GMm/r$ increases toward zero. Its kinetic energy decreases and its total mechanical energy stays constant. Solar gravity produces zero torque about the Sun, so angular momentum is conserved."
+  },
+  "WS-8": {
+    "en": "At maximum displacement the object momentarily stops before reversing direction. The restoring force magnitude $k|x|$ is greatest there."
+  },
+  "WS-9": {
+    "en": "For simple harmonic motion $a=-\\omega^2 y$. The most negative displacement occurs at 1 s, giving the greatest positive acceleration."
+  },
+  "WS-18": {
+    "en": "The total energy is $\\frac12 kA^2$. Subtracting the potential energy gives $K=\\frac12 k(A^2-x^2)$, a downward-opening parabola with its maximum at equilibrium and zeros at both turning points."
+  }
+}

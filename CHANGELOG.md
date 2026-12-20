@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 11:01 · Workbook answer and scoring guide audit
+
+- Reviewed all 282 workbook MCQs and 44 FRQs. Corrected WK-23 from C to A and WK-70 from B to D under the workbook’s constant-deceleration assumption. Recalculate saved verdicts while retaining the response and original grade. A direct comparison with the prior label release confirmed identical prompts, choice text and order. Only those two keys changed in the workbook records.
+- Replaced 45 faulty, incomplete or unclear MCQ explanations in review and print. Updated WFD-1, WFC-3, WFC-4 and WFP-14 for rail forces, tangential acceleration, rounding and variable thrust. Verified that every part retains its point total.
+- The standard build, all Node suites, generated JavaScript syntax and ZIP integrity passed. The seven Olive offline parts matched the archive byte for byte. English and Chinese tests checked every response on both corrected keys, saved grades after reload, and all 45 review and print guides. Chrome verified WK-23, WK-70 and WP-34 locally and offline on desktop and mobile. The Olive build retains the latest revision equation rendering.
+
 ## 2026-12-20 11:00 · Verified formula rendering on Olive
 
 - Olive serves release `89095f6e851601f7` from `7c9cfc6` on `codex/revision-vector-accents`. [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/50573135857) passed. The original domain was untouched.

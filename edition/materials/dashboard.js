@@ -27,7 +27,7 @@ const study = (()=>{
    e.unscored=true;
    return
   }
-  if(q.id!=='WE-35'&&q.id!=='WS-19')return;
+  if(!['WK-23','WK-70','WE-35','WS-19'].includes(q.id))return;
   if(typeof e.answer!=='string'||e.answer.length!==1||!q.choices.includes(e.answer))return;
   const ok=e.answer===q.key;
   if(e.ok!==ok){e.originalOk??=e.ok;e.ok=ok}

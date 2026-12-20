@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-20 21:36 · Revision note boxes scroll with the text
+
+- Kept all revision-note asides in the document flow, including the four mathematical prerequisite tips, so they no longer cover text when scrolling. The contents navigation remains sticky.
+- Ran `python3 build.py`, all Node `.cjs` suites, generated JavaScript syntax checks, ZIP integrity and split-file reassembly. Chrome verified all four tips move on scroll in English and Chinese, online and in the extracted offline package, alongside reader navigation, review questions and saved attempts. Checked all 93 sections at 1440 px and 390 px for sticky or fixed elements in the note body. Pages deployment pending.
+
 ## 2026-12-20 21:30 · Five-step working limited to calculations and derivations
 
 - Reviewed each part of the numbered examples. The reader now shows 64 sets of working across 54 examples. Purely qualitative questions and MCQs retain their full explanations. Mixed examples keep their original part letters. Example 9.1 uses the five steps only to derive density from the graph slope.

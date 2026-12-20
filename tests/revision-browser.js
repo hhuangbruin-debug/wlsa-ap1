@@ -113,6 +113,19 @@ async function openFormula(formula){
  });
  await formula.waitFor();
 }
+async function checkReadingTips(p){
+ for(const [section,title] of [['P.1','Sign Check'],['P.2','Two Different Squares'],['P.3','Read Before Rearranging'],['P.6','Before Dividing']]){
+  await p.evaluate(section=>{location.hash='#revision/P/'+section},section);
+  const tip=p.locator('.rev-body aside.tip').filter({hasText:title});
+  await tip.waitFor();
+  assert.equal(await tip.evaluate(el=>getComputedStyle(el).position),'static',title+' should scroll with the text');
+  await tip.scrollIntoViewIfNeeded();
+  const before=await tip.evaluate(el=>el.getBoundingClientRect().top);
+  await p.evaluate(()=>window.scrollBy(0,120));
+  const after=await tip.evaluate(el=>el.getBoundingClientRect().top);
+  assert(before-after>50,title+' should move when the page scrolls');
+ }
+}
 async function checkFormulaLayout(p){
  await p.evaluate(()=>{location.hash='#revision/1/1.1'});
  const vectors=p.locator('#rev-source-5 .katex .accent-body svg path');
@@ -222,7 +235,7 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  assert.deepEqual(after,before,'Reading notes must not modify old saved data');
  assert.equal(await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('wlsa-ap1-frq-images',1);q.onsuccess=()=>r(q.result)});return new Promise(r=>{const q=db.transaction('images').objectStore('images').get('existing-photo');q.onsuccess=()=>{db.close();r(q.result)}})}),'data:image/png;base64,cHJlc2VydmVk');
  assert.equal(await l('#revisionChapter option').count(),10);
- await checkConceptReview(p,lang);await checkChapters(p);await checkFormulaLayout(p);
+ await checkConceptReview(p,lang);await checkChapters(p);await checkReadingTips(p);await checkFormulaLayout(p);
  const next=l('.rev-tools a').last();const previous=p.url();await next.click();assert.notEqual(p.url(),previous);await l('.rev-paper').waitFor();
  await l('.rev-contents-panel summary').click();await l('.rev-layout.is-folded').waitFor();
  await l('#revisionSearch').fill('momentum');await l('#revisionSearchResults a').first().waitFor();
@@ -251,7 +264,7 @@ for(const lang of offline?['en','zh']:[]){
  const p=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(require('node:url').pathToFileURL(offline).href+'?lang='+lang+'#revision');
  await p.locator('.rev-paper').waitFor();await p.locator('#revisionSearch').fill('force');await p.locator('#revisionSearchResults a').first().waitFor();
- assert.equal(await p.locator('#revisionChapter option').count(),10);await checkConceptReview(p,lang);await checkChapters(p);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
+ assert.equal(await p.locator('#revisionChapter option').count(),10);await checkConceptReview(p,lang);await checkChapters(p);await checkReadingTips(p);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
 }
 } finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

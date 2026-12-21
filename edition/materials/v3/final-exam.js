@@ -44,7 +44,7 @@ const finalExam=(()=>{
  // Local, one-page evidence. Never serialize answers, student IDs or grading data.
  function reportButton(s){
   if(offline||!bank||!s?.submitted||!s.student?.nickname||!s.student?.surname)return '';
-  return `<button type="button" class="course-btn" data-final-report="${Number(s.started)}">${t('Download MCQ report (PDF)','下载 MCQ 成绩单（PDF）')}</button>`;
+  return `<button type="button" class="course-btn" data-final-report="${Number(s.started)}">${t('Download exam report (PDF)','下载考试报告（PDF）')}</button>`;
  }
  function reportPdf(s){
   // Rasterize only the report so international names use the device's own fonts.
@@ -52,22 +52,45 @@ const finalExam=(()=>{
   canvas.width=1800;canvas.height=1200;
   const c=canvas.getContext('2d');
   function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
-  function line(text,y,size,color){
-   c.font='bold '+size+'px Arial, sans-serif';
+  const navy='#102c50',teal='#006e69',muted='#465e79',white='#ffffff';
+  function line(text,x,y,size,color=navy,bold=true,max=1580){
+   c.font=(bold?'bold ':'')+size+'px Arial, "Noto Sans CJK SC", sans-serif';
    c.fillStyle=color;
-   c.fillText(text,120,y,1560);
+   c.fillText(text,x,y,max);
   }
-  const navy='#132e54', teal='#086c69';
-  rect(0,0,1800,1200,'white');
-  rect(0,0,1800,22,teal);
-  line('WLSA SHANGHAI ACADEMY    /    AP PHYSICS 1',155,40,teal);
-  line('Mock Final Exam',300,100,navy);
-  rect(120,382,1560,3,'#c7d6e4');
-  line('STUDENT NAME',505,38,teal);
-  line(s.student.nickname+' '+s.student.surname,630,78,navy);
-  rect(120,740,1560,3,'#c7d6e4');
-  line('MULTIPLE-CHOICE SCORE',862,38,teal);
-  line((2*correctCount(s))+' / 40',1050,142,navy);
+  const pad=n=>String(n).padStart(2,'0');
+  const format=ms=>Number.isFinite(ms)?new Date(ms+8*3600000).toISOString().slice(0,19).replace('T','  '):'Unavailable';
+  // Untimed legacy drafts acquired their deadline on first timed resume.
+  const start=Number.isFinite(s.deadline)?s.deadline-duration:s.started;
+  const end=s.timedOut&&s.deadline?s.deadline:s.submitted;
+  const elapsed=Math.floor((end-start)/1000);
+  const clock=Number.isFinite(elapsed)&&elapsed>=0?
+   [Math.floor(elapsed/3600),Math.floor(elapsed/60)%60,elapsed%60].map(pad).join(':'):'Unavailable';
+  const student=[s.student.nickname,s.student.surname].map(v=>v.trim()).join(' ');
+  rect(0,0,1800,1200,white);
+  rect(0,0,1800,300,navy);
+  for(let x=1180;x<1760;x+=44)for(let y=40;y<290;y+=44)rect(x,y,3,3,'#4d6985');
+  c.strokeStyle='#63d8c7';c.lineWidth=5;c.beginPath();c.moveTo(1170,254);c.quadraticCurveTo(1440,-126,1710,254);c.stroke();
+  for(let i=0;i<=6;i++){
+   c.beginPath();c.arc(1170+90*i,254-760*(i/6)*(1-i/6),i===3?15:9,0,Math.PI*2);
+   c.fillStyle=i===3?'#ffd48a':white;c.fill();
+  }
+  line('WLSA SHANGHAI ACADEMY     /     AP PHYSICS 1',100,99,34,'#9de5d9');
+  line('Mock Final Exam',94,222,100,white);
+  line('STUDENT NAME',100,394,30,teal);
+  line(student,96,511,92,navy,true,1590);
+  rect(100,586,780,280,'#edf4fc');rect(920,586,780,280,'#e5f5f1');
+  line('MCQ SCORE',154,667,32,muted);
+  line((correctCount(s)*2)+' / 40',150,801,105);
+  line('ELAPSED TIME',974,667,32,teal);
+  line(clock,970,801,96,teal,true,670);
+  line('STARTED   /   UTC+8',100,966,29,muted);
+  line('SUBMITTED   /   UTC+8',920,966,29,muted);
+  line(format(start),100,1033,45);
+  line(format(end),920,1033,45);
+  rect(100,1090,1600,2,'#cfdae6');
+  line('Elapsed time includes time away from the exam page.',100,1156,30,muted,false);
+  line(s.timedOut?'AUTO-SUBMITTED':'SUBMITTED',1320,1156,29,teal);
   const jpeg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',0.95).split(',')[1]),x=>x.charCodeAt(0));
   const pdf=['%PDF-1.4\n'],offsets=[];
   const size=()=>pdf.reduce((n,x)=>n+x.length,0);
@@ -109,6 +132,7 @@ const finalExam=(()=>{
    <p>${t('90 minutes · 20 multiple-choice questions · 4 free-response questions','90 分钟 · 20 道选择题 · 4 道简答题')}</p></div>
    <div style="display:grid;gap:10px">
     <a href="${link}" class="course-btn">${action} ${campus.arrow}</a>
+    ${s?.submitted&&s.student?`<span style="overflow-wrap:anywhere;text-align:center">${esc(s.student.nickname+' '+s.student.surname)}</span>`:''}
     ${reportButton(s)}
     ${!offline&&s&&(s.submitted||!s.deadline||s.deadline>Date.now())?`<button type="button" data-final-restart="${Number(s.started)}" style="border:1px solid currentColor;background:transparent;color:inherit;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer">${t('Reset & retake','完全重置并重考')}</button>`:''}
    </div></section>`;

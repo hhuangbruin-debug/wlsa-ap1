@@ -2,6 +2,22 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-21 14:04 · Prepare teacher dashboard for review
+
+- Prepared the dashboard candidate for a draft pull request; no production deployment or real student data transfer was performed. Test identities use reserved example domains.
+- Rebuilt the ordinary site and ran all Node `.cjs` suites plus teacher API tests. Rebuilt the student-final candidate with a synthetic backend origin, checked generated JavaScript and offline ZIP reassembly, and reran bilingual sharing, attachment, isolated end-to-end and desktop/mobile dashboard browser tests. Real teacher sign-in, hosting and production data remain unverified.
+
+## 2026-12-21 13:56 · Production-site teacher dashboard candidate
+
+- Prepared the requested `wlsa-ap1.vercel.app` integration with the teacher interface at `/teacher/` and a separately configured private backend. An enabled build offers explicit post-submission sharing while retaining existing student storage identifiers and the local-only default when unconfigured. No production deployment was made: the current Vercel account cannot access the domain's project, and the backend and Henry's sign-in are not yet configured.
+- Built the student-final candidate with a synthetic backend origin. Chrome passed English and Chinese final-exam regressions and synthetic opt-in, opt-out, attachment and score-update flows on the production origin. Teacher API authorization tests, student-applicable Node suites, generated JavaScript syntax, offline ZIP integrity and split-file reassembly passed. `tests/mock-guides.cjs` is not applicable to this student build because its regular mock bank is intentionally excluded. Actual hosting, teacher authentication and production student data remain unverified.
+
+## 2026-12-21 13:30 · Teacher submission dashboard prototype
+
+- Added a separate teacher dashboard and private backend prototype for the final practice. It refreshes submitted results and shows shared MCQ choices, typed FRQs and photos; the legacy score store can optionally be read as score-only records. Student sharing is explicit and begins after submission. Existing attempts remain local unless their student chooses to share. The original and Olive deployments and existing storage identifiers remain untouched.
+- Added provisional Google teacher sign-in, a class sharing code, per-attempt write credentials, private Blob storage, revision checks and retry handling. The student sharing controls are disabled unless a separate HTTPS backend is configured at build time. Teacher authentication, domain, production storage, retention and platform rate limiting must be settled before release.
+- Ran ordinary and sharing-configured `python3 build.py`, all Node `.cjs` suites, generated JavaScript syntax checks, offline ZIP integrity and split-file reassembly. Chrome passed English and Chinese exam regression, opt-in/opt-out and attachment sharing, synthetic student-to-teacher end-to-end checks, and desktop/mobile dashboard interactions. API tests used fake Google and Blob services; real teacher authentication, production data transfer and deployment have not been tested. Not published.
+
 ## 2026-12-21 13:07 · 扩大篮球场并统一学生署名
 
 - 首页篮球场物理宽度从 6.70 米增至 11 米，顶边界提高到 10.50 米。篮筐中心到球心的最大水平距离为 8.53 米。复位时球位于 6.75 米三分线，地面显示距离。扩大拖动热区，保留真实出手、自由落体、重力加速度 9.8 m/s²、空气阻力、摩擦、篮网反馈和实时矢量。

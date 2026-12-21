@@ -1,0 +1,14 @@
+{
+  "name": "wlsa-ap1-teacher-dashboard",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0",
+    "google-auth-library": "^11.4.1"
+  }
+}

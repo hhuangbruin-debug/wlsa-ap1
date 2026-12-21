@@ -1,0 +1,2 @@
+const {headers,allowedOrigin,configured}=require('../lib/security.cjs');
+module.exports=(req,res)=>{headers(req,res);if(!allowedOrigin(req))return res.status(403).end();if(req.method==='OPTIONS')return res.status(204).end();if(req.method!=='GET')return res.status(405).end();if(!configured())return res.status(503).json({error:'Teacher sign-in is not configured.'});return res.status(200).json({googleClientId:process.env.GOOGLE_CLIENT_ID})};

@@ -3,7 +3,7 @@
 const lessons = (() => {
  const tr = trLevel;
  const isModel = x => x.id.startsWith('m');
- const models = u => per(M,u).sort((a,b) => a.id==='m25' ? -1 : b.id==='m25' ? 1 : 0);
+ const models = u => per(M,u).sort((a,b) => a.ref.localeCompare(b.ref,'en',{numeric:true}));
  // Use one set of links for discovery in both directions. A model can use multiple topics.
  const modelTopics=new Map(M.map(m=>[m.id,T.filter(t=>relationships[t.ref].models.includes(m.id))]));
  function keywords(x){

@@ -41,6 +41,16 @@ const finalExam=(()=>{
   return s;
  }
  const examTag=()=>`<div class="fe-tag"><span lang="en">Specialty Limited</span> ${t('One attempt only','仅限一次作答')}</div>`;
+ function timerAction(s,action){
+  const resume='<a href="'+link+'" class="course-btn">'+action+' '+campus.arrow+'</a>';
+  if(offline||!s||s.submitted)return resume;
+  if(s.timerReset)return `<div style="display:grid;gap:10px">
+   <span role="status">${t('90:00 · Starts on resume','90:00 · 继续考试时开始计时')}</span>
+   <button type="button" class="course-btn" data-final-clock="resume">${action} ${campus.arrow}</button></div>`;
+  if(!s.deadline||s.deadline<=Date.now())return resume;
+  return `<div style="display:grid;gap:10px">${resume}
+   <button type="button" data-final-clock="reset" style="border:1px solid currentColor;background:transparent;color:inherit;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer">${t('Reset timer','重置计时')}</button></div>`;
+ }
  function panel(){
   let s;
   try{s=read()}catch{}
@@ -49,7 +59,7 @@ const finalExam=(()=>{
    <div>${examTag()}
    <h2 lang="en">${name}</h2>
    <p>${t('90 minutes · 20 multiple-choice questions · 4 free-response questions','90 分钟 · 20 道选择题 · 4 道简答题')}</p></div>
-   <a href="${link}" class="course-btn">${action} ${campus.arrow}</a></section>`;
+   ${timerAction(s,action)}</section>`;
  }
  function identify(resume=false){
   return `<article class="fe-sheet fe-entry">
@@ -88,7 +98,7 @@ const finalExam=(()=>{
   return `<article class="fe-sheet fe-instructions">
    ${examTag()}
    <h1 lang="en">${name}</h1>
-   <p class="fe-timing"><strong>${t('You have 90 minutes to complete both sections.','两部分共计 90 分钟。')}</strong> ${t('The timer runs even if you leave this page. At 00:00, your saved responses are submitted automatically and cannot be changed.','离开页面后，系统仍将继续计时。倒计时归零（00:00）时，系统将自动提交已保存的答案。交卷后无法修改答案。')}</p>
+   <p class="fe-timing"><strong>${t('You have 90 minutes to complete both sections.','两部分共计 90 分钟。')}</strong> ${t('The timer keeps running after you leave unless you select Reset timer on the mock exam page. At 00:00, your saved responses are submitted automatically and cannot be changed.','退出后仍会计时，可在模考页点击“重置计时”。倒计时归零（00:00）时，系统将自动提交已保存的答案。交卷后无法修改答案。')}</p>
    <table class="fe-list" aria-label="${t('Exam format and scoring','考试结构及分值')}">
     <thead><tr><th scope="col">${t('Section','考试部分')}</th><th scope="col">${t('Questions','题数')}</th><th scope="col">${t('Points each','每题分值')}</th><th scope="col">${t('Points','分值')}</th></tr></thead>
     <tbody>
@@ -420,6 +430,7 @@ const finalExam=(()=>{
   if(!state)return `<div class="fe-wrap">${back()}${intro()}</div>`;
   if(!state.submitted){
    position=null;
+   if(state.timerReset)return back()+panel();
    if(!state.deadline){
     // Students with an unfinished untimed draft get the full time on first resume.
     change(s=>({...s,deadline:s.deadline||Date.now()+duration}));
@@ -437,8 +448,8 @@ const finalExam=(()=>{
  // Serialize read-modify-write across tabs. A stale draft must never replace a submission.
  const status=text=>{const node=$('#fe-save');if(node)node.textContent=text};
  let pending=Promise.resolve(), dirty=false;
- function change(edit,{start=false,grade=false,refresh=true,timeout=false}={}){
-  const started=state?.started;
+ function change(edit,{start=false,grade=false,refresh=true,timeout=false,clockAction=null}={}){
+  const started=state?.started, generation=state?.timerGeneration||0;
   const requested=Date.now();
   const write=()=>{
    const s=read();
@@ -447,8 +458,11 @@ const finalExam=(()=>{
     if(active())render();
     return;
    }
+   if(!start&&((s.timerGeneration||0)!==generation||!!s.timerReset!==(clockAction==='resume'))){
+    state=s; if(page==='mock')render();return;
+   }
    // Even a resumed tab or a queued event must respect the original deadline.
-   const expired=s?.deadline&&!s.submitted&&requested>=s.deadline;
+   const expired=s?.deadline&&!s.submitted&&(clockAction?Date.now():requested)>=s.deadline;
    if(timeout&&!expired)return;
    const next=expired?{...s,at:0,submitted:s.deadline,timedOut:true}:edit(s);
    if(grade)next.revision=(s.revision||0)+1;
@@ -462,6 +476,13 @@ const finalExam=(()=>{
     aiStudy.sync();
     if(active()||page==='mock'&&!route[1])render();
     return;
+   }
+   if(clockAction){
+    dismissedFor=null;hidden=false;clearTimeout(clockTask);aiStudy.sync();
+    try{sessionStorage.removeItem(warningKey)}catch{}
+    if(clockAction==='resume'&&page==='mock'&&!active())location.hash='mock/final';
+    if(page==='mock')render();
+    tick();return;
    }
    if(!active()){tick();return}
    if(refresh)render();
@@ -509,7 +530,7 @@ const finalExam=(()=>{
    $('.fe-reader .pt-top').insertAdjacentHTML('beforeend',`<div class="mx-pop mx-directions" role="dialog" aria-label="Directions">
     <div><strong>Final Exam Mock · 90 minutes · 100 points</strong>
      <p>Choose one answer for each of 20 multiple-choice questions worth 2 points each. Show all work for the four free-response questions. Each is worth 15 points. Label each part of your response.</p>
-     <p>Use the question navigator to move between sections or check your work. The countdown runs across both sections, even if you leave. It turns red at 05:00 and submits your saved work at 00:00.</p>
+     <p>Use the question navigator to move between sections or check your work. The countdown runs across both sections, even if you leave. Use Reset timer on the mock exam page to restart with 90 minutes. It turns red at 05:00 and submits your saved work at 00:00.</p>
      <p>Your progress saves automatically. You can only attempt this exam once.</p></div>
      <button class="btn" data-fe="dismiss">Close</button></div>`);
   }
@@ -546,6 +567,15 @@ const finalExam=(()=>{
    }
   });
  }
+ document.addEventListener('click',e=>{
+  const control=e.target.closest?.('.fe-banner [data-final-clock]');
+  if(!control||offline||!bank||page!=='mock'||control.disabled)return;
+  const reset=control.dataset.finalClock==='reset';
+  if(reset&&!window.confirm(t('Reset to 90 minutes? Your answers and flags will be kept. The clock will start when you resume.','重置为 90 分钟？已保存的答案和标记会保留，点击继续考试后才开始计时。')))return;
+  control.disabled=true;
+  change(s=>({...s,timerGeneration:(s.timerGeneration||0)+1,timerReset:reset,deadline:reset?null:Date.now()+duration}),
+    {clockAction:reset?'reset':'resume'}).finally(()=>{control.disabled=false});
+ });
  document.addEventListener('click',e=>{
   if(!active()||!bank)return;
   const b=e.target.closest?.('button');

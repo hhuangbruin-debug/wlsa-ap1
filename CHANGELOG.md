@@ -2,6 +2,21 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-21 21:59 · 上传期末成绩报告至 GitHub
+
+- 将期末模拟考报告和完成 FRQ 自评后才能下载的改动提交至 GitHub；未触发网站发布，也未更改 Vercel 线上站点。
+- 已核对远端 main，普通版和学生版构建、脚本语法、离线包及中英文浏览器测试见下方记录；GitHub Actions 状态待本次提交后核验。
+
+## 2026-12-21 21:52 · 准备 Vercel 期末报告发布
+
+- 按用户授权为 wlsa-ap1.vercel.app 准备学生站构建，保留现有浏览器存储和本地成绩配置。当前 Vercel 登录账号 ujones582-3895 无法找到该域名所属部署，尚未发布；需拥有该项目访问权限的账号。
+- 在最新远端 main f519042 基础上运行学生站构建；生成 JS 语法、离线 ZIP 完整性及分片重组通过。Chrome 中英文通过报告自评门禁、当前和历史试卷、完整考试流程、计时到期与旧草稿恢复；离线包中英文页面可打开。线上新报告与部署状态未验证。
+
+## 2026-12-21 21:41 · 实装期末模拟考成绩报告
+
+- 按确认的单页黑白版式生成本地 PDF，显示 MCQ、四道 FRQ 自评分数、总分、主要单元与按相关评分部分推导的技能表现条；保留考试开始、提交和用时信息，并兼容旧版试卷及旧自评分。下载按钮改为高对比度样式，须完成全部四题自评才可下载。中英文界面均可使用；不更改现有存储标识。
+- 基于远端 main f519042 构建，普通 python3 build.py、全部 CJS 测试、生成 JS 语法、离线包完整性和分片重组通过；离线包中英文页面打开通过。Chrome 中英文桌面/移动测试通过完整考试流程、当前及历史试卷自评解锁、下载校验、技能表现条和 PDF 页面渲染。测试均使用虚构数据；未发布或验证线上部署。
+
 ## 2026-12-21 14:04 · Prepare teacher dashboard for review
 
 - Prepared the dashboard candidate for a draft pull request; no production deployment or real student data transfer was performed. Test identities use reserved example domains.

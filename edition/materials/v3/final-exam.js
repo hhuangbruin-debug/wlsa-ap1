@@ -45,69 +45,93 @@ const finalExam=(()=>{
   return s;
  }
  const examTag=()=>`<div class="fe-tag"><span lang="en">Specialty Limited</span> ${t('Retakes allowed','可重新考试')}</div>`;
- // Local, one-page evidence. Never serialize answers, student IDs or grading data.
+ // The report is local to the browser and requires a completed self-check for every FRQ.
+ const reportReady=s=>!!s?.submitted&&bank.frq.every((_,j)=>graded(s,j+20));
  function reportButton(s){
   if(offline||!bank||!s?.submitted||!s.student?.nickname||!s.student?.surname)return '';
-  return `<button type="button" class="course-btn" data-final-report="${Number(s.started)}">${t('Download exam report (PDF)','下载考试报告（PDF）')}</button>`;
+  const ready=reportReady(s);
+  return `<span class="fe-report-control"><button type="button" class="course-btn fe-report-download" data-final-report="${Number(s.started)}" ${ready?'':'disabled'}>${t('Download exam report (PDF)','下载考试报告（PDF）')}</button>${ready?'':`<span class="fe-report-hint">${t('Complete all four FRQ self-checks to download.','完成全部四道简答题自评后即可下载。')}</span>`}</span>`;
  }
  function reportPdf(s){
-  // Rasterize only the report so international names use the device's own fonts.
   const canvas=document.createElement('canvas');
-  canvas.width=1800;canvas.height=1200;
-  const c=canvas.getContext('2d');
-  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
-  const navy='#102c50',teal='#006e69',muted='#465e79',white='#ffffff';
-  function line(text,x,y,size,color=navy,bold=true,max=1580){
-   c.font=(bold?'bold ':'')+size+'px Arial, "Noto Sans CJK SC", sans-serif';
-   c.fillStyle=color;
-   c.fillText(text,x,y,max);
+  canvas.width=1836;canvas.height=2376;
+  const c=canvas.getContext('2d');c.scale(3,3);
+  const ink='#171717',gray='#555555',ruleColor='#bdbdbd',pale='#e5e5e5';
+  c.fillStyle='white';c.fillRect(0,0,612,792);
+  function text(value,x,y,size=10,bold=false,color=ink,max){
+   c.fillStyle=color;c.font=(bold?'bold ':'')+size+'px "Times New Roman", "Noto Serif CJK SC", serif';
+   if(max)c.fillText(String(value),x,y,max);else c.fillText(String(value),x,y);
   }
-  const pad=n=>String(n).padStart(2,'0');
-  const format=ms=>Number.isFinite(ms)?new Date(ms+8*3600000).toISOString().slice(0,19).replace('T','  '):'Unavailable';
-  // Untimed legacy drafts acquired their deadline on first timed resume.
+  function right(value,x,y,size=10,bold=false,color=ink){
+   c.textAlign='right';text(value,x,y,size,bold,color);c.textAlign='left';
+  }
+  function rule(y,width=.55){c.strokeStyle=ruleColor;c.lineWidth=width;c.beginPath();c.moveTo(48,y);c.lineTo(564,y);c.stroke()}
+  function bar(x,y,fraction){
+   const filled=Math.max(0,Math.min(7,Math.round(fraction*7)));
+   for(let i=0;i<7;i++){c.fillStyle=i<filled?ink:pale;c.fillRect(x+i*30,y,28,7)}
+  }
+  const score=bank.frq.map((_,j)=>points(earned(s,j+20)));
+  const total=points(sum(score)),mcq=mcqFor(s), correct=correctCount(s);
+  const student=[s.student.nickname,s.student.surname].map(v=>v.trim()).join(' ');
+  const date=new Date(s.submitted+8*3600000).toISOString().slice(0,10);
+  text('WLSA  |  AP PHYSICS 1',48,38,9,true);
+  right(t('PRACTICE EXAMINATION','模拟考试'),564,38,8,true,gray);rule(48,1);
+  text(t('Practice Examination Score Report','模拟考试成绩报告'),48,73,22,true);
+  text(t('STUDENT','学生'),48,112,8,true,gray);text(student,48,127,11,true,ink,190);
+  text(t('EXAMINATION','考试'),265,112,8,true,gray);text(t('Final Exam Tailored Practice','期末考试专项练习'),265,127,10,false,ink,170);
+  text(t('SUBMITTED (UTC+8)','提交日期（UTC+8）'),450,112,8,true,gray);text(date,450,127,10);rule(140,1);
+  text(t('Section Scores','考试成绩'),48,160,14,true);
+  text(t('MULTIPLE CHOICE','选择题'),48,179,8,true,gray);text(correct*2+' / 40',48,200,16,true);text(t(correct+' of 20 correct','答对 '+correct+' / 20 题'),48,214,9);
+  text(t('FREE RESPONSE','简答题'),227,179,8,true,gray);text(total+' / 60',227,200,16,true);text(t('Self-assessed','学生自评'),227,214,9);
+  text(t('COMBINED SCORE','总分'),404,179,8,true,gray);text(points(correct*2+total)+' / 100',404,200,16,true);rule(225,1);
+  text(t('Multiple Choice  |  Knowledge by Unit','选择题  |  单元知识'),48,243,13,true);
+  text(t('CONTENT AREA','知识领域'),48,260,8,true,gray);text(t('Less evidence','表现较少'),350,260,8,false,gray);right(t('More evidence','表现较多'),560,260,8,false,gray);rule(266);
+  const units=[[3,t('Work, Energy, and Power','功、能和功率')],[4,t('Linear Momentum','线动量')],[5,t('Torque and Rotational Dynamics','力矩和转动动力学')]];
+  units.forEach(([unit,title],i)=>{const y=281+i*20,subset=mcq.map((q,j)=>({q,j})).filter(x=>x.q.unit===unit);
+   text(t('Unit '+unit,'单元 '+unit),48,y,9,true,gray);text(title,94,y,10,false,ink,245);
+   bar(350,y-7,subset.filter(x=>s.answers[x.j]===x.q.key).length/subset.length);rule(y+7)});
+  rule(335,1);text(t('Free Response  |  Self-Grading','简答题  |  自评成绩'),48,353,13,true);
+  text(t('QUESTION','题目'),48,370,8,true,gray);right(t('SCORE','得分'),564,370,8,true,gray);rule(376);
+  score.forEach((value,i)=>{const y=390+i*19;text('FRQ '+(i+1),48,y,9,true,gray);text(question(s,20+i).title||bank.frq[i].title,94,y,10,false,ink,360);right(value+' / 15',564,y,10,true);rule(y+6)});
+  rule(461,1);text(t('Free Response  |  Knowledge and Skills','简答题  |  知识与技能'),48,479,13,true);
+  text(t('SKILL AREA','技能领域'),48,496,8,true,gray);text(t('Less evidence','表现较少'),350,496,8,false,gray);right(t('More evidence','表现较多'),560,496,8,false,gray);rule(502);
+  // Group related self-scored rubric parts. Older numeric guides lack criterion-level
+  // detail, so their normalized question score is used for the affected groups.
+  function skill(groups){
+   let earnedPoints=0,possible=0;
+   for(const [j,parts] of groups){
+    const i=20+j,q=question(s,i);
+    if(prior(s,i)){earnedPoints+=score[j];possible+=15;continue}
+    for(const part of parts){
+     const max=q.parts[part]?.points.length||0;
+     if(max){earnedPoints+=Math.max(0,Math.min(max,Number(s.grades[i+'-'+part])||0));possible+=max}
+    }
+   }
+   return possible?earnedPoints/possible:0;
+  }
+  const skills=[[t('Energy and momentum','能量与动量'),[[0,[0,1,2,3,4]]]],[t('Mathematical routines','数学运算'),[[0,[0,1,2,3,4]],[2,[1,3]]]],
+   [t('Graphs and representations','图像与表征'),[[1,[1,2]],[2,[2]]]],[t('Scientific reasoning','科学推理'),[[1,[0,3]],[3,[0,1]]]],
+   [t('Experimental methods','实验方法'),[[2,[0,2]]]],[t('Data analysis','数据分析'),[[2,[1,3]]]],[t('Rotational systems','转动系统'),[[3,[0,1,2,3,4]]]]];
+  skills.forEach(([name,groups],i)=>{const y=518+i*25;text(name,48,y,10,true,ink,285);bar(350,y-7,skill(groups));rule(y+8)});
   const start=Number.isFinite(s.deadline)?s.deadline-duration:s.started;
   const end=s.timedOut&&s.deadline?s.deadline:s.submitted;
-  const elapsed=Math.floor((end-start)/1000);
-  const clock=Number.isFinite(elapsed)&&elapsed>=0?
-   [Math.floor(elapsed/3600),Math.floor(elapsed/60)%60,elapsed%60].map(pad).join(':'):'Unavailable';
-  const student=[s.student.nickname,s.student.surname].map(v=>v.trim()).join(' ');
-  rect(0,0,1800,1200,white);
-  rect(0,0,1800,300,navy);
-  for(let x=1180;x<1760;x+=44)for(let y=40;y<290;y+=44)rect(x,y,3,3,'#4d6985');
-  c.strokeStyle='#63d8c7';c.lineWidth=5;c.beginPath();c.moveTo(1170,254);c.quadraticCurveTo(1440,-126,1710,254);c.stroke();
-  for(let i=0;i<=6;i++){
-   c.beginPath();c.arc(1170+90*i,254-760*(i/6)*(1-i/6),i===3?15:9,0,Math.PI*2);
-   c.fillStyle=i===3?'#ffd48a':white;c.fill();
-  }
-  line('WLSA SHANGHAI ACADEMY     /     AP PHYSICS 1',100,99,34,'#9de5d9');
-  line('Mock Final Exam',94,222,100,white);
-  line('STUDENT NAME',100,394,30,teal);
-  line(student,96,511,92,navy,true,1590);
-  rect(100,586,780,280,'#edf4fc');rect(920,586,780,280,'#e5f5f1');
-  line('MCQ SCORE',154,667,32,muted);
-  line((correctCount(s)*2)+' / 40',150,801,105);
-  line('ELAPSED TIME',974,667,32,teal);
-  line(clock,970,801,96,teal,true,670);
-  line('STARTED   /   UTC+8',100,966,29,muted);
-  line('SUBMITTED   /   UTC+8',920,966,29,muted);
-  line(format(start),100,1033,45);
-  line(format(end),920,1033,45);
-  rect(100,1090,1600,2,'#cfdae6');
-  line('Elapsed time includes time away from the exam page.',100,1156,30,muted,false);
-  line(s.timedOut?'AUTO-SUBMITTED':'SUBMITTED',1320,1156,29,teal);
+  const format=ms=>Number.isFinite(ms)?new Date(ms+8*3600000).toISOString().slice(0,19).replace('T',' '):'—';
+  const elapsed=Math.max(0,Math.floor((end-start)/1000));
+  const clock=[Math.floor(elapsed/3600),Math.floor(elapsed/60)%60,elapsed%60].map(n=>String(n).padStart(2,'0')).join(':');
+  text(t('STARTED (UTC+8)','开始时间（UTC+8）'),48,701,8,true,gray);text(format(start),48,716,9);
+  text(t('SUBMITTED (UTC+8)','提交时间（UTC+8）'),245,701,8,true,gray);text(format(end),245,716,9);
+  text(t('ELAPSED TIME','考试用时'),445,701,8,true,gray);text(clock,445,716,9);
+  right(s.timedOut?t('AUTO-SUBMITTED','自动交卷'):t('SUBMITTED','已交卷'),564,729,8,true,gray);
+  rule(739);text('WLSA AP Physics 1  |  '+t('Practice score report','模拟考试成绩报告'),48,754,8,false,gray);right('1 / 1',564,754,8,false,gray);
   const jpeg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',0.95).split(',')[1]),x=>x.charCodeAt(0));
   const pdf=['%PDF-1.4\n'],offsets=[];
   const size=()=>pdf.reduce((n,x)=>n+x.length,0);
-  function obj(...parts){
-   offsets.push(String(size()).padStart(10,'0')+' 00000 n \n');
-   pdf.push(offsets.length+' 0 obj\n',...parts,'\nendobj\n');
-  }
+  function obj(...parts){offsets.push(String(size()).padStart(10,'0')+' 00000 n \n');pdf.push(offsets.length+' 0 obj\n',...parts,'\nendobj\n')}
   obj('<< /Type /Catalog /Pages 2 0 R >>');
   obj('<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
-  obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 400] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>');
-  obj('<< /Type /XObject /Subtype /Image /Width 1800 /Height 1200 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream');
-  const draw='q 600 0 0 400 0 0 cm /Im Do Q';
-  obj('<< /Length '+draw.length+' >>\nstream\n'+draw+'\nendstream');
+  obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>');
+  obj('<< /Type /XObject /Subtype /Image /Width 1836 /Height 2376 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream');
+  const draw='q 612 0 0 792 0 0 cm /Im Do Q';obj('<< /Length '+draw.length+' >>\nstream\n'+draw+'\nendstream');
   pdf.push('xref\n0 6\n0000000000 65535 f \n'+offsets.join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+size()+'\n%%EOF\n');
   return new Blob(pdf,{type:'application/pdf'});
  }
@@ -116,7 +140,10 @@ const finalExam=(()=>{
   if(!b||page!=='mock'||offline||!bank)return;
   try{
    const s=read();
-   if(!s?.submitted||Number(b.dataset.finalReport)!==s.started||!reportButton(s)){
+   if(!s?.submitted||Number(b.dataset.finalReport)!==s.started||!reportReady(s)){
+    flash(t('Complete all four FRQ self-checks before downloading.','请先完成全部四道简答题自评。'));return;
+   }
+   if(!reportButton(s)){
     flash(t('Reopen the latest results.','请重新打开最新成绩。'));return;
    }
    const a=document.createElement('a');
@@ -150,7 +177,7 @@ const finalExam=(()=>{
     <label>${t('English nickname','英文名')}<input id="fe-nickname" required maxlength="32" autocomplete="nickname" spellcheck="false" placeholder="Alex"></label>
     <label>${t('Surname','姓氏（拼音或英文）')}<input id="fe-surname" required maxlength="32" autocomplete="family-name" spellcheck="false" placeholder="Chen"></label>
    </div>
-   <aside>${localOnly?canShare?t('Your answers and scores stay in this browser unless you choose to share them below. Download your PDF report after submission.','除非你在下方选择分享，作答和成绩仅保存在当前浏览器。交卷后可下载 PDF 成绩报告。'):t('Your answers and scores stay in this browser. Download your PDF report after submission.','作答和成绩仅保存在当前浏览器。交卷后可下载 PDF 成绩报告。'):canShare?t('On submission, your name and MCQ score are shared with your teacher. Your FRQ scores update as you self-score. Written answers and photos stay on this device unless you choose to share them below.','交卷后，姓名和选择题成绩将发送给老师，自评成绩会同步更新。除非你在下方选择分享，书面答案和照片仅保留在本机。'):t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}
+   <aside>${localOnly?canShare?t('Your answers and scores stay in this browser unless you choose to share them below. Complete all four FRQ self-checks to download your PDF report.','除非你在下方选择分享，作答和成绩仅保存在当前浏览器。完成全部四道简答题自评后可下载 PDF 成绩报告。'):t('Your answers and scores stay in this browser. Complete all four FRQ self-checks to download your PDF report.','作答和成绩仅保存在当前浏览器。完成全部四道简答题自评后可下载 PDF 成绩报告。'):canShare?t('On submission, your name and MCQ score are shared with your teacher. Your FRQ scores update as you self-score. Written answers and photos stay on this device unless you choose to share them below.','交卷后，姓名和选择题成绩将发送给老师，自评成绩会同步更新。除非你在下方选择分享，书面答案和照片仅保留在本机。'):t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}
    ${canShare?`<label style="display:block;margin-top:12px"><input type="checkbox" id="fe-teacher-share"> ${t('Share my submitted answers, attached photos and results with Henry. Sharing starts only after I submit.','交卷后将我的答案、附图和成绩分享给 Henry。分享仅在交卷后开始。')}</label><label style="display:block;margin-top:8px">${t('Class sharing code (only if sharing)','班级分享码（仅分享时填写）')} <input id="fe-share-code" type="password" autocomplete="off" maxlength="128"></label>`:''}</aside>
    <div class="fe-actions">${resume?'':button('cancel',t('Cancel','取消'))}${button('begin',resume?t('Resume exam','继续考试'):t('Begin exam','开始考试'),true)}</div>
   </article>`;
@@ -635,6 +662,7 @@ const finalExam=(()=>{
      btn.textContent=btn.disabled?'Self-check saved':'Finish self-check';
     }
     if(summary)summary.outerHTML=results(next);
+    for(const control of $$('.fe-report-control'))control.outerHTML=reportButton(next);
    }
   };
   const run=()=>window.navigator?.locks?window.navigator.locks.request(key,write):write();
@@ -709,7 +737,7 @@ const finalExam=(()=>{
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('.fe-banner [data-final-restart]');
   if(!b||offline||!bank||page!=='mock'||b.disabled||!state||Number(b.dataset.finalRestart)!==state.started)return;
-  const warning=localOnly?t('Clear this attempt, including answers and scores? Save your PDF report first. The timer starts when you begin again.','确定清除本次作答和成绩？请先保存 PDF 报告。重新开始考试时才会计时。'):t('Permanently clear this attempt on this device? This deletes your answers, flags, name, progress and local scores. Save your MCQ report first. Uploaded scores are kept. A fresh 90 minutes starts only when you start again.','完全重置本次考试？本机保存的答案、标记、姓名、进度和本地成绩将永久清除。请先保存 MCQ 成绩单。已上传的成绩保留。重新开始时才会计时 90 分钟。');
+  const warning=localOnly?t('Clear this attempt, including answers and scores? Save your PDF report first. The timer starts when you begin again.','确定清除本次作答和成绩？请先保存 PDF 报告。重新开始考试时才会计时。'):t('Permanently clear this attempt on this device? This deletes your answers, flags, name, progress and local scores. Complete self-checking and save your report first. Uploaded scores are kept. A fresh 90 minutes starts only when you start again.','完全重置本次考试？本机保存的答案、标记、姓名、进度和本地成绩将永久清除。请先完成自评并保存成绩单。已上传的成绩保留。重新开始时才会计时 90 分钟。');
   let extra='';
   if(!localOnly&&state.submitted&&state.student&&localStorage.getItem(receiptKey)!==state.student.id+':'+(state.revision||0))
    extra=t('Score upload is unconfirmed. Resetting may lose unsynced scores. Cancel to wait.','成绩尚未确认同步，重置可能丢失未上传的分数。如需保留，请取消并等待同步。')+'\n\n';

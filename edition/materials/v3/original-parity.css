@@ -175,11 +175,11 @@ main .book-list,.paper{box-shadow:none}
 
 
 /* The court is part of the study card, including on small touch screens. */
-.overview .resume-card{display:grid;grid-template-columns:39% 61%;padding:0;align-items:center;background:linear-gradient(112deg,#e4efff 10%,#eaf3ff 75%,#dfeeff)}
+.overview .resume-card{display:grid;grid-template-columns:35% 65%;padding:0;align-items:center;background:linear-gradient(112deg,#e4efff 10%,#eaf3ff 75%,#dfeeff)}
 .overview .resume-copy{width:auto;padding:24px 0 24px clamp(22px,3vw,46px);min-width:0}
 .overview .resume-copy h2{font-size:clamp(1.5rem,2.33vw,2.23rem)}
 .overview .resume-actions{flex-wrap:wrap;row-gap:9px}
-.hoop-slot{min-width:0;height:clamp(348px,27vw,414px);align-self:stretch}
+.hoop-slot{min-width:0;height:clamp(372px,29vw,458px);align-self:stretch}
 .hoop{
  --velocity:#1558cc;--accel:#7943bf;--result:#ae3e15;
  height:100%;position:relative;display:grid;grid-template-rows:40px minmax(0,1fr) 43px;
@@ -224,7 +224,7 @@ main .book-list,.paper{box-shadow:none}
 .hoop output{font:600 14px/1.25 Inter,sans-serif;color:#19335d;font-variant-numeric:tabular-nums;inline-size:5.35ch;text-align:right;white-space:nowrap}
 .hoop small{font-size:11px;color:#425e86;font-weight:500}
 .hoop-forces{display:none}
-dialog.hoop-big{width:min(1240px,97vw);max-width:97vw;max-height:97dvh;height:min(93dvh,950px);padding:0;margin:auto;overflow:hidden;background:#eaf3ff;border:1px solid #e9f3ff;color:#152964;border-radius:18px;box-shadow:0 26px 100px #051d4d52}
+dialog.hoop-big{width:min(1460px,97vw);max-width:97vw;max-height:97dvh;height:min(96dvh,1040px);padding:0;margin:auto;overflow:hidden;background:#eaf3ff;border:1px solid #e9f3ff;color:#152964;border-radius:18px;box-shadow:0 26px 100px #051d4d52}
 .hoop-big::backdrop{background:#0a1b3a87;backdrop-filter:blur(6px)}
 .hoop-big .hoop{grid-template-rows:58px minmax(0,1fr) 54px auto}
 .hoop-big .hoop-tools{padding:10px 20px 0}
@@ -264,8 +264,8 @@ dialog.hoop-big{width:min(1240px,97vw);max-width:97vw;max-height:97dvh;height:mi
  .overview .resume-copy{padding-left:21px}
  .overview .resume-actions a{padding-inline:12px}
  .overview .resume-actions{gap:8px}
- .overview .resume-card{grid-template-columns:41% 59%}
- .hoop-slot{height:330px}
+ .overview .resume-card{grid-template-columns:38% 62%}
+ .hoop-slot{height:354px}
 }
 @media(max-width:774px){
  .overview .resume-card{grid-template-columns:100%;align-items:start}
@@ -273,7 +273,7 @@ dialog.hoop-big{width:min(1240px,97vw);max-width:97vw;max-height:97dvh;height:mi
  .overview .resume-copy h2,.overview .resume-copy p,.overview .resume-copy>div:first-child{width:100%;max-width:none}
  .overview .resume-copy h2{font-size:1.35rem;margin:9px 0 6px}
  .overview .resume-actions{margin-top:15px}
- .hoop-slot{height:clamp(298px,61vw,362px);border-top:1px solid #cdddf4}
+ .hoop-slot{height:clamp(320px,64vw,396px);border-top:1px solid #cdddf4}
  .hoop-metrics{margin-left:0;border-radius:0}
 }
 @media(max-height:530px){

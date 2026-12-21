@@ -1,4 +1,5 @@
 import base64
+import os
 import hashlib
 import json
 import re
@@ -24,13 +25,22 @@ from tools.study.book import (
 )
 
 P = Path("../dist")
-bank_script = Path("materials/v3/unit-bank.js").read_text()
-assert bank_script.startswith("window.AP1_UNIT_BANK=")
-unit_bank = json.loads(bank_script.removeprefix("window.AP1_UNIT_BANK=").removesuffix(";\n"))
-assert len(unit_bank["items"]) == 1286 and len(unit_bank["forms"]) == 6
-(P / "local-exam-library").mkdir(parents=True, exist_ok=True)
-(P / "local-exam-library/questions.js").write_text(bank_script)
-(P / "vercel.json").write_text(json.dumps({"rewrites":[{"source":"/local-exam-library/cards/:path*","destination":"https://wlsa-ap1.vercel.app/local-exam-library/cards/:path*"}]}))
+# Student builds never include the regular mock bank or the private scoring endpoint.
+student_site = os.environ.get("AP1_STUDENT_SITE") == "1"
+student_final = student_site and os.environ.get("AP1_STUDENT_FINAL") == "1"
+include_final = not student_site or student_final
+visits = Path("materials/site-visits.js").read_text() if student_site else ""
+if student_site:
+    for name in ("local-exam-library/questions.js", "vercel.json", "final-paper.js"):
+        (P / name).unlink(missing_ok=True)
+else:
+    bank_script = Path("materials/v3/unit-bank.js").read_text()
+    assert bank_script.startswith("window.AP1_UNIT_BANK=")
+    unit_bank = json.loads(bank_script.removeprefix("window.AP1_UNIT_BANK=").removesuffix(";\n"))
+    assert len(unit_bank["items"]) == 1286 and len(unit_bank["forms"]) == 6
+    (P / "local-exam-library").mkdir(parents=True, exist_ok=True)
+    (P / "local-exam-library/questions.js").write_text(bank_script)
+    (P / "vercel.json").write_text(json.dumps({"rewrites":[{"source":"/local-exam-library/cards/:path*","destination":"https://wlsa-ap1.vercel.app/local-exam-library/cards/:path*"}]}))
 shutil.copyfile("src/styles.css", P / "edition.css")
 shutil.copyfile("node_modules/katex/dist/katex.min.js", P / "equations.js")
 shutil.copyfile("node_modules/katex/LICENSE", P / "equations-LICENSE.txt")
@@ -316,7 +326,8 @@ html = html.replace(
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
     + Path("materials/v3/original-parity.css").read_text()
-    + Path("materials/v3/final-exam.css").read_text()
+    + (Path("materials/v3/mock-closed.css").read_text() if student_site else "")
+    + (Path("materials/v3/final-exam.css").read_text() if include_final else "")
     + Path("materials/v3/revision.css").read_text()
     + "</style></head>",
 )
@@ -330,10 +341,29 @@ def bilingual(target, names):
     en = pattern.sub(lambda match: ui[match[0]], zh)
     assert not re.search("[一-龥]", en), "Missing English UI label"
     if target == "runtime.js":
-        dashboard = "\n".join(
-            Path("materials/" + s + ".js").read_text()
-            for s in ("dashboard", "selection", "frq-equation-bank", "frq-editor", "frq-guides", "practice-annotations", "practice", "v3/trials", "v3/lessons", "v3/revision-questions", "v3/revision", "ai-study", "v3/mock-guides", "v3/final-exam", "v3/original-parity")
-        )
+        shared = ("dashboard", "selection", "frq-equation-bank", "frq-editor", "frq-guides",
+                  "practice-annotations", "practice", "v3/trials", "v3/lessons",
+                  "v3/revision-questions", "v3/revision", "ai-study")
+        modules = [Path("materials/" + s + ".js").read_text() for s in shared]
+        parity = Path("materials/v3/original-parity.js").read_text()
+        if student_site:
+            # Practice review also uses the annotation tools in this file.
+            forms = parity.index("// Practice forms assembled")
+            tools = parity.index("const examTools=", forms)
+            timed = parity.index("// Timed, hybrid", tools)
+            modules += [parity[:forms], parity[tools:timed]]
+            if student_final:
+                modules += [
+                    "const STUDENT_FINAL_ONLY=true;",
+                    Path("materials/v3/final-exam.js").read_text(),
+                    "const mockExam=finalExam.only;",
+                ]
+            else:
+                modules.append("const mockExam=null,finalExam=null;")
+        else:
+            modules += [Path("materials/v3/" + s + ".js").read_text() for s in ("mock-guides", "final-exam")]
+            modules.append(parity)
+        dashboard = "\n".join(modules)
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
         en = en.replace("/*STUDY*/", dashboard)
@@ -344,16 +374,28 @@ def bilingual(target, names):
 
 bilingual("runtime.js", ["lab", "app"])
 bilingual("refresh.js", ["updates"])
-# Keep the single sitting at one origin. The offline edition links to Olive.
-(P / "final-paper.js").write_text("window.WLSA_FINAL="+packed(compile_paper(dest / "figures"))+";\n")
-files = ["final-paper.js", "edition.css", "icons.js", "data.js", "local-exam-library/questions.js", "equations.js", "mathlive.js", "runtime.js", "refresh.js", "vercel.json"]
+files = ["edition.css", "icons.js", "data.js", "equations.js", "mathlive.js", "runtime.js", "refresh.js"]
+if student_site:
+    html = html.replace('<script src="local-exam-library/questions.js"></script>', '')
+if include_final:
+    (P / "final-paper.js").write_text("window.WLSA_FINAL="+packed(compile_paper(dest / "figures"))+";\n")
+    if not student_site:
+        files = [*files[:3], "local-exam-library/questions.js", *files[3:], "vercel.json"]
+    files = ["final-paper.js", *files]
 version = hashlib.sha256(
-    html.encode() + b"".join((P / name).read_bytes() for name in files)
+    visits.encode() + html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
     + b"".join(p.name.encode() + p.read_bytes() for p in sorted(mathlive_fonts.iterdir()) if p.is_file())
 ).hexdigest()[:16]
 online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
-online = online.replace('<script src="runtime.js">', '<script src="final-paper.js"></script><script src="runtime.js">')
+if student_site:
+    assert "</script>" not in visits
+    tracker = "<script>" + visits + "</script></body>"
+    online = online.replace("</body>", tracker)
+    classic = P / "classic/index.html"
+    classic.write_text(classic.read_text().replace("</body>", tracker))
+if include_final:
+    online = online.replace('<script src="runtime.js">', '<script src="final-paper.js"></script><script src="runtime.js">')
 online = online.replace("</body>", '<script src="refresh.js"></script></body>')
 online = online.replace(
     'href="revision-notes/assets/katex.min.css"',
@@ -371,8 +413,10 @@ for name in files:
             "models": len(data["models"]),
             "mcq": mcq,
             "frq": len(practice) - mcq,
-            "unitBank": {"questions": len(unit_bank["items"]), "cards": bank_script.count('"cards/')},
-            "mockForms": len(unit_bank["forms"]) + 2,
+            **({"mockForms": 0, **({"finalPractice": True} if student_final else {})} if student_site else {
+                "unitBank": {"questions": len(unit_bank["items"]), "cards": bank_script.count('"cards/')},
+                "mockForms": len(unit_bank["forms"]) + 2,
+            }),
         }
     )
 )

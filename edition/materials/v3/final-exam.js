@@ -4,6 +4,8 @@ const finalExam=(()=>{
  const name='WLSA AP Physics 1 Final Exam Tailored Practice';
  const title='Specialty Limited: '+name+'';
  const offline=typeof embedded!=='undefined';
+ const localOnly=typeof STUDENT_FINAL_ONLY!=='undefined'&&STUDENT_FINAL_ONLY;
+ const onlineHome=localOnly?'https://wlsa-ap1.vercel.app':'https://wlsa-ap1-olive.vercel.app';
  const questions=bank?[...bank.mcq,...bank.frq]:[];
  const label=i=>i<20?'MCQ '+(i+1):'FRQ '+(i-19);
  const lettersForParts='ABCDE';
@@ -11,7 +13,7 @@ const finalExam=(()=>{
  const rawMax=q=>sum(q.parts.map(p=>p.points.length));
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const active=()=>page==='mock'&&route[1]==='final';
- const link=offline?'https://wlsa-ap1-olive.vercel.app/?lang='+(isEnglish?'en':'zh')+'#mock/final':'#mock/final';
+ const link=offline?onlineHome+'/?lang='+(isEnglish?'en':'zh')+'#mock/final':'#mock/final';
  const back=()=>`<a href="#mock" class="fe-back">← ${t('All mock exams','全部模考')}</a>`;
  const button=(act,text,primary=false)=>`<button class="course-btn${primary?'':' secondary'}" data-fe="${act}">${text}</button>`;
  let state, position=null, confirmation=false;
@@ -125,7 +127,7 @@ const finalExam=(()=>{
  function panel(){
   let s;
   try{s=read()}catch{}
-  const action=offline?t('Open on Olive','在 Olive 打开'):s?.submitted?t('View results','查看成绩'):s?t('Resume exam','继续考试'):t('Exam details','查看详情');
+  const action=offline?t('Open online','在线打开'):s?.submitted?t('View results','查看成绩'):s?t('Resume exam','继续考试'):t('Exam details','查看详情');
   return `<section class="fe-banner" aria-label="${title}">
    <div>${examTag()}
    <h2 lang="en">${name}</h2>
@@ -146,7 +148,7 @@ const finalExam=(()=>{
     <label>${t('English nickname','英文名')}<input id="fe-nickname" required maxlength="32" autocomplete="nickname" spellcheck="false" placeholder="Alex"></label>
     <label>${t('Surname','姓氏（拼音或英文）')}<input id="fe-surname" required maxlength="32" autocomplete="family-name" spellcheck="false" placeholder="Chen"></label>
    </div>
-   <aside>${t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}</aside>
+   <aside>${localOnly?t('Your answers and scores stay in this browser. Download your PDF report after submission.','作答和成绩仅保存在当前浏览器。交卷后可下载 PDF 成绩报告。'):t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}</aside>
    <div class="fe-actions">${resume?'':button('cancel',t('Cancel','取消'))}${button('begin',resume?t('Resume exam','继续考试'):t('Begin exam','开始考试'),true)}</div>
   </article>`;
  }
@@ -234,7 +236,7 @@ const finalExam=(()=>{
   return `<small class="fe-delivery" role="status" ${delayed?'':'hidden'}>${t('Score delivery pending. Reconnect and keep this page open to retry.','成绩待同步。请恢复网络连接并保持页面打开以便重试。')}</small>`;
  }
  async function sendScore(){
-  if(offline||sending)return;
+  if(localOnly||offline||sending)return;
   const olive='https://wlsa-ap1-olive.vercel.app';
   const pages=location.origin==='https://hhuangbruin-debug.github.io'&&location.pathname.startsWith('/wlsa-ap1/');
   if(!pages&&location.origin!==olive)return;
@@ -649,9 +651,9 @@ const finalExam=(()=>{
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('.fe-banner [data-final-restart]');
   if(!b||offline||!bank||page!=='mock'||b.disabled||!state||Number(b.dataset.finalRestart)!==state.started)return;
-  const warning=t('Permanently clear this attempt on this device? This deletes your answers, flags, name, progress and local scores. Save your MCQ report first. Uploaded scores are kept. A fresh 90 minutes starts only when you start again.','完全重置本次考试？本机保存的答案、标记、姓名、进度和本地成绩将永久清除。请先保存 MCQ 成绩单。已上传的成绩保留。重新开始时才会计时 90 分钟。');
+  const warning=localOnly?t('Clear this attempt, including answers and scores? Save your PDF report first. The timer starts when you begin again.','确定清除本次作答和成绩？请先保存 PDF 报告。重新开始考试时才会计时。'):t('Permanently clear this attempt on this device? This deletes your answers, flags, name, progress and local scores. Save your MCQ report first. Uploaded scores are kept. A fresh 90 minutes starts only when you start again.','完全重置本次考试？本机保存的答案、标记、姓名、进度和本地成绩将永久清除。请先保存 MCQ 成绩单。已上传的成绩保留。重新开始时才会计时 90 分钟。');
   let extra='';
-  if(state.submitted&&state.student&&localStorage.getItem(receiptKey)!==state.student.id+':'+(state.revision||0))
+  if(!localOnly&&state.submitted&&state.student&&localStorage.getItem(receiptKey)!==state.student.id+':'+(state.revision||0))
    extra=t('Score upload is unconfirmed. Resetting may lose unsynced scores. Cancel to wait.','成绩尚未确认同步，重置可能丢失未上传的分数。如需保留，请取消并等待同步。')+'\n\n';
   if(!window.confirm(extra+warning))return;
   b.disabled=true;
@@ -800,5 +802,17 @@ const finalExam=(()=>{
   mounted=false;
  }
  const blocksAI=()=>!!state&&!state.submitted&&!!state.deadline;
- return {panel,view,mount,unmount,blocksAI};
+ // Share the single-exam lobby with Pages without loading standard forms or their history.
+ const only={
+   view(){
+    if(route[1]==='final')return finalExam.view();
+    if(localOnly&&route[1])return campus.mockClosed();
+    const tr=trLevel;
+    return `<div class="mock-hub">
+    <div class="course-title"><h1>${tr('Mock exam','模拟考试')}</h1><a href="#guide">${tr('Exam guide','考试指南')+' 2027'}${ic('ChevronRight',17)}</a></div>
+    ${finalExam.panel()}</div>`
+   },
+   mount(){},unmount(){},testing:()=>false,blocksAI:()=>false
+ };
+ return {panel,view,mount,unmount,blocksAI,only};
 })();

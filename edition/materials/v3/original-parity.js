@@ -2,8 +2,10 @@
 // Retains the original course rail, home illustration, exam tools and timed mock exam.
 const hoopPhysics = (() => {
   const dt = 1 / 480, g = 9.8, m = 0.62, r = 0.12, inertia = 2 * m * r * r / 3;
-  const bounds = Object.freeze({left: -1.05, right: 5.65, top: 7.3});
+  const bounds = Object.freeze({left: -4.65, right: 6.35, top: 10.5});
   const rim = Object.freeze({x: 4, y: 3.05, radius: 0.238, tube: 0.0095});
+  // Side elevation, in metres. The outer edge of the FIBA arc is 6.75 m from the basket.
+  const arcX = rim.x - 6.75;
   const glass = Object.freeze({x: 4.38, bottom: 2.9, top: 3.95});
   // Solid silhouette of the foot, padding, shaft and cap in hoops-art.js.
   const post = [
@@ -263,7 +265,7 @@ const hoopPhysics = (() => {
     return s;
   }
 
-  return {dt, g, m, r, inertia, bounds, rim, glass, create, step};
+  return {dt, g, m, r, inertia, bounds, rim, arcX, glass, create, step};
 })();
 
 // Pointer velocity stays independent of the camera, a blocked grip and the
@@ -763,7 +765,7 @@ const hoops=(()=>{
   let ball,net,grip,impacts=[],swish=-1,phase='',steps=0,rate=1;
   let pointer=null,hover=false,visible=true,frame=0,last=0,debt=0,settled=0;
   let width=0,height=0,top=0,bottom=0,scale=1,ox=0,oy=0,hit=64;
-  let baseY=0,lowY=0,ratio=0,followFloor=false;
+  let baseY=0,ratio=0;
   const labels=new Map();
   const toX=x=>ox+x*scale, toY=y=>oy-y*scale;
   const iconOf=(k,symbol,label)=>{
@@ -793,12 +795,12 @@ const hoops=(()=>{
    frontBuffer.globalCompositeOperation='copy';
    ctx.setTransform(W/w,0,0,H/h,0,0);
    const margin=zoomed()?16:7;
-   scale=min((width-2*margin)/(bounds.right-bounds.left),(bottom-top-2*margin)/(zoomed()?4.72:4.28));
+   // Keep both end walls and the floor stripe in view. Scale equally on both axes.
+   const floorPad=clamp((bottom-top)*.08,18,30);
+   scale=min((width-2*margin)/(bounds.right-bounds.left),(bottom-top-margin-floorPad)/4.25);
    ox=(width-scale*(bounds.left+bounds.right))/2;
-   lowY=bottom-margin-.22*scale;
-   baseY=max((top+bottom)/2+2.10*scale,top+margin+4.46*scale);
-   lowY=min(baseY,lowY);
-   hit=max(66,Math.round(2*P.r*scale+28));
+   baseY=min(bottom-floorPad,(top+bottom)/2+2.9*scale);
+   hit=max(72,Math.round(2*P.r*scale+28));
    grab.style.setProperty('--hit',hit+'px');
    scene.style.setProperty('--grid',clamp(Math.round(scale*.42),22,38)+'px');
    labels.clear();camera(0,true);paint()
@@ -813,19 +815,16 @@ const hoops=(()=>{
     oy=clamp(oy,lo,hi);
     return
    }
-   if(ball.y<.45)followFloor=true;
-   const rest=followFloor?lowY:baseY;
    const lead=clamp(ball.vy*.13,-1.1,1.1)*scale;
-   const target=clamp(rest,lo+max(0,lead)+.13*scale,hi+min(0,lead)-.22*scale);
-   const desired=clamp(target,lowY,max(baseY,lo+max(0,lead)+.13*scale));
+   const desired=max(baseY,lo+max(0,lead)+.13*scale);
    const mix=snap?1:1-Math.exp(-elapsed*12);
    oy=clamp(oy+(desired-oy)*mix,lo,hi);
    if(abs(oy-desired)<.06)oy=desired
   }
   function reset(){
    dropPointer();
-   followFloor=false;labels.clear();net=hoopNet.create();
-   ball=P.create(1.15,2.05);
+   labels.clear();net=hoopNet.create();
+   ball=P.create(P.arcX,2.05);
    // Hold the ball at rest at hand height until a drag or a free drop.
    P.step(ball,{x:ball.x,y:ball.y});
    steps=0;settled=0;swish=-1;impacts=[];
@@ -997,7 +996,7 @@ const hoops=(()=>{
     const spin=(pointer.dy*vx-pointer.dx*vy)/(P.r*P.r);
     ball.omega=clamp(spin*.32,-28,28)
    }else ball.vx=ball.vy=ball.omega=0;
-   followFloor=ball.y<1.2;dropPointer();wake()
+   dropPointer();wake()
   }
   on(window,'pointerup',release);
   on(window,'pointercancel',e=>release(e,true));
@@ -1029,6 +1028,14 @@ const hoops=(()=>{
     ctx.fillStyle='#d6e6fa';ctx.fillRect(0,fy,width,bottom-fy);
     for(let x=-s;x<width+s;x+=s*.75)path([x,fy,x+(x-width/2)*.14,bottom],'#b8cfee',.9);
     path([0,fy,width,fy],'#6b8cbd',1.6);
+    const arc=toX(P.arcX);
+    ctx.save();
+    const tick=clamp(.05*s,2,6);
+    path([arc+tick/2,fy-1,arc+tick/2,fy+6],'#204780',tick);
+    ctx.fillStyle='#264e83';ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.font='600 '+(zoomed()?12:10)+'px Inter, sans-serif';
+    ctx.fillText('6.75 m',arc,fy+7);
+    ctx.restore();
     const lift=ball.y-P.r;
     ctx.save();ctx.translate(toX(ball.x),fy);ctx.scale(1,.14);
     const r=(P.r+.07+lift*.13)*s;
@@ -1214,12 +1221,20 @@ const campus=(()=>{
  };
  const brand=`<a class="course-brand" href="#home">${logo}<span>AP Physics 1</span></a>`;
  const lang=()=>`<button data-do="language" aria-label="${tr('Switch to Chinese','切换至英文')}" class="switch-locale">${glyph('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 9h18M3 15h18"/>',17)}${tr('中文','EN')}</button>`;
+ function unavailable(label,compact=false){
+  return `<span class="mock-unavailable" role="link" aria-disabled="true">${compact?'':symbols.mock}<span>${label}<small lang="en">Coming Soon</small></span></span>`
+ }
+ function mockClosed(){
+  return `<section class="mock-closed"><h1>${tr('Mock Exam','模拟考试')}</h1>
+   <p lang="en">Coming Soon</p>
+   <a class="course-btn" href="#practice">${tr('Practice','专项练习')}${arrow}</a></section>`
+ }
  function navigation(active){
   const here=active==='practice'&&route[1]==='wrong'?'practice/wrong':active;
   const labels={...nav,home:tr('Overview','复习总览'),revision:tr('Textbook notes','教材原文笔记'),practice:tr('Practice','专项练习'),mock:tr('Mock exam','模拟考试'),guide:tr('Exam guide','考试指南'),saved:tr('Bookmarks','我的收藏'),dashboard:tr('Progress','学习记录'),'practice/wrong':tr('Review','错题本')};
-  const link=k=>`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span></a>`;
+  const link=k=>k==='mock'&&!mockExam?unavailable(labels.mock):`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span></a>`;
   const menu=`<button class="course-menu" data-do="menu" aria-label="${tr('Menu','菜单')}" aria-expanded="false" aria-controls="courseNav">${ic('Menu',22)}</button>`;
-  return `<div class="mobile-head">${menu}${brand}<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a><button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
+  return `<div class="mobile-head">${menu}${brand}${mockExam?`<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a>`:unavailable(tr('Mock','模考'),true)}<button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
    <button class="rail-shade" tabindex="-1" data-do="menu" aria-label="${tr('Close','关闭')}"></button>
    <div class="course-rail" id="courseNav">
     <div class="rail-name">${brand}<button data-do="menu" aria-label="${tr('Close','关闭')}">${ic('X')}</button></div>
@@ -1278,7 +1293,7 @@ const campus=(()=>{
    <div class="chapter-heading"><h2>${tr('Units','课程单元')}</h2><div class="chapter-switch">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?tr('List','列表视图'):tr('Grid','网格视图')}" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid',17)}</button>`).join('')}</div></div>
    <div class="chapters ${state.view==='list'?'list':'grid'}">${U.map(chapter).join('')}</div>
    <div class="study-resources">
-    <a href="#mock">${symbols.mock}<span>${tr('Mock exam','模拟考试')}</span>${ic('ChevronRight',16)}</a>
+    ${mockExam?`<a href="#mock">${symbols.mock}<span>${tr('Mock exam','模拟考试')}</span>${ic('ChevronRight',16)}</a>`:unavailable(tr('Mock exam','模拟考试'))}
     <a href="AP_Physics_1_Bilingual_Reference.pdf" target="_blank" rel="noopener">${ic('FileText')}<span>${tr('Bilingual reference','双语复习手册')}</span>${ic('SquareArrowOutUpRight',15)}</a>
     <a href="#guide">${symbols.guide}<span>${tr('Exam guide','考试指南')} · 2027</span>${ic('ChevronRight',16)}</a>
    </div>
@@ -1307,7 +1322,7 @@ const campus=(()=>{
    $$('.chapter').forEach((node,i)=>node.animate?.([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:335,delay:30+i*32,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}));
   }
  }
- return {home,navigation,layout,mount,menu,arrow,glyph};
+ return {home,navigation,layout,mount,menu,arrow,glyph,mockClosed};
 })();
 
 // Practice forms assembled for the 2027 format. These are mixed-source sets.
@@ -2059,18 +2074,7 @@ const examTools=(()=>{
 const mockExam=(()=>{
  // Temporary Pages-only switch. Keep stored standard attempts untouched.
  const finalOnly=typeof location!=='undefined'&&location.hostname==='hhuangbruin-debug.github.io';
- if(finalOnly){
-  return {
-   view(){
-    if(route[1]==='final')return finalExam.view();
-    const tr=trLevel;
-    return `<div class="mock-hub">
-    <div class="course-title"><h1>${tr('Mock exam','模拟考试')}</h1><a href="#guide">${tr('Exam guide','考试指南')+' 2027'}${ic('ChevronRight',17)}</a></div>
-    ${finalExam.panel()}</div>`
-   },
-   mount(){},unmount(){},testing:()=>false,blocksAI:()=>false
-  }
- }
+ if(finalOnly)return finalExam.only;
  const tr=trLevel, P=practiceUI.exam, bank=new Map(PRACTICE.map(q=>[q.id,q]));
  const liveKey='wlsa-physics.mock.active.v1', historyKey='wlsa-physics.mock.results.v1';
  const labels=['Section I: Multiple Choice','Section II: Free Response'];

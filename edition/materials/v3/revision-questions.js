@@ -265,15 +265,20 @@ function revisionQuestions(label,prepareQuiz){
   const cards=[...body.querySelectorAll('.rev-task')];
   const target=cards[cards.indexOf(item)+Number(control.dataset.step||0)];
   if(!target)return;
-  const open=target!==item||!item.classList.contains('is-current');
-  setOpen(target,open);
-  if(!open)return;
-  target.querySelector('.rev-task-head').focus({preventScroll:true});
-  target.scrollIntoView({block:'start'});
+  // Toggling a visible question must not reposition the whole page.
+  if(target===item){setOpen(item,!item.classList.contains('is-current'));return}
+  setOpen(target,true);
+  const head=target.querySelector('.rev-task-head');
+  head.focus({preventScroll:true});
+  const box=target.getBoundingClientRect();
+  const top=parseFloat(getComputedStyle(target).scrollMarginTop);
+  if(box.top>=top&&box.bottom<=innerHeight-12)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
  });
  document.addEventListener('toggle',event=>{
   if(!event.target.matches?.('.rev-task details.solution[open]'))return;
   event.target.closest('.rev-task').querySelector('.rev-task-state').textContent=label('Solution viewed','已看解析');
  },true);
- return render;
+ return {render,setOpen};
 }

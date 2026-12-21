@@ -4,7 +4,7 @@ const aiStudy=(()=>{
  let image='',tutorImage='',context='',selected='',questionId='',reviewed=false,busy=false,token='',widget=null;
  const ready=()=>/^https:\/\//.test(config.endpoint)&&!!config.siteKey;
  const lang=(en,zh)=>isEnglish?en:zh;
- const blocked=()=>finalExam.blocksAI()||mockExam.blocksAI();
+ const blocked=()=>finalExam?.blocksAI()||mockExam?.blocksAI();
  function sync(){
   const locked=blocked();
   if(locked)$('#ai-selection')?.remove?.();

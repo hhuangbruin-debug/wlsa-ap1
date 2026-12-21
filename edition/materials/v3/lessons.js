@@ -185,7 +185,13 @@ const lessons = (() => {
    else grade(id(page),Number(b.dataset.checkOption));
  });
  document.addEventListener('change',e=>{
-   if(e.target.id==='bookUnit')location.hash=page+'/'+e.target.value+(route[2]==='lab'?'/lab':'');
+   if(e.target.id!=='bookUnit')return;
+   const hash='#'+page+'/'+e.target.value+(route[2]==='lab'?'/lab':'');
+   if(location.hash!==hash)location.hash=hash;
+   else if($('#bookSearch').value){
+    $('#bookSearch').value='';
+    $('#bookSearch').dispatchEvent(new Event('input',{bubbles:true}))
+   }
  });
  document.addEventListener('input',e=>{
    if(e.target.id!=='bookSearch')return;

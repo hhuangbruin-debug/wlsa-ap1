@@ -146,7 +146,7 @@ print('Student download ready.')
 
 
 # Preserve original exercises, routes and student history alongside the new edition.
-import shutil, sys
+import os, shutil, sys
 classic=P/'classic'
 classic.mkdir(exist_ok=True)
 for name in ('art','fonts'):
@@ -170,5 +170,8 @@ subprocess.run([sys.executable,'build.py'],cwd='edition',check=True)
 
 # Online-only write endpoint. Keep the offline ZIP free of server dependencies.
 for filename in ('api/final-score.js','package.json','package-lock.json'):
- (P/filename).parent.mkdir(parents=True,exist_ok=True)
- shutil.copyfile(Path('score-service')/filename,P/filename)
+ if os.environ.get('AP1_STUDENT_SITE') == '1':
+  (P/filename).unlink(missing_ok=True)
+ else:
+  (P/filename).parent.mkdir(parents=True,exist_ok=True)
+  shutil.copyfile(Path('score-service')/filename,P/filename)

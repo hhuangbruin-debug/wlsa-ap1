@@ -20,7 +20,7 @@ async function test(browser,lang,width){
  const hints=/\bunits?\b|单元|FRQ [1-4]|rotational dynamics|mathematical routines|experimental design|表征转换|转动动力学|实验设计/i;
  assert.doesNotMatch(await l('.fe-banner').innerText(),hints);
  await snap('panel');
- assert.equal(await l('#exam-form option').count(),9);
+ assert.equal(await l('#exam-form option').count(),process.env.AP1_STUDENT_FINAL==='1'?0:9);
  await fit();
  await l('.fe-banner a').click();await l('.fe-list').waitFor();await fit();
  assert.deepEqual(await l('.fe-list tbody td').allTextContents(),['20','2','40','4','15','60']);

@@ -132,7 +132,7 @@
 @page scoring {
  size:letter;
  margin:19.6pt 36pt 34pt;
- @bottom-left {content:"Henry Huang · WLSA Shanghai Academy · Kenneth Yao, Silas Hao, Victor Dong";font:7.5pt "Times New Roman",serif;border-top:1px solid}
+ @bottom-left {content:"Henry Huang · WLSA Shanghai Academy · Victor Dong, Kenneth Yao, Silas Hao";font:7.5pt "Times New Roman",serif;border-top:1px solid}
  @bottom-right {content:"AP Physics 1\2003\2003\2003 Page " counter(page) " of " counter(pages);font:9pt "Times New Roman",serif;border-top:1px solid}
 }
 @media print {

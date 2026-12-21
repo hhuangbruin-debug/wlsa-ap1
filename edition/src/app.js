@@ -9,7 +9,7 @@ const U=labels.map((name,i)=>({name,en:isEnglish?'':titles[i],id:'u'+(i+1),n:i+1
 const groups={MR:['数学推导','Mathematical Routines','从物理定律出发，列出约束，消去中间量，最后检查单位和极限。'],TBR:['表征转换','Translation Between Representations','用斜率、面积、方向或端点，把图像、语言和方程联系起来。'],ED:['实验设计与分析','Experimental Design and Analysis','说明改变什么、怎样测、怎样减小不确定度。解释拟合线斜率或截距的含义。'],QQT:['定性与定量分析','Qualitative/Quantitative Translation','先用物理语言预测，再用代数推导。说明结果中的哪一项支持或修正了预测。']};
 const nav={home:'复习总览',concepts:'核心概念',revision:'教材原文笔记',models:'重点模型',practice:'专项练习',mock:'Mock Exam',formulas:'公式速查'},kind={t:'考点',m:'模型',u:'单元'};
 const DB=[...U,...T,...M],id=k=>DB.find(t=>t.id===k),unit=x=>U[+(x.n||x.ref[0])-1],topic=x=>T.find(t=>t.ref===x.ref),name=x=>x.name||topic(x).name+' · '+x.type;
-const wm='Henry Huang · WLSA Shanghai Academy',students=`<span class="studentByline" lang="en">Student Collaborators: <span>Kenneth Yao</span>, <span>Silas Hao</span>, <span>Victor Dong</span></span>`,stamp=`<span class="wm">${wm}${students}</span>`,official='https://apcentral.collegeboard.org/courses/ap-physics-1',pdf='https://apcentral.collegeboard.org/media/pdf/ap-physics-1-';
+const wm='Henry Huang · WLSA Shanghai Academy',students=`<span class="studentByline" lang="en">Student Collaborators: <span>Victor Dong</span>, <span>Kenneth Yao</span>, <span>Silas Hao</span></span>`,stamp=`<span class="wm">${wm}${students}</span>`,official='https://apcentral.collegeboard.org/courses/ap-physics-1',pdf='https://apcentral.collegeboard.org/media/pdf/ap-physics-1-';
 const img=s=>typeof embedded==='undefined'?'art/'+s:embedded['art/'+s],download=typeof embedded==='undefined'?`<a href="offline-parts.json?v=${release||'2'}" data-do="download">下载离线版</a>`:'';
 let downloading=false;
 async function downloadOffline(link){
@@ -112,6 +112,10 @@ function guide(){
  ${download?`<div class="tip"><b>${download}</b>　解压后用浏览器打开 HTML 文件即可复习。离线版不自动更新，请在题库更新后重新下载。下载包不含个人进度，官方资料链接需要联网。</div>`:''}`
 }
 function render(stay=false){
+ const previous=page;
+ const position=pageHistory?.restoring;
+ // Cancel a transition still moving the old screen before measuring its replacement.
+ root.getAnimations?.().forEach(animation=>animation.cancel());
  if(dlg.open)dlg.close();stopLab();
  route=location.hash.slice(1).split('/');page=route[0]||'home';
  if(page==='levels'||page==='drill'||/^[qf]\d+$/.test(page)){
@@ -121,24 +125,42 @@ function render(stay=false){
  }
  if(page!=='practice')practiceUI.leave();
  let x=id(page),k=x?.id[0];
- let fn={mock:mockExam.view,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
+ let fn={mock:mockExam?.view??campus.mockClosed,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
  examTools.unmount();
- finalExam.unmount();
- mockExam.unmount();
+ finalExam?.unmount();
+ mockExam?.unmount();
  frame();
  root.innerHTML=(typeof fn==='function'?fn:home)();
- if(page==='mock')mockExam.mount();
+ if(page==='mock')mockExam?.mount();
  if(page==='practice')practiceUI.mountReview();
- campus.mount(stay||(page==='mock'&&route[1]==='final'));
- finalExam.mount();
+ campus.mount(stay||page==='revision'||!!position||(page==='mock'&&route[1]==='final'));
+ finalExam?.mount();
  aiStudy.sync();
- const reader=practiceUI.inReader()||mockExam.testing()||!!$('.fe-reader');
+ const reader=practiceUI.inReader()||mockExam?.testing()||!!$('.fe-reader');
  document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
  dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);
  document.title=(page==='mock'?'Mock Exam':reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
  if($('#lab'))createLab(unit(x).n,x.id);
- if(!stay){root.focus({preventScroll:true});if(page==='guide'&&route[1]==='sources')$('#sources').scrollIntoView();else window.scrollTo(0,0)}
+ // Wait for the textbook script before consuming a deep link or a saved position.
+ if(page==='revision'&&!revisionUI.mount(position))return;
+ if(pageHistory)pageHistory.restoring=null;
+ if(!stay&&page!=='revision'){
+  root.focus({preventScroll:true});
+  if(position){
+   const search=$('#bookSearch');
+   if(search&&position.filter){
+    search.value=position.filter;
+    search.dispatchEvent(new Event('input',{bubbles:true}))
+   }
+   window.scrollTo(0,position.y)
+  }else if(page==='guide'&&route[1]==='sources')$('#sources').scrollIntoView();
+  else if(previous===page&&['concepts','models','formulas'].includes(page)){
+   const list=$('#bookResults')||$('.group');
+   if(list&&list.getBoundingClientRect().top<parseFloat(getComputedStyle(list).scrollMarginTop))
+    list.scrollIntoView({block:'start',behavior:'instant'})
+  }else window.scrollTo(0,0)
+ }
 }
 const aliases={'1.3':'图像 v-t x-t a-t','1.5':'抛物线 平抛 斜抛 projectile','2.2':'fbd 受力分析','2.5':'牛二 F=ma','2.6':'万有引力','2.7':'动摩擦','2.8':'胡克定律','2.9':'向心力 centripetal','3.4':'能量守恒 机械能','3.3':'重力势能 弹性势能','4.2':'冲量定理 动量定理 f-t','5.3':'扭矩','5.4':'moment of inertia','6.6':'天体 轨道 orbital','7.2':'单摆 pendulum','8.3':'阿基米德 Archimedes','8.4':'伯努利方程 流量 连续性方程'};
 const norm=s=>String(s).toLowerCase().replace(/<[^>]+>/g,'').replace(/[\s–-]/g,'');
@@ -155,13 +177,32 @@ document.addEventListener('click',e=>{
  if(e.target===dlg){dlg.close();return}
  let b=e.target.closest('a,button');if(!b)return;
  if(b.dataset.do==='download'){e.preventDefault();downloadOffline(b);return}
- if(b.tagName==='A'){if(dlg.open)dlg.close();if(b.hash&&b.hash===location.hash){e.preventDefault();render()}return}
+ if(b.tagName==='A'){
+  if(dlg.open)dlg.close();
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||b.target||!b.getAttribute('href')?.startsWith('#'))return;
+  if(page==='revision'&&b.matches('.rev-contents [aria-current],.course-nav [aria-current]')){
+   e.preventDefault();
+   if($('.course-rail.open'))campus.menu();
+   return
+  }
+  if(b.hash&&b.hash===location.hash){
+   e.preventDefault();
+   if($('.course-rail.open'))campus.menu();
+   if(page==='revision')revisionUI.repeat(b);
+   else if(b.hasAttribute('data-chapter')&&$('#bookSearch')?.value){
+    const input=$('#bookSearch');
+    input.value='';
+    input.dispatchEvent(new Event('input',{bubbles:true}))
+   }
+  }
+  return
+ }
  let d=b.dataset;
  if(d.do==='menu')campus.menu();
  if(d.do==='search')openSearch();
  if(d.do==='print')window.print();
  if(d.do==='close')dlg.close();
- if(d.do==='language')switchLanguage();
+ if(d.do==='language'){if(pageHistory)pageHistory.language=true;switchLanguage()}
  if(d.term){$('#term').value=d.term;search(d.term);$('#term').focus()}
  if(d.view){state.view=d.view;save();campus.layout(d.view);$$('[data-view]').forEach(a=>a.setAttribute('aria-pressed',a===b))}
  if(d.save){
@@ -171,12 +212,53 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='term')search(e.target.value)});
 document.addEventListener('keydown',e=>{
- if(!mockExam.testing()&&!$('.pt-work')&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!dlg.open)openSearch();else $('#term')?.focus()}
+ if(!mockExam?.testing()&&!$('.pt-work')&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!dlg.open)openSearch();else $('#term')?.focus()}
  if(dlg.open&&e.key==='Enter'&&e.target.id==='term'&&$('.result')){e.preventDefault();$('.result').click()}
  if(e.key==='Escape'&&$('.course-rail.open'))campus.menu()
 });
 let notOpen=[];
 window.addEventListener('beforeprint',()=>{notOpen=$$('details:not([open])');notOpen.forEach(t=>t.open=true)});
 window.addEventListener('afterprint',()=>notOpen.forEach(t=>t.open=false));
+// Browser history entries can share a hash but refer to different reading positions.
+// Save on departure only. Do not put a scroll listener or a storage write on each frame.
+const pageHistory=(()=>{
+ if(!document.body||typeof history==='undefined'||!('scrollRestoration' in history))return null;
+ history.scrollRestoration='manual';
+ const positions=new Map();
+ let key;
+ const result={restoring:null,language:false};
+ const tabKey='wlsa-ap1-reading-position';
+ function enter(){
+  const saved=history.state?.ap1View;
+  key=saved?.key||Math.random().toString(36).slice(2);
+  result.restoring=positions.get(key)||null;
+  if(!saved)try{history.replaceState({...history.state,ap1View:{key}},'')}catch{}
+ }
+ function snapshot(){
+  return {y:window.scrollY,filter:$('#bookSearch')?.value,reader:page==='revision'?revisionUI.remember():null}
+ }
+ enter();
+ // On reload a history mutation in pagehide arrives too late for some browsers.
+ // Hand off one position within this tab only, never to another student's profile.
+ try{
+  const last=JSON.parse(sessionStorage.getItem(tabKey));
+  if(last&&last.path===location.pathname+location.hash&&
+     (last.key===key||last.language&&Date.now()-last.time<30000))result.restoring=last.position;
+  if(last)sessionStorage.removeItem(tabKey)
+ }catch{}
+ window.addEventListener('hashchange',()=>{
+  positions.set(key,snapshot());
+  if(positions.size>80)positions.delete(positions.keys().next().value);
+  enter()
+ });
+ window.addEventListener('pagehide',()=>{
+  if(page!=='revision'||!$('.rev-paper'))return;
+  try{
+   sessionStorage.setItem(tabKey,JSON.stringify({key,path:location.pathname+location.hash,
+    language:result.language,time:Date.now(),position:snapshot()}))
+  }catch{}
+ });
+ return result
+})();
 window.addEventListener('hashchange',()=>render());
 render();

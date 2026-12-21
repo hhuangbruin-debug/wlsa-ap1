@@ -3,6 +3,9 @@
 const revisionUI=(()=>{
  let loading=false;
  let contentsOpen=true;
+ const progress=new Map();
+ const offset=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'))+16;
+ const motion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
  const label=(en,zh)=>isEnglish?en:zh;
  const esc=s=>String(s).replace(/[&"<]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;'}[c]));
  // Blue boxes in the archived textbook include worked arithmetic and intermediate
@@ -42,8 +45,9 @@ const revisionUI=(()=>{
   quiz.querySelector('.reason').id=id+'-explanation';
   quiz.querySelectorAll('input[type=radio]').forEach(input=>input.name=id);
  }
- const renderQuestions=revisionQuestions(label,prepareQuiz);
- function quizFeedback(quiz,action){
+ const questions=revisionQuestions(label,prepareQuiz);
+ function quizFeedback(quiz,action,restoring=false){
+  quiz.dataset.feedback=action;
   const feedback=quiz.querySelector('.feedback'),reason=quiz.querySelector('.reason');
   const reveal=quiz.querySelector('.rev-reveal');
   const selected=quiz.querySelector('input:checked');
@@ -66,11 +70,18 @@ const revisionUI=(()=>{
   const letter=selected?.closest('label').querySelector('b').textContent;
   state.textContent=graded?letter+' · '+(selected===correct?label('Correct','正确'):label('Retry','需重试')):
     show?label('Answer viewed','已看答案'):selected?label('Selected ','已选 ')+letter:'';
-  if(needsChoice)feedback.scrollIntoView({block:'nearest'});
+  if(needsChoice&&!restoring)showFeedback(feedback);
   if(!show)return;
   const verdict=graded?(selected===correct?label('Correct. ','回答正确。'):label('Incorrect. ','回答错误。')):'';
   feedback.textContent=verdict+label('The answer is '+key+'.','正确答案是 '+key+'。');
-  (reason.offsetHeight>innerHeight/2?feedback:reason).scrollIntoView({block:'nearest'});
+  if(!restoring)showFeedback(feedback,reason);
+ }
+ // Show the verdict with the smallest displacement. Keep the answer controls in sight.
+ function showFeedback(feedback,reason){
+  const last=reason&&reason.offsetHeight<innerHeight/2?reason:feedback;
+  const delta=last.getBoundingClientRect().bottom+16-innerHeight;
+  if(delta>0&&feedback.getBoundingClientRect().top<innerHeight+90)
+   window.scrollBy({top:delta,behavior:motion()});
  }
  function cleaned(html,chapterId,pageNumber){
   const template=document.createElement('template');
@@ -115,7 +126,8 @@ const revisionUI=(()=>{
   const chapters=window.REVISION_CHAPTERS;
   if(!chapters){load();return '<section class="rev-loading" id="revisionLoading">'+label('Loading textbook notes…','正在加载教材笔记…')+'</section>'}
   const chapter=chapters.find(c=>c.id===route[1])||chapters[1];
-  const requested=decodeURIComponent(route[2]||'');
+  let requested=route[2]||'';
+  try{requested=decodeURIComponent(requested)}catch{requested=''}
   const oldPage=/^\d+$/.test(requested)?Math.min(chapter.pages.length,Math.max(1,Number(requested))):0;
   const section=chapter.sections.find(s=>s.id===(oldPage?chapter.pages[oldPage-1].section:requested))||firstSection(chapter);
   const entries=chapter.pages.map((p,i)=>({p,i})).filter(({p})=>p.section===section.id);
@@ -125,9 +137,7 @@ const revisionUI=(()=>{
   const before=routeFor(previous.c.id,previous.s.id),after=routeFor(next.c.id,next.s.id);
   const contents=chapter.sections.map(s=>!chapter.pages.some(p=>p.section===s.id)?'':`<a href="${routeFor(chapter.id,s.id)}" ${s===section?'aria-current="location"':''}><b class="rev-contents-key">${esc(s.id)}</b> <span class="rev-contents-title">${esc(s.title)}</span></a>`).join('');
   const focus=oldPage||Number(route[3]);
-  if(focus&&entries.some(({i})=>i+1===focus))requestAnimationFrame(()=>{
-   if(page==='revision')document.getElementById('rev-source-'+focus)?.scrollIntoView({block:'start'});
-  });
+  const source=entries.some(({i})=>i+1===focus)?focus:'';
   return `<section class="rev-reader">
     <div class="rev-heading"><div><span>${label('Full textbook notes','教材原文笔记')}</span><h1>${esc(chapter.title)}</h1></div>
       <label>${label('Chapter','章节')} <select id="revisionChapter" aria-label="${label('Chapter','章节')}">${chapters.map(c=>`<option value="${esc(c.id)}" ${c===chapter?'selected':''}>${esc(c.id)} · ${esc(c.title)}</option>`).join('')}</select></label>
@@ -139,11 +149,11 @@ const revisionUI=(()=>{
       <a href="${after}" aria-label="${label('Next section','下一节')}">${label('Next section','下一节')} ›</a>
     </div>
     <div id="revisionSearchResults" class="rev-results" hidden></div>
-    <div class="rev-layout${contentsOpen?'':' is-folded'}"><details class="rev-contents-panel" ${contentsOpen?'open':''}><summary>${label('Chapter contents','章节目录')}<span class="rev-contents-action rev-contents-hide">${label('Hide','收起')}</span><span class="rev-contents-action rev-contents-show">${label('Show','展开')}</span></summary><nav class="rev-contents" aria-label="${label('Chapter contents','章节目录')}">${contents}</nav></details>
-      <article class="rev-paper" lang="en">
+    <div class="rev-layout${contentsOpen?'':' is-folded'}"><details class="rev-contents-panel" ${contentsOpen?'open':''}><summary title="${label('Chapter contents','章节目录')}">${label('Chapter contents','章节目录')}<span class="rev-contents-action rev-contents-hide">${label('Hide','收起')}</span><span class="rev-contents-action rev-contents-show">${label('Show','展开')}</span></summary><nav class="rev-contents" aria-label="${label('Chapter contents','章节目录')}">${contents}</nav></details>
+      <article class="rev-paper" lang="en" tabindex="-1" data-section="${routeFor(chapter.id,section.id)}" data-source="${source}">
        <div class="rev-meta">${esc(chapter.title)} · ${label('Section','节')} ${esc(section.id)}</div>
        <h2>${esc(section.id)} · ${esc(section.title)}</h2>
-       <div class="rev-body">${renderQuestions(entries,chapter.id,focus,cleaned)}</div>
+       <div class="rev-body">${questions.render(entries,chapter.id,focus,cleaned)}</div>
        <div class="rev-bottom"><a href="${before}">‹ ${label('Previous section','上一节')}</a><a href="${after}">${label('Next section','下一节')} ›</a></div>
       </article>
     </div>
@@ -160,7 +170,7 @@ const revisionUI=(()=>{
   }
  });
  document.addEventListener('toggle',e=>{
-  if(!e.target.classList?.contains('rev-contents-panel'))return;
+  if(!e.target.isConnected||!e.target.classList?.contains('rev-contents-panel'))return;
   contentsOpen=e.target.open;
   e.target.closest('.rev-layout')?.classList.toggle('is-folded',!contentsOpen);
  },true);
@@ -173,6 +183,17 @@ const revisionUI=(()=>{
   box.hidden=false;box.innerHTML=hits.length?hits.map(({c,p,i})=>`<a href="${routeFor(c.id,p.section,i+1)}"><b>${esc(c.id)} · ${esc(p.section)} · ${esc(p.title)}</b><small>${esc(p.searchText.slice(0,150))}</small></a>`).join(''):`<p>${label('No matching sections.','没有匹配的章节。')}</p>`;
  });
  document.addEventListener('click',e=>{
+  const summary=e.target.closest('.rev-contents-panel > summary');
+  if(summary&&window.matchMedia('(min-width:1201px)').matches){
+   e.preventDefault();
+   const panel=summary.parentElement;
+   const anchor=readingAnchor();
+   contentsOpen=panel.open=!panel.open;
+   panel.closest('.rev-layout').classList.toggle('is-folded',!contentsOpen);
+   if(contentsOpen)showCurrentLink();
+   align(anchor);
+   return
+  }
   const button=e.target.closest('.rev-body .mcq button');
   if(button){
    const action=button.classList.contains('check')?'check':button.getAttribute('aria-expanded')==='true'?'reset':'reveal';
@@ -180,5 +201,101 @@ const revisionUI=(()=>{
    return;
   }
  });
- return {view};
+ // Store lightweight control state, never a copy of the textbook DOM.
+ function remember(){
+  const paper=$('.rev-paper');
+  if(!paper)return null;
+  const state={
+   tasks:$$('.rev-task-head').map(h=>h.getAttribute('aria-expanded')==='true'),
+   details:$$('.rev-body details').map(el=>el.open),
+   quizzes:$$('.rev-body .mcq').map(q=>[q.querySelector(':checked')?.value,q.dataset.feedback])
+  };
+  progress.set(paper.dataset.section,state);
+  return {state,anchor:readingAnchor(),contents:$('.rev-contents-panel').open,menu:$('.rev-contents').scrollTop,
+   query:$('#revisionSearch').value,results:$('#revisionSearchResults').scrollTop};
+ }
+ function restoreControls(state){
+  if(!state)return;
+  $$('.rev-task').forEach((card,i)=>questions.setOpen(card,state.tasks[i]!==false));
+  $$('.rev-body details').forEach((el,i)=>{if(i<state.details.length)el.open=state.details[i]});
+  $$('.rev-body .mcq').forEach((quiz,i)=>{
+   const [choice,action]=state.quizzes[i]||[];
+   const radio=[...quiz.querySelectorAll('input')].find(el=>el.value===choice);
+   if(radio)radio.checked=true;
+   if(action)quizFeedback(quiz,action,true)
+  })
+ }
+ // Use a content anchor when a font, language or column width changes the height above it.
+ function readingAnchor(){
+  const line=offset()+48;
+  const blocks=$$('.rev-part,.rev-task');
+  for(let i=blocks.length-1;i>=0;i--){
+   const rect=blocks[i].getBoundingClientRect();
+   if(rect.top<=line)return {i,top:rect.top}
+  }
+ }
+ function align(anchor){
+  if(!anchor)return;
+  const item=$$('.rev-part,.rev-task')[anchor.i];
+  if(item)window.scrollBy({top:item.getBoundingClientRect().top-anchor.top,behavior:'instant'})
+ }
+ function showCurrentLink(){
+  const menu=$('.rev-contents'),active=menu?.querySelector('[aria-current]');
+  if(!active||!menu.clientHeight)return;
+  const box=menu.getBoundingClientRect(),item=active.getBoundingClientRect();
+  if(item.top<box.top)menu.scrollTop+=item.top-box.top-4;
+  else if(item.bottom>box.bottom)menu.scrollTop+=item.bottom-box.bottom+4
+ }
+ function pointTo(node){
+  node.tabIndex=-1;
+  node.focus({preventScroll:true});
+  node.scrollIntoView({block:'start',behavior:'instant'})
+ }
+ function mount(position){
+  const paper=$('.rev-paper');
+  if(!paper)return false;
+  const saved=position?.reader;
+  if(saved){
+   contentsOpen=saved.contents;
+   $('.rev-contents-panel').open=contentsOpen;
+   $('.rev-layout').classList.toggle('is-folded',!contentsOpen);
+   if(saved.query){
+    const input=$('#revisionSearch');
+    input.value=saved.query;input.dispatchEvent(new Event('input',{bubbles:true}));
+    $('#revisionSearchResults').scrollTop=saved.results
+   }
+   $('.rev-contents').scrollTop=saved.menu
+  }
+  // An older history entry must not overwrite an answer just corrected in this section.
+  restoreControls(progress.get(paper.dataset.section)||saved?.state);
+  showCurrentLink();
+  const source=document.getElementById('rev-source-'+paper.dataset.source);
+  if(saved){
+   paper.focus({preventScroll:true});
+   if(saved.anchor)align(saved.anchor);else window.scrollTo(0,position.y)
+  }else if(source)pointTo(source);
+  else if(route[1]){
+   // Desktop controls stay visible when already at the start. The stacked
+   // mobile directory must not cover the selected chapter or section.
+   const top=paper.getBoundingClientRect().top;
+   if(top<offset()||top>innerHeight*.42)pointTo(paper);
+   else paper.focus({preventScroll:true})
+  }else window.scrollTo(0,0);
+  const y=window.scrollY;
+  if((source||saved)&&document.fonts?.status==='loading'){
+   document.fonts.ready.then(()=>{
+    if(!paper.isConnected||Math.abs(window.scrollY-y)>3)return;
+    if(saved)align(saved.anchor);else source.scrollIntoView({block:'start',behavior:'instant'})
+   })
+  }
+  return true
+ }
+ function repeat(link){
+  if(link.closest('.rev-results')){
+   $('#revisionSearchResults').hidden=true;
+   const paper=$('.rev-paper');
+   pointTo(document.getElementById('rev-source-'+paper.dataset.source)||paper)
+  }
+ }
+ return {view,mount,remember,repeat};
 })();

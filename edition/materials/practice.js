@@ -189,17 +189,17 @@ const practiceUI=(()=>{
   if(!items.length&&mode==='topic'){options.mode='repeat';items=fill(options,[],limit,p)}
   if(!items.length){
    if(!redirect)return flash('No matching questions left.');
-   history.replaceState(null,'','#practice');route=['practice'];return directory()
+   history.replaceState(history.state,'','#practice');route=['practice'];return directory()
   }
   if(active()&&typeof window.confirm==='function'&&!window.confirm('Replace the unfinished round? Your submitted attempts will stay in history.')){
    if(!redirect)return;
-   history.replaceState(null,'','#practice');route=['practice'];return directory()
+   history.replaceState(history.state,'','#practice');route=['practice'];return directory()
   }
   saveClock(true);
   run=create(options,items);recordView=null;upcoming=newSeed();
   run.saved=true;saveLocal(draftKey(run),run);
   if(redirect){
-   history.replaceState(null,'','#practice/round');route=['practice','round'];
+   history.replaceState(history.state,'','#practice/round');route=['practice','round'];
    return question(run)
   }
   goto('practice/round')
@@ -1752,7 +1752,7 @@ const practiceUI=(()=>{
   if(tab==='bank'&&(k==='all'||sources.includes(k))){
    browse={...fresh(),src:browse.src};
    setSource(k==='all'?'':k);
-   history.replaceState(null,'','#practice');route=['practice'];
+   history.replaceState(history.state,'','#practice');route=['practice'];
    return directory()
   }
   if(tab==='item'&&byId.has(k)){
@@ -1774,7 +1774,7 @@ const practiceUI=(()=>{
   if(tab==='auto')return start('smart',{},true);
   if(tab==='find'&&/^t\d+$/.test(k)&&id(k)){
    browse={...fresh(),src:browse.src,term:id(k).ref,unit:Number(id(k).ref[0])};
-   saveBrowse();history.replaceState(null,'','#practice');route=['practice'];
+   saveBrowse();history.replaceState(history.state,'','#practice');route=['practice'];
   }
   if(/^u[1-8]$/.test(tab||'')||tab==='frq'||tab==='mcq'){
    browse={...fresh(),src:browse.src};
@@ -1784,7 +1784,7 @@ const practiceUI=(()=>{
     setSource('wb');browse.questionsOpen=true;
     if(Object.hasOwn(groups,k)){browse.focus=k;browse.advanced=true}
    }
-   saveBrowse();history.replaceState(null,'','#practice');route=['practice'];
+   saveBrowse();history.replaceState(history.state,'','#practice');route=['practice'];
    if(tab==='frq')requestAnimationFrame(()=>jumpTo('.pt-question-directory'));
   }
   return directory()

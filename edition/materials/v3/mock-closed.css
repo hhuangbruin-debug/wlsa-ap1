@@ -1,0 +1,12 @@
+/* The disabled label is not a link or a keyboard stop. */
+.mock-unavailable{display:inline-flex;align-items:center;gap:9px;color:#61718b;font-size:.865rem;font-weight:530;cursor:default}
+.mock-unavailable small{display:inline-block;margin-left:9px;background:#edf2fc;color:#395486;font:600 11px/1.65 Inter,sans-serif;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.course-nav .mock-unavailable{gap:13px;padding:6px 14px;font-size:.92rem;line-height:1.3}
+.course-nav .mock-unavailable small,.mobile-head .mock-unavailable small{display:block;width:fit-content;background:none;margin:1px 0 0;padding:0;color:#51698e;font-size:11px;line-height:1.35}
+.mobile-head .mock-unavailable{text-align:center;font-size:.8rem;line-height:1.2}
+.mobile-head .mock-unavailable small{font-size:10px}
+.mock-closed{display:grid;justify-items:center;align-content:center;min-height:55vh;text-align:center;color:var(--wlsa)}
+.mock-closed h1{margin:0 0 9px;font-size:1rem;font-weight:560;color:#54658a}
+.mock-closed p{margin:0 0 26px;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.15}
+.mock-closed .course-btn{gap:12px}
+@media(max-width:390px){.mobile-head .mock-unavailable{display:none}}

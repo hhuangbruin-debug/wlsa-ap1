@@ -41,6 +41,64 @@ const finalExam=(()=>{
   return s;
  }
  const examTag=()=>`<div class="fe-tag"><span lang="en">Specialty Limited</span> ${t('Retakes allowed','可重新考试')}</div>`;
+ // Local, one-page evidence. Never serialize answers, student IDs or grading data.
+ function reportButton(s){
+  if(offline||!bank||!s?.submitted||!s.student?.nickname||!s.student?.surname)return '';
+  return `<button type="button" class="course-btn" data-final-report="${Number(s.started)}">${t('Download MCQ report (PDF)','下载 MCQ 成绩单（PDF）')}</button>`;
+ }
+ function reportPdf(s){
+  // Rasterize only the report so international names use the device's own fonts.
+  const canvas=document.createElement('canvas');
+  canvas.width=1800;canvas.height=1200;
+  const c=canvas.getContext('2d');
+  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+  function line(text,y,size,color){
+   c.font='bold '+size+'px Arial, sans-serif';
+   c.fillStyle=color;
+   c.fillText(text,120,y,1560);
+  }
+  const navy='#132e54', teal='#086c69';
+  rect(0,0,1800,1200,'white');
+  rect(0,0,1800,22,teal);
+  line('WLSA SHANGHAI ACADEMY    /    AP PHYSICS 1',155,40,teal);
+  line('Mock Final Exam',300,100,navy);
+  rect(120,382,1560,3,'#c7d6e4');
+  line('STUDENT NAME',505,38,teal);
+  line(s.student.nickname+' '+s.student.surname,630,78,navy);
+  rect(120,740,1560,3,'#c7d6e4');
+  line('MULTIPLE-CHOICE SCORE',862,38,teal);
+  line((2*correctCount(s))+' / 40',1050,142,navy);
+  const jpeg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',0.95).split(',')[1]),x=>x.charCodeAt(0));
+  const pdf=['%PDF-1.4\n'],offsets=[];
+  const size=()=>pdf.reduce((n,x)=>n+x.length,0);
+  function obj(...parts){
+   offsets.push(String(size()).padStart(10,'0')+' 00000 n \n');
+   pdf.push(offsets.length+' 0 obj\n',...parts,'\nendobj\n');
+  }
+  obj('<< /Type /Catalog /Pages 2 0 R >>');
+  obj('<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+  obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 400] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>');
+  obj('<< /Type /XObject /Subtype /Image /Width 1800 /Height 1200 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream');
+  const draw='q 600 0 0 400 0 0 cm /Im Do Q';
+  obj('<< /Length '+draw.length+' >>\nstream\n'+draw+'\nendstream');
+  pdf.push('xref\n0 6\n0000000000 65535 f \n'+offsets.join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+size()+'\n%%EOF\n');
+  return new Blob(pdf,{type:'application/pdf'});
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-final-report]');
+  if(!b||page!=='mock'||offline||!bank)return;
+  try{
+   const s=read();
+   if(!s?.submitted||Number(b.dataset.finalReport)!==s.started||!reportButton(s)){
+    flash(t('Reopen the latest results.','请重新打开最新成绩。'));return;
+   }
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(reportPdf(s));
+   a.download=('AP1-Mock-Final-'+s.student.nickname+'-'+s.student.surname).replace(/[^\p{L}\p{N}_-]/gu,'_')+'.pdf';
+   document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch{flash(t('Report unavailable. Please try again.','成绩单生成失败，请重试。'))}
+ });
  function panel(){
   let s;
   try{s=read()}catch{}
@@ -51,6 +109,7 @@ const finalExam=(()=>{
    <p>${t('90 minutes · 20 multiple-choice questions · 4 free-response questions','90 分钟 · 20 道选择题 · 4 道简答题')}</p></div>
    <div style="display:grid;gap:10px">
     <a href="${link}" class="course-btn">${action} ${campus.arrow}</a>
+    ${reportButton(s)}
     ${!offline&&s&&(s.submitted||!s.deadline||s.deadline>Date.now())?`<button type="button" data-final-restart="${Number(s.started)}" style="border:1px solid currentColor;background:transparent;color:inherit;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer">${t('Reset & retake','完全重置并重考')}</button>`:''}
    </div></section>`;
  }
@@ -278,7 +337,7 @@ const finalExam=(()=>{
   return P.selfCheckGrid(response,guide);
  }
  function header(s,i){
-  if(s.submitted)return `<div class="pt-top pt-review-bar">${results(s)}${examTools.reviewButton()}<a href="#mock" class="btn quiet">Exit review</a></div>`;
+  if(s.submitted)return `<div class="pt-top pt-review-bar">${results(s)}${reportButton(s)}${examTools.reviewButton()}<a href="#mock" class="btn quiet">Exit review</a></div>`;
   const tool=(name,label)=>`<button type="button" data-exam-tool="${name}" aria-expanded="false" aria-label="${label}">${P.icons[name]}<span>${label}</span></button>`;
   return `<div class="pt-top" role="region" aria-label="Final exam tools">
    <div class="pt-section-info"><h1>${i===24?'Final Exam':i<20?'Section I':'Section II'}</h1>
@@ -410,6 +469,7 @@ const finalExam=(()=>{
      </g>
     </svg>
     <p>${state.timedOut?'Time is up. Your answers were submitted automatically.':'Your exam has been submitted.'} To start over, choose Reset &amp; retake on the mock exam page.</p>${notice()}
+    <p>${reportButton(state)}</p>
     <p><button data-fe="results">View results</button> to check your multiple-choice answers and score your written responses.</p>
     <a class="fe-home" href="#home">Return to Home</a>
    </div>${confetti()}
@@ -565,7 +625,7 @@ const finalExam=(()=>{
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('.fe-banner [data-final-restart]');
   if(!b||offline||!bank||page!=='mock'||b.disabled||!state||Number(b.dataset.finalRestart)!==state.started)return;
-  const warning=t('Permanently clear this attempt on this device? This deletes your answers, flags, name, progress and local scores. Uploaded scores are kept. A fresh 90 minutes starts only when you start again.','完全重置本次考试？本机保存的答案、标记、姓名、进度和本地成绩将永久清除。已上传的成绩保留。重新开始时才会计时 90 分钟。');
+  const warning=t('Permanently clear this attempt on this device? This deletes your answers, flags, name, progress and local scores. Save your MCQ report first. Uploaded scores are kept. A fresh 90 minutes starts only when you start again.','完全重置本次考试？本机保存的答案、标记、姓名、进度和本地成绩将永久清除。请先保存 MCQ 成绩单。已上传的成绩保留。重新开始时才会计时 90 分钟。');
   let extra='';
   if(state.submitted&&state.student&&localStorage.getItem(receiptKey)!==state.student.id+':'+(state.revision||0))
    extra=t('Score upload is unconfirmed. Resetting may lose unsynced scores. Cancel to wait.','成绩尚未确认同步，重置可能丢失未上传的分数。如需保留，请取消并等待同步。')+'\n\n';

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-21 09:39 · 期末专项允许交卷后重考
+
+- 模考卡片新增“完全重置并重考”，覆盖进行中、手动和超时交卷。确认后清除该次本地作答与评分，保留已上传成绩，未确认同步时另行提示。重新开始才计时。移除一次作答限制文案。
+- Node 语法及中英文三种状态共六组模拟测试通过，含取消、清除与其他存储保留。构建、离线包及部署见 Actions。
+
 ## 2026-12-21 09:30 · Open chapter review questions by default
 
 - Open every Chapter Review and Practice question on entry, with independent close and reopen controls. Answer checks, solutions and question navigation remain available.

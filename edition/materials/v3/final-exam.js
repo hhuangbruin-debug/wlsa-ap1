@@ -2,7 +2,7 @@
 const finalExam=(()=>{
  const t=trLevel, bank=window.WLSA_FINAL, key='wlsa-physics.final.units1-5.v1';
  const name='WLSA AP Physics 1 Final Exam Tailored Practice';
- const title='Specialty Limited: '+name+' (Can only attempt once)';
+ const title='Specialty Limited: '+name+'';
  const offline=typeof embedded!=='undefined';
  const questions=bank?[...bank.mcq,...bank.frq]:[];
  const label=i=>i<20?'MCQ '+(i+1):'FRQ '+(i-19);
@@ -40,7 +40,7 @@ const finalExam=(()=>{
   }
   return s;
  }
- const examTag=()=>`<div class="fe-tag"><span lang="en">Specialty Limited</span> ${t('One attempt only','仅限一次作答')}</div>`;
+ const examTag=()=>`<div class="fe-tag"><span lang="en">Specialty Limited</span> ${t('Retakes allowed','可重新考试')}</div>`;
  function panel(){
   let s;
   try{s=read()}catch{}
@@ -51,7 +51,7 @@ const finalExam=(()=>{
    <p>${t('90 minutes · 20 multiple-choice questions · 4 free-response questions','90 分钟 · 20 道选择题 · 4 道简答题')}</p></div>
    <div style="display:grid;gap:10px">
     <a href="${link}" class="course-btn">${action} ${campus.arrow}</a>
-    ${!offline&&s&&!s.submitted&&(!s.deadline||s.deadline>Date.now())?`<button type="button" data-final-restart="${Number(s.started)}" style="border:1px solid currentColor;background:transparent;color:inherit;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer">${t('Restart exam','重新考试')}</button>`:''}
+    ${!offline&&s&&(s.submitted||!s.deadline||s.deadline>Date.now())?`<button type="button" data-final-restart="${Number(s.started)}" style="border:1px solid currentColor;background:transparent;color:inherit;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer">${t('Reset & retake','完全重置并重考')}</button>`:''}
    </div></section>`;
  }
  function identify(resume=false){
@@ -91,7 +91,7 @@ const finalExam=(()=>{
   return `<article class="fe-sheet fe-instructions">
    ${examTag()}
    <h1 lang="en">${name}</h1>
-   <p class="fe-timing"><strong>${t('You have 90 minutes to complete both sections.','两部分共计 90 分钟。')}</strong> ${t('The timer continues after you leave. Restart exam clears your unfinished attempt. At 00:00, your saved responses are submitted automatically and cannot be changed.','离开后仍会计时。选择“重新考试”会清空未交卷的作答。倒计时归零（00:00）时，系统将自动提交已保存的答案。交卷后无法修改答案。')}</p>
+   <p class="fe-timing"><strong>${t('You have 90 minutes to complete both sections.','两部分共计 90 分钟。')}</strong> ${t('The timer continues after you leave. Reset & retake clears this attempt on this device. At 00:00, your saved responses are submitted automatically and cannot be changed.','离开后仍会计时。选择“完全重置并重考”会清空本机本次作答。倒计时归零（00:00）时，系统将自动提交已保存的答案。交卷后无法修改答案。')}</p>
    <table class="fe-list" aria-label="${t('Exam format and scoring','考试结构及分值')}">
     <thead><tr><th scope="col">${t('Section','考试部分')}</th><th scope="col">${t('Questions','题数')}</th><th scope="col">${t('Points each','每题分值')}</th><th scope="col">${t('Points','分值')}</th></tr></thead>
     <tbody>
@@ -169,9 +169,10 @@ const finalExam=(()=>{
    const res=await fetch((pages?olive:'')+'/api/final-score',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},
     body,keepalive:true,signal:AbortSignal.timeout(20000)});
    if(res.status!==204)throw Error('Score delivery pending');
+   if(read()?.student?.id!==s.student.id)return;
    localStorage.setItem(receiptKey,receipt);
    delayed=false;
-  }catch{delayed=true}
+  }catch{delayed=state?.student?.id===s.student.id}
   finally{
    sending=false;
    for(const el of $$('.fe-delivery'))el.hidden=!delayed;
@@ -408,7 +409,7 @@ const finalExam=(()=>{
       </g>
      </g>
     </svg>
-    <p>${state.timedOut?'Time is up. Your answers were submitted automatically.':'Your exam has been submitted.'} You’ve used your one attempt.</p>${notice()}
+    <p>${state.timedOut?'Time is up. Your answers were submitted automatically.':'Your exam has been submitted.'} To start over, choose Reset &amp; retake on the mock exam page.</p>${notice()}
     <p><button data-fe="results">View results</button> to check your multiple-choice answers and score your written responses.</p>
     <a class="fe-home" href="#home">Return to Home</a>
    </div>${confetti()}
@@ -441,11 +442,11 @@ const finalExam=(()=>{
  const status=text=>{const node=$('#fe-save');if(node)node.textContent=text};
  let pending=Promise.resolve(), dirty=false;
  function change(edit,{start=false,grade=false,refresh=true,timeout=false,restart=false}={}){
-  const started=state?.started;
+  const started=state?.started, wasSubmitted=!!state?.submitted, priorRevision=state?.revision||0;
   const requested=Date.now();
   const write=()=>{
    const s=read();
-   if(start?s!==null:!s||s.started!==started||!!s.submitted!==grade){
+   if(start?s!==null:!s||s.started!==started||!!s.submitted!==(restart?wasSubmitted:grade)||restart&&(s.revision||0)!==priorRevision){
     if(s?.submitted&&!grade&&!start&&started===s.started)ending=s.started;
     if(active())render();
     return;
@@ -455,6 +456,8 @@ const finalExam=(()=>{
    if(timeout&&!expired)return;
    if(restart&&!expired){
     localStorage.removeItem(key);
+    clearTimeout(retry); delayed=false;
+    try{localStorage.removeItem(receiptKey)}catch{}
     clearTimeout(clockTask);
     try{sessionStorage.removeItem(warningKey)}catch{}
     state=null;position=null;confirmation=false;ending=null;hidden=false;dismissedFor=null;
@@ -523,7 +526,7 @@ const finalExam=(()=>{
     <div><strong>Final Exam Mock · 90 minutes · 100 points</strong>
      <p>Choose one answer for each of 20 multiple-choice questions worth 2 points each. Show all work for the four free-response questions. Each is worth 15 points. Label each part of your response.</p>
      <p>Use the question navigator to move between sections or check your work. The countdown runs across both sections, even if you leave. It turns red at 05:00 and submits your saved work at 00:00.</p>
-     <p>Your progress saves automatically. You can only attempt this exam once.</p></div>
+     <p>Your progress saves automatically. You can reset this attempt on the mock exam page.</p></div>
      <button class="btn" data-fe="dismiss">Close</button></div>`);
   }
  }
@@ -561,8 +564,12 @@ const finalExam=(()=>{
  }
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('.fe-banner [data-final-restart]');
-  if(!b||offline||!bank||page!=='mock'||b.disabled||!state||state.submitted||Number(b.dataset.finalRestart)!==state.started)return;
-  if(!window.confirm(t('Restart this exam? All saved answers, flags and progress for this unfinished attempt will be permanently deleted. Nothing will be submitted. A new 90-minute timer starts only when you start the exam.','确定重新考试？本次未交卷的所有答案、标记和进度将永久清除，无法恢复，也不会交卷。重新点击开始考试后才会计时 90 分钟。')))return;
+  if(!b||offline||!bank||page!=='mock'||b.disabled||!state||Number(b.dataset.finalRestart)!==state.started)return;
+  const warning=t('Permanently clear this attempt on this device? This deletes your answers, flags, name, progress and local scores. Uploaded scores are kept. A fresh 90 minutes starts only when you start again.','完全重置本次考试？本机保存的答案、标记、姓名、进度和本地成绩将永久清除。已上传的成绩保留。重新开始时才会计时 90 分钟。');
+  let extra='';
+  if(state.submitted&&state.student&&localStorage.getItem(receiptKey)!==state.student.id+':'+(state.revision||0))
+   extra=t('Score upload is unconfirmed. Resetting may lose unsynced scores. Cancel to wait.','成绩尚未确认同步，重置可能丢失未上传的分数。如需保留，请取消并等待同步。')+'\n\n';
+  if(!window.confirm(extra+warning))return;
   b.disabled=true;
   change(null,{restart:true}).finally(()=>{b.disabled=false});
  });

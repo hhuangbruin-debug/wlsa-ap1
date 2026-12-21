@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const {parseFragment} = require('parse5');
 const katex = require('katex');
 const {motionTex, searchNotation, solutionText} = require('./revision_notation.cjs');
+const unitTypography = require('./revision_units.cjs');
 
 function findAnnotation(node) {
   if (node.tagName === 'annotation' &&
@@ -43,7 +44,7 @@ if (require.main === module) {
   const working = require('../materials/v3/revision-working.json');
   const chapters = JSON.parse(fs.readFileSync(0, 'utf8'));
   for (const chapter of chapters) for (const page of chapter.pages) {
-    page.html = mapFormulas(solutionText(page.id, page.html), (tex, options) =>
+    page.html = mapFormulas(unitTypography(solutionText(page.id, page.html)), (tex, options) =>
       katex.renderToString(motionTex(chapter.id, tex, page.id), options));
     page.searchText = searchNotation(chapter.id, page.searchText, page.id);
     if (chapter.id === '4') updateMomentumExample(page);

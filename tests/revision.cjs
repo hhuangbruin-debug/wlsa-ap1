@@ -3,6 +3,13 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const mapFormulas=require('../edition/tools/revision_math.cjs');
+const unitTypography=require('../edition/tools/revision_units.cjs');
+assert.equal(unitTypography('<li><em>ω</em> = angular speed, in <em>rad</em>/<em>s</em></li>'),
+ '<li><em>ω</em> = angular speed, in rad/s</li>');
+assert.equal(unitTypography('<p><em>v</em> = <em>12 m</em>/<em>s</em>; acceleration in rad/s2</p>'),
+ '<p><em>v</em> = 12 m/s; acceleration in rad/s²</p>');
+assert.equal(unitTypography('<p>mass <em>m</em>; period <em>T</em>; in <em>m</em></p>'),
+ '<p>mass <em>m</em>; period <em>T</em>; in m</p>');
 const {motionTex,searchNotation,solutionText}=require('../edition/tools/revision_notation.cjs');
 const formulaSource=(tex,{displayMode})=>JSON.stringify([tex,displayMode]);
 const original={};
@@ -35,7 +42,7 @@ for(let ci=0;ci<source.length;ci++){
   const index=searchNotation(a.id,before.searchText,before.id);
   assert.equal(withoutRevision(after.searchText,number),withoutRevision(index,number));
   assert.equal(after.title,before.title);
-  const expected=solutionText(before.id,before.html).replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/');
+  const expected=unitTypography(solutionText(before.id,before.html)).replaceAll('revision-figures/','revision-notes/revision-figures/').replaceAll('assets/','revision-notes/assets/');
   const originalHtml=withoutRevision(expected,number,true),builtHtml=withoutRevision(after.html,number,true);
   assert.equal(mapFormulas(builtHtml,formulaSource),mapFormulas(originalHtml,(tex,opts)=>formulaSource(motionTex(a.id,tex,before.id),opts)));
   assert.deepEqual([...after.html.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]),[...expected.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]));

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-21 09:27 · Upright units in revision notes
+
+- Standardized recognizable italicized units in the archived revision-note prose, including rad/s, m/s and compound units, while retaining italic physical variables. Restored the superscript in plain-text rad/s² and m/s² where OCR lost it.
+- Ran `python3 build.py`, all Node test suites, score-service tests, generated JavaScript syntax checks, offline ZIP integrity and split-file reassembly. Chrome verified the pictured angular-speed definition and the bilingual reader, review questions, navigation and saved attempts locally and in the extracted offline package. Pages publication follows verification on the latest main.
+
 ## 2026-12-21 09:16 · 期末专项重新考试（取代仅重置计时）
 
 - 点击重新考试并确认后，仅清除本浏览器未交卷的期末专项作答、标记、姓名与进度。返回考前页，重新开始才计时。交卷后不开放重考，沿用跨标签页写入锁和到时交卷规则。

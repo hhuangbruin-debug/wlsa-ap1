@@ -231,9 +231,8 @@ function revisionQuestions(label,prepareQuiz){
     card(part,kind,title,[example],review?null:quiz?badge.replace('Example','MCQ'):badge);
    }
   }
-  const current=root.querySelector('#rev-source-'+(Number.isFinite(focus)?focus:0)+' .rev-task')||cards[0];
   cards.forEach((item,j)=>{
-   setOpen(item,!review||item===current);
+   setOpen(item,true);
    if(cards.length<2)return;
    const footer=el('div','rev-task-nav');
    for(const step of [-1,1]){
@@ -266,16 +265,9 @@ function revisionQuestions(label,prepareQuiz){
   const cards=[...body.querySelectorAll('.rev-task')];
   const target=cards[cards.indexOf(item)+Number(control.dataset.step||0)];
   if(!target)return;
-  if(!body.querySelector('.rev-counts')){
-   const open=target!==item||!item.classList.contains('is-current');
-   setOpen(target,open);
-   if(!open)return;
-  }else{
-   const current=body.querySelector('.rev-task.is-current');
-   if(current)setOpen(current,false);
-   if(target===current)return;
-   setOpen(target,true);
-  }
+  const open=target!==item||!item.classList.contains('is-current');
+  setOpen(target,open);
+  if(!open)return;
   target.querySelector('.rev-task-head').focus({preventScroll:true});
   target.scrollIntoView({block:'start'});
  });

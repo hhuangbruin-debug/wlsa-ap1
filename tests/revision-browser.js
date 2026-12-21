@@ -23,7 +23,7 @@ async function checkConceptReview(p,lang){
  for(const [i,key] of [...keys].entries()){
   const q=questions.nth(i),options=q.locator('label'),feedback=q.locator('.feedback');
   if(i)await questions.nth(i-1).locator('xpath=..').locator('[data-step="1"]').click();
-  assert.equal(await p.locator('.rev-body fieldset.mcq:visible').count(),1);
+  assert.equal(await p.locator('.rev-body fieldset.mcq:visible').count(),8);
   const correct='ABCD'.indexOf(key),wrong=(correct+1)%4;
   assert.equal(await options.count(),4);
   assert(await options.evaluateAll(rows=>rows.every((row,j)=>!j||row.getBoundingClientRect().top>=rows[j-1].getBoundingClientRect().bottom)));
@@ -44,11 +44,14 @@ async function checkConceptReview(p,lang){
   assert.equal(await q.locator('.rev-wrong').count(),0);
  }
  assert.equal(await questions.locator('input:checked').count(),8);
- assert.equal(await questions.locator('.reason:visible').count(),1);
+ assert.equal(await questions.locator('.reason:visible').count(),8);
+ await p.locator('.rev-task-head').first().click();
+ assert(await first.isHidden());
+ assert.equal(await p.locator('.rev-body fieldset.mcq:visible').count(),7);
  await p.locator('.rev-task-head').first().click();
  assert(await first.locator('.reason').isVisible());
  assert.match(await first.locator('.feedback').innerText(),/Correct\.|回答正确/);
- assert.equal(await p.locator('.rev-task:not(.is-current) .rev-task-state[data-result=right]').count(),7);
+ assert.equal(await p.locator('.rev-task-state[data-result=right]').count(),8);
  assert.equal(await questions.locator('.reason .katex-html').count(),1);
  assert.equal(await p.locator('.rev-body .frq-photo-entry,.rev-body input:not([type=radio])').count(),0);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
@@ -63,9 +66,13 @@ async function checkChapters(p){
    const root=document.querySelector('.rev-body');
    const cards=[...root.querySelectorAll('.rev-task')];
    const keys=[];
+   if(cards.some(card=>!card.classList.contains('is-current')||card.querySelector('.rev-task-body').hidden||card.querySelector('.rev-task-head').getAttribute('aria-expanded')!=='true'))throw Error('Review question not open by default');
+   if(cards.length>1){
+    cards[0].querySelector('.rev-task-head').click();
+    if(!cards[0].querySelector('.rev-task-body').hidden||cards[1].querySelector('.rev-task-body').hidden)throw Error('Review questions do not close independently');
+    cards[0].querySelector('.rev-task-head').click();
+   }
    for(const card of cards){
-    if(!card.classList.contains('is-current'))card.querySelector('.rev-task-head').click();
-    if(root.querySelectorAll('.rev-task-body:not([hidden])').length!==1)throw Error('Panel count');
     const quiz=card.querySelector('.mcq'),solution=card.querySelector('details.solution');
     if(quiz){
      const options=[...quiz.querySelectorAll('label')];
@@ -99,9 +106,9 @@ async function checkChapters(p){
  }
  await p.evaluate(()=>{location.hash='#revision/1/Review/65'});
  await p.locator('#rev-source-65 .rev-task.is-current').waitFor();
- assert.equal(await p.locator('.rev-task.is-current .rev-subparts>li').count(),4);
- await p.locator('.rev-task.is-current [data-step="-1"]').click();
- assert.equal(await p.locator('.rev-task.is-current .rev-task-id').innerText(),'MCQ 8');
+ assert.equal(await p.locator('#rev-source-65 .rev-subparts>li').count(),4);
+ await p.locator('#rev-source-65 [data-step="-1"]').click();
+ assert.equal(await p.locator('.rev-task-head:focus .rev-task-id').innerText(),'MCQ 8');
  console.log('All ten chapter reviews, choices, solutions, links, formulas and navigation passed');
 }
 async function openFormula(formula){

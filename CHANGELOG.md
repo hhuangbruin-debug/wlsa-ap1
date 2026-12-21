@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-21 09:30 · Open chapter review questions by default
+
+- Open every Chapter Review and Practice question on entry, with independent close and reopen controls. Answer checks, solutions and question navigation remain available.
+- Integrated the latest revision-unit typography change, ran `python3 build.py`, all Node `.cjs` suites, generated JavaScript syntax checks and offline ZIP integrity. Chrome checked all ten chapter reviews in English and Chinese locally and in the extracted offline edition, including independent toggles and MCQ grading. The broader revision browser suite passed the English review checks but timed out at a later saved-response navigation step; the rest of that suite was not verified in this run. Pages deployment pending.
+
 ## 2026-12-21 09:27 · Upright units in revision notes
 
 - Standardized recognizable italicized units in the archived revision-note prose, including rad/s, m/s and compound units, while retaining italic physical variables. Restored the superscript in plain-text rad/s² and m/s² where OCR lost it.

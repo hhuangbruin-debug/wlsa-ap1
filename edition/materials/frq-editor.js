@@ -437,5 +437,5 @@ const frqEditor=(()=>{
   const box=document.activeElement;
   if(box?.id==='ptDraft')box.frqUpdate?.()
  });
- return {view,read,format,plain,mount,restoreImages,busy(){if(pending)flash('Wait for the attachment to finish saving.');return pending>0}}
+ return {view,read,format,plain,mount,restoreImages,readPhoto:photo,busy(){if(pending)flash('Wait for the attachment to finish saving.');return pending>0}}
 })();

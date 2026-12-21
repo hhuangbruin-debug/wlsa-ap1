@@ -2,6 +2,8 @@
 
 The production student site is https://wlsa-ap1.vercel.app/. The original browser storage keys are unchanged. The Mock exam tab offers WLSA AP Physics 1 Final Exam Tailored Practice. The regular mock forms, unit bank and private scoring service stay out of this build. The exam runs online. Students can resume in the same browser, view results, download their MCQ report and confirm a reset. Scores and responses stay in that browser. The offline edition links to the online final. Web Analytics runs only on the student production origin.
 
+An unpublished candidate can also include the separate teacher dashboard at `/teacher/` by setting `AP1_TEACHER_API_URL` to a configured HTTPS backend origin. Only students who explicitly opt in share their submitted work. With this variable unset, the student build retains the existing local-only behavior and does not include the dashboard. See [teacher dashboard setup](../teacher-dashboard/README.md); this candidate has not been released to the production domain.
+
 ## Build and test
 
 Use the revision-notes and Formal Style Revision Notes directories and ensure Pandoc is on the path. Run these commands from the project root.

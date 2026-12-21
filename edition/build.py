@@ -29,6 +29,9 @@ P = Path("../dist")
 student_site = os.environ.get("AP1_STUDENT_SITE") == "1"
 student_final = student_site and os.environ.get("AP1_STUDENT_FINAL") == "1"
 include_final = not student_site or student_final
+teacher_api = os.environ.get("AP1_TEACHER_API_URL", "").rstrip("/")
+if teacher_api and not re.fullmatch(r"https://[a-zA-Z0-9.-]+", teacher_api):
+    raise ValueError("AP1_TEACHER_API_URL must be an HTTPS origin")
 visits = Path("materials/site-visits.js").read_text() if student_site else ""
 if student_site:
     for name in ("local-exam-library/questions.js", "vercel.json", "final-paper.js"):
@@ -363,7 +366,7 @@ def bilingual(target, names):
         else:
             modules += [Path("materials/v3/" + s + ".js").read_text() for s in ("mock-guides", "final-exam")]
             modules.append(parity)
-        dashboard = "\n".join(modules)
+        dashboard = "const TEACHER_API_URL=" + json.dumps(teacher_api) + ";\n" + "\n".join(modules)
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
         en = en.replace("/*STUDY*/", dashboard)
@@ -375,6 +378,12 @@ def bilingual(target, names):
 bilingual("runtime.js", ["lab", "app"])
 bilingual("refresh.js", ["updates"])
 files = ["edition.css", "icons.js", "data.js", "equations.js", "mathlive.js", "runtime.js", "refresh.js"]
+teacher_dir = P / "teacher"
+if teacher_dir.exists():
+    shutil.rmtree(teacher_dir)
+if teacher_api:
+    shutil.copytree(Path("../teacher-dashboard/public"), teacher_dir)
+    (teacher_dir / "config.js").write_text("window.TEACHER_API_URL=" + json.dumps(teacher_api) + ";\n")
 if student_site:
     html = html.replace('<script src="local-exam-library/questions.js"></script>', '')
 if include_final:
@@ -386,6 +395,7 @@ version = hashlib.sha256(
     visits.encode() + html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
     + b"".join(p.name.encode() + p.read_bytes() for p in sorted(mathlive_fonts.iterdir()) if p.is_file())
+    + (b"".join(p.name.encode() + p.read_bytes() for p in sorted(teacher_dir.iterdir()) if p.is_file()) if teacher_api else b"")
 ).hexdigest()[:16]
 online = html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-release="' + version + '">')
 if student_site:

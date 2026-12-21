@@ -5,6 +5,8 @@ const finalExam=(()=>{
  const title='Specialty Limited: '+name+'';
  const offline=typeof embedded!=='undefined';
  const localOnly=typeof STUDENT_FINAL_ONLY!=='undefined'&&STUDENT_FINAL_ONLY;
+ const teacherAPI=typeof TEACHER_API_URL==='string'?TEACHER_API_URL:'';
+ const canShare=!!teacherAPI&&!offline&&((location.origin==='https://hhuangbruin-debug.github.io'&&location.pathname.startsWith('/wlsa-ap1/'))||location.origin==='https://wlsa-ap1.vercel.app');
  const onlineHome=localOnly?'https://wlsa-ap1.vercel.app':'https://wlsa-ap1-olive.vercel.app';
  const questions=bank?[...bank.mcq,...bank.frq]:[];
  const label=i=>i<20?'MCQ '+(i+1):'FRQ '+(i-19);
@@ -148,7 +150,8 @@ const finalExam=(()=>{
     <label>${t('English nickname','英文名')}<input id="fe-nickname" required maxlength="32" autocomplete="nickname" spellcheck="false" placeholder="Alex"></label>
     <label>${t('Surname','姓氏（拼音或英文）')}<input id="fe-surname" required maxlength="32" autocomplete="family-name" spellcheck="false" placeholder="Chen"></label>
    </div>
-   <aside>${localOnly?t('Your answers and scores stay in this browser. Download your PDF report after submission.','作答和成绩仅保存在当前浏览器。交卷后可下载 PDF 成绩报告。'):t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}</aside>
+   <aside>${localOnly?canShare?t('Your answers and scores stay in this browser unless you choose to share them below. Download your PDF report after submission.','除非你在下方选择分享，作答和成绩仅保存在当前浏览器。交卷后可下载 PDF 成绩报告。'):t('Your answers and scores stay in this browser. Download your PDF report after submission.','作答和成绩仅保存在当前浏览器。交卷后可下载 PDF 成绩报告。'):canShare?t('On submission, your name and MCQ score are shared with your teacher. Your FRQ scores update as you self-score. Written answers and photos stay on this device unless you choose to share them below.','交卷后，姓名和选择题成绩将发送给老师，自评成绩会同步更新。除非你在下方选择分享，书面答案和照片仅保留在本机。'):t('On submission, Olive shares your name and multiple-choice score with your teacher. Your FRQ scores and total update as you self-score. Written answers and photos stay on this device.','交卷后，Olive 会将姓名和选择题成绩发送给老师。完成自评后，简答题成绩和总分会同步更新。书面答案和照片仅保留在本机。')}
+   ${canShare?`<label style="display:block;margin-top:12px"><input type="checkbox" id="fe-teacher-share"> ${t('Share my submitted answers, attached photos and results with Henry. Sharing starts only after I submit.','交卷后将我的答案、附图和成绩分享给 Henry。分享仅在交卷后开始。')}</label><label style="display:block;margin-top:8px">${t('Class sharing code (only if sharing)','班级分享码（仅分享时填写）')} <input id="fe-share-code" type="password" autocomplete="off" maxlength="128"></label>`:''}</aside>
    <div class="fe-actions">${resume?'':button('cancel',t('Cancel','取消'))}${button('begin',resume?t('Resume exam','继续考试'):t('Begin exam','开始考试'),true)}</div>
   </article>`;
  }
@@ -265,6 +268,60 @@ const finalExam=(()=>{
   }
  }
  window.addEventListener('online',sendScore);
+ // Sharing is a separate, explicit choice; old attempts are never uploaded silently.
+ const teacherReceipt=key+'.teacher-receipt';
+ let teacherSending=false,teacherRetry,teacherPending=false,teacherReason='';
+ function photoRefs(value,question,out){
+  if(!Array.isArray(value))return;
+  if(value[0]==='img'&&typeof value[1]==='string'){if(!out.some(p=>p.id===value[1]&&p.question===question))out.push({question,id:value[1]});return}
+  for(const item of value)photoRefs(item,question,out);
+ }
+ function teacherNotice(s){
+  if(!canShare||!s.submitted)return '';
+  if(!s.teacherSharing)return `<button type="button" class="btn quiet" data-fe="share-teacher">${t('Share work with Henry','与 Henry 分享作答')}</button>`;
+  const delivered=localStorage.getItem(teacherReceipt)===s.student.id+':'+(s.revision||0);
+  return `<small class="fe-teacher-delivery" role="status">${teacherPending?teacherReason:delivered?t('Work shared with Henry','作答已分享给 Henry'):t('Sharing work with Henry','正在与 Henry 分享作答')}</small> <button type="button" class="btn quiet" data-fe="teacher-code">${t('Change sharing code','更改分享码')}</button>`;
+ }
+ async function teacherPhoto(data){
+  if(typeof data!=='string'||!/^data:image\/(?:webp|png|jpeg);base64,/.test(data))throw Error('photo');
+  if(data.length<=2400000)return data;
+  const bitmap=await createImageBitmap(await (await fetch(data)).blob());
+  try{
+   for(const limit of [1400,1000,700]){
+    const scale=Math.min(1,limit/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+    const smaller=canvas.toDataURL('image/webp',.78);if(smaller.length<=2400000)return smaller;
+   }
+  }finally{bitmap.close()}
+  throw Error('photo');
+ }
+ async function sendTeacher(){
+  if(!canShare||teacherSending)return;
+  clearTimeout(teacherRetry);let s;try{s=read()}catch{return}
+  if(!s?.submitted||!s.student||!s.teacherSharing?.writeKey)return;
+  const revision=s.revision||0,receipt=s.student.id+':'+revision;
+  if(localStorage.getItem(teacherReceipt)===receipt){teacherPending=false;return}
+  teacherSending=true;
+  try{
+   const photos=[];for(let i=20;i<24;i++)photoRefs(draft(s.answers[i]),i-19,photos);
+   const body={id:s.student.id,nickname:s.student.nickname,surname:s.student.surname,revision,submitted:s.submitted,
+    paperVersion:s.paperVersion,timedOut:!!s.timedOut,answers:[...s.answers.slice(0,20),...s.answers.slice(20).map(a=>frqEditor.plain(draft(a)))],
+    correct:correctCount(s),frq:bank.frq.map((_,j)=>graded(s,j+20)?earned(s,j+20):null),photos};
+   const auth={Authorization:'Bearer '+s.teacherSharing.writeKey,'Content-Type':'application/json','X-Share-Code':s.teacherSharing.classCode||''};
+   const send=async(path,value)=>{const response=await fetch(teacherAPI+path,{method:'POST',credentials:'omit',headers:auth,body:JSON.stringify(value),signal:AbortSignal.timeout(20000)});if(response.status!==204)throw Error(response.status===403?'code':'network')};
+   await send('/api/submit',body);
+   for(const photo of photos){const data=await teacherPhoto(await frqEditor.readPhoto(photo.id));await send('/api/photo',{id:s.student.id,photoId:photo.id,data})}
+   if(read()?.student?.id===s.student.id)localStorage.setItem(teacherReceipt,receipt);
+   teacherPending=false;
+  }catch(error){teacherPending=true;teacherReason=error.message==='code'?t('Sharing code was not accepted. Change it to retry.','分享码无效，请更改后重试。'):error.message==='photo'?t('An attachment could not be shared. Your original work remains on this device.','附图未能分享，原始作答仍保存在本机。'):t('Work sharing pending. Check your connection and keep this page open.','作答待分享，请检查网络并保持页面打开。')}
+  finally{
+   teacherSending=false;
+   for(const el of $$('.fe-teacher-delivery'))el.textContent=teacherPending?teacherReason:t('Work shared with Henry','作答已分享给 Henry');
+   teacherRetry=setTimeout(sendTeacher,teacherPending?30000:0);
+  }
+ }
+ window.addEventListener('online',sendTeacher);
 
  function results(s){
   const correct=correctCount(s);
@@ -272,7 +329,7 @@ const finalExam=(()=>{
   const count=bank.frq.filter((_,j)=>graded(s,j+20)).length;
   return `<div class="fe-results"><strong>${t('Submitted','已交卷')} · MCQ ${correct*2}/40</strong>
    <span>FRQ ${points(fr)}/60 · ${count}/4 ${t('self-scored','已自评')}</span>
-   <b>${count===4?t('Total ','总分 ')+points(correct*2+fr)+'/100':t('Total pending self-scoring','自评后显示总分')}</b>${notice()}</div>`;
+   <b>${count===4?t('Total ','总分 ')+points(correct*2+fr)+'/100':t('Total pending self-scoring','自评后显示总分')}</b>${notice()}${teacherNotice(s)}</div>`;
  }
  const P=practiceUI.exam;
  function navigator(s,i,popup=true){
@@ -556,6 +613,7 @@ const finalExam=(()=>{
    if(grade)next.revision=(s.revision||0)+1;
    localStorage.setItem(key,JSON.stringify(next));
    if(next.submitted&&next.student)sendScore();
+   if(next.submitted&&next.teacherSharing)sendTeacher();
    state=next;
    if(next.submitted&&!grade){
     ending=next.started;
@@ -692,13 +750,26 @@ const finalExam=(()=>{
   if(act==='begin'&&(confirmation&&!state||state&&!state.submitted&&!state.student)){
    const student=identity();
    if(!student)return;
-   if(state)return change(s=>s.student?s:{...s,student});
+   const share=canShare&&!!$('#fe-teacher-share')?.checked,code=$('#fe-share-code');
+   if(share&&(!code||!code.value.trim())){code?.setCustomValidity(t('Enter the class sharing code.','请输入班级分享码。'));code?.reportValidity();return}
+   code?.setCustomValidity('');
+   const teacherSharing=share?{writeKey:crypto.randomUUID()+':'+crypto.randomUUID(),classCode:code.value.trim()}:undefined;
+   if(state)return change(s=>s.student?s:{...s,student,teacherSharing});
    return change(()=>{
     const started=Date.now();
-    return {student,paperVersion:5,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
+    return {student,teacherSharing,paperVersion:5,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
    },{start:true});
   }
   if(!state)return;
+  if(act==='share-teacher'&&canShare&&state.submitted&&!state.teacherSharing){
+   if(!confirm(t('Share this submitted attempt, including answers, attached photos and results, with Henry?','将本次已提交的答案、附图和成绩分享给 Henry？')))return;
+   const classCode=prompt(t('Enter the class sharing code.','请输入班级分享码。'))?.trim();if(!classCode)return;
+   return change(s=>({...s,teacherSharing:{writeKey:crypto.randomUUID()+':'+crypto.randomUUID(),classCode}}),{grade:true});
+  }
+  if(act==='teacher-code'&&canShare&&state.submitted&&state.teacherSharing){
+   const classCode=prompt(t('Enter the class sharing code.','请输入班级分享码。'))?.trim();if(!classCode)return;
+   return change(s=>({...s,teacherSharing:{...s.teacherSharing,classCode}}),{grade:true});
+  }
   const i=state.submitted?position??0:state.at;
   if(d.tool==='navigator')return P.toggleNav(null,navigator(state,i));
   const target=({next:i+1,prev:i-1,first:0,go:Number(b.dataset.index),check:24,last:23})[act];
@@ -792,7 +863,7 @@ const finalExam=(()=>{
   if(!bank||offline)return;
   const before=state;
   try{state=read()}catch{return}
-  if(state?.submitted&&state.student)sendScore();
+  if(state?.submitted&&state.student){sendScore();sendTeacher()}
   if(active()&&before&&!before.submitted&&state?.submitted){ending=state.started;render()}
   else tick();
  });

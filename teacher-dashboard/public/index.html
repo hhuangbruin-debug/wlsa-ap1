@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Teacher review · AP Physics 1</title>
+<link rel="stylesheet" href="style.css"><script src="config.js" defer></script><script src="https://accounts.google.com/gsi/client" async defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="brand-mark">AP<sup>1</sup></span><div><strong>Physics 1</strong><small>Teacher review</small></div></div><div class="header-right"><span id="sync" role="status"></span><button id="signout" class="quiet" hidden>Sign out</button></div></header>
+<main>
+<section id="login" class="login"><div class="login-rule"></div><p class="school">WLSA · AP Physics 1</p><h1>A clearer view of<br>student work.</h1><p>Review submitted answers and results in one place. The list refreshes automatically.</p><div id="google-button"></div><p id="login-message" role="status">Loading teacher sign-in…</p></section>
+<section id="dashboard" hidden>
+ <div class="heading"><div><p class="school">WLSA · AP Physics 1</p><h1>Student submissions</h1><p>Submitted work and self-reported results for the final practice.</p></div><button id="refresh" class="outline">Refresh now</button></div>
+ <div class="summary"><div><strong id="count">0</strong><span>Submissions</span></div><div><strong id="scored">0</strong><span>Self-check complete</span></div><div><strong id="pending">0</strong><span>Self-check in progress</span></div><p>Results update as students finish their self-checks. Names and marks are supplied by the student’s browser.</p></div>
+ <div class="workspace"><section class="roster" aria-label="Student submissions"><div class="section-heading"><h2>Submissions</h2><label><span class="sr-only">Filter students</span><input id="search" type="search" placeholder="Find a student"></label></div><div class="roster-head"><span>Student</span><span>MCQ</span><span>Self-check</span></div><div id="rows"></div><p id="empty" class="empty" hidden>No submissions found.</p></section>
+ <section class="detail" aria-label="Submission detail"><div id="placeholder"><span class="plus">+</span><h2>Choose a student</h2><p>Select a submission to review their answers and results.</p></div><div id="detail" hidden></div></section></div>
+ <p class="footnote">Only students who agreed to share their work appear here. Previously saved attempts remain on their original device unless the student chooses to share them.</p>
+</section>
+</main>
+</body></html>

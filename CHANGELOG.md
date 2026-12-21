@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-21 08:55 · GitHub Pages 临时仅开放期末专项
+
+- 在 Henry 的 Pages 隐藏常规模考及其预览、历史、复盘入口，旧链接仅显示专项卡片。保留考试指南和期末专项，不改原存储或其他站点。恢复时移除 original-parity.js 中的 finalOnly 分支。仅限制界面，不提供试卷保密保护。
+- Node 中英文模拟路由检查通过，完整构建、语法及离线包由 GitHub Actions 验证。
+
 ## 2026-12-21 07:48 · Open textbook questions by default
 
 - Open question cards by default in textbook sections outside Chapter Review and Practice. Each card can be closed and reopened independently; chapter reviews keep their existing one-at-a-time behavior.

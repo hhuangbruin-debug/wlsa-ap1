@@ -2057,6 +2057,20 @@ const examTools=(()=>{
 // Timed, hybrid AP Physics 1 simulation. A section's deadline, not a ticking
 // counter, is authoritative even across reloads and background tab throttling.
 const mockExam=(()=>{
+ // Temporary Pages-only switch. Keep stored standard attempts untouched.
+ const finalOnly=typeof location!=='undefined'&&location.hostname==='hhuangbruin-debug.github.io';
+ if(finalOnly){
+  return {
+   view(){
+    if(route[1]==='final')return finalExam.view();
+    const tr=trLevel;
+    return `<div class="mock-hub">
+    <div class="course-title"><h1>${tr('Mock exam','模拟考试')}</h1><a href="#guide">${tr('Exam guide','考试指南')+' 2027'}${ic('ChevronRight',17)}</a></div>
+    ${finalExam.panel()}</div>`
+   },
+   mount(){},unmount(){},testing:()=>false,blocksAI:()=>false
+  }
+ }
  const tr=trLevel, P=practiceUI.exam, bank=new Map(PRACTICE.map(q=>[q.id,q]));
  const liveKey='wlsa-physics.mock.active.v1', historyKey='wlsa-physics.mock.results.v1';
  const labels=['Section I: Multiple Choice','Section II: Free Response'];

@@ -471,39 +471,51 @@
     },
     {
       "title": "A differential hoist",
-      "kind": "Extended mathematical routines · Rotational dynamics",
+      "kind": "Qualitative/quantitative translation · Rotational dynamics",
       "figure": "hoist",
       "stem": "Two drums of radii $R$ and $r$ ($R>r$) rotate together about a fixed horizontal axle. A rope passes under pulley P, which supports a load of mass $m$. Each end of the rope is wound on a different drum, as shown.\nA student pulls a separate cord downward at a constant speed $v$. Neither the rope nor the cord stretches or slips. Neglect axle friction and the masses of the rope, cord, and pulley P.",
-      "prompt": "Determine the velocity of the load and the magnitude of the force the student exerts on the cord.",
       "parts": [
         {
-          "heading": "Velocity of the load",
-          "solution": "Consider one revolution. The student pulls $2\\pi R$ of cord, so the elapsed time is $2\\pi R/v$. The larger drum takes up $2\\pi R$ of rope while the smaller drum releases $2\\pi r$. The two straight segments together shorten by $2\\pi(R-r)$. Each shortens by the rise of the load. The load therefore rises $\\pi(R-r)$ per turn, giving an upward velocity of magnitude $u=\\dfrac{v(R-r)}{2R}$.",
+          "ask": "On a drawing of the lower pulley P and the load together as a single system, **draw** and label the external forces exerted on the system while the student pulls the cord at constant speed. Indicate the relative magnitudes of the forces by the lengths of the arrows.",
+          "solution": "Draw two equal upward arrows, each labeled $T$ (tension in a supporting rope segment), and one downward arrow labeled $mg$ (weight of the load). The system has zero acceleration, so the downward arrow is twice as long as either upward arrow: $2T=mg$.",
           "points": [
-            "Relates the pull to the motion of the larger drum, for example $v=R\\omega$.",
-            "Accounts for the common angular motion of both drums.",
-            "Identifies the speed or displacement of the rope on the smaller drum, consistent with its radius.",
-            "Accounts for the opposite motions of the two sides of the rope.",
-            "Obtains the net rate of rope take-up, $v(1-r/R)$, or the corresponding length per turn.",
-            "Accounts for the two supporting segments, each of which shortens as the pulley rises.",
-            "Obtains $v(R-r)/(2R)$ or an equivalent speed.",
-            "Indicates that the load moves upward, explicitly or by a defined sign convention."
+            "Draws and labels the downward gravitational force $mg$.",
+            "Draws and labels the two upward tension forces of equal magnitude.",
+            "Indicates that the downward force equals the sum of the upward forces (zero net force), with no additional external forces."
           ],
-          "note": "An equivalent velocity argument uses the two contact points of the lower pulley. Their signed velocities are $v$ and $-rv/R$ with upward positive. Their mean is the velocity of the axle. Award equivalent credit for a consistent displacement, velocity, or energy argument."
+          "note": "The lower pulley is massless. Accept a clearly labeled equivalent free-body diagram on paper or a precise description of its forces and their relative magnitudes."
         },
         {
-          "heading": "Force on the cord",
-          "solution": "The load moves at constant velocity. Each side of the support rope has tension $T=mg/2$. Taking clockwise torques on the upper assembly as positive gives $FR+Tr-TR=0$. Thus $F=\\dfrac{mg(R-r)}{2R}$.",
+          "ask": "A second hoist has a larger inner drum radius $r$ that is still less than $R$. The outer radius $R$, mass $m$, and pulling speed $v$ are unchanged. **Predict** whether the upward speed of the load and the magnitude of the force exerted on the cord are each greater than, less than, or equal to their values for the original hoist. **Justify** both predictions using qualitative reasoning without referring to equations.",
+          "solution": "Both are less. For the same rotation of the larger drum, the larger inner drum releases more rope. Less rope is taken up overall, so the pulley rises a smaller distance in the same time. The load gains less gravitational potential energy for the same distance the student pulls the cord; with no dissipative losses and no change in kinetic energy during steady motion, less force is needed.",
           "points": [
-            "Identifies steady motion, so there is no change in the system’s kinetic energy or in the load’s velocity.",
-            "Accounts for the full weight $mg$ of the load.",
-            "Accounts for the two equal supporting tensions or the corresponding load displacement in a work calculation.",
-            "Represents the input correctly, for example as torque $FR$ or power $Fv$.",
-            "Represents the load contribution correctly, for example as opposing torque $T(R-r)$ or power $mgu$.",
-            "Equates input and output consistently by balancing torques, work, or power.",
-            "Obtains $F=mg(R-r)/(2R)$ or an equivalent result."
+            "Predicts a smaller upward speed for the larger inner radius.",
+            "Explains that more rope is released by the inner drum for the same rotation, reducing the rate at which the supporting segments shorten.",
+            "Predicts a smaller pulling force for the larger inner radius.",
+            "Explains that less work is required to lift the load for the same pulling distance, or explains that the opposing torques from the supporting tensions become closer in magnitude."
+          ]
+        },
+        {
+          "ask": "Starting from a fundamental physics principle or equation, **derive** an expression for the upward speed $u$ of the load in terms of $R$, $r$, and $v$.",
+          "solution": "The no-slip condition gives $v=R\\omega$. In a short time $\\Delta t$, the larger drum takes up rope at speed $R\\omega$ and the smaller drum releases rope at speed $r\\omega$. The net length taken up is $(R-r)\\omega\\Delta t$. Both supporting segments shorten by $u\\Delta t$, so $2u=(R-r)\\omega$. Substituting gives $u=\\dfrac{v(R-r)}{2R}$ upward.",
+          "points": [
+            "Uses the no-slip condition to relate the student's pull speed to angular speed or displacement.",
+            "Uses the common angular motion to determine the net take-up rate or displacement of rope, accounting for the opposing winding directions.",
+            "Accounts for the two supporting rope segments shortening as the pulley rises.",
+            "Obtains the expression $u=v(R-r)/(2R)$ for upward speed."
           ],
-          "note": "Alternatively, the student supplies power $Fv$ while gravitational potential energy increases at rate $mgu$. Thus $F=mg\\,u/v$. A work or power argument earns full credit without calculating tension. Credit consistent follow-through from an earlier error. No particular method or order is required."
+          "note": "An equivalent displacement or velocity argument earns full credit."
+        },
+        {
+          "ask": "**Derive** an expression for the magnitude $F$ of the force exerted on the cord in terms of $m$, $g$, $R$, and $r$. Are your expressions for $u$ and $F$ consistent with your predictions in Part B? **Justify** your answer.",
+          "solution": "During steady motion, the student's input power equals the rate of increase of gravitational potential energy: $Fv=mgu$. Substituting the expression from Part C gives $F=\\dfrac{mg(R-r)}{2R}$. Both expressions contain the factor $(R-r)/R$. Increasing $r$ while keeping $R$, $m$, and $v$ fixed decreases this factor, so both the load speed and the pulling force decrease, consistent with Part B.",
+          "points": [
+            "Applies conservation of energy (work or power) during steady, lossless motion, or uses zero net torque on the upper drums and force balance on the lower system.",
+            "Correctly relates force to load speed or the rope tensions, for example $Fv=mgu$ or $FR=T(R-r)$ with $2T=mg$.",
+            "Obtains $F=mg(R-r)/(2R)$ or an equivalent expression.",
+            "Uses the derived expressions to explain how both quantities change with $r$ and compares the results with Part B."
+          ],
+          "note": "Accept a consistent torque, work, or power argument. Credit consistent follow-through from earlier errors. The final comparison must refer to the student's own expressions and predictions."
         }
       ],
       "source": {
@@ -660,5 +672,48 @@
         ]
       }
     ]
+  },
+  "previousHoist": {
+    "title": "A differential hoist",
+    "kind": "Extended mathematical routines · Rotational dynamics",
+    "figure": "hoist",
+    "stem": "Two drums of radii $R$ and $r$ ($R>r$) rotate together about a fixed horizontal axle. A rope passes under pulley P, which supports a load of mass $m$. Each end of the rope is wound on a different drum, as shown.\nA student pulls a separate cord downward at a constant speed $v$. Neither the rope nor the cord stretches or slips. Neglect axle friction and the masses of the rope, cord, and pulley P.",
+    "prompt": "Determine the velocity of the load and the magnitude of the force the student exerts on the cord.",
+    "parts": [
+      {
+        "heading": "Velocity of the load",
+        "solution": "Consider one revolution. The student pulls $2\\pi R$ of cord, so the elapsed time is $2\\pi R/v$. The larger drum takes up $2\\pi R$ of rope while the smaller drum releases $2\\pi r$. The two straight segments together shorten by $2\\pi(R-r)$. Each shortens by the rise of the load. The load therefore rises $\\pi(R-r)$ per turn, giving an upward velocity of magnitude $u=\\dfrac{v(R-r)}{2R}$.",
+        "points": [
+          "Relates the pull to the motion of the larger drum, for example $v=R\\omega$.",
+          "Accounts for the common angular motion of both drums.",
+          "Identifies the speed or displacement of the rope on the smaller drum, consistent with its radius.",
+          "Accounts for the opposite motions of the two sides of the rope.",
+          "Obtains the net rate of rope take-up, $v(1-r/R)$, or the corresponding length per turn.",
+          "Accounts for the two supporting segments, each of which shortens as the pulley rises.",
+          "Obtains $v(R-r)/(2R)$ or an equivalent speed.",
+          "Indicates that the load moves upward, explicitly or by a defined sign convention."
+        ],
+        "note": "An equivalent velocity argument uses the two contact points of the lower pulley. Their signed velocities are $v$ and $-rv/R$ with upward positive. Their mean is the velocity of the axle. Award equivalent credit for a consistent displacement, velocity, or energy argument."
+      },
+      {
+        "heading": "Force on the cord",
+        "solution": "The load moves at constant velocity. Each side of the support rope has tension $T=mg/2$. Taking clockwise torques on the upper assembly as positive gives $FR+Tr-TR=0$. Thus $F=\\dfrac{mg(R-r)}{2R}$.",
+        "points": [
+          "Identifies steady motion, so there is no change in the system’s kinetic energy or in the load’s velocity.",
+          "Accounts for the full weight $mg$ of the load.",
+          "Accounts for the two equal supporting tensions or the corresponding load displacement in a work calculation.",
+          "Represents the input correctly, for example as torque $FR$ or power $Fv$.",
+          "Represents the load contribution correctly, for example as opposing torque $T(R-r)$ or power $mgu$.",
+          "Equates input and output consistently by balancing torques, work, or power.",
+          "Obtains $F=mg(R-r)/(2R)$ or an equivalent result."
+        ],
+        "note": "Alternatively, the student supplies power $Fv$ while gravitational potential energy increases at rate $mgu$. Thus $F=mg\\,u/v$. A work or power argument earns full credit without calculating tension. Credit consistent follow-through from an earlier error. No particular method or order is required."
+      }
+    ],
+    "source": {
+      "label": "British Physics Olympiad 2012–13, Round 1, Section 1, Question 1(b)",
+      "question": "https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_Q1.pdf#page=3",
+      "guide": "https://physicswithstefan.com/wp-content/uploads/2025/07/BPhO_R1_2013_S.pdf#page=1"
+    }
   }
 }

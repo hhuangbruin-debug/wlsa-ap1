@@ -30,7 +30,7 @@ async function test(browser,lang,width,legacy){
   await l('.fe-clock').waitFor();
   await page.evaluate(({key,legacy})=>{
    const s=JSON.parse(localStorage.getItem(key));
-   s.paperVersion=legacy?4:5;
+   s.paperVersion=legacy?4:6;
    if(legacy){s.previousLab=true;s.previousRotation=true}
    const qs=legacy?window.WLSA_FINAL.previousMCQ:window.WLSA_FINAL.mcq;
    for(let i=0;i<11;i++)s.answers[i]=qs[i].key;

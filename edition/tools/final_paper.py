@@ -245,7 +245,7 @@ def compile_paper(destination):
     # Preserve answers from the briefly available horizontal-launch version.
     horizontal = paper["horizontalLab"]
     horizontal["parts"] += [dict(frq[2]["parts"][2],setup=horizontal.pop("setup")),frq[2]["parts"][3].copy()]
-    written = frq+[paper["previousLab"], horizontal, paper["previousRotation"]]
+    written = frq+[paper["previousLab"], horizontal, paper["previousRotation"], paper["previousHoist"]]
     assert Counter(q["unit"] for q in mcq)=={1:1,2:1,3:6,4:6,5:6}
     assert Counter(q["key"] for q in mcq)==dict.fromkeys("ABCD",5)
     assert all(len(q["options"])==len(set(q["options"]))==4 and q["solution"] for q in mcq)
@@ -293,7 +293,7 @@ def compile_paper(destination):
         q["solution"] = inline_text(q["solution"],eq)
 
     for i,q in enumerate(written,21):
-        q["id"] = f"FINAL-{i}"
+        q["id"] = "FINAL-24" if q is paper["previousHoist"] else f"FINAL-{i}"
         context = [figures[q["figure"]]]
         row = q["reading"] = dict(context=context)
         context[0] = dict(context[0],caption="Figure 1")

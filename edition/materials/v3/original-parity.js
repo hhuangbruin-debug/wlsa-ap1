@@ -1290,6 +1290,7 @@ const campus=(()=>{
       <a href="#practice/topic/${next.id}">${ic('NotebookPen',16)}${tr('Practice','专项练习')}</a></div>
     </div>${hoops.html()}
    </section>
+   ${momentumLab.html()}
    <div class="chapter-heading"><h2>${tr('Units','课程单元')}</h2><div class="chapter-switch">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?tr('List','列表视图'):tr('Grid','网格视图')}" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid',17)}</button>`).join('')}</div></div>
    <div class="chapters ${state.view==='list'?'list':'grid'}">${U.map(chapter).join('')}</div>
    <div class="study-resources">
@@ -1316,6 +1317,7 @@ const campus=(()=>{
   const reader=!!root.querySelector('.pt-work');
   document.body.classList.toggle('full-reader',reader);
   hoops.mount(page==='home'?root.querySelector('.hoop-slot'):null);
+  momentumLab.mount(page==='home'?root.querySelector('.momentum-lab'):null);
   if(stay||reader||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
   root.animate?.([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:225,easing:'ease-out'});
   if(page==='home'){

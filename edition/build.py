@@ -329,6 +329,7 @@ html = html.replace(
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
     + Path("materials/v3/original-parity.css").read_text()
+    + Path("materials/v3/momentum-lab.css").read_text()
     + (Path("materials/v3/mock-closed.css").read_text() if student_site else "")
     + (Path("materials/v3/final-exam.css").read_text() if include_final else "")
     + Path("materials/v3/revision.css").read_text()
@@ -365,6 +366,7 @@ def bilingual(target, names):
                 modules.append("const mockExam=null,finalExam=null;")
         else:
             modules += [Path("materials/v3/" + s + ".js").read_text() for s in ("mock-guides", "final-exam")]
+            modules.append(Path("materials/v3/momentum-lab.js").read_text())
             modules.append(parity)
         dashboard = "const TEACHER_API_URL=" + json.dumps(teacher_api) + ";\n" + "\n".join(modules)
         assert zh.count("/*STUDY*/") == 1

@@ -109,8 +109,9 @@ const finalExam=(()=>{
    }
    return possible?earnedPoints/possible:0;
   }
-  const skills=[[t('Energy and momentum','能量与动量'),[[0,[0,1,2,3,4]]]],[t('Mathematical routines','数学运算'),[[0,[0,1,2,3,4]],[2,[1,3]]]],
-   [t('Graphs and representations','图像与表征'),[[1,[1,2]],[2,[2]]]],[t('Scientific reasoning','科学推理'),[[1,[0,3]],[3,[0,1]]]],
+  const qqtHoist=s.paperVersion>=6&&!s.previousRotation;
+  const skills=[[t('Energy and momentum','能量与动量'),[[0,[0,1,2,3,4]]]],[t('Mathematical routines','数学运算'),[[0,[0,1,2,3,4]],[2,[1,3]],...(qqtHoist?[[3,[2,3]]]:[])]],
+   [t('Graphs and representations','图像与表征'),[[1,[1,2]],[2,[2]],...(qqtHoist?[[3,[0]]]:[])]],[t('Scientific reasoning','科学推理'),[[1,[0,3]],[3,qqtHoist?[1,3]:[0,1]]]],
    [t('Experimental methods','实验方法'),[[2,[0,2]]]],[t('Data analysis','数据分析'),[[2,[1,3]]]],[t('Rotational systems','转动系统'),[[3,[0,1,2,3,4]]]]];
   skills.forEach(([name,groups],i)=>{const y=518+i*25;text(name,48,y,10,true,ink,285);bar(350,y-7,skill(groups));rule(y+8)});
   const start=Number.isFinite(s.deadline)?s.deadline-duration:s.started;
@@ -247,6 +248,7 @@ const finalExam=(()=>{
   if(i===22&&s.previousLab)return bank.previousLab;
   if(i===22&&s.horizontalLab)return bank.horizontalLab;
   if(i===23&&s.previousRotation)return bank.previousRotation;
+   if(i===23&&s.paperVersion<6)return bank.previousHoist;
   return questions[i];
  }
  const hasMark=(s,grades,i)=>question(s,i).parts.some((_,j)=>grades?.[i+'-'+j]!=null);
@@ -442,7 +444,7 @@ const finalExam=(()=>{
    <div class="sg-header"><div class="sg-heading"><span class="sg-brand"><b>WLSA</b>AP Physics 1</span><span>Scoring Guide</span></div>
     <div class="sg-title"><h2>${title}</h2><span class="sg-source">Final Exam Mock · 15 points</span></div></div>
    <div class="sg-body">${sections}</div>
-    ${q.source&&q.prompt?`<p class="sg-note fe-source">The pulley arrangement and velocity question are adapted from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">published solution</a>. This version uses a separate pull cord and adds the force calculation.</p>`:q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}
+    ${q.source&&q.figure==='hoist'?`<p class="sg-note fe-source">The pulley arrangement and velocity question are adapted from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">published solution</a>. This version uses a separate pull cord and adds original follow-up tasks.</p>`:q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}
    <div class="sg-finish">${score}${finish}</div></article></section>`;
   return P.selfCheckGrid(response,guide);
  }
@@ -785,7 +787,7 @@ const finalExam=(()=>{
    if(state)return change(s=>s.student?s:{...s,student,teacherSharing});
    return change(()=>{
     const started=Date.now();
-    return {student,teacherSharing,paperVersion:5,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
+    return {student,teacherSharing,paperVersion:6,started,deadline:started+duration,at:0,answers:questions.map((q,i)=>i<20?'':{}),flags:questions.map(()=>false),grades:{}};
    },{start:true});
   }
   if(!state)return;

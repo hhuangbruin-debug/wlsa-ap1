@@ -51,7 +51,7 @@ async function test(browser,lang,width){
  await l('[data-exam-tool=calculator][aria-expanded=true]').waitFor();
  await l('.et-calculator button[aria-label^=Close]').click();
  const started=(await data()).started;
- assert.equal((await data()).paperVersion,5);
+ assert.equal((await data()).paperVersion,6);
  const counts=await page.evaluate(()=>{
   const mc=window.WLSA_FINAL.mcq;
   return [mc.filter(q=>q.figure).length,mc.filter(q=>q.visualChoices).length,mc.filter(q=>q.reading.context.some(item=>typeof item==='string'&&item.includes('<table>'))).length];
@@ -103,8 +103,9 @@ async function test(browser,lang,width){
    await nav.waitFor({state:'detached'});
   }
   if(i===23){
-   assert.equal(await l('.pt-part,.fe-source').count(),0);
-   assert.match(await l('.fe-prompts').innerText(),/velocity of the load/);
+   assert.equal(await l('.fe-source').count(),0);
+   assert.deepEqual(await l('.pt-controls .pt-part').allTextContents(),['Part A','Part B','Part C','Part D']);
+   assert.match(await l('.fe-prompts').innerText(),/upward speed of the load/);
    assert(!(await l('.fe-prompts').innerText()).includes('**'));
    assert(await l('.pt-doc .pt-viewport').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
    await l('.fe-prompts').evaluate(n=>n.scrollIntoView({block:'nearest'}));await snap('hoist');
@@ -175,7 +176,7 @@ async function test(browser,lang,width){
   }
   if(i===22)await l('.fe-guide .sg-example figure img').waitFor({state:'attached'});
   if(i===23){
-   assert.equal(await scores.count(),2);
+   assert.equal(await scores.count(),4);
    assert.match(await l('.fe-source a').first().getAttribute('href'),/BPhO_R1_2013_Q1/);
    assert.match(await l('.fe-guide').innerText(),/power argument/);
   }
@@ -204,7 +205,7 @@ async function test(browser,lang,width){
  await l('[data-guide-part="22-0"] [data-criterion="3"]').uncheck();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('98/100'));
  await l('.pt-navigator').click();await l('[data-index="23"]').click();
- await l('[data-guide-part="23-0"] [data-criterion="7"]').uncheck();
+ await l('[data-guide-part="23-3"] [data-criterion="3"]').uncheck();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('97/100'));
  // Earlier numeric scores remain valid until their own criteria are edited.
  await page.evaluate(k=>{
@@ -220,6 +221,19 @@ async function test(browser,lang,width){
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('96/100'));
  await partial.locator('[data-criterion]').nth(1).check();
  await page.waitForFunction(()=>document.querySelector('.fe-results').innerText.includes('97/100'));
+ // A version 5 attempt retains its original two-part question and saved 8+7 scoring guide.
+ await page.evaluate(k=>{
+  const s=JSON.parse(localStorage.getItem(k));s.paperVersion=5;
+  delete s.previousRotation;delete s.criteria;
+  for(const id of Object.keys(s.grades))if(id.startsWith('23-'))delete s.grades[id];
+  Object.assign(s.grades,{'23-0':8,'23-1':6});
+  localStorage.setItem(k,JSON.stringify(s));
+ },key);
+ await page.reload();await l('.pt-navigator').click();await l('[data-index="23"]').click();
+ assert.equal(await l('[data-guide-part]').count(),2);
+ await l('.pt-self-check-question summary').click();
+ assert.match(await l('.pt-controls').innerText(),/Determine the velocity of the load/);
+ assert.match(await l('.fe-score').first().innerText(),/14\/15/);
  // An existing five-part submission must keep all five marks and the original prompt.
  await page.evaluate(k=>{
   const s=JSON.parse(localStorage.getItem(k));s.paperVersion=3;

@@ -476,7 +476,7 @@
       "stem": "Two drums of radii $R$ and $r$ ($R>r$) rotate together about a fixed horizontal axle. A rope passes under pulley P, which supports a load of mass $m$. Each end of the rope is wound on a different drum, as shown.\nA student pulls a separate cord downward at a constant speed $v$. Neither the rope nor the cord stretches or slips. Neglect axle friction and the masses of the rope, cord, and pulley P.",
       "parts": [
         {
-          "ask": "On a drawing of the lower pulley P and the load together as a single system, **draw** and label the external forces exerted on the system while the student pulls the cord at constant speed. Indicate the relative magnitudes of the forces by the lengths of the arrows.",
+          "ask": "On a drawing of the lower pulley P and the load together as a single system, draw and label the external forces exerted on the system while the student pulls the cord at constant speed. Indicate the relative magnitudes of the forces by the lengths of the arrows.",
           "solution": "Draw two equal upward arrows, each labeled $T$ (tension in a supporting rope segment), and one downward arrow labeled $mg$ (weight of the load). The system has zero acceleration, so the downward arrow is twice as long as either upward arrow: $2T=mg$.",
           "points": [
             "Draws and labels the downward gravitational force $mg$.",
@@ -486,7 +486,7 @@
           "note": "The lower pulley is massless. Accept a clearly labeled equivalent free-body diagram on paper or a precise description of its forces and their relative magnitudes."
         },
         {
-          "ask": "A second hoist has a larger inner drum radius $r$ that is still less than $R$. The outer radius $R$, mass $m$, and pulling speed $v$ are unchanged. **Predict** whether the upward speed of the load and the magnitude of the force exerted on the cord are each greater than, less than, or equal to their values for the original hoist. **Justify** both predictions using qualitative reasoning without referring to equations.",
+          "ask": "A second hoist has a larger inner drum radius $r$ that is still less than $R$. The outer radius $R$, mass $m$, and pulling speed $v$ are unchanged. **Predict** whether the upward speed of the load and the magnitude of the force exerted on the cord are each greater than, less than, or equal to their values for the original hoist. Justify both predictions using qualitative reasoning without referring to equations.",
           "solution": "Both are less. For the same rotation of the larger drum, the larger inner drum releases more rope. Less rope is taken up overall, so the pulley rises a smaller distance in the same time. The load gains less gravitational potential energy for the same distance the student pulls the cord; with no dissipative losses and no change in kinetic energy during steady motion, less force is needed.",
           "points": [
             "Predicts a smaller upward speed for the larger inner radius.",
@@ -507,7 +507,7 @@
           "note": "An equivalent displacement or velocity argument earns full credit."
         },
         {
-          "ask": "**Derive** an expression for the magnitude $F$ of the force exerted on the cord in terms of $m$, $g$, $R$, and $r$. Are your expressions for $u$ and $F$ consistent with your predictions in Part B? **Justify** your answer.",
+          "ask": "Derive an expression for the magnitude $F$ of the force exerted on the cord in terms of $m$, $g$, $R$, and $r$. Are your expressions for $u$ and $F$ consistent with your predictions in Part B? Justify your answer.",
           "solution": "During steady motion, the student's input power equals the rate of increase of gravitational potential energy: $Fv=mgu$. Substituting the expression from Part C gives $F=\\dfrac{mg(R-r)}{2R}$. Both expressions contain the factor $(R-r)/R$. Increasing $r$ while keeping $R$, $m$, and $v$ fixed decreases this factor, so both the load speed and the pulling force decrease, consistent with Part B.",
           "points": [
             "Applies conservation of energy (work or power) during steady, lossless motion, or uses zero net torque on the upper drums and force balance on the lower system.",

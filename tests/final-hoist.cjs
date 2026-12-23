@@ -17,6 +17,7 @@ assert.equal(bank.previousHoist.figure,'hoist');
 assert.equal(bank.frq[3].reading.context[0].file,bank.previousHoist.reading.context[0].file);
 assert(bank.frq[3].reading.context.length>1);
 const stem=JSON.stringify(bank.frq[3].reading.stem);
+assert(!stem.includes('**'),'FRQ 4 must not render literal Markdown emphasis');
 for(const phrase of ['external forces','Predict','derive','consistent'])assert(stem.toLowerCase().includes(phrase.toLowerCase()),phrase);
 assert(bank.previousHoist.prompt.includes('Determine the velocity'));
 for(const isEnglish of [true,false]){

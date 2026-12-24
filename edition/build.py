@@ -329,6 +329,7 @@ html = html.replace(
     + "\n"
     + Path("materials/v3/lessons.css").read_text()
     + Path("materials/v3/original-parity.css").read_text()
+    + Path("materials/v3/pin-guide.css").read_text()
     + (Path("materials/v3/mock-closed.css").read_text() if student_site else "")
     + (Path("materials/v3/final-exam.css").read_text() if include_final else "")
     + Path("materials/v3/revision.css").read_text()
@@ -346,7 +347,7 @@ def bilingual(target, names):
     if target == "runtime.js":
         shared = ("dashboard", "selection", "frq-equation-bank", "frq-editor", "frq-guides",
                   "practice-annotations", "practice", "v3/trials", "v3/lessons",
-                  "v3/revision-questions", "v3/revision", "ai-study")
+                  "v3/revision-questions", "v3/revision", "ai-study", "v3/pin-guide")
         modules = [Path("materials/" + s + ".js").read_text() for s in shared]
         parity = Path("materials/v3/original-parity.js").read_text()
         if student_site:

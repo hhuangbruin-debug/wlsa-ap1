@@ -32,6 +32,7 @@ const base=process.env.COURT_BASE||'http://localhost:8000/';
   });
   await p.goto(base+'?lang='+lang+'#home',{timeout:120000,waitUntil:'domcontentloaded'});
   await ready();
+  if(await el('dialog.pin-guide[open]').count())await p.keyboard.press('Escape');
   assert.deepEqual((await metrics()).slice(0,3),[0,0,0]);
   const dev=await p.context().newCDPSession(p);
   const touch=(type,pt)=>dev.send('Input.dispatchTouchEvent',{type,touchPoints:pt?[pt]:[]});

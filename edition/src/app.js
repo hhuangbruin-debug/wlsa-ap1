@@ -199,6 +199,7 @@ document.addEventListener('click',e=>{
  }
  let d=b.dataset;
  if(d.do==='menu')campus.menu();
+ if(d.do==='pin-guide')pinGuide.open();
  if(d.do==='search')openSearch();
  if(d.do==='print')window.print();
  if(d.do==='close')dlg.close();
@@ -262,3 +263,4 @@ const pageHistory=(()=>{
 })();
 window.addEventListener('hashchange',()=>render());
 render();
+pinGuide.welcome();

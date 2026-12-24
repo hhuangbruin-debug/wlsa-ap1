@@ -1278,7 +1278,7 @@ const campus=(()=>{
   const last=T.find(x=>x.id===state.last&&!done(x)), next=last||T.find(x=>!done(x))||T[0], u=unit(next);
   const progress=T.filter(done).length;
   return `<div class="overview" data-edition="V3.0">
-   <div class="course-title"><h1>${tr('Overview','复习总览')}</h1>
+   <div class="course-title"><h1>${tr('Overview','复习总览')}</h1>${pinGuide.button()}
     <a href="#dashboard">${tr('Mastered','已掌握')} <b>${progress} / ${T.length}</b><progress aria-label="${tr('Progress','学习进度')}" value="${progress}" max="${T.length}"></progress>${ic('ChevronRight',15)}</a>
    </div>
    <section class="resume-card">
@@ -1322,7 +1322,7 @@ const campus=(()=>{
    $$('.chapter').forEach((node,i)=>node.animate?.([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:335,delay:30+i*32,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}));
   }
  }
- return {home,navigation,layout,mount,menu,arrow,glyph,mockClosed};
+ return {home,navigation,layout,mount,menu,arrow,glyph,plate,mockClosed};
 })();
 
 // Practice forms assembled for the 2027 format. These are mixed-source sets.

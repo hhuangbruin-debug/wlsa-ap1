@@ -1,12 +1,14 @@
 // Run with Playwright Core and Chrome against a fresh build. No browser tabs are actually pinned.
 const assert=require('node:assert/strict');
 const {chromium,devices}=require('playwright-core');
+const {isolateScores,enterName}=require('./final-profile');
 const base=process.env.PRACTICE_URL||'http://127.0.0.1:8817/';
 const safari=devices['Desktop Safari'].userAgent;
 const phone=devices['iPhone 14'].userAgent;
 async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
  const p=await browser.newPage({userAgent,viewport:{width,height:width===320?568:810},
   hasTouch:width<600,isMobile:width<600,reducedMotion:reduce?'reduce':'no-preference'});
+ if(base.startsWith('https:'))p.setDefaultNavigationTimeout(150000);
  const errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  const l=selector=>p.locator(selector);
@@ -65,13 +67,20 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
   await check(browser,'zh',390,'safariTouch','hold',phone);
   await check(browser,'en',375,'chromeTouch','hold',devices['Pixel 7'].userAgent);
   await check(browser,'en',320,'chromeTouch','hold',phone.replace(/Version\/[\d.]+/,'CriOS/130.0'),true);
+  // Pages only loads the final. Start an actual disposable sitting of that exam.
   const p=await browser.newPage();
-  await p.goto(base+'?lang=en#mock');
+  if(base.startsWith('https:'))p.setDefaultNavigationTimeout(150000);
+  await isolateScores(p);
+  await p.goto(base+'?lang=en#mock/final');
   assert.equal(await p.locator('.pin-guide').count(),0);
-  await p.evaluate(()=>localStorage.setItem('wlsa-physics.mock.active.v1',JSON.stringify({until:Date.now()+60000})));
+  await p.locator('[data-fe=start]').click();
+  await enterName(p);
+  await p.locator('[data-fe=begin]').click();
+  await p.locator('.fe-reader').waitFor();
   await p.goto(base+'?lang=zh#home');
-  assert.equal(await p.locator('.pin-guide').count(),0);
   await p.locator('.pin-launch').waitFor();
-  console.log('PASS direct mock route and active sitting suppression');
+  assert.equal(await p.locator('.pin-guide').count(),0);
+  assert.equal(await p.evaluate(()=>localStorage.getItem('wlsa-ap1-pin-guide-v1')),null);
+  console.log('PASS direct exam route and active final suppression');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -16,3 +16,10 @@
 - Preserve the original site's features and students' existing saved attempts when integrating approved updates. Keep the original origin and existing storage identifiers.
 
 - Build the combined FRQ and revision-notes edition with the repository's ordinary `python3 build.py` pipeline. Keep the snapshot-based historical preview separate from Pages releases.
+
+## Mirror 分支：新功能测试开发
+
+- 测试开发新功能（尚未验收、可能影响线上站的改动）一律在 `mirror` 分支上进行，不要直接改 `main`。开始前先把本地更新到远端 `mirror` 分支最新提交（`git fetch origin mirror && git checkout mirror && git pull`），在其基础上增量开发。
+- `mirror` 是与 `main` 平行的镜像测试分支：推送到 `mirror` 不会触发发布，不影响主网站。功能在 `mirror` 上验收通过后，再由 Henry 决定是否合并回 `main` 并发布。
+- 修复线上站的紧急问题、文档与日志更新，仍按原流程走 `main`。
+- For student agents: if you are testing or developing a new feature, switch to the `mirror` branch first and work there. Do not commit experimental features directly to `main`.

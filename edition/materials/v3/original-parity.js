@@ -1240,6 +1240,7 @@ const campus=(()=>{
     <div class="rail-name">${brand}<button data-do="menu" aria-label="${tr('Close','关闭')}">${ic('X')}</button></div>
     <button class="course-search" data-do="search">${ic('Search',17)}${tr('Search topics','搜索考点')}<kbd>⌘ K</kbd></button>
     <nav class="course-nav" aria-label="${tr('Course','课程')}">
+     ${g10 ? g10.links(here) : ''}
      ${['home','concepts','revision','models','formulas'].map(link).join('')}
      <div>${tr('Practice','训练')}</div>${['practice','mock','practice/wrong'].map(link).join('')}
      <div>${tr('My study','学习')}</div>${['dashboard','saved','guide'].map(link).join('')}

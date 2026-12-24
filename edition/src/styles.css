@@ -384,3 +384,12 @@ footer .studentByline{font-size:.86rem}
 .ai-page{max-width:850px;margin:2rem auto;padding:clamp(1.2rem,4vw,2.5rem)}.ai-page section{display:grid;gap:1rem;margin-top:1.2rem}.ai-page section[hidden]{display:none}.ai-page label{display:grid;gap:.45rem;font-weight:600}.ai-page label:has(input[type=checkbox]){display:flex;align-items:start}.ai-page textarea,.ai-page select,.ai-page input[type=file]{width:100%;font:inherit;padding:.7rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}.ai-tabs{display:flex;gap:.7rem}.ai-tabs button,#ai-selection{border:1px solid var(--line);border-radius:8px;background:white;padding:.6rem 1rem;cursor:pointer}.ai-page .btn{justify-self:start}.ai-page button:disabled{opacity:.5;cursor:not-allowed}.ai-notice{padding:1rem;background:#edf3ff;border-radius:8px}.ai-privacy{font-size:.9rem;color:var(--sub);margin-top:1.5rem}#ai-result{white-space:pre-wrap;font:inherit;line-height:1.6}
 
 :is(.ai-page,#ai-locked,[data-ai-grade],a[href="#ai"])[hidden]{display:none!important}
+
+.prep{max-width:720px;margin:2rem auto;overflow-wrap:anywhere;line-height:1.65}
+.prep h1{font-size:clamp(1.6rem,4vw,2.4rem)}
+.prep h2{font-size:1.2rem;line-height:1.5}
+.prep-card{margin:1rem 0;padding:clamp(14px,4vw,32px);background:white;border:1px solid #dce4f0;border-radius:18px}
+.prep article{border-top:1px solid #dce4f0;margin-top:20px;padding-top:20px}
+.prep .btn{max-width:100%;height:auto;min-height:44px;white-space:normal;margin:3px 0}
+.prep-options{display:grid;gap:6px;margin:16px 0}
+.prep-options .btn{justify-content:flex-start;border:1px solid #b5c7e1}

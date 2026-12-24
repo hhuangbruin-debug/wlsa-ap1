@@ -125,7 +125,7 @@ function render(stay=false){
  }
  if(page!=='practice')practiceUI.leave();
  let x=id(page),k=x?.id[0];
- let fn={mock:mockExam?.view??campus.mockClosed,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
+ let fn={g10:g10?.view,mock:mockExam?.view??campus.mockClosed,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
  examTools.unmount();
  finalExam?.unmount();
@@ -140,7 +140,7 @@ function render(stay=false){
  const reader=practiceUI.inReader()||mockExam?.testing()||!!$('.fe-reader');
  document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
  dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);
- document.title=(page==='mock'?'Mock Exam':reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
+ document.title=(page==='g10'&&g10?g10.title():page==='mock'?'Mock Exam':reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
  if($('#lab'))createLab(unit(x).n,x.id);
  // Wait for the textbook script before consuming a deep link or a saved position.
  if(page==='revision'&&!revisionUI.mount(position))return;
@@ -198,6 +198,7 @@ document.addEventListener('click',e=>{
   return
  }
  let d=b.dataset;
+ if(page==='g10'&&g10?.handle(d))return;
  if(d.do==='menu')campus.menu();
  if(d.do==='pin-guide')pinGuide.open();
  if(d.do==='search')openSearch();

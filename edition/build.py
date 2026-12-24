@@ -349,6 +349,7 @@ def bilingual(target, names):
                   "practice-annotations", "practice", "v3/trials", "v3/lessons",
                   "v3/revision-questions", "v3/revision", "ai-study", "v3/pin-guide")
         modules = [Path("materials/" + s + ".js").read_text() for s in shared]
+        modules.append(Path("materials/g10.js").read_text() if os.getenv("AP1_G10") != "0" else "const g10=null;")
         parity = Path("materials/v3/original-parity.js").read_text()
         if student_site:
             # Practice review also uses the annotation tools in this file.

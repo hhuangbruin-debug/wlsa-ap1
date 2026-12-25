@@ -39,10 +39,39 @@ const pinGuide=(()=>{
    return `<span class="${cls}">${label}</span>`;
   }).join('')).join('<i></i>')+'</div>';
  }
+ function desktopMenu(kind,action){
+  const reload=ui('Reload tab','重新加载标签页'),mute=ui('Mute tab','静音标签页');
+  const duplicate=ui('Duplicate tab','复制标签页'),close=ui('Close tab','关闭标签页');
+  const groups=kind==='firefox'?[
+   [ui('New Tab to Right','在右侧新建标签页'),ui('Add Tab to Group','添加到标签组')],
+   [ui('Reload Tab','重新加载标签页'),ui('Mute Tab','静音标签页'),action,ui('Unload Tab','卸载标签页'),ui('Duplicate Tab','复制标签页')],
+   [ui('Bookmark Tab','将标签页加入书签'),ui('Move Tab','移动标签页'),ui('Select All Tabs','选择所有标签页')],
+   [ui('Close Tab','关闭标签页'),ui('Close Multiple Tabs','关闭多个标签页'),ui('Reopen Closed Tab','恢复关闭的标签页')]
+  ]:[
+   [ui('New tab to the right','在右侧新建标签页'),reload,duplicate],
+   [mute,action,ui('Add tab to new group','将标签页添加到新组'),ui('Move tab to','将标签页移至')],
+   [ui('Refresh all tabs','刷新所有标签页'),ui('Add all tabs to favorites','将所有标签页添加到收藏夹')],
+   [close,ui('Close other tabs','关闭其他标签页'),ui('Close tabs to the right','关闭右侧的标签页')]
+  ];
+  return '<div class="pg-menu pg-desktop-menu">'+groups.map(group=>group.map(label=>
+   `<span class="${label===action?'pg-target':''}">${label}</span>`).join('')).join('<i></i>')+'</div>';
+ }
+ function safariWindow(lights,active,notes){
+  const glyph=path=>campus.glyph('<path d="'+path+'"/>',18);
+  const sidebar=glyph('M3 4H21V20H3Z M9 4V20 M5 8H7 M5 12H7');
+  const share=glyph('M8 9H4V21H20V9H16 M12 15V2 M7 7L12 2L17 7');
+  const overview=glyph('M8 8H21V21H8Z M5 16H3V3H16V5');
+  const arrows=glyph('M15 5L8 12L15 19')+glyph('M9 5L16 12L9 19');
+  return `<div class="pg-bar">${lights}<div>${sidebar}⌄</div><div>${arrows}</div>
+   <div class="pg-url">${glyph('M4 4H20V14H4Z M4 18H15 M4 22H11')}<span></span>↻</div>
+   <div>${share}＋${overview}</div></div>
+   <div class="pg-favorites">${sidebar}<span>Apple</span><span>iCloud</span><span>Google</span><span>Bing</span><span>Wikipedia</span></div>
+   <div class="pg-strip"><div class="pg-other"><b>W</b><b>D</b><b>G</b><span>${notes}</span></div>${active}</div>`;
+ }
  function draw(dialog,kind){
   const chrome=kind==='chrome';
   const drag=kind==='safari', touch=kind.endsWith('Touch'), other=kind.startsWith('other');
-  const action=chrome?ui('Pin','固定'):ui('Pin Tab','固定标签页');
+  const action=chrome?ui('Pin','固定'):kind==='edge'||kind==='chromeTouch'?ui('Pin tab','固定标签页'):ui('Pin Tab','固定标签页');
   const steps=drag?[
    tr('Drag the tab to the far left','把标签页拖到最左边'),
    tr('Release when it shrinks to an icon','缩成图标后松手')
@@ -58,17 +87,18 @@ const pinGuide=(()=>{
   const active=`<div class="pg-current">${icon}<span>AP Physics 1</span>${ic('X',14)}${badge}</div>`;
   const notes=ui('Notes','笔记');
   const lights='<div class="pg-lights"></div>';
-  const bar=`<div class="pg-bar">${drag?lights:''}<span>${chrome?'←　→　↻':'‹　›'}</span><div class="pg-url"><span></span>${chrome?'☆':'↻'}</div>${drag?'＋　▢':chrome?'◉　⋮':'☆　⋮'}</div>`;
+  const bar=`<div class="pg-bar"><span>←　→　↻</span><div class="pg-url"><span></span>${chrome?'☆':'↻'}</div>${chrome?'◉　⋮':kind==='firefox'?'☆　☰':'☆　⋯'}</div>`;
   const strip=`<div class="pg-strip">${!drag&&/Mac/.test(navigator.platform)?lights:''}${chrome?'<span class="pg-search-tabs">⌄</span>':`<span class="pg-other">${notes}</span>`}${active}<span class="pg-plus">+</span></div>`;
   const tabs=touch?`<div class="pg-overview"><div class="pg-mobile-bar">${kind==='safariTouch'?ui('Edit','编辑'):'＋'}<span>${ui('2 Tabs','2 个标签页')}</span>${kind==='safariTouch'?ui('Done','完成'):'⋮'}</div>
     <div class="pg-card">${active}${pageArt}</div><div class="pg-note">${notes}　×</div></div>`:
-   `<div class="pg-browser">${drag?bar+strip:strip+bar}${pageArt}<div class="pg-lines"></div></div>`;
+   `<div class="pg-browser">${drag?safariWindow(lights,active,notes):strip+bar}${pageArt}<div class="pg-lines"></div></div>`;
   const scene=dialog.querySelector('.pg-scene');
   scene.dataset.gesture=drag?'drag':touch?'hold':'click';
   scene.dataset.browser=kind;
-  scene.innerHTML=tabs+(drag?'':chrome?chromeMenu():`<div class="pg-menu"><span>${ui('Duplicate','复制标签页')}</span><div>${campus.glyph(pin,18)}${action}</div><span>${ui('Close tab','关闭标签页')}</span></div>`)+
+  scene.innerHTML=tabs+(drag?'':chrome?chromeMenu():kind==='edge'||kind==='firefox'?desktopMenu(kind,action):`<div class="pg-menu"><span>${ui('Duplicate','复制标签页')}</span><div>${campus.glyph(pin,18)}${action}</div><span>${ui('Close tab','关闭标签页')}</span></div>`)+
    `<div class="pg-pointer">${touch?'':campus.glyph('<path fill="#112349" stroke="white" stroke-width="1.35" d="M2 2 21 14l-8 1-4 7Z"/>',29)}</div>`;
   if(!touch)scene.querySelector('.pg-url span').textContent=location.host;
+  if(drag)scene.querySelector('.pg-current span').textContent=ui('Overview','复习总览')+' · AP Physics 1';
   dialog.querySelector('#pg-steps').innerHTML=steps.map(step=>`<span>${step}</span>`).join('');
 
  }

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-25 12:43 · mirror Safari 工具栏与置顶引导深色模式
+
+- 参照 Mac Safari 截图模拟独立地址栏、收藏夹、标签栏和固定图标，调整拖动轨迹。Edge、Firefox 使用各自的示意菜单。弹窗、桌面和移动端演示跟随系统深浅外观。
+- python3 build.py、静态测试、dist JS 语法、离线分包重组与 ZIP 校验通过。WebKit 和 Chrome 检查中英文及离线练习，核对深浅截图、拖动终点、菜单落点和循环提示。本机 Safari 已打开本地预览。Edge、Firefox 和手机通过模拟验证，未核对原生菜单版本差异。
+
 ## 2026-12-25 12:32 · mirror 浏览器语言与 Chrome 置顶菜单
 
 - 加载页及网站首次进入按浏览器首选语言选择中文或英文，保留链接指定语言及个人选择。演示中的浏览器菜单独立跟随浏览器语言。

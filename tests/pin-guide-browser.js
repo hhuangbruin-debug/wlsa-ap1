@@ -6,7 +6,7 @@ const base=process.env.PRACTICE_URL||'http://127.0.0.1:8817/';
 const safari=devices['Desktop Safari'].userAgent;
 const phone=devices['iPhone 14'].userAgent;
 async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
- const p=await browser.newPage({userAgent,locale:lang==='zh'?'zh-CN':'en-US',viewport:{width,height:width===320?568:810},
+ const p=await browser.newPage({userAgent,colorScheme:'dark',locale:lang==='zh'?'zh-CN':'en-US',viewport:{width,height:width===320?568:810},
   hasTouch:width<600,isMobile:width<600,reducedMotion:reduce?'reduce':'no-preference'});
  if(base.startsWith('https:'))p.setDefaultNavigationTimeout(150000);
  const errors=[];
@@ -19,6 +19,15 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
   await dialog.waitFor();
   assert.equal(await scene.getAttribute('data-browser'),kind);
   assert.equal(await scene.getAttribute('data-gesture'),gesture);
+  assert.equal(await dialog.evaluate(d=>getComputedStyle(d).backgroundColor),'rgb(36, 36, 38)');
+  if(kind==='safari'){
+   const rows=await l('.pg-browser').evaluate(e=>Array.from(e.children,c=>c.className));
+   assert.deepEqual(rows.slice(0,3),['pg-bar','pg-favorites','pg-strip']);
+  }
+  if(kind==='edge'||kind==='firefox'){
+   assert.equal(await l('.pg-target').count(),1);
+   assert.equal(await l('.pg-target').innerText(),lang==='zh'?'固定标签页':'Pin Tab');
+  }
   assert.equal(await l('#pg-title').innerText(),lang==='zh'?'置顶你的网站':'Pin your website');
   assert.equal(await l('#pg-title').evaluate(el=>getComputedStyle(el).textAlign),'center');
   assert.equal(await l('#pg-steps span').count(),2);
@@ -52,9 +61,9 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
    const start=await frame(0),middle=await frame(4000),end=await frame(7000);
    if(gesture!=='drag')assert.equal(middle.menu,'1');
    if(gesture==='hold')assert.equal(end.badge,'1');
-   else if(kind==='chrome'){
+   else if(['chrome','edge','firefox'].includes(kind)){
     // A single Chrome tab shrinks in place next to the tab search button.
-    assert(end.x<start.x);
+    assert(end.x<start.x-(kind==='chrome'?0:40));
     await frame(4300);
     const target=await l('.pg-target').boundingBox(),pointer=await l('.pg-pointer').boundingBox();
     assert(pointer.x>target.x&&pointer.x<target.x+target.width);

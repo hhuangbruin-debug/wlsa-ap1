@@ -112,9 +112,9 @@ dialog.pin-guide{--demo:7.6s;width:min(550px,94vw);max-width:none;max-height:92d
 @keyframes pg-click{
  0%,6%{transform:translate(19cqw,23cqw)}
  24%,35%{transform:none}
- 53%,58%{transform:translate(18cqw,17cqw)}
- 61%{transform:translate(18cqw,17cqw) scale(.85)}
- 66%{opacity:1;transform:translate(18cqw,17cqw)}
+ 53%,58%{transform:translate(18cqw,var(--click-y,17cqw))}
+ 61%{transform:translate(18cqw,var(--click-y,17cqw)) scale(.85)}
+ 66%{opacity:1;transform:translate(18cqw,var(--click-y,17cqw))}
  76%,100%{opacity:0;transform:translate(23cqw,17cqw)}
 }
 @keyframes pg-menu{
@@ -177,3 +177,34 @@ dialog.pin-guide{--demo:7.6s;width:min(550px,94vw);max-width:none;max-height:92d
 @keyframes pg-next-hold{0%,40%{opacity:0}43%,97%{opacity:1}100%{opacity:0}}
 @keyframes pg-caption-drag{0%,58%{opacity:1}61%,100%{opacity:0}}
 @keyframes pg-next-drag{0%,61%{opacity:0}64%,97%{opacity:1}100%{opacity:0}}
+
+/* One-tab Chrome window and full tab context menu. */
+.pg-scene[data-browser=chrome]{aspect-ratio:100/76;--click-y:28.1cqw}
+[data-browser=chrome] .pg-browser{height:66cqw}
+[data-browser=chrome] .pg-current{left:8cqw}
+[data-browser=chrome] .pg-plus{left:52cqw}
+[data-browser=chrome] .pg-pointer{left:36cqw}
+[data-browser=chrome] .pg-url{justify-content:flex-start}
+[data-browser=chrome] .pg-url span{text-align:left}
+.pg-search-tabs{position:absolute;top:2.7cqw;left:.6cqw;width:6cqw;height:6cqw;border-radius:1.6cqw;background:#ffffff88;text-align:center;line-height:4.7cqw;font-size:4cqw}
+.pg-menu.pg-chrome-menu{left:35cqw;top:9.5cqw;width:39cqw;padding:1cqw .8cqw;font:500 2.65cqw/1 -apple-system,BlinkMacSystemFont,sans-serif;background:#fafafaf2;color:#202124;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:2.25cqw;box-shadow:0 0 0 1px #12121238,0 1.6cqw 5cqw #0004}
+.pg-chrome-menu span{height:4cqw;padding:0 1.6cqw;white-space:nowrap}
+.pg-chrome-menu i{display:block;height:1.6cqw;margin:0 1.6cqw;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat;opacity:.2}
+.pg-disabled{opacity:.38}
+.pg-target{border-radius:.9cqw;background:#0869da;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+ [data-browser=chrome] .pg-current{animation-name:pg-chrome-pin}
+ [data-browser=chrome] .pg-plus{animation-name:pg-chrome-plus}
+ .pg-target{animation:pg-chrome-target var(--demo) infinite}
+}
+@keyframes pg-chrome-pin{0%,66%{transform:none}81%,100%{transform:translateX(-1cqw)}}
+@keyframes pg-chrome-plus{0%,67%{transform:none}81%,100%{transform:translateX(-32cqw)}}
+@keyframes pg-chrome-target{0%,49%{background:transparent;color:inherit}53%,100%{background:#0869da;color:#fff}}
+@media(prefers-color-scheme:dark){
+ .pg-scene[data-browser=chrome] .pg-browser{background:linear-gradient(#202124 12cqw,#fff 12cqw)}
+ [data-browser=chrome] .pg-strip{background:#202124}
+ [data-browser=chrome] .pg-current::before,[data-browser=chrome] :is(.pg-bar,.pg-search-tabs){background:#3c3c3c}
+ [data-browser=chrome] :is(.pg-current,.pg-bar,.pg-search-tabs,.pg-plus,.pg-url){color:#e8eaed}
+ [data-browser=chrome] .pg-url{background:#282828}
+ .pg-menu.pg-chrome-menu{background:#2d3036ec;color:#eee;box-shadow:0 0 0 1px #777,0 1.6cqw 5cqw #0005}
+}

@@ -6,7 +6,7 @@ const base=process.env.PRACTICE_URL||'http://127.0.0.1:8817/';
 const safari=devices['Desktop Safari'].userAgent;
 const phone=devices['iPhone 14'].userAgent;
 async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
- const p=await browser.newPage({userAgent,viewport:{width,height:width===320?568:810},
+ const p=await browser.newPage({userAgent,locale:lang==='zh'?'zh-CN':'en-US',viewport:{width,height:width===320?568:810},
   hasTouch:width<600,isMobile:width<600,reducedMotion:reduce?'reduce':'no-preference'});
  if(base.startsWith('https:'))p.setDefaultNavigationTimeout(150000);
  const errors=[];
@@ -52,7 +52,14 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
    const start=await frame(0),middle=await frame(4000),end=await frame(7000);
    if(gesture!=='drag')assert.equal(middle.menu,'1');
    if(gesture==='hold')assert.equal(end.badge,'1');
-   else assert(end.x<start.x-40);
+   else if(kind==='chrome'){
+    // A single Chrome tab shrinks in place next to the tab search button.
+    assert(end.x<start.x);
+    await frame(4300);
+    const target=await l('.pg-target').boundingBox(),pointer=await l('.pg-pointer').boundingBox();
+    assert(pointer.x>target.x&&pointer.x<target.x+target.width);
+    assert(pointer.y>target.y&&pointer.y<target.y+target.height);
+   }else assert(end.x<start.x-40);
    assert.deepEqual(await frame(7600),start);
   }
   await l('.pg-later').click();
@@ -83,6 +90,26 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
 (async()=>{
  const browser=await chromium.launch({channel:'chrome'});
  try{
+  for(const locale of ['en-US','zh-CN']){
+   const en=locale==='en-US';
+   const p=await browser.newPage({locale,colorScheme:en?'dark':'light'});
+   try{
+    await p.goto(base+'?pin=1');
+    await p.locator('.pin-guide[open]').waitFor();
+    assert.equal(await p.locator('#pg-title').innerText(),en?'Pin your website':'置顶你的网站');
+    const rows=await p.locator('.pg-chrome-menu span').allTextContents();
+    assert.equal(rows.length,14);
+    assert.deepEqual(rows.slice(5,8),en?['Duplicate','Pin','Mute Site']:['复制','固定','将此网站静音']);
+    assert.equal(await p.locator('.pg-chrome-menu i').count(),4);
+    if(en)assert.equal(await p.locator('.pg-current').evaluate(e=>getComputedStyle(e,'::before').backgroundColor),'rgb(60, 60, 60)');
+    await p.evaluate(lang=>localStorage.setItem('wlsa-ap1-language',lang),en?'zh':'en');
+    await p.goto(base+'?pin=1');
+    await p.locator('.pin-guide[open]').waitFor();
+    assert.equal(await p.locator('#pg-title').innerText(),en?'置顶你的网站':'Pin your website');
+    assert.equal(await p.locator('.pg-target').innerText(),en?'Pin':'固定');
+    console.log('PASS browser language, menu ordering and site override',locale);
+   }finally{await p.close()}
+  }
   await check(browser,'zh',1440,'chrome','click');
   await check(browser,'en',1280,'safari','drag',safari);
   await check(browser,'zh',1200,'edge','click','Mozilla/5.0 Chrome/132.0 Edg/132.0');

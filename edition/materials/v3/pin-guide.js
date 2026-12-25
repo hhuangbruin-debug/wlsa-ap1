@@ -23,9 +23,26 @@ const pinGuide=(()=>{
   if(/Firefox\//.test(ua))return 'firefox';
   return /Chrome\//.test(ua)&&!/OPR/.test(ua)?'chrome':'other';
  }
+ const ui=(en,zh)=>browserEnglish?en:zh;
+ function chromeMenu(){
+  // macOS Chrome, one tab. Keep separators and unavailable commands in place.
+  const groups=[
+   [ui('New Tab to the Right','在右侧新建标签页'),ui('Add Tab to New Split View','将标签页添加到新的分屏视图'),
+    ui('Add Tab to New Group','将标签页添加到新组'),ui('Move Tab to New Window','将标签页移至新窗口')],
+   [ui('Reload','重新加载'),ui('Duplicate','复制'),ui('Pin','固定'),ui('Mute Site','将此网站静音')],
+   [ui('Add Tab to Reading List','将标签页添加到阅读清单'),ui('Send to Your Device','发送到您的设备')],
+   [ui('Show Tabs Vertically','垂直显示标签页')],
+   [ui('Close','关闭'),ui('Close Other Tabs','关闭其他标签页'),ui('Close Tabs to the Right','关闭右侧的标签页')]
+  ];
+  return '<div class="pg-menu pg-chrome-menu">'+groups.map((rows,g)=>rows.map((label,i)=>{
+   const cls=g===1&&i===2?'pg-target':(g===0&&i===3)||(g===4&&i>0)?'pg-disabled':'';
+   return `<span class="${cls}">${label}</span>`;
+  }).join('')).join('<i></i>')+'</div>';
+ }
  function draw(dialog,kind){
+  const chrome=kind==='chrome';
   const drag=kind==='safari', touch=kind.endsWith('Touch'), other=kind.startsWith('other');
-  const action=kind==='chrome'?tr('Pin','固定'):tr('Pin Tab','固定标签页');
+  const action=chrome?ui('Pin','固定'):ui('Pin Tab','固定标签页');
   const steps=drag?[
    tr('Drag the tab to the far left','把标签页拖到最左边'),
    tr('Release when it shrinks to an icon','缩成图标后松手')
@@ -39,17 +56,17 @@ const pinGuide=(()=>{
   const pageArt=`<div class="pg-paper"><span>AP Physics 1</span>${campus.plate(1)}</div>`;
   const badge=touch?`<i class="pg-badge">${campus.glyph(pin,18)}</i>`:'';
   const active=`<div class="pg-current">${icon}<span>AP Physics 1</span>${ic('X',14)}${badge}</div>`;
-  const notes=tr('Notes','笔记');
+  const notes=ui('Notes','笔记');
   const lights='<div class="pg-lights"></div>';
-  const bar=`<div class="pg-bar">${drag?lights:''}<span>‹　›</span><div class="pg-url"><span></span>↻</div>${drag?'＋　▢':'☆　⋮'}</div>`;
-  const strip=`<div class="pg-strip">${!drag&&/Mac/.test(navigator.platform)?lights:''}<span class="pg-other">${notes}</span>${active}<span class="pg-plus">+</span></div>`;
-  const tabs=touch?`<div class="pg-overview"><div class="pg-mobile-bar">${kind==='safariTouch'?tr('Edit','编辑'):'＋'}<span>${tr('2 Tabs','2 个标签页')}</span>${kind==='safariTouch'?tr('Done','完成'):'⋮'}</div>
+  const bar=`<div class="pg-bar">${drag?lights:''}<span>${chrome?'←　→　↻':'‹　›'}</span><div class="pg-url"><span></span>${chrome?'☆':'↻'}</div>${drag?'＋　▢':chrome?'◉　⋮':'☆　⋮'}</div>`;
+  const strip=`<div class="pg-strip">${!drag&&/Mac/.test(navigator.platform)?lights:''}${chrome?'<span class="pg-search-tabs">⌄</span>':`<span class="pg-other">${notes}</span>`}${active}<span class="pg-plus">+</span></div>`;
+  const tabs=touch?`<div class="pg-overview"><div class="pg-mobile-bar">${kind==='safariTouch'?ui('Edit','编辑'):'＋'}<span>${ui('2 Tabs','2 个标签页')}</span>${kind==='safariTouch'?ui('Done','完成'):'⋮'}</div>
     <div class="pg-card">${active}${pageArt}</div><div class="pg-note">${notes}　×</div></div>`:
    `<div class="pg-browser">${drag?bar+strip:strip+bar}${pageArt}<div class="pg-lines"></div></div>`;
   const scene=dialog.querySelector('.pg-scene');
   scene.dataset.gesture=drag?'drag':touch?'hold':'click';
   scene.dataset.browser=kind;
-  scene.innerHTML=tabs+(drag?'':`<div class="pg-menu"><span>${tr('Duplicate','复制标签页')}</span><div>${campus.glyph(pin,18)}${action}</div><span>${tr('Close tab','关闭标签页')}</span></div>`)+
+  scene.innerHTML=tabs+(drag?'':chrome?chromeMenu():`<div class="pg-menu"><span>${ui('Duplicate','复制标签页')}</span><div>${campus.glyph(pin,18)}${action}</div><span>${ui('Close tab','关闭标签页')}</span></div>`)+
    `<div class="pg-pointer">${touch?'':campus.glyph('<path fill="#112349" stroke="white" stroke-width="1.35" d="M2 2 21 14l-8 1-4 7Z"/>',29)}</div>`;
   if(!touch)scene.querySelector('.pg-url span').textContent=location.host;
   dialog.querySelector('#pg-steps').innerHTML=steps.map(step=>`<span>${step}</span>`).join('');

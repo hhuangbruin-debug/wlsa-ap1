@@ -3,7 +3,10 @@ const languageKey = 'wlsa-ap1-language';
 const requested = new URL(location.href).searchParams.get('lang');
 let preferred;
 try { preferred = localStorage.getItem(languageKey); } catch {}
-const isEnglish = (['en','zh'].includes(requested) ? requested : preferred) === 'en';
+// Browser chrome and lesson text can have different languages.
+const browserEnglish = !/^zh(?:-|$)/i.test(globalThis.navigator?.language || 'en');
+const isEnglish = ['en','zh'].includes(requested) ? requested==='en' :
+ ['en','zh'].includes(preferred) ? preferred==='en' : browserEnglish;
 if (isEnglish) {
  document.documentElement.lang = 'en';
  document.querySelector('dialog').setAttribute('aria-label','Site search');

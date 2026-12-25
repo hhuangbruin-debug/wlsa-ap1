@@ -9,7 +9,7 @@
  const status=panel.querySelector('p'),retry=panel.querySelector('button');
  let lang=new URL(location.href).searchParams.get('lang');
  if(!['en','zh'].includes(lang))try{lang=localStorage.getItem('wlsa-ap1-language')}catch{}
- const en=lang==='en';
+ const en=['en','zh'].includes(lang)?lang==='en':!/^zh(?:-|$)/i.test(navigator.language||'en');
  if(en){
   panel.lang='en';
   status.textContent='Loading your study guide…';

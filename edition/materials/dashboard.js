@@ -136,6 +136,8 @@ const study = (()=>{
   const card=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`;
   return `<div class="study"><div class="line"><h1>${title}</h1><button class="btn quiet" data-report>↓ ${t('Export CSV','导出报告')}</button></div>
   <p>${volatile||temporary?t('Storage unavailable. Changes may not persist.','存储不可用，当前记录可能无法保存。'):t('Saved on this browser. Only MCQs count toward accuracy.','仅保存在当前浏览器，正确率只统计选择题。')}</p>
+    <section class="paper"><h2>${t('Focus areas','薄弱点推荐')}</h2><small>${t('Below 80% on first attempts at the latest five distinct MCQs per topic. Proficient topics are excluded.','每个考点最近 5 道不同选择题的首答正确率低于 80%，不足 5 道按已有记录计算。已达标考点不列入。')}</small>
+  ${weak.map(z=>`<h3>${z.x.ref} · ${z.x.name} · ${z.recent}%</h3>${links(z.i,z.a.at(-1)?.key)}`).join('')||(graded.length?t('No flagged topics yet.','暂无标记的薄弱考点。'):`<p><a class="btn" href="#practice/auto">${t('Start a 5-question diagnostic','先做 5 题诊断')} →</a></p>`)}</section>
   ${classicMenu()}<div class="studyNums">${card(t('Graded attempts','自动判分次数'),graded.length)}${card(t('Accuracy','累计正确率'),percent(pct(graded)))}${card(t('Proficient topics','练习达标'),practiceUI.masteredCount()+' / '+practiceUI.capacity())}${card(t('Due now','待复习'),new Set(due.map(e=>e.key)).size)}</div>
   <section class="studyFocus">${practiceUI.nextStep(focus)}</section>
   <div class="studyGrid"><section class="paper"><h2>${t('Unit mastery','单元掌握度')}</h2><small>${t('Share of eligible Practice Book topics verified','按练习中达到掌握标准的考点比例计算')}</small>${radar()}
@@ -147,8 +149,6 @@ const study = (()=>{
   <h2>${t('Practice mix','练习分布')}</h2>
   ${kinds.map((l,k)=>{let a=all.filter(e=>e.k===k&&counted(e));return `<div class="studyRow"><span>${l}</span><b>${a.length} · ${k===0?percent(pct(a)):t('Self-check','自查')}</b></div>`}).join('')}
   </section></div>${trend(graded)}
-  <section class="paper"><h2>${t('Focus areas','薄弱点推荐')}</h2><small>${t('Below 80% on first attempts at the latest five distinct MCQs per topic. Proficient topics are excluded.','每个考点最近 5 道不同选择题的首答正确率低于 80%，不足 5 道按已有记录计算。已达标考点不列入。')}</small>
-  ${weak.map(z=>`<h3>${z.x.ref} · ${z.x.name} · ${z.recent}%</h3>${links(z.i,z.a.at(-1)?.key)}`).join('')||t('No flagged topics yet.','暂无标记的薄弱考点。')}</section>
   <section class="paper"><h2>${t('Topic accuracy','考点正确率')}</h2><small>${t('MCQs including retries. Choose a topic to practice.','选择题含重试。横线表示未练习，点击考点即可开始。')}</small>
   ${U.map(u=>`<div class="studyHeat"><b>U${u.n}</b>${s.filter(z=>unit(z.x)===u).map(z=>`<a href="#practice/topic/${z.x.id}" title="${z.x.name}" style="background:${z.score===null?'#eef2f7':z.score<60?'#ffdfd4':z.score<80?'#ffefbd':'#bceedd'}">${z.x.ref}<strong>${percent(z.score)}</strong></a>`).join('')}</div>`).join('')}</section>
   <section class="paper"><h2>${t('Spaced review','错题与间隔复习')}</h2><small>${t('Correct an error, then revisit after 1, 3 and 7 days. Early attempts do not advance the schedule.','订正后依次间隔 1、3、7 天复习，提前答对不跳级。')}</small>

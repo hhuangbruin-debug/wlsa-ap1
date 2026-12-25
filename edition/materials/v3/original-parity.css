@@ -612,7 +612,13 @@ span.et-ink{position:absolute;mix-blend-mode:multiply;opacity:.7}
 
 .overview-intro{margin:0 0 18px;line-height:1.55;color:#475976}
 .overview-due,.mob-practice{display:inline-flex;align-items:center;gap:6px;color:var(--wlsa);font-weight:650;white-space:nowrap}
-.overview-due{padding:12px 0}
+.overview-review{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.overview-review a{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--wlsa);min-height:44px}
+.overview-review .overview-due,.course-nav .due-badge{background:#a33817;color:white}
+.overview-review .overview-due{padding:10px 16px;border-radius:10px;white-space:normal}
+.overview-review .overview-due:hover{background:#842b10}
+.course-nav .due-badge{margin-left:auto;border-radius:20px;padding:2px 8px;font-size:.8rem}
+.rail-bottom .switch-locale{white-space:nowrap}
 .mob-practice{font-size:.87rem;padding-block:8px}
 @media(max-width:500px){
  .mobile-head{gap:8px;justify-content:space-between}

@@ -1220,7 +1220,11 @@ const campus=(()=>{
   guide:ic('CalendarDays',19), practice:ic('NotebookPen',19), formulas:ic('Sigma',20), concepts:ic('BookOpen',19),revision:ic('BookOpen',19),saved:ic('Bookmark',19),'practice/wrong':ic('History',19)
  };
  const brand=`<a class="course-brand" href="#home" aria-label="AP Physics 1">${logo}<span>AP Physics 1</span></a>`;
- const lang=()=>`<button data-do="language" aria-label="${tr('Switch to Chinese','切换至英文')}" class="switch-locale">${glyph('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 9h18M3 15h18"/>',17)}${tr('中文','EN')}</button>`;
+ function dueCount(){
+  const now=Date.now();
+  return new Set(study.mistakes().filter(e=>e.due<=now).map(e=>e.key)).size;
+ }
+ const lang=(desktop=false)=>`<button data-do="language" aria-label="${tr('Switch to Chinese','切换至英文')}" class="switch-locale">${glyph('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 9h18M3 15h18"/>',17)}${desktop?'EN / 中文':tr('中文','EN')}</button>`;
  function unavailable(label,compact=false){
   return `<span class="mock-unavailable" role="link" aria-disabled="true">${compact?'':symbols.mock}<span>${label}<small lang="en">Coming Soon</small></span></span>`
  }
@@ -1230,9 +1234,10 @@ const campus=(()=>{
    <a class="course-btn" href="#practice">${tr('Practice','专项练习')}${arrow}</a></section>`
  }
  function navigation(active){
+  const due=dueCount();
   const here=active==='practice'&&route[1]==='wrong'?'practice/wrong':active;
   const labels={...nav,home:tr('Overview','复习总览'),revision:tr('Textbook notes','教材原文笔记'),practice:tr('Practice','专项练习'),mock:tr('Mock exam','模拟考试'),guide:tr('Exam guide','考试指南'),saved:tr('Bookmarks','我的收藏'),dashboard:study.title,'practice/wrong':tr('Review','错题本')};
-  const link=k=>k==='mock'&&!mockExam?unavailable(labels.mock):`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span></a>`;
+  const link=k=>k==='mock'&&!mockExam?unavailable(labels.mock):`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span>${k==='practice/wrong'&&due?`<b class="due-badge" aria-label="${tr(due+' due today','今日到期 '+due+' 道')}">${due}</b>`:''}</a>`;
   const menu=`<button class="course-menu" data-do="menu" aria-label="${tr('Menu','菜单')}" aria-expanded="false" aria-controls="courseNav">${ic('Menu',22)}</button>`;
   return `<div class="mobile-head">${menu}${brand}<a href="#practice" class="mob-practice">${labels.practice}</a>${mockExam?`<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a>`:unavailable(tr('Mock','模考'),true)}<button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
    <button class="rail-shade" tabindex="-1" data-do="menu" aria-label="${tr('Close','关闭')}"></button>
@@ -1245,7 +1250,7 @@ const campus=(()=>{
      <div>${tr('Practice','训练')}</div>${['practice','mock','practice/wrong'].map(link).join('')}
      <div>${tr('My study','学习')}</div>${['dashboard','saved','guide'].map(link).join('')}
     </nav>
-    <div class="rail-bottom"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="92">${lang()}</div>
+    <div class="rail-bottom"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="92">${lang(true)}</div>
    </div>`
  }
  function menu(){
@@ -1278,7 +1283,7 @@ const campus=(()=>{
  function home(){
   const last=T.find(x=>x.id===state.last&&!done(x)), next=last||T.find(x=>!done(x))||T[0], u=unit(next);
   const progress=T.filter(done).length;
-  const now=Date.now(),due=new Set(study.mistakes().filter(e=>e.due<=now).map(e=>e.key)).size;
+  const due=dueCount();
   return `<div class="overview" data-edition="V3.0">
    <div class="course-title"><h1>${tr('Overview','复习总览')}</h1>${pinGuide.button()}
     <a href="#dashboard">${tr('Mastered','已掌握')} <b>${progress} / ${T.length}</b><progress aria-label="${tr('Progress','学习进度')}" value="${progress}" max="${T.length}"></progress>${ic('ChevronRight',15)}</a>
@@ -1293,7 +1298,10 @@ const campus=(()=>{
       <a href="#practice/topic/${next.id}">${ic('NotebookPen',16)}${tr('Practice','专项练习')}</a></div>
     </div>${hoops.html()}
    </section>
+   <div class="overview-review">
+   <a href="#dashboard">${tr('Weak areas','我的弱项')}${arrow}</a>
    ${due?`<a class="overview-due" href="#practice/wrong/all">${tr(due===1?'1 missed question due today':due+' missed questions due today','今日到期错题 '+due+' 道')}${arrow}</a>`:''}
+   </div>
    <div class="chapter-heading"><h2>${tr('Units','课程单元')}</h2><div class="chapter-switch">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?tr('List','列表视图'):tr('Grid','网格视图')}" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid',17)}</button>`).join('')}</div></div>
    <div class="chapters ${state.view==='list'?'list':'grid'}">${U.map(chapter).join('')}</div>
    <div class="study-resources">

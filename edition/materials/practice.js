@@ -309,7 +309,7 @@ const practiceUI=(()=>{
  const inBank=(q,src=browse.src)=>!src||practiceSource(q)===src;
  const activeDue=p=>[...p.due].filter(key=>inBank(byId.get(key))).length;
  function bankPicker(items=bank){
-  return '<label class="pt-bank-filter">Source <select data-filter="src">'+
+  return '<label class="pt-bank-filter">'+t('Source','题库')+' <select data-filter="src">'+
    sources.map(key=>'<option value="'+key+'" '+(key===browse.src?'selected':'')+'>'+
     banks[key]+' · '+num(items.filter(q=>inBank(q,key)).length)+'</option>').join('')+'</select></label>'
  }
@@ -344,7 +344,7 @@ const practiceUI=(()=>{
    <dl>${labels.slice(1).map((label,i)=>`<div><dt>${label}</dt><dd>${difficultyInfo[i+1]}</dd></div>`).join('')}</dl>
    <p>${t('Difficulty is a site estimate of the full question. An FRQ can appear under several topics. Reviews follow the selected topic, and the total counts the question once.','难度按整题预估。跨考点 FRQ 会标出对应小问，按所选考点分别复习，题库总数只计一次。')}</p>
    <p>${t('Automatic practice prioritizes due reviews, then weak and untested topics. It skips topics you marked as known unless a mistake needs attention. Results guide the next round.','自动选题优先安排到期错题、薄弱考点和未测考点。手动标记已掌握的考点会跳过，有错题时再安排。答错后会尽量换一道同考点的题巩固。')}</p>
-   <p>${t('The dashboard counts only topics with enough distinct MCQs to meet the target. For topics without workbook questions, use original practice.','达标统计仅计入选择题数量和难度足够的考点。没有练习册题目的考点可使用原创分层练习。')}</p>
+   <p>${t('The study record counts only topics with enough distinct MCQs to meet the target. For topics without workbook questions, use original practice.','达标统计仅计入选择题数量和难度足够的考点。没有练习册题目的考点可使用原创分层练习。')}</p>
    <p>${t('Meet the target by getting three different MCQs right on the first try in a row, including two at Standard or above, with no review due. FRQs are self-checked and excluded from accuracy.','连续 3 道不同的选择题首次作答正确，其中至少 2 道为标准或综合，且没有到期错题，即为练习达标。FRQ 自评不计入正确率。')}</p>
    <p>${t('In FRQ filters, choose the skill you want to train. Each prompt has one main focus assigned here, including older questions with several types of tasks.','选中 FRQ 后，可在筛选中指定训练重点。每题按主要任务归入一类，旧题可能涉及多项能力。')}</p>
    <p>${sourceNote()}</p></details>`
@@ -455,12 +455,13 @@ const practiceUI=(()=>{
  }
  const select=(key,title,items)=>`<label>${title}<select data-filter="${key}">${items.map(([val,txt])=>`<option value="${val}" ${key==='level'&&val&&browse.kind&&!levelsByKind[browse.kind]?.has(val)?'disabled':''} ${String(browse[key])===val?'selected':''}>${txt}</option>`).join('')}</select></label>`;
  function filtersBar(){
-  const count=Number(!!browse.level)+Number(!!inputs().focus);
+  const count=Number(!!browse.src)+Number(!!browse.level)+Number(!!inputs().focus);
   return `<div class="pt-toolbar"><label class="pt-search">${ic('Search',22)}
    <input id="ptQuery" type="search" autocomplete="off" placeholder="${t('Find a topic, e.g. friction or 2.7','搜索考点，如「摩擦力」「牛二」或 2.7')}" aria-label="${t('Search all topics','搜索全部考点')}" value="${esc(browse.term)}"></label>
    <div class="pt-kinds" role="group" aria-label="${t('Format','题型')}">${(browse.src&&browse.src!=='wb'?['','MCQ']:['','MCQ','FRQ']).map(v=>`<button type="button" aria-pressed="${v===browse.kind}" data-kind="${v}">${v||t('All','全部')}</button>`).join('')}</div>
    <button class="pt-toggle" aria-expanded="${!!browse.advanced}" aria-controls="ptOptions" data-act="filters">${ic('SlidersHorizontal',19)}${t('Filters','筛选')}${count?' · '+count:''}</button></div>
    <div class="pt-options" id="ptOptions" ${browse.advanced?'':'hidden'}>
+   ${bankPicker()}
    ${select('level',t('Difficulty','难度'),[['',t('All','全部')],...labels.slice(1).map((l,i)=>[String(i+1),l])])}
    ${browse.kind==='FRQ'?select('focus',t('FRQ focus','训练重点'),[['',t('All','全部')],...Object.entries(groups).map(([code,labels])=>[code,code+' · '+labels[1]])]):''}
    ${cta('clear',t('Reset','重置'),'quiet')}</div>`
@@ -479,7 +480,7 @@ const practiceUI=(()=>{
   const p=plan(),due=activeDue(p);
   requestAnimationFrame(showUnit);
   return `<div class="pt-hub"><div class="pt-heading">
-   <h1>AP Physics 1 Practice</h1>${bankPicker()}<a href="#practice/wrong">${ic('History',20)}${t('Review','错题本')}${due?`<b>${due}</b>`:''}</a>
+   <h1>AP Physics 1 Practice</h1><a href="#practice/wrong">${ic('History',20)}${t('Review','错题本')}${due?`<b>${due}</b>`:''}</a>
    </div>${recommendation(p)}${attemptHistory()}${resumeSingles()}
    <div class="pt-by-topic"><h2>${t('Choose a topic','按考点练习')}</h2><span id="ptTotals" aria-live="polite">${totals()}</span>
     <a href="#practice/frq">${t('Browse 44 FRQs by unit','按单元浏览 44 道 FRQ')}</a></div>
@@ -1748,7 +1749,13 @@ const practiceUI=(()=>{
    }
   }
   if(tab==='round'&&active())return question(run);
-  if(tab==='wrong')return wrong();
+  if(tab==='wrong'){
+   if(k==='all'){
+    if(browse.src)setSource('');
+    history.replaceState(history.state,'','#practice/wrong');route=['practice','wrong'];
+   }
+   return wrong()
+  }
   if(tab==='bank'&&(k==='all'||sources.includes(k))){
    browse={...fresh(),src:browse.src};
    setSource(k==='all'?'':k);
@@ -1889,7 +1896,7 @@ const practiceUI=(()=>{
     refreshChoices(step);break
    }
    case 'filters':browse.advanced=!browse.advanced;updateList(true);break;
-   case 'clear':browse={...fresh(),src:browse.src,unit:browse.unit};updateList(true);break;
+   case 'clear':browse={...fresh(),src:browse.src,unit:browse.unit};if(browse.src)switchBank('');else updateList(true);break;
    case 'frqs':
     setSource('wb');browse={...fresh(),src:'wb',kind:'FRQ',questionsOpen:true};
     updateList(true);jumpTo('.pt-question-directory');break;

@@ -1219,7 +1219,7 @@ const campus=(()=>{
   mock:glyph('<circle cx="12" cy="14" r="8.25"/><path d="M12 10v4l3 2M9 2h6m-3 0v3m7 3 1.6-1.7"/>'),
   guide:ic('CalendarDays',19), practice:ic('NotebookPen',19), formulas:ic('Sigma',20), concepts:ic('BookOpen',19),revision:ic('BookOpen',19),saved:ic('Bookmark',19),'practice/wrong':ic('History',19)
  };
- const brand=`<a class="course-brand" href="#home">${logo}<span>AP Physics 1</span></a>`;
+ const brand=`<a class="course-brand" href="#home" aria-label="AP Physics 1">${logo}<span>AP Physics 1</span></a>`;
  const lang=()=>`<button data-do="language" aria-label="${tr('Switch to Chinese','切换至英文')}" class="switch-locale">${glyph('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 9h18M3 15h18"/>',17)}${tr('中文','EN')}</button>`;
  function unavailable(label,compact=false){
   return `<span class="mock-unavailable" role="link" aria-disabled="true">${compact?'':symbols.mock}<span>${label}<small lang="en">Coming Soon</small></span></span>`
@@ -1231,10 +1231,10 @@ const campus=(()=>{
  }
  function navigation(active){
   const here=active==='practice'&&route[1]==='wrong'?'practice/wrong':active;
-  const labels={...nav,home:tr('Overview','复习总览'),revision:tr('Textbook notes','教材原文笔记'),practice:tr('Practice','专项练习'),mock:tr('Mock exam','模拟考试'),guide:tr('Exam guide','考试指南'),saved:tr('Bookmarks','我的收藏'),dashboard:tr('Progress','学习记录'),'practice/wrong':tr('Review','错题本')};
+  const labels={...nav,home:tr('Overview','复习总览'),revision:tr('Textbook notes','教材原文笔记'),practice:tr('Practice','专项练习'),mock:tr('Mock exam','模拟考试'),guide:tr('Exam guide','考试指南'),saved:tr('Bookmarks','我的收藏'),dashboard:study.title,'practice/wrong':tr('Review','错题本')};
   const link=k=>k==='mock'&&!mockExam?unavailable(labels.mock):`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span></a>`;
   const menu=`<button class="course-menu" data-do="menu" aria-label="${tr('Menu','菜单')}" aria-expanded="false" aria-controls="courseNav">${ic('Menu',22)}</button>`;
-  return `<div class="mobile-head">${menu}${brand}${mockExam?`<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a>`:unavailable(tr('Mock','模考'),true)}<button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
+  return `<div class="mobile-head">${menu}${brand}<a href="#practice" class="mob-practice">${labels.practice}</a>${mockExam?`<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a>`:unavailable(tr('Mock','模考'),true)}<button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
    <button class="rail-shade" tabindex="-1" data-do="menu" aria-label="${tr('Close','关闭')}"></button>
    <div class="course-rail" id="courseNav">
     <div class="rail-name">${brand}<button data-do="menu" aria-label="${tr('Close','关闭')}">${ic('X')}</button></div>
@@ -1278,10 +1278,12 @@ const campus=(()=>{
  function home(){
   const last=T.find(x=>x.id===state.last&&!done(x)), next=last||T.find(x=>!done(x))||T[0], u=unit(next);
   const progress=T.filter(done).length;
+  const now=Date.now(),due=new Set(study.mistakes().filter(e=>e.due<=now).map(e=>e.key)).size;
   return `<div class="overview" data-edition="V3.0">
    <div class="course-title"><h1>${tr('Overview','复习总览')}</h1>${pinGuide.button()}
     <a href="#dashboard">${tr('Mastered','已掌握')} <b>${progress} / ${T.length}</b><progress aria-label="${tr('Progress','学习进度')}" value="${progress}" max="${T.length}"></progress>${ic('ChevronRight',15)}</a>
    </div>
+   <p class="overview-intro">${tr('We bring missed questions back until you get them right. No sign-up needed. Progress stays on this device.','错题会反复提醒你练习，直到做对。无需注册，进度保存在本机。')}</p>
    <section class="resume-card">
     <div class="resume-copy">
      <div><span>UNIT ${pad(u.n)}</span> <i></i> ${u.name}</div>
@@ -1291,6 +1293,7 @@ const campus=(()=>{
       <a href="#practice/topic/${next.id}">${ic('NotebookPen',16)}${tr('Practice','专项练习')}</a></div>
     </div>${hoops.html()}
    </section>
+   ${due?`<a class="overview-due" href="#practice/wrong/all">${tr(due===1?'1 missed question due today':due+' missed questions due today','今日到期错题 '+due+' 道')}${arrow}</a>`:''}
    <div class="chapter-heading"><h2>${tr('Units','课程单元')}</h2><div class="chapter-switch">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?tr('List','列表视图'):tr('Grid','网格视图')}" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid',17)}</button>`).join('')}</div></div>
    <div class="chapters ${state.view==='list'?'list':'grid'}">${U.map(chapter).join('')}</div>
    <div class="study-resources">

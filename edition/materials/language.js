@@ -34,5 +34,5 @@ function classicLink(route,label){
  return '<a class="btn quiet" href="'+target+'?lang='+(isEnglish?'en':'zh')+'#'+route+'">'+label+' ↗</a>'
 }
 function classicMenu(){
- return '<div class="actions originalLinks">'+classicLink('practice',isEnglish?'Original questions':'原创题库')+classicLink('levels/t1/0',isEnglish?'Tiered practice':'分层练习')+classicLink('dashboard',isEnglish?'Original practice history':'原版学习记录')+'</div>'
+ return '<div class="actions originalLinks">'+classicLink('practice',isEnglish?'Original questions':'原创题库')+classicLink('levels/t1/0',isEnglish?'Tiered practice':'分层练习')+classicLink('dashboard',isEnglish?'Study record':'学习记录')+'</div>'
 }

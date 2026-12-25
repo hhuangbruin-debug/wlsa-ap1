@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-25 10:05 · mirror 首页和练习入口优化（仅本地）
+
+- 只读核对远端 main eed8337。中英文首页说明错题复习、免注册和本机存储。继续复习卡下方按现有间隔队列统计截至当前已到期的不同题目，含逾期，零道隐藏，点击切至全部题库错题本。
+- 移动顶栏直达专项练习。练习目录 Source 移入筛选，首次默认 All practice，保留已有选择，重置可清除题库限制。新版与经典版统一用“学习记录 / Study record”，保留练习阅读区既有英文约定。
+- 临时副本以文件转接 Node 给 Pandoc 3.6.4 的输入后，python3 build.py、public/dashboard/physics/g10/rounds、dist 17 个 JS 语法、两个离线 ZIP 及分片逐字节比对通过。双语 VM 补测首页、导航、筛选默认状态、模拟到期去重及跨题库跳转通过。未实测浏览器移动布局，未发布。
+
 ## 2026-12-24 13:19 · 核验固定标签页引导上线与考试避让
 
 - [GitHub Actions 51505468088](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/51505468088) 已成功将 `76af8b0` 发布到 Henry 的 GitHub Pages，版本 `30c644bc12c84e0c`。线上引导样式与脚本和本地源文件一致，离线包清单版本匹配。两个 Vercel 部署未改动。

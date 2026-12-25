@@ -609,3 +609,13 @@ span.et-ink{position:absolute;mix-blend-mode:multiply;opacity:.7}
  .et-panel{animation:et-fade .14s ease-out}
 }
 @media print{.et-portal{display:none!important}}
+
+.overview-intro{margin:0 0 18px;line-height:1.55;color:#475976}
+.overview-due,.mob-practice{display:inline-flex;align-items:center;gap:6px;color:var(--wlsa);font-weight:650;white-space:nowrap}
+.overview-due{padding:12px 0}
+.mob-practice{font-size:.87rem;padding-block:8px}
+@media(max-width:500px){
+ .mobile-head{gap:8px;justify-content:space-between}
+ .mobile-head .course-brand span{display:none}
+ .mobile-head .course-brand{margin-right:0}
+}

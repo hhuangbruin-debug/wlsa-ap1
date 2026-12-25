@@ -49,7 +49,7 @@ function variation(i,n){
 }
 // Runs inside the localized app scope. No network requests or student identifiers.
 const study = (()=>{
- const t=trLevel, title=t('Student dashboard','学习中心'), storage='wlsa-study-v1',day=86400000;
+ const t=trLevel, title=t('Study record','学习记录'), storage='wlsa-study-v1',day=86400000;
  const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const today=()=>dateKey(new Date()), dateLabel=ms=>ms?new Date(ms).toLocaleString(isEnglish?'en-GB':'zh-CN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):t('Imported','历史导入');
  const kinds=['MCQ','Medium',t('Variant','变式'),'Easy','Hard Extension','FRQ'];

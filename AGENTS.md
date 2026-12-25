@@ -23,3 +23,4 @@
 - `mirror` 是与 `main` 平行的镜像测试分支：推送到 `mirror` 不会触发发布，不影响主网站。功能在 `mirror` 上验收通过后，再由 Henry 决定是否合并回 `main` 并发布。
 - 修复线上站的紧急问题、文档与日志更新，仍按原流程走 `main`。
 - For student agents: if you are testing or developing a new feature, switch to the `mirror` branch first and work there. Do not commit experimental features directly to `main`.
+- 开发前先读 `mirror` 分支的 `AGENT-SKILLS.md`：推荐 skill、触发场景与安全规矩（只收集汇报、装什么由 Henry 决定、来源不明不装）。

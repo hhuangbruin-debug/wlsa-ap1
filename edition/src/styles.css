@@ -330,10 +330,30 @@ html[lang=en] :is(.lesson,.questionGroup,.card,.row,.actions,.filters,.exam){ove
 .studyRow b{white-space:nowrap;color:#1556ac}
 .studyHeat{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .studyHeat b{width:32px}.studyHeat a{width:calc((100% - 85px)/9);min-width:52px;border-radius:9px;padding:5px 0;text-align:center;font-size:.82rem}
-.studyHeat strong{display:block;font-size:.94rem}.studyCal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:20px 0}
-.studyCal button{background:hsl(211 84% calc(96% - var(--shade)*10%));padding:8px 0;font-size:.85rem;border-radius:7px;color:#092953;font-weight:600}
-.studyCal button:focus,.studyHeat a:hover,.studyLink:hover{outline:2px solid #2259ef}
-.studyCal button[style="--shade:4"]{background:#174ba7;color:white}
+.studyHeat strong{display:block;font-size:.94rem}
+.studyCal{position:relative;display:grid;grid-template-columns:auto repeat(16,minmax(0,1fr));gap:clamp(2px,.28vw,4px);align-items:center;margin:20px 0 12px;color:#566782;font:500 .86rem/1.15 system-ui}
+.studyCal>span{white-space:nowrap;pointer-events:none;padding-right:4px}
+.studyCal .calMonth{margin-bottom:5px}
+.studyCal button,.calScale i{border-radius:4px;box-shadow:inset 0 0 0 1px #112d5810;background:var(--cell)}
+.studyCal button{display:block;position:relative;aspect-ratio:1;width:100%;min-height:0;min-width:0;padding:0;border:none;cursor:pointer}
+.studyCal button[aria-pressed=true]{outline:2px solid #153263;outline-offset:1px}
+.studyCal button:is(:hover,:focus-visible){outline:2px solid #1263cf;outline-offset:1px;z-index:2}
+.studyCal button span{display:none;position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);color:white;background:#16253f;box-shadow:0 3px 12px #101e3826;padding:7px 11px;font-size:.93rem;line-height:1.4;font-weight:500;white-space:nowrap;pointer-events:none;border-radius:8px}
+.studyCal button:focus-visible span{display:block}
+@media(hover:hover){.studyCal button:hover span{display:block}.studyCal:has(button:hover) button:not(:hover) span{display:none}}
+.studyCal button:nth-of-type(-n+42) span{left:-10px;transform:none}
+.studyCal button:nth-of-type(n+71) span{left:auto;right:-10px;transform:none}
+.calScale{display:flex;gap:4px;align-items:center;justify-content:flex-end;color:#566782;font-size:.87rem}
+.calScale i{width:14px;height:14px;border-radius:3px}
+.calScale i:first-child{margin-left:4px}.calScale i:last-child{margin-right:4px}
+:is(.studyCal,.calScale) [data-level="0"]{--cell:#edf1f6}
+:is(.studyCal,.calScale) [data-level="1"]{--cell:#addec9}
+:is(.studyCal,.calScale) [data-level="2"]{--cell:#54bd92}
+:is(.studyCal,.calScale) [data-level="3"]{--cell:#16845e}
+:is(.studyCal,.calScale) [data-level="4"]{--cell:#075237}
+#daily{font-variant-numeric:tabular-nums;font-weight:550;margin:14px 0 4px;line-height:1.45}
+.studyHeat a:hover,.studyLink:hover{outline:2px solid #2259ef}
+
 @media(min-width:811px) and (max-width:1420px){header .favs span,header .find span,header .find kbd{display:none}header .find{padding:0 5px}header nav{gap:13px}header .bar{gap:10px}header .tools{gap:10px}}
 @media(min-width:811px) and (max-width:1000px){header nav a{font-size:13px}header nav{gap:9px}header .brand img{display:none}header .brand{font-size:16px}header .tools{gap:6px}}
 @media(max-width:720px){.studyGrid{grid-template-columns:1fr}.studyNums{grid-template-columns:1fr 1fr;gap:8px}.study .line{flex-wrap:wrap}.studyHeat b{width:100%}.studyHeat a{width:calc(20% - 5px);min-width:41px}.studyRow{font-size:.82rem}.studyRow b{white-space:normal}.study .studyFocus h2{font-size:1.25rem}}

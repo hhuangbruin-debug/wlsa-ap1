@@ -126,12 +126,53 @@ const study = (()=>{
  const resultText=e=>e.unscored?t('Not scored (retired question)','旧版题目不计分'):
   e.k===1&&Number.isInteger(e.earned)?`${e.earned} / ${e.maximum} · ${t('Self-assessed','自评')}`:
   e.k===1&&e.ok?t('Checked','已自查'):e.ok?t('Correct','正确'):t('Review','需复习');
+ function studyCalendar(events,duration){
+  // Walk local calendar dates (a day is not always 24 hours across DST).
+  const now=new Date(),weeks=16,offset=(now.getDay()+6)%7;
+  const first=new Date(now.getFullYear(),now.getMonth(),now.getDate()-offset-7*(weeks-1),12);
+  const days=new Map(),months=[];
+  const monthName=new Intl.DateTimeFormat(isEnglish?'en-US':'zh-CN',{month:'short'});
+  const shortDate=new Intl.DateTimeFormat(isEnglish?'en-US':'zh-CN',{month:'short',day:'numeric'});
+  for(let i=0;i<7*(weeks-1)+offset+1;i++){
+   const d=new Date(first);
+   d.setDate(first.getDate()+i);
+   const col=Math.floor(i/7);
+   if(i%7===0&&col<weeks-1&&(i===0||d.getDate()<=7)){
+    if(months.length&&col-months.at(-1).col<3)months.pop();
+    months.push({col,label:monthName.format(d)});
+   }
+   days.set(dateKey(d),{d,col,row:i%7,ids:new Set()});
+  }
+  for(const e of events)if(e.at&&counted(e))days.get(dateKey(new Date(e.at)))?.ids.add(e.key);
+  const labels=t(['Mon','Wed','Fri','Sun'],['一','三','五','日']);
+  const current=dateKey(now);
+  let activeDays=0,detail='';
+  const cells=Array.from(days,([key,{d,col,row,ids}])=>{
+   const n=ids.size,level=n>=10?4:n>=5?3:n>=2?2:n?1:0;
+   if(n)activeDays++;
+   const count=t(n+' question'+(n===1?'':'s'),n+' 道题');
+   const selected=key===current;
+   const seconds=Number(log.seconds[key])||0;
+   const text=key+' · '+count+' · '+t(duration(seconds),Math.floor(seconds/60)+' 分 '+seconds%60+' 秒');
+   if(selected)detail=text;
+   return `<button type="button" data-day="${key}" data-level="${level}" aria-label="${text}" aria-pressed="${selected}" tabindex="${selected?0:-1}" style="grid-area:${row+2}/${col+2}"><span aria-hidden="true">${shortDate.format(d)} · ${count}</span></button>`;
+  }).join('');
+  return `<h2>${t('Study calendar','学习日历')}</h2>
+   <small>${t('Last 16 weeks · '+activeDays+' active day'+(activeDays===1?'':'s'),'近 16 周 · 已练习 '+activeDays+' 天')}</small>
+   <div class="studyCal" role="group" aria-label="${t('Daily unique questions','每日做题数（去重）')}">
+    ${months.map(m=>`<span aria-hidden="true" class="calMonth" style="grid-area:1/${m.col+2}">${m.label}</span>`).join('')}
+    ${labels.map((l,i)=>`<span aria-hidden="true" style="grid-area:${2+i*2}/1">${l}</span>`).join('')}
+    ${cells}
+   </div>
+   <div class="calScale">${t('Fewer','少')}${[0,1,2,3,4].map(k=>`<i data-level="${k}"></i>`).join('')}${t('More','多')}</div>
+   <p id="daily" aria-live="polite">${detail}</p>
+   <small>${t('Each question counts once per day. Active time excludes idle periods.','每天同一道题只计一次，时长为估算的活跃时间。')}</small>`;
+ }
  function dashboard(){
   tick();
   const s=stats(),all=log.events,graded=all.filter(auto),queue=mistakes(),due=queue.filter(e=>e.due<=Date.now());
   const weak=s.filter(z=>z.recent!==null&&z.recent<80&&!practiceUI.mastered(z.x)).sort((a,b)=>a.recent-b.recent||b.a.length-a.a.length).slice(0,4);
   const focus=practiceUI.focus();
-  const cal=Array.from({length:35},(_,j)=>{let d=new Date();d.setDate(d.getDate()-34+j);let key=dateKey(d),num=all.filter(e=>e.at&&dateKey(new Date(e.at))===key).length;return {key,num,sec:log.seconds[key]||0}});
   const duration=sec=>Math.floor(sec/60)+' min '+sec%60+' s';
   const card=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`;
   return `<div class="study"><div class="line"><h1>${title}</h1><button class="btn quiet" data-report>↓ ${t('Export CSV','导出报告')}</button></div>
@@ -142,10 +183,7 @@ const study = (()=>{
   <section class="studyFocus">${practiceUI.nextStep(focus)}</section>
   <div class="studyGrid"><section class="paper"><h2>${t('Unit mastery','单元掌握度')}</h2><small>${t('Share of eligible Practice Book topics verified','按练习中达到掌握标准的考点比例计算')}</small>${radar()}
   ${U.map(u=>`<a class="studyRow" href="#${u.id}"><span>U${u.n} · ${u.name}</span><b>${practiceUI.capacity(u)?practiceUI.masteredCount(u)+'/'+practiceUI.capacity(u):'—'}</b></a>`).join('')}</section>
-  <section class="paper"><h2>${t('Study calendar','学习日历')}</h2><small>${t('Last 35 days · darker means more attempts','近 35 天 · 颜色越深表示练习次数越多')}</small>
-  <div class="studyCal">${cal.map(d=>`<button title="${d.key} · ${d.num} · ${duration(d.sec)}" data-day="${d.key}" style="--shade:${d.num>5?4:d.num>2?3:d.num?2:d.sec?1:0}">${d.key.slice(-2)}</button>`).join('')}</div>
-  <p id="daily">${today()} · ${cal[34].num} ${t('attempts','次作答')} · ${duration(cal[34].sec)}</p>
-  <small>${t('Estimated active time, paused after 90 s of inactivity. Select a day for details.','估算前台活跃时间，静置 90 秒后暂停。点日期查看详情。')}</small>
+  <section class="paper">${studyCalendar(all,duration)}
   <h2>${t('Practice mix','练习分布')}</h2>
   ${kinds.map((l,k)=>{let a=all.filter(e=>e.k===k&&counted(e));return `<div class="studyRow"><span>${l}</span><b>${a.length} · ${k===0?percent(pct(a)):t('Self-check','自查')}</b></div>`}).join('')}
   </section></div>${trend(graded)}
@@ -156,8 +194,28 @@ const study = (()=>{
   <section class="paper"><h2>${t('Practice history','答题历史')}</h2><small>${t('Latest 30 entries · export for full history. Time estimates cover active time since navigation or the last answer.','最近 30 条，导出可查看全部。用时估算从进入页面或上次提交开始。')}</small>
   ${all.slice(-30).reverse().map(e=>`<a class="studyRow" href="#${routeFor(e)}"><span>${T[e.i].ref} · ${kinds[e.k]} · ${T[e.i].name}${practiceUI.citation(known.get(e.key))}<small>${dateLabel(e.at)} · ${e.at?duration(e.seconds||0):'—'}</small></span><b>${resultText(e)}</b></a>`).join('')||anchor('practice',t('Start practice','开始练习'))}</section></div>`
  }
+ function selectDay(b){
+  const grid=b.closest('.studyCal');
+  const prev=grid.querySelector('[aria-pressed="true"]');
+  prev.tabIndex=-1;
+  prev.setAttribute('aria-pressed','false');
+  b.tabIndex=0;
+  b.setAttribute('aria-pressed','true');
+  $('#daily').textContent=b.getAttribute('aria-label');
+ }
  document.addEventListener('click',e=>{
-  let b=e.target.closest('[data-day]');if(b)$('#daily').textContent=b.title.replace(' · '+b.title.split(' · ')[1]+' · ',' · '+b.title.split(' · ')[1]+t(' attempts',' 次作答')+' · ')
+  const b=e.target.closest('.studyCal [data-day]');
+  if(b)selectDay(b);
+ });
+ document.addEventListener('keydown',e=>{
+  const b=e.target.closest('.studyCal [data-day]');
+  if(!b)return;
+  const delta={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1}[e.key];
+  if(!delta)return;
+  e.preventDefault();
+  const cells=Array.from(b.parentElement.querySelectorAll('[data-day]'));
+  const next=cells[cells.indexOf(b)+delta];
+  if(next){selectDay(next);next.focus()}
  });
  function report(){
   const rows=[['WLSA AP Physics 1',today()],['Topic','Name','Attempts','Accuracy','Mastered'],...stats().map(z=>[z.x.ref,z.x.name,z.a.length,percent(z.score),practiceUI.mastered(z.x)]),[],['Date','Active seconds'],...Object.entries(log.seconds),[],['Local time','Topic','Type','Item','Response','Result','Active seconds','Bank','Question PDF','Question page','Guide PDF','Guide page','Earned points','Maximum points'],...log.events.map(e=>[e.at?new Date(e.at).toLocaleString():'Imported',T[e.i].ref,kinds[e.k],e.key,e.answer??'',resultText(e),e.seconds??'',practiceUI.sourceName(known.get(e.key)),known.get(e.key).questionPdf,known.get(e.key).page,known.get(e.key).guidePdf,known.get(e.key).answerPage,e.k===0?Number(e.ok):e.earned??'',e.k===0?1:e.maximum??''])];

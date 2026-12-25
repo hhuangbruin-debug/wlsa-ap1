@@ -154,8 +154,6 @@ main .study .studyFocus svg{width:18px;height:18px;margin:0}
 main .study .studyFocus{padding:20px 25px}
 main .studyNums>div,main .study section,main .book-list,.pt-hub :is(.pt-units,.pt-topics){border-color:var(--line);border-radius:12px}
 main .pt-hub .pt-topics .pt-list{border-radius:0}
-main .studyCal button{background:hsl(219 74% calc(96% - var(--shade)*8%));color:var(--wlsa)}
-main .studyCal button[style="--shade:4"]{background:var(--wlsa);color:white}
 main .tabs a.on{background:var(--pale);color:var(--wlsa)}
 main .study a.studyLink{background:var(--pale);color:var(--wlsa)}
 main .study .studyFocus .studyLink{background:white;color:var(--wlsa)}

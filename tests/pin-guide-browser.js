@@ -20,11 +20,16 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
   assert.equal(await select.inputValue(),kind);
   assert.equal(await scene.getAttribute('data-gesture'),gesture);
   assert.equal(await l('#pg-steps li').count(),2);
-  assert.equal(await l('.pg-done').innerText(),lang==='zh'?'知道了':'Got it');
+  assert.equal(await l('.pg-done').innerText(),lang==='zh'?'我已置顶':'I’ve pinned it');
   assert(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth&&d.contains(document.activeElement)));
   assert.equal(await l('.pg-replay').isVisible(),!reduce);
   if(reduce)assert.equal(await scene.evaluate(s=>s.getAnimations({subtree:true}).length),0);
   else{
+   assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.effect.getTiming().iterations===Infinity)));
+   await l('.pg-pause').click();
+   assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.playState==='paused')));
+   await l('.pg-pause').click();
+   assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.playState==='running')));
    const frame=ms=>scene.evaluate((el,ms)=>{
     const animations=el.getAnimations({subtree:true});
     for(const a of animations){a.pause();a.currentTime=ms}
@@ -33,16 +38,25 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
     const badge=el.querySelector('.pg-badge');
     return {x:icon.x,menu:menu&&getComputedStyle(menu).opacity,badge:badge&&getComputedStyle(badge).opacity};
    },ms);
-   const start=await frame(0),middle=await frame(2400),end=await frame(4800);
+   const start=await frame(0),middle=await frame(4000),end=await frame(7000);
    if(gesture!=='drag')assert.equal(middle.menu,'1');
    if(gesture==='hold')assert.equal(end.badge,'1');
    else assert(end.x<start.x-40);
+   assert.deepEqual(await frame(7600),start);
    await l('.pg-replay').click();
    assert(await scene.evaluate(s=>s.getAnimations({subtree:true}).some(a=>a.playState==='running')));
   }
   await select.selectOption(kind==='safari'?'chrome':'safari');
   assert.equal(await scene.getAttribute('data-gesture'),kind==='safari'?'click':'drag');
+  await l('.pg-later').click();
+  await p.reload();
+  await l('.pin-launch').waitFor();
+  assert.equal(await dialog.count(),0);
+  await p.evaluate(()=>localStorage.setItem('wlsa-ap1-pin-guide-v2','1'));
+  await p.reload();
+  await dialog.waitFor();
   await l('.pg-done').click();
+  assert.equal(await p.evaluate(()=>localStorage.getItem('wlsa-ap1-pin-guide-v2')),'pinned');
   await p.reload();
   assert.equal(await dialog.count(),0);
   await l('.pin-launch').click();
@@ -64,6 +78,8 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
  try{
   await check(browser,'zh',1440,'chrome','click');
   await check(browser,'en',1280,'safari','drag',safari);
+  await check(browser,'zh',1200,'edge','click','Mozilla/5.0 Chrome/132.0 Edg/132.0');
+  await check(browser,'en',1200,'firefox','click','Mozilla/5.0 Firefox/132.0');
   await check(browser,'zh',390,'safariTouch','hold',phone);
   await check(browser,'en',375,'chromeTouch','hold',devices['Pixel 7'].userAgent);
   await check(browser,'en',320,'chromeTouch','hold',phone.replace(/Version\/[\d.]+/,'CriOS/130.0'),true);
@@ -80,7 +96,7 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
   await p.goto(base+'?lang=zh#home');
   await p.locator('.pin-launch').waitFor();
   assert.equal(await p.locator('.pin-guide').count(),0);
-  assert.equal(await p.evaluate(()=>localStorage.getItem('wlsa-ap1-pin-guide-v1')),null);
+  assert.equal(await p.evaluate(()=>localStorage.getItem('wlsa-ap1-pin-guide-v2')),null);
   console.log('PASS direct exam route and active final suppression');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

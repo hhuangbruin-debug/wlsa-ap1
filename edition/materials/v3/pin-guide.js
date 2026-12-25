@@ -23,11 +23,6 @@ const pinGuide=(()=>{
   if(/Firefox\//.test(ua))return 'firefox';
   return /Chrome\//.test(ua)&&!/OPR/.test(ua)?'chrome':'other';
  }
- const choices={
-  chrome:'Chrome',safari:'Safari · Mac',edge:'Edge',firefox:'Firefox',
-  safariTouch:tr('Safari · Mobile','Safari · 移动端'),chromeTouch:tr('Chrome · Mobile','Chrome · 移动端'),
-  other:tr('Other browser','其他浏览器'),otherTouch:tr('Other · Mobile','其他移动浏览器')
- };
  function draw(dialog,kind){
   const drag=kind==='safari', touch=kind.endsWith('Touch'), other=kind.startsWith('other');
   const action=kind==='chrome'?tr('Pin','固定'):tr('Pin Tab','固定标签页');
@@ -40,9 +35,6 @@ const pinGuide=(()=>{
    other?tr('Choose Pin Tab if available.','如果菜单里有「固定标签页」，点选它。'):
     tr(`Choose <strong>${action}</strong> in the menu.`,`在菜单里点「<strong>${action}</strong>」。`)
   ];
-  dialog.querySelector('.pg-benefit').textContent=touch?
-   tr('Next time, find AP Physics 1 in your pinned tabs.','下次打开标签页总览，就能在置顶区找到 AP Physics 1。'):
-   tr('Next time, click the blue atom at the left of your tab bar.','下次点标签栏左侧的蓝色原子图标，就能回来复习。');
   const icon='<img src="art/mark.svg" alt="">';
   const pageArt=`<div class="pg-paper"><span>AP Physics 1</span>${campus.plate(1)}</div>`;
   const badge=touch?`<i class="pg-badge">${campus.glyph(pin,18)}</i>`:'';
@@ -70,34 +62,14 @@ const pinGuide=(()=>{
   dialog.setAttribute('aria-labelledby','pg-title');
   dialog.setAttribute('aria-describedby','pg-steps');
   dialog.innerHTML=`<div class="pg-body">
-   <div class="pg-head"><h2 id="pg-title" tabindex="-1" autofocus>${tr('Pin website','置顶网站')}</h2>
-    <button class="pg-close" aria-label="${tr('Close','关闭')}">${ic('X',21)}</button></div>
-   <p class="pg-benefit"></p>
+   <h2 id="pg-title" tabindex="-1" autofocus>${tr('Pin your website','置顶你的网站')}</h2>
    <div class="pg-stage"><div class="pg-scene" aria-hidden="true"></div></div>
-   <div class="pg-tools">
-    <select aria-label="${tr('Browser','浏览器')}">${Object.entries(choices).map(([key,name])=>`<option value="${key}">${name}</option>`).join('')}</select>
-    <button class="pg-pause"></button><button class="pg-replay">${ic('RotateCcw',17)}${tr('Replay','重播')}</button>
-   </div>
-   <div id="pg-steps"></div>
+   <div id="pg-steps" hidden></div>
    <div class="pg-actions"><button class="pg-later">${tr('Maybe later','稍后再说')}</button>
     <button class="pg-done">${tr('I’ve pinned it','我已置顶')}</button></div>
   </div>`;
-  const select=dialog.querySelector('select');
-  select.value=browser();
-  const pause=dialog.querySelector('.pg-pause');
-  function setPaused(paused){
-   dialog.classList.toggle('pg-paused',paused);
-   pause.textContent=paused?tr('Resume','继续'):tr('Pause','暂停');
-  }
-  pause.onclick=()=>setPaused(!dialog.classList.contains('pg-paused'));
-  const play=()=>{
-   setPaused(false);
-   draw(dialog,select.value);
-  };
-  select.onchange=play;
-  dialog.querySelector('.pg-replay').onclick=play;
   const close=()=>dialog.close();
-  dialog.querySelector('.pg-close').onclick=dialog.querySelector('.pg-later').onclick=close;
+  dialog.querySelector('.pg-later').onclick=close;
   dialog.querySelector('.pg-done').onclick=()=>{
    try{localStorage.setItem(seenKey,'pinned')}catch{}
    close();
@@ -108,7 +80,7 @@ const pinGuide=(()=>{
    window.removeEventListener('hashchange',close);
    dialog.remove();
   };
-  play();
+  draw(dialog,browser());
   document.body.append(dialog);
   dialog.showModal();
   window.addEventListener('hashchange',close);

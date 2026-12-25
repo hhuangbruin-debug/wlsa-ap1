@@ -12,24 +12,26 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
  const errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  const l=selector=>p.locator(selector);
- const dialog=l('.pin-guide[open]'),select=l('.pg-tools select'),scene=l('.pg-scene');
+ const dialog=l('.pin-guide[open]'),scene=l('.pg-scene');
  const home=base+'?lang='+lang;
  try{
   await p.goto(home+'#home');
   await dialog.waitFor();
-  assert.equal(await select.inputValue(),kind);
+  assert.equal(await scene.getAttribute('data-browser'),kind);
   assert.equal(await scene.getAttribute('data-gesture'),gesture);
-  assert.equal(await l('#pg-steps li').count(),2);
+  assert.equal(await l('#pg-title').innerText(),lang==='zh'?'置顶你的网站':'Pin your website');
+  assert.equal(await l('#pg-title').evaluate(el=>getComputedStyle(el).textAlign),'center');
+  assert.equal(await l('#pg-steps').isVisible(),false);
+  assert.equal(await l('.pin-guide select,.pg-benefit').count(),0);
   assert.equal(await l('.pg-done').innerText(),lang==='zh'?'我已置顶':'I’ve pinned it');
   assert(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth&&d.contains(document.activeElement)));
-  assert.equal(await l('.pg-replay').isVisible(),!reduce);
+  assert.equal(await l('.pg-replay,.pg-pause').count(),0);
   if(reduce)assert.equal(await scene.evaluate(s=>s.getAnimations({subtree:true}).length),0);
   else{
    assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.effect.getTiming().iterations===Infinity)));
-   await l('.pg-pause').click();
-   assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.playState==='paused')));
-   await l('.pg-pause').click();
    assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.playState==='running')));
+   // Measure only after the dialog's entrance scale has settled.
+   await dialog.evaluate(d=>Promise.all(d.getAnimations().map(a=>a.finished)));
    const frame=ms=>scene.evaluate((el,ms)=>{
     const animations=el.getAnimations({subtree:true});
     for(const a of animations){a.pause();a.currentTime=ms}
@@ -43,11 +45,7 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
    if(gesture==='hold')assert.equal(end.badge,'1');
    else assert(end.x<start.x-40);
    assert.deepEqual(await frame(7600),start);
-   await l('.pg-replay').click();
-   assert(await scene.evaluate(s=>s.getAnimations({subtree:true}).some(a=>a.playState==='running')));
   }
-  await select.selectOption(kind==='safari'?'chrome':'safari');
-  assert.equal(await scene.getAttribute('data-gesture'),kind==='safari'?'click':'drag');
   await l('.pg-later').click();
   await p.reload();
   await l('.pin-launch').waitFor();

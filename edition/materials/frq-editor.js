@@ -1,6 +1,18 @@
 // Rich responses are local to this browser. Legacy drafts are plain strings.
 // Store only text and a small vocabulary of formatting, never student HTML.
 const frqEditor=(()=>{
+ // Cache successful markup only. Each editor still creates its own DOM.
+ const formulas=new Map();
+ function renderMath(tex,options){
+  const key=JSON.stringify([tex,options]);
+  if(formulas.has(key))return formulas.get(key);
+  const html=katex.renderToString(tex,options);
+  if(key.length+html.length<=32768){
+   if(formulas.size>=128)formulas.delete(formulas.keys().next().value);
+   formulas.set(key,html);
+  }
+  return html;
+ }
  const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const attribute=s=>escape(s).replaceAll('"','&quot;').replaceAll("'",'&#39;');
  const tags=new Set(['b','i','u','strong','em','sub','sup','div','p','blockquote','br']);
@@ -34,7 +46,7 @@ const frqEditor=(()=>{
     displayTex=body.includes(String.raw`\begin{`)?String.raw`\def\arraystretch{1.8}`+tex:
      String.raw`\begin{aligned}&`+body.replaceAll(String.raw`\\`,String.raw`\\&`)+String.raw`\end{aligned}`
    }
-   try{if(window.katex)rendered=katex.renderToString(String.raw`\displaystyle `+displayTex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000})}catch{}
+   try{if(window.katex)rendered=renderMath(String.raw`\displaystyle `+displayTex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000})}catch{}
    return '<span class="pt-equation'+(tex.startsWith(String.raw`\begin{array}{l}`)?' pt-equation-multiline':'')+'" data-latex="'+attribute(tex)+'" contenteditable="false" tabindex="0" title="Double-click or press Enter to edit equation" aria-label="Equation: '+attribute(tex)+'">'+rendered+'</span>'
   }
   if(tag==='br')return '<br>';
@@ -254,7 +266,7 @@ const frqEditor=(()=>{
    ['Sum',String.raw`\sum_i x_i`,String.raw`\sum_{\placeholder{}}\placeholder{}`],
    ['Integral',String.raw`\int_a^b f(x)\,dx`,String.raw`\int_{\placeholder{}}^{\placeholder{}}\placeholder{}\,dx`]
   ];
-  const math=(tex,large=false)=>katex.renderToString((large?String.raw`\displaystyle `:'')+tex,{throwOnError:false,output:'html',trust:false,strict:'ignore',maxExpand:1000});
+  const math=(tex,large=false)=>renderMath((large?String.raw`\displaystyle `:'')+tex,{throwOnError:false,output:'html',trust:false,strict:'ignore',maxExpand:1000});
   const build=popup.querySelector('[data-eq-panel=build]');
   const symbolSection=([title,keys])=>`<section><h3>${title}</h3><div class="pt-equation-keys">${keys.map(([name,tex])=>`<button type="button" data-symbol="${attribute(tex)}" aria-label="Insert ${attribute(name)}" title="${attribute(name)}">${math(tex)}</button>`).join('')}</div></section>`;
   build.innerHTML=symbolSection(symbolGroups[0])+
@@ -292,7 +304,7 @@ const frqEditor=(()=>{
     if(tex.includes(String.raw`\placeholder`))throw Error('Fill every empty box before inserting.');
     if(field.errors?.length)throw Error('Check the formula for an incomplete part.');
     if(!window.katex)throw Error('Equation renderer is unavailable. Reload this page.');
-    katex.renderToString(tex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000});
+    renderMath(tex,{throwOnError:true,output:'htmlAndMathml',trust:false,strict:'ignore',maxExpand:1000});
     error.textContent='';submit.disabled=false
    }catch(e){error.textContent=e.message;submit.disabled=true}
   }

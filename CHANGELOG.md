@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-25 20:38 · mirror 性能优化（gzip 预压缩、分语言启动包、KaTeX 缓存）
+
+- 构建时为 dist 下 64KB 以上的 JS/HTML 生成 `.gz` 预压缩副本（共 13 个），支持预压缩的静态托管可直接下发压缩版：startup.js 4.23MB → 736KB，startup-en.js 4.23MB → 725KB，data.js 3.48MB → 486KB。GitHub Pages 本身会对文本资源做传输压缩，`.gz` 副本主要面向其他托管与离线分发。
+- 在线启动包按语言拆分：中文加载 startup.js、英文加载 startup-en.js，各只带本语言题库与界面文案，加载页按链接参数、个人选择与浏览器语言选包；离线包仍保留双语。构建版本哈希纳入 edition/build.py 本身，避免构建逻辑变化时旧缓存不失效。
+- FRQ 编辑器 KaTeX 渲染加有界缓存（最多 128 条、单条 32KB 上限，只缓存成功结果），重复公式不再重复渲染。
+- Muse 独立复验：`python3 build.py` 构建通过，dist 关键 JS 语法检查通过，13 个 `.gz` 逐一解压与原文件一致，public/dashboard/physics/g10/revision 测试通过，`git diff --check` 通过。真实浏览器里的加载失败重试点击未在本机验证（沙箱无法监听本地端口），逻辑经 Node 模拟验证语言选择、慢加载提示与失败提示。仅推 mirror，未合入 main 或发布到正式站。
+
 ## 2026-12-25 13:08 · mirror 学生端预览核验
 
 - 以 `7214894` 为预览基线。打开 `?lang=zh#g10` 可试做新生四专题短测，`?lang=zh#dashboard` 可查看近 16 周学习记录，`?lang=en#home` 可检查英文总览和置顶提示。

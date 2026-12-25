@@ -159,10 +159,13 @@ assert.notEqual(release,'3a66c114aa4e5096');
 assert(root.includes(`data-release="${release}"`));
 assert(root.includes(`startup.js?v=${release}`));
 const practiceData=fs.readFileSync('dist/data.js','utf8');
-const startup=fs.readFileSync('dist/startup.js','utf8');
-assert(startup.includes(practiceData),'Versioned startup must include the current practice data');
-assert(startup.includes(fs.readFileSync('dist/runtime.js','utf8')));
-assert(!startup.includes(fs.readFileSync('dist/mathlive.js','utf8')));
+for(const name of ['startup.js','startup-en.js']){
+ assert(root.includes(name+'?v='+release));
+ const startup=fs.readFileSync('dist/'+name,'utf8');
+ assert(startup.includes(practiceData.slice(practiceData.indexOf('const DIAGRAMS='))));
+ assert(!startup.includes('const BANK=isEnglish?'));
+ assert(!startup.includes(fs.readFileSync('dist/mathlive.js','utf8')));
+}
 const correctedFigures=[
  ['2d3a83c58bfbf7a888aa.svg','b4d1300cfc4fe430555f.svg'],
  ['f117997f90e921a32dac.svg','8fd1a8f66504cb761667.svg'],

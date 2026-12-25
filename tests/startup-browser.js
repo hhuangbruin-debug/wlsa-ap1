@@ -9,7 +9,7 @@ async function check(browser,lang){
  const guide=p.locator('.overview'),panel=p.locator('#ap-loading');
  let unblock;
  const hold=new Promise(resolve=>{unblock=resolve});
- await p.route('**/startup.js?*',async route=>{await hold;await route.abort()},{times:1});
+ await p.route(lang==='en'?'**/startup-en.js?*':'**/startup.js?*',async route=>{await hold;await route.abort()},{times:1});
  const start=Date.now();
  await p.goto(base+'?lang='+lang,{waitUntil:'commit'});
  await panel.waitFor();

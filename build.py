@@ -175,3 +175,16 @@ for filename in ('api/final-score.js','package.json','package-lock.json'):
  else:
   (P/filename).parent.mkdir(parents=True,exist_ok=True)
   shutil.copyfile(Path('score-service')/filename,P/filename)
+
+# Optional sidecars for hosts that support precompressed static assets.
+import gzip
+for sidecar in P.rglob("*.gz"):
+ if sidecar.name.endswith((".js.gz",".html.gz")) and not sidecar.with_suffix("").exists():
+  sidecar.unlink()
+for source in P.rglob("*"):
+ if source.suffix in (".js", ".html") and source.is_file():
+  sidecar=source.with_name(source.name+".gz")
+  if source.stat().st_size >= 64*1024:
+   sidecar.write_bytes(gzip.compress(source.read_bytes(),compresslevel=6,mtime=0))
+  else:
+   sidecar.unlink(missing_ok=True)

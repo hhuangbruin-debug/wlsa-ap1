@@ -23,11 +23,14 @@
   retry.hidden=false;retry.style.display="inline-flex";
  },8000);
  // The first successful render replaces the contents of main.
- document.addEventListener('DOMContentLoaded',()=>{
+ const script=document.createElement('script');
+ script.src=en?'startup-en.js?v={{VERSION}}':'startup.js?v={{VERSION}}';
+ script.onload=script.onerror=()=>{
   clearTimeout(timer);
   if(!panel.isConnected)return;
   status.textContent=en?'The guide could not start. Check your connection and reload.':'复习资料加载失败，请检查网络后重新加载。';
   retry.hidden=false;retry.style.display="inline-flex";
- },{once:true});
+ };
+ document.head.append(script);
 })();
 </script>

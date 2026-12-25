@@ -1,13 +1,15 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
-const src=['icons','data','runtime'].map(x=>fs.readFileSync('dist/'+x+'.js','utf8')).join('\n');
-assert(!/AP Classroom|Progress Checks?|raw\.githubusercontent\.com/i.test(src));
+const bilingual=['icons','data','runtime'].map(x=>fs.readFileSync('dist/'+x+'.js','utf8')).join('\n');
+assert(!/AP Classroom|Progress Checks?|raw\.githubusercontent\.com/i.test(bilingual));
 const noop=()=>{};
-for(const lang of ['zh','en']){
+for(const lang of ['zh','en'])for(const src of [
+ bilingual,fs.readFileSync(lang==='en'?'dist/startup-en.js':'dist/startup.js','utf8')
+]){
  const root={focus:noop},el={setAttribute:noop}, storage={getItem:()=>null,setItem:noop};
  const location={href:'https://example.org/?lang='+lang,hash:'#home',replace(s){this.target=s}};
  let render,questions;
  vm.runInNewContext(src.replace(/^render\(\);$/gm, 'expose(render,PRACTICE);render();'),{
-   document:{documentElement:{},querySelector:s=>s==='main'?root:s==='#lab'?null:el,querySelectorAll:()=>[],addEventListener:noop},
+   document:{compatMode:'CSS1Compat',documentElement:{dataset:{}},querySelector:s=>s==='main'?root:s==='#lab'?null:el,querySelectorAll:()=>[],addEventListener:noop},
    window:{addEventListener:noop,scrollTo:noop,localStorage:storage,sessionStorage:storage},history:{replaceState:noop},
    URL,location,console,localStorage:storage,sessionStorage:storage,cancelAnimationFrame:noop,requestAnimationFrame:noop,clearTimeout:noop,setTimeout:noop,
    expose(fn,bank){render=fn;questions=bank;

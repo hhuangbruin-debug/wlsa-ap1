@@ -258,19 +258,8 @@ extra_art = {key: artwork.pop(key) for key in list(artwork) if key.split(':')[0]
 compiled = compile_transcripts(transcripts, workbook_math, artwork)
 guides = compile_guides(practice)
 compile_extras(extra, compiled, workbook_math, extra_art, notes)
-(P / "data.js").write_text(
-    Path("materials/language.js").read_text()
-    + "\nconst BANK=isEnglish?"
-    + packed(english)
-    + ":"
-    + packed(data)
-    + ";\n"
-    + "const LESSONS=isEnglish?"
-    + packed(en_book)
-    + ":"
-    + packed(zh_book)
-    + ";\n"
-    + "const DIAGRAMS="
+shared_data = (
+    "const DIAGRAMS="
     + packed(diagrams)
     + ";\n"
     + "const PRACTICE="
@@ -291,6 +280,20 @@ compile_extras(extra, compiled, workbook_math, extra_art, notes)
     + packed(relationships)
     + ";\n"
     + Path("materials/relationships.js").read_text()
+)
+(P / "data.js").write_text(
+    Path("materials/language.js").read_text()
+    + "\nconst BANK=isEnglish?"
+    + packed(english)
+    + ":"
+    + packed(data)
+    + ";\n"
+    + "const LESSONS=isEnglish?"
+    + packed(en_book)
+    + ":"
+    + packed(zh_book)
+    + ";\n"
+    + shared_data
 )
 print(len(refs), "topics", len(eq), "expressions", sum(len(x) for x in data.values()), "records")
 if not (P / "app.js").exists() or not (P / "lab.js").exists():
@@ -340,6 +343,8 @@ html = html.replace(
 pattern = re.compile("|".join(map(re.escape, sorted(ui, key=len, reverse=True))))
 
 
+localized = {"zh": {}, "en": {}}
+
 def bilingual(target, names):
     zh = "\n".join(((Path("src") if name in ("lab","app") else P) / (name + ".js")).read_text() for name in names)
     en = pattern.sub(lambda match: ui[match[0]], zh)
@@ -372,6 +377,8 @@ def bilingual(target, names):
         assert zh.count("/*STUDY*/") == 1
         zh = zh.replace("/*STUDY*/", dashboard)
         en = en.replace("/*STUDY*/", dashboard)
+    for lang, code in (("zh", zh), ("en", en)):
+        localized[lang][target] = "(()=>{\n" + code + "\n})();"
     (P / target).write_text(
         "if(isEnglish){(()=>{\n" + en + "\n})();}else{(()=>{\n" + zh + "\n})();}"
     )
@@ -397,7 +404,7 @@ if include_final:
 # requests for scripts, styles, fonts and the unused classic hero image.
 startup = Path("materials/startup.html").read_text()
 version = hashlib.sha256(
-    startup.encode() + visits.encode() + html.encode() + b"".join((P / name).read_bytes() for name in files)
+    Path(__file__).read_bytes() + startup.encode() + visits.encode() + html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
     + b"".join(p.name.encode() + p.read_bytes() for p in sorted(mathlive_fonts.iterdir()) if p.is_file())
     + (b"".join(p.name.encode() + p.read_bytes() for p in sorted(teacher_dir.iterdir()) if p.is_file()) if teacher_api else b"")
@@ -415,13 +422,29 @@ online = online.replace("</body>", '<script src="refresh.js"></script></body>')
 # Preserve the order and exact selection of scripts for each build variant.
 scripts = re.findall(r'<script src="([^"]+\.js)"></script>', online)
 assert scripts[0] == "icons.js" and scripts[-2:] == ["runtime.js", "refresh.js"]
-(P / "startup.js").write_bytes(b"\n;\n".join((P / name).read_bytes() for name in scripts if name != "mathlive.js"))
+# Offline keeps both languages. Online only needs the selected lessons and UI.
+language = Path("materials/language.js").read_text()
+for lang, bank, lessons, filename in (
+    ("zh", data, zh_book, "startup.js"),
+    ("en", english, en_book, "startup-en.js"),
+):
+    parts = localized[lang]
+    # Keep the UI and data in sync even if another tab changes preferences mid-load.
+    selected = language[:language.index("const isEnglish =")] + "const isEnglish = " + json.dumps(lang == "en") + ";\n" + language[language.index("if (isEnglish) {"):]
+    parts["data.js"] = (
+        selected + "\nconst BANK=" + packed(bank) + ";\nconst LESSONS=" + packed(lessons) + ";\n" + shared_data
+    )
+    (P / filename).write_text("\n;\n".join(
+        parts[name] if name in parts else (P / name).read_text()
+        for name in scripts if name != "mathlive.js"
+    ))
+startup = startup.replace("{{VERSION}}", version)
 for name in scripts:
     online = online.replace(f'<script src="{name}"></script>', '')
 online = re.sub(r'<link rel="preload"[^>]+>', '', online)
 online = online.replace(
     '<link rel="stylesheet" href="edition.css">',
-    f'<script defer src="startup.js?v={version}"></script><style>' + (P / "edition.css").read_text() + '</style>',
+    '<style>' + (P / "edition.css").read_text() + '</style>',
 )
 online = online.replace(
     '<link rel="stylesheet" href="revision-notes/assets/katex.min.css">',

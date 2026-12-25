@@ -393,8 +393,11 @@ if include_final:
     if not student_site:
         files = [*files[:3], "local-exam-library/questions.js", *files[3:], "vercel.json"]
     files = ["final-paper.js", *files]
+# Keep the offline template intact. On the web, avoid a queue of blocking
+# requests for scripts, styles, fonts and the unused classic hero image.
+startup = Path("materials/startup.html").read_text()
 version = hashlib.sha256(
-    visits.encode() + html.encode() + b"".join((P / name).read_bytes() for name in files)
+    startup.encode() + visits.encode() + html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
     + b"".join(p.name.encode() + p.read_bytes() for p in sorted(mathlive_fonts.iterdir()) if p.is_file())
     + (b"".join(p.name.encode() + p.read_bytes() for p in sorted(teacher_dir.iterdir()) if p.is_file()) if teacher_api else b"")
@@ -409,12 +412,22 @@ if student_site:
 if include_final:
     online = online.replace('<script src="runtime.js">', '<script src="final-paper.js"></script><script src="runtime.js">')
 online = online.replace("</body>", '<script src="refresh.js"></script></body>')
+# Preserve the order and exact selection of scripts for each build variant.
+scripts = re.findall(r'<script src="([^"]+\.js)"></script>', online)
+assert scripts[0] == "icons.js" and scripts[-2:] == ["runtime.js", "refresh.js"]
+(P / "startup.js").write_bytes(b"\n;\n".join((P / name).read_bytes() for name in scripts if name != "mathlive.js"))
+for name in scripts:
+    online = online.replace(f'<script src="{name}"></script>', '')
+online = re.sub(r'<link rel="preload"[^>]+>', '', online)
 online = online.replace(
-    'href="revision-notes/assets/katex.min.css"',
-    'href="revision-notes/assets/katex.min.css?v=' + version + '"',
+    '<link rel="stylesheet" href="edition.css">',
+    f'<script defer src="startup.js?v={version}"></script><style>' + (P / "edition.css").read_text() + '</style>',
 )
-for name in files:
-    online = online.replace('"' + name + '"', '"' + name + "?v=" + version + '"')
+online = online.replace(
+    '<link rel="stylesheet" href="revision-notes/assets/katex.min.css">',
+    f"""<link rel="stylesheet" media="print" onload="this.media='all'" href="revision-notes/assets/katex.min.css?v={version}">""",
+)
+online = online.replace('tabindex="-1"></main>', 'tabindex="-1">' + startup + '</main>')
 (P / "index.html").write_text(online)
 (P / "release.json").write_text(
     json.dumps(

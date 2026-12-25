@@ -1,0 +1,33 @@
+<div id="ap-loading" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#f6f8fc;color:#152964;font:18px/1.6 system-ui">
+ <strong style="font-size:26px">AP Physics 1</strong>
+ <p role="status" style="margin:10px 0">正在加载复习资料…</p>
+ <button hidden style="margin:12px auto;padding:9px 24px;border:0;border-radius:10px;background:#152964;color:white;cursor:pointer;font:inherit">重新加载</button>
+</div>
+<script>
+(()=>{
+ const panel=document.getElementById('ap-loading');
+ const status=panel.querySelector('p'),retry=panel.querySelector('button');
+ let lang=new URL(location.href).searchParams.get('lang');
+ if(!['en','zh'].includes(lang))try{lang=localStorage.getItem('wlsa-ap1-language')}catch{}
+ const en=lang==='en';
+ if(en){
+  panel.lang='en';
+  status.textContent='Loading your study guide…';
+  retry.textContent='Reload';
+ }
+ retry.style.display="none";
+ retry.onclick=()=>location.reload();
+ const timer=setTimeout(()=>{
+  if(!panel.isConnected)return;
+  status.textContent=en?'Still loading. You can wait or reload.':'资料仍在加载，可以继续等待或重新加载。';
+  retry.hidden=false;retry.style.display="inline-flex";
+ },8000);
+ // The first successful render replaces the contents of main.
+ document.addEventListener('DOMContentLoaded',()=>{
+  clearTimeout(timer);
+  if(!panel.isConnected)return;
+  status.textContent=en?'The guide could not start. Check your connection and reload.':'复习资料加载失败，请检查网络后重新加载。';
+  retry.hidden=false;retry.style.display="inline-flex";
+ },{once:true});
+})();
+</script>

@@ -189,9 +189,30 @@ const frqEditor=(()=>{
   position();
   window.addEventListener('resize',position)
  }
- function openFrqEquation(button,insert,existing){
+ // Only written responses need MathLive. The offline package already loads it locally.
+ let editorLoad;
+ function loadEditor(){
+  if(window.MathfieldElement||customElements.get('math-field')||typeof embedded!=='undefined')return;
+  if(!editorLoad)editorLoad=new Promise(resolve=>{
+   const script=document.createElement('script');
+   script.src='mathlive.js?v='+release;
+   script.onload=script.onerror=()=>{editorLoad=null;script.remove();resolve()};
+   document.head.append(script);
+  });
+  return editorLoad;
+ }
+ async function openFrqEquation(button,insert,existing){
+  if(button.hasAttribute('aria-busy'))return;
+  const loading=loadEditor();
+  if(loading){
+   button.setAttribute('aria-busy','true');
+   flash('Loading the formula editor…');
+   await loading;
+   button.removeAttribute('aria-busy');
+   if(!button.isConnected||document.querySelector('dialog[open]'))return;
+  }
   const Mathfield=window.MathfieldElement||customElements.get('math-field');
-  if(!Mathfield)return flash('The formula editor did not load. Reload this page.');
+  if(!Mathfield)return flash('The formula editor did not load. Try again.');
   Mathfield.fontsDirectory=location.protocol==='file:'?null:new URL('mathlive-fonts/',document.baseURI).href;
   Mathfield.soundsDirectory=null;
   const displayPrefix=String.raw`\displaylines{`,arrayPrefix=String.raw`\begin{array}{l}`,arraySuffix=String.raw`\end{array}`;
@@ -343,6 +364,7 @@ const frqEditor=(()=>{
   const box=root.querySelector('#ptDraft');
   if(!box||box.dataset.ready)return;
   box.dataset.ready='true';
+  loadEditor();
   const toolbar=root.querySelector('.pt-format'),picker=root.querySelector('.pt-writing input[type=file]');
   let saved;
   function update(){

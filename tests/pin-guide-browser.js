@@ -21,7 +21,8 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
   assert.equal(await scene.getAttribute('data-gesture'),gesture);
   assert.equal(await l('#pg-title').innerText(),lang==='zh'?'置顶你的网站':'Pin your website');
   assert.equal(await l('#pg-title').evaluate(el=>getComputedStyle(el).textAlign),'center');
-  assert.equal(await l('#pg-steps').isVisible(),false);
+  assert.equal(await l('#pg-steps span').count(),2);
+  assert(await l('#pg-steps').isVisible());
   assert.equal(await l('.pin-guide select,.pg-benefit').count(),0);
   assert.equal(await l('.pg-done').innerText(),lang==='zh'?'我已置顶':'I’ve pinned it');
   assert(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth&&d.contains(document.activeElement)));
@@ -32,6 +33,14 @@ async function check(browser,lang,width,kind,gesture,userAgent,reduce=false){
    assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).every(a=>a.playState==='running')));
    // Measure only after the dialog's entrance scale has settled.
    await dialog.evaluate(d=>Promise.all(d.getAnimations().map(a=>a.finished)));
+   const caption=ms=>l('#pg-steps').evaluate((el,ms)=>{
+    for(const a of el.getAnimations({subtree:true})){a.pause();a.currentTime=ms}
+    return Array.from(el.children,e=>getComputedStyle(e).opacity);
+   },ms);
+   assert.deepEqual(await caption(0),['1','0']);
+   assert.deepEqual(await caption(3800),gesture==='drag'?['1','0']:['0','1']);
+   assert.deepEqual(await caption(6100),['0','1']);
+   assert.deepEqual(await caption(7600),['1','0']);
    const frame=ms=>scene.evaluate((el,ms)=>{
     const animations=el.getAnimations({subtree:true});
     for(const a of animations){a.pause();a.currentTime=ms}

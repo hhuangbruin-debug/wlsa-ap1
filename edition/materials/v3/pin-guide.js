@@ -27,13 +27,13 @@ const pinGuide=(()=>{
   const drag=kind==='safari', touch=kind.endsWith('Touch'), other=kind.startsWith('other');
   const action=kind==='chrome'?tr('Pin','固定'):tr('Pin Tab','固定标签页');
   const steps=drag?[
-   tr('Drag the AP Physics 1 tab to the far left.','按住上方的 AP Physics 1 标签页，拖到标签栏最左边。'),
-   tr('Let go when you see just the blue icon.','等标签页缩成蓝色图标，再松手。')
+   tr('Drag the tab to the far left','把标签页拖到最左边'),
+   tr('Release when it shrinks to an icon','缩成图标后松手')
   ]:[
-   touch?tr('Open the tab overview. Press and hold AP Physics 1.','打开标签页总览，长按 AP Physics 1 卡片。'):
-    tr('Right-click the AP Physics 1 tab at the top.','右键点击浏览器顶部的 AP Physics 1 标签页。'),
-   other?tr('Choose Pin Tab if available.','如果菜单里有「固定标签页」，点选它。'):
-    tr(`Choose <strong>${action}</strong> in the menu.`,`在菜单里点「<strong>${action}</strong>」。`)
+   touch?tr('In tab view, hold AP Physics 1','在标签页总览中长按本站卡片'):
+    tr('Right-click the AP Physics 1 tab','右键点击顶部的 AP Physics 1 标签页'),
+   other?tr('Choose Pin Tab if available','如有「固定标签页」，点选它'):
+    tr(`Choose “${action}”`,`选择「${action}」`)
   ];
   const icon='<img src="art/mark.svg" alt="">';
   const pageArt=`<div class="pg-paper"><span>AP Physics 1</span>${campus.plate(1)}</div>`;
@@ -52,8 +52,8 @@ const pinGuide=(()=>{
   scene.innerHTML=tabs+(drag?'':`<div class="pg-menu"><span>${tr('Duplicate','复制标签页')}</span><div>${campus.glyph(pin,18)}${action}</div><span>${tr('Close tab','关闭标签页')}</span></div>`)+
    `<div class="pg-pointer">${touch?'':campus.glyph('<path fill="#112349" stroke="white" stroke-width="1.35" d="M2 2 21 14l-8 1-4 7Z"/>',29)}</div>`;
   if(!touch)scene.querySelector('.pg-url span').textContent=location.host;
-  dialog.querySelector('#pg-steps').innerHTML=`<ol>${steps.map(step=>`<li><span>${step}</span></li>`).join('')}</ol>`+
-   (drag?`<p>${tr('No tab bar? Press ⌘T to open another tab.','看不到标签栏？按 ⌘T 多开一个标签页。')}</p>`:'');
+  dialog.querySelector('#pg-steps').innerHTML=steps.map(step=>`<span>${step}</span>`).join('');
+
  }
  function open(){
   if(page!=='home'||dlg.open||$('.pin-guide[open]'))return;
@@ -64,7 +64,7 @@ const pinGuide=(()=>{
   dialog.innerHTML=`<div class="pg-body">
    <h2 id="pg-title" tabindex="-1" autofocus>${tr('Pin your website','置顶你的网站')}</h2>
    <div class="pg-stage"><div class="pg-scene" aria-hidden="true"></div></div>
-   <div id="pg-steps" hidden></div>
+   <div id="pg-steps"></div>
    <div class="pg-actions"><button class="pg-later">${tr('Maybe later','稍后再说')}</button>
     <button class="pg-done">${tr('I’ve pinned it','我已置顶')}</button></div>
   </div>`;

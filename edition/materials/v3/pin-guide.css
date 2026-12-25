@@ -1,6 +1,6 @@
 .pin-launch{margin-right:auto;gap:6px;padding:0 11px;min-height:36px;border-radius:9px;color:var(--wlsa);font-weight:560;font-size:.9rem}
 .pin-launch svg{color:var(--accent)}
-dialog.pin-guide{width:min(550px,94vw);max-width:none;max-height:92dvh;margin:auto;border:0;border-radius:26px;background:#fff;box-shadow:0 24px 90px #10182830,0 2px 8px #1018280a;--wlsa:#1d1d1f;--text:#1d1d1f;--sub:#65656b;--pale:#f2f2f5;--accent:#0068d9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:contain}
+dialog.pin-guide{--demo:7.6s;width:min(550px,94vw);max-width:none;max-height:92dvh;margin:auto;border:0;border-radius:26px;background:#fff;box-shadow:0 24px 90px #10182830,0 2px 8px #1018280a;--wlsa:#1d1d1f;--text:#1d1d1f;--sub:#65656b;--pale:#f2f2f5;--accent:#0068d9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:contain}
 .pin-guide::backdrop{background:#14141942;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 .pg-body{padding:23px 26px 26px}
 #pg-title{outline:none;text-align:center;color:#1d1d1f;font-weight:650;font-size:clamp(1.4rem,5vw,1.75rem);line-height:1.3;margin:4px 0 0;letter-spacing:-.025em}
@@ -20,7 +20,7 @@ dialog.pin-guide{width:min(550px,94vw);max-width:none;max-height:92dvh;margin:au
 
 /* Keep pointer coordinates and tab travel relative to the same miniature window. */
 .pg-stage{margin-top:18px;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#f5f6f8,#e8ecf3)}
-.pg-scene{position:relative;container-type:inline-size;aspect-ratio:100/56;user-select:none;pointer-events:none;--demo:7.6s}
+.pg-scene{position:relative;container-type:inline-size;aspect-ratio:100/56;user-select:none;pointer-events:none;}
 .pg-browser,.pg-card{position:absolute;left:4cqw;top:4cqw;width:92cqw;height:48cqw;border-radius:3cqw;background:white;box-shadow:0 1.5cqw 4cqw #19203320,0 0 0 1px #19396416;overflow:hidden}
 .pg-strip{height:12cqw;background:#dce5f1;position:relative}
 .pg-current,.pg-other,.pg-plus{position:absolute;top:2cqw;height:10cqw;display:flex;align-items:center;justify-content:center;font-size:3.55cqw;line-height:1;white-space:nowrap;color:#4a6082}
@@ -33,7 +33,7 @@ dialog.pin-guide{width:min(550px,94vw);max-width:none;max-height:92dvh;margin:au
 .pg-paper{display:flex;align-items:center;justify-content:space-between;margin:2cqw 3cqw;padding:0 5cqw;height:16cqw;background:#f0f6ff;border-radius:2cqw;color:var(--wlsa);font-size:4.2cqw;font-weight:720;letter-spacing:-.04em}
 .pg-paper .chapter-art{width:28cqw;height:auto;margin:0;--spot:#4c88ec;--wash:#d8e8ff}
 
-.pg-actions{margin-top:22px;display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
+.pg-actions{margin-top:16px;display:grid;grid-template-columns:1fr 1.5fr;gap:10px}
 .pg-later{background:var(--pale);border-radius:24px;color:var(--wlsa);font-weight:500}
 .pg-bar,.pg-url,.pg-mobile-bar{display:flex;align-items:center;justify-content:space-between}
 .pg-bar{background:#fff;color:#465366;height:9cqw;padding:0 3cqw;font-size:3.6cqw;gap:3cqw;line-height:1}
@@ -161,3 +161,19 @@ dialog.pin-guide{width:min(550px,94vw);max-width:none;max-height:92dvh;margin:au
 @media(max-width:440px){
  .pg-actions{grid-template-columns:2fr 3fr}
 }
+
+#pg-steps{display:grid;margin-top:14px;text-align:center;color:#48484d;font-size:clamp(1rem,3vw,1.1rem);line-height:1.5}
+@media(prefers-reduced-motion:no-preference){
+ #pg-steps span{grid-area:1/1;animation:pg-caption-click var(--demo) infinite}
+ .pg-stage:has([data-gesture=drag])+#pg-steps span{animation-name:pg-caption-drag}
+ .pg-stage:has([data-gesture=hold])+#pg-steps span{animation-name:pg-caption-hold}
+ #pg-steps span+span{animation-name:pg-next-click}
+ .pg-stage:has([data-gesture=drag])+#pg-steps span+span{animation-name:pg-next-drag}
+ .pg-stage:has([data-gesture=hold])+#pg-steps span+span{animation-name:pg-next-hold}
+}
+@keyframes pg-caption-click{0%,30%{opacity:1}33%,100%{opacity:0}}
+@keyframes pg-next-click{0%,33%{opacity:0}36%,97%{opacity:1}100%{opacity:0}}
+@keyframes pg-caption-hold{0%,37%{opacity:1}40%,100%{opacity:0}}
+@keyframes pg-next-hold{0%,40%{opacity:0}43%,97%{opacity:1}100%{opacity:0}}
+@keyframes pg-caption-drag{0%,58%{opacity:1}61%,100%{opacity:0}}
+@keyframes pg-next-drag{0%,61%{opacity:0}64%,97%{opacity:1}100%{opacity:0}}

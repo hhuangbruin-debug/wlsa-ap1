@@ -413,3 +413,9 @@ footer .studentByline{font-size:.86rem}
 .prep .btn{max-width:100%;height:auto;min-height:44px;white-space:normal;margin:3px 0}
 .prep-options{display:grid;gap:6px;margin:16px 0}
 .prep-options .btn{justify-content:flex-start;border:1px solid #b5c7e1}
+.prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:16px}
+.prep-grid .prep-card{margin:0;padding:18px}
+.prep-grid h3{margin:0}
+.prep progress{display:block;width:100%;accent-color:#2463ce;margin:.6rem 0}
+.prep-card svg[role="img"]{display:block;max-width:100%;height:auto;margin:1rem auto}
+.prep-feedback{background:#eff5ff;border-left:4px solid #2463ce;padding:14px;margin:1rem 0}

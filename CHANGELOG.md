@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-25 20:53 · mirror 入学准备扩充
+
+- 新增数学与向量、动量入门，六模块各含双语学习卡、例题、图示和四道递进题，共 24 题。支持地图选题、即时解析、回看、按模块比较得分和只重做错题及不确定题。
+- 沿用 `wlsa-g10-prep-v1`，按题号保留旧答案，忽略旧版数字 step。新记录保存页面与重做进度，关闭保存后仅在内存中练习。
+- 只读核对远端 main（95fb2a3）。沙箱内 Node 同步管道阻塞，通过仓库外临时 NODE_OPTIONS 将相同输入以文件描述符传给 Pandoc 3.6.4，`python3 build.py` 通过。g10、public、dashboard、physics、revision 五组 Node 测试通过，覆盖中英文 VM 交互与旧记录。dist 全部 JS 语法、离线 ZIP 完整性、分片逐字节比对和 `git diff --check` 通过。
+- Muse 独立复验：重跑构建与五组测试通过，16 道新题与 6 个例题逐题核算无误。未做真实浏览器、手机布局及离线打开验证；仅推 mirror，未合入 main 或发布到正式站。
+
 ## 2026-12-25 20:38 · mirror 性能优化（gzip 预压缩、分语言启动包、KaTeX 缓存）
 
 - 构建时为 dist 下 64KB 以上的 JS/HTML 生成 `.gz` 预压缩副本（共 13 个），支持预压缩的静态托管可直接下发压缩版：startup.js 4.23MB → 736KB，startup-en.js 4.23MB → 725KB，data.js 3.48MB → 486KB。GitHub Pages 本身会对文本资源做传输压缩，`.gz` 副本主要面向其他托管与离线分发。

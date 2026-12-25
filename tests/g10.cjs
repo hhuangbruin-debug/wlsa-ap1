@@ -23,30 +23,91 @@ function open(lang){
  return {root,click,location};
 }
 let app=open('zh');
-assert.match(app.root.innerHTML,/无需登录，练习结果不参与分班/);
-assert.match(app.click('resume'),/E1/);
-assert.match(app.click('a1'),/E2/);
+assert.match(app.root.innerHTML,/模块地图/);
+assert.equal((app.root.innerHTML.match(/未开始/g)||[]).length,6);
+for(const m of 'MKFWPE'){
+ const card=app.click(m);
+ assert.match(card,/关键公式[\s\S]*例题[\s\S]*常见坑/);
+ assert.match(card,/role="img"/);
+ app.click('map');
+}
+app.click('M');
+assert.match(app.click('startM'),/M1/);
+assert.match(app.click('a1'),/答错/);
+assert.match(app.click('map'),/1 \/ 4 · 进行中/);
+assert.match(app.click('M1'),/整体除以/);
+assert.match(app.click('next'),/M2/);
+assert.match(app.click('a3'),/不确定[\s\S]*正确答案 · 5 N/);
 app.click('language');
 assert.match(app.location.url,/lang=en#g10/);
 app=open('en');
-assert.match(app.root.innerHTML,/E2/);
-assert.match(app.click('a0'),/K1/);
-assert.match(app.click('a3'),/K2/);
-assert.match(app.click('results'),/Not attempted/);
+assert.match(app.root.innerHTML,/Not sure[\s\S]*adjacent side/);
+assert.match(app.click('next'),/M3/);
+app.click('clear');
+const solutions={M:'0120',K:'2110',F:'0221',W:'1020',P:'1021',E:'1002'};
+for(const [m,solution] of Object.entries(solutions)){
+ const lesson=app.click(m);
+ assert.match(lesson,/Worked example/);
+ assert.match(lesson,/role="img"/);
+ assert.match(lesson,/aria-label=/);
+ assert.match(lesson,/Common pitfall/);
+ app.click('map');
+ let html=app.click('start'+m);
+ for(let i=0;i<4;i++){
+  const id=m+(i+1);
+  assert.ok(html.includes(id));
+  const a=({M1:1,M2:3,P4:0})[id]??solution[i];
+  html=app.click('a'+a);
+  assert.match(html,/Correct answer/);
+  assert.ok(html.includes(id));
+  assert.doesNotMatch(html,/[一-龥]/);
+  html=app.click('next');
+ }
+}
+const result=app.root.innerHTML;
+assert.match(result,/24 \/ 24 · Correct 21/);
+assert.match(result,/Weakest completed modules · Math & vectors/);
+assert.match(result,/Math & vectors · 2 \/ 4[\s\S]*Momentum basics · 3 \/ 4[\s\S]*Kinematics · 4 \/ 4/);
+assert.match(app.click('map'),/Needs review/);
+assert.match(app.root.innerHTML,/Mastered/);
+app.click('results');
+assert.match(app.click('retry'),/M1/);
+app.click('a0');
+assert.match(app.click('next'),/M2/);
+app=open('en');
+assert.doesNotMatch(app.root.innerHTML,/Correct answer/);
+app.click('a1');
+assert.match(app.click('next'),/P4/);
+app.click('a1');
+assert.match(app.click('next'),/All mastered/);
+assert.doesNotMatch(app.root.innerHTML,/data-prep="retry"/);
+const answers={E1:1,E2:0,K1:2,K2:1,F1:0,F2:3,W1:1,W2:0};
+data.set(key,JSON.stringify({step:8,answers}));
 app=open('zh');
-assert.match(app.root.innerHTML,/圈出速度变号点/);
-assert.match(app.click('resume'),/K2/);
-for(const a of [1,0,2,1,0])app.click('a'+a);
-assert.match(app.root.innerHTML,/8 \/ 8/);
-assert.match(app.click('resume'),/K1/);
-app.click('a2');
-assert.equal((app.click('results').match(/ · 正确<\/strong>/g)||[]).length,8);
+assert.match(app.root.innerHTML,/8 \/ 24 · 答对 7/);
+assert.match(app.click('startE'),/E3/);
+assert.deepEqual(JSON.parse(data.get(key)).answers,answers);
+app.click('map');
+assert.match(app.click('F2'),/正确答案 · 右，左/);
 app.click('clear');
 assert.ok(!data.has(key));
+app.click('startE');
+app.click('a1');
 app.click('save');
-app.click('resume');
-app.click('a0');
-assert.match(app.click('language'),/E2/);
-assert.match(app.click('results'),/Label each branch/);
 assert.ok(!data.has(key));
-console.log('G10 bilingual quiz passed');
+assert.match(app.click('language'),/Ohm’s law/);
+assert.match(app.click('next'),/E2/);
+app.click('a0');
+assert.ok(!data.has(key));
+app=open('zh');
+assert.match(app.root.innerHTML,/0 \/ 24/);
+for(const [m,solution] of Object.entries(solutions)){
+ app.click('start'+m);
+ for(const a of solution){
+  assert.match(app.click('a'+a),/正确答案/);
+  app.click('next');
+ }
+}
+assert.match(app.root.innerHTML,/全部已掌握/);
+app.click('clear');
+console.log('G10 bilingual placement prep passed');

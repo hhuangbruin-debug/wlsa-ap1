@@ -13,7 +13,7 @@ body>header{height:0;background:none;border:0;position:relative;z-index:42}
 .rail-name{padding:0 4px}
 .course-search{margin:30px 0 23px;gap:9px;color:#63728d;font-size:.83rem;background:#f6f8fc;border:1px solid var(--line);padding:0 10px;height:39px;flex:none;border-radius:8px}
 .course-search:hover{border-color:#aec6ed;color:var(--wlsa)}
-.course-search kbd{font-size:.7rem;background:white;color:#627490;border-color:var(--line)}
+.course-search kbd{font-size:.7rem;background:white;color:var(--muted);border-color:var(--line)}
 header .course-nav{display:flex;flex-direction:column;align-items:stretch;position:static;background:none;box-shadow:none;border:0;gap:4px;height:auto;padding:0 0 26px}
 header .course-nav a{height:42px;padding-inline:14px;gap:13px;color:var(--text);font-size:.92rem;font-weight:510;border-radius:8px}
 .course-nav a svg{color:#677897}
@@ -22,7 +22,7 @@ header .course-nav a:hover{background:#f3f6fd;color:var(--wlsa)}
 .course-nav a:hover span{transform:translateX(2px)}
 header .course-nav a[aria-current]{background:var(--pale);color:var(--wlsa);font-weight:670}
 .course-nav a[aria-current] svg{color:inherit}
-.course-nav div{margin:19px 13px 4px;color:#68758e;font-size:.75rem;letter-spacing:.055em}
+.course-nav div{margin:19px 13px 4px;color:var(--muted);font-size:.75rem;letter-spacing:.055em}
 .rail-bottom{margin-top:auto;border-top:1px solid var(--line);padding:19px 4px 3px;gap:9px}
 .rail-bottom img{height:38px;width:auto}
 .switch-locale{border:1px solid var(--line);height:32px;border-radius:7px;gap:5px;padding:0 8px;font-size:.78rem;font-weight:600;color:#304673}
@@ -59,7 +59,7 @@ progress::-moz-progress-bar{background:var(--accent)}
 .chapter-heading{margin:30px 0 16px}
 .chapter-heading h2{font-size:1.27rem;font-weight:670}
 .chapter-switch{background:#eaf0f8;border-radius:8px;gap:2px;padding:3px}
-.chapter-switch button{height:27px;width:34px;color:#657592;border-radius:6px}
+.chapter-switch button{height:27px;width:34px;color:var(--muted);border-radius:6px}
 .chapter-switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1529641a;color:var(--wlsa)}
 .chapters{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .chapter{--spot:#4c88ec;--wash:#d8e8ff;display:flex;position:relative;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:17px 19px;background:white;transition:transform .25s var(--ease),border-color .23s,box-shadow .23s}

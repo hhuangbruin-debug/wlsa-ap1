@@ -47,7 +47,7 @@
  border:1px solid #b2b2b2;border-radius:0;width:100%;margin:0
 }
 .pt-writing #ptDraft{height:auto;min-height:80px;max-height:350px;overflow:auto;cursor:text;caret-color:#333}
-.pt-writing #ptDraft:focus{outline:none;border-color:#324dc7;box-shadow:none}
+.pt-writing #ptDraft:focus{border-color:#324dc7;box-shadow:0 0 0 3px #324dc755}
 .pt-frq .pt-past-draft{margin:18px 0}
 :is(#ptDraft,.pt-past-draft) :is(div,p){font:inherit;margin:0;padding:0}
 :is(#ptDraft,.pt-past-draft) :is(b,strong){font-weight:700}

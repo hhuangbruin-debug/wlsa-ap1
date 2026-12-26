@@ -14,13 +14,13 @@
 .book-tools label {background:white; gap:10px; border:1px solid #d5deea; color:var(--pencil); padding:0 14px; border-radius:10px; min-height:46px}
 .book-tools label:focus-within {outline:3px solid #a6c4ff}
 .book-tools input {width:clamp(240px,24vw,350px); border:0; min-width:0; outline:none; color:var(--pen); background:transparent; font-size:1rem}
-.book-tools input::placeholder {color:#667a94}
+.book-tools input::placeholder {color:var(--muted)}
 .book-tools .btn {height:46px}
 .book-layout {display:grid; grid-template-columns:minmax(255px,24%) minmax(0,1fr); gap:clamp(22px,3vw,48px);align-items:start}
 .book-chapters {display:grid; gap:4px; position:sticky; top:calc(var(--nav) + 16px); max-height:calc(100svh - var(--nav) - 32px); overflow:auto}
 .book-chapters a {padding:12px; line-height:1.42; font-weight:580; display:flex; align-items:baseline; gap:14px; border-radius:9px; color:var(--pencil); font-size:1.025rem}
 .book-chapters a[aria-current],.book-chapters a:hover {background:#e7efff; color:var(--cobalt)}
-.book-chapters a:not([aria-current]) span {color:#647897}
+.book-chapters a:not([aria-current]) span {color:var(--muted)}
 .book-chapters span {font-size:.96rem; font-variant-numeric:tabular-nums}
 .book-chapters b {font-weight:inherit}
 .book-section+.book-section {margin-top:34px}

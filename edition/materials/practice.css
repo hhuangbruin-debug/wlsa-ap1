@@ -28,7 +28,7 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-search{flex:1;min-width:0;padding:0 14px;color:#5a6d87;gap:11px;transition:box-shadow .15s,border-color .15s}
 .pt-search:focus-within{box-shadow:0 0 0 3px #245fe916;border-color:#658eed;color:var(--accent)}
 #ptQuery{outline:0;padding:0;flex:1;min-width:0;height:100%;font-size:1.025rem;line-height:1.3;color:var(--ink);background:transparent;border:none;appearance:none}
-#ptQuery::placeholder{color:#647590}
+#ptQuery::placeholder{color:var(--muted)}
 #ptQuery::-webkit-search-cancel-button{appearance:auto;cursor:pointer}
 .pt-kinds{padding:4px}
 .pt-kinds button{height:100%;padding:0 20px;border-radius:8px;color:var(--pt-muted);font-size:.99rem;font-weight:580;min-width:72px}
@@ -43,7 +43,7 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-browse{display:grid;grid-template-columns:286px minmax(0,1fr);gap:22px;margin:21px 0 0;align-items:start}
 .pt-units{display:grid;padding:9px;background:white;border:var(--pt-border);border-radius:16px;gap:2px}
 .pt-units button{justify-content:flex-start;gap:16px;min-height:53px;padding:10px 14px;border-radius:10px;text-align:left;line-height:1.4;font-weight:540;font-size:1rem;color:#314260}
-.pt-units button>span{font-size:.96rem;color:#728099;font-weight:580;font-variant-numeric:tabular-nums}
+.pt-units button>span{font-size:.96rem;color:var(--muted);font-weight:580;font-variant-numeric:tabular-nums}
 .pt-units button:hover{background:#f5f8ff}
 .pt-units button[aria-pressed=true]{background:#eaf1ff;color:#1452d8;font-weight:660}
 .pt-units button[aria-pressed=true]>span{color:#1551d2}
@@ -68,7 +68,7 @@ main{--pt-border:1px solid #dce4f0;--pt-surface:#fff;--pt-muted:#52647e}
 .pt-topic-title strong,.pt-item strong{font-size:1.075rem;letter-spacing:-.015em;line-height:1.43;color:#17223b;font-weight:640}
 .pt-topic-title span{line-height:1.4;font-size:.94rem;font-variant-numeric:tabular-nums}
 .pt-go,.pt-status{display:inline-flex;justify-content:flex-end;align-items:center;white-space:nowrap}
-.pt-status{font-size:.95rem;font-weight:480;color:#697892}
+.pt-status{font-size:.95rem;font-weight:480;color:var(--muted)}
 .pt-status.due{color:#ba4b0d}
 .pt-status.ok{color:#087659}
 .pt-status.on{color:#2752a6}
@@ -309,7 +309,7 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 /* The bank applies to a whole round, above topic-level filters. */
 .pt-banks{display:inline-flex;align-items:stretch;max-width:100%;padding:4px;gap:3px;border:var(--pt-border);border-radius:13px;background:white}
 .pt-banks button{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 15px;border-radius:9px;font-size:1rem;font-weight:590;color:#405574;line-height:1.35}
-.pt-banks button span{font-size:.94rem;font-variant-numeric:tabular-nums;color:#607494;font-weight:510}
+.pt-banks button span{font-size:.94rem;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:510}
 .pt-banks button:hover{color:#1746b4;background:#f2f6fd}
 .pt-banks button[aria-pressed=true]{background:#e6efff;color:#144ace}
 .pt-banks button[aria-pressed=true] span{color:#2055ba}

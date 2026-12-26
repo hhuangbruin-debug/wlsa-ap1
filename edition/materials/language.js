@@ -13,6 +13,15 @@ if (isEnglish) {
  document.querySelector('meta[name="description"]').content =
   'AP Physics 1 review by Henry Huang, WLSA Shanghai Academy. Concepts, equations, interactive models and topic-based practice.';
 }
+const skipLink = document.querySelector('.skip-link');
+if (skipLink) {
+ if (isEnglish) skipLink.textContent = 'Skip to main content';
+ skipLink.onclick = () => {
+  const main = document.getElementById('main-content');
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start'});
+ };
+}
 function switchLanguage(){
  const url = new URL(location.href);
  const next = isEnglish ? 'zh' : 'en';

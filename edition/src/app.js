@@ -60,20 +60,20 @@ function frame(){
   $('footer').innerHTML=courses.footer();
   return;
  }
- $('footer').innerHTML=`<div><b>${wm} · V3.0</b>${students}<p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a><a href="#ai">AI study</a>${download}</div>`
+ $('footer').innerHTML=`<div><b>${wm} · V3.0</b>${students}<p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a><a href="#ai">学习助手</a>${download}</div>`
 }
 function home(){
  let t=T.find(t=>!done(t));if(id(state.last)&&!done(id(state.last)))t=id(state.last);
  return `<section class="hero"><div class="sky" aria-hidden="true">
  <svg viewBox="0 0 1320 350" preserveAspectRatio="none" fill="none"><defs><linearGradient id="orbit"><stop stop-color="#5894ff" stop-opacity="0"/><stop offset=".24" stop-color="#71aeff" stop-opacity=".64"/><stop offset=".76" stop-color="#eaf9ff" stop-opacity=".94"/><stop offset="1" stop-color="#bceaff" stop-opacity=".15"/></linearGradient><filter id="glow" x="-600%" y="-600%" width="1200%" height="1200%"><feGaussianBlur stdDeviation="5"/></filter></defs><g stroke="url(#orbit)"><path d="M470 355Q852 -56 1375 105" stroke-width="1.1" opacity=".8" stroke-dasharray="5.2 5.6"/><path d="M435 315Q985 404 1247 -62" opacity=".68"/><path d="M396 349Q823 -111 1341 47" opacity=".24"/></g><g fill="#84deff"><circle cx="704" cy="158.3" r="9" filter="url(#glow)"/><circle cx="704" cy="158.3" r="3.4" fill="white"/><circle cx="1169" cy="58" r="8" filter="url(#glow)"/><circle cx="1169" cy="58" r="2.7" fill="white"/></g></svg>
- <img src="${img('sat.webp')}" alt=""></div><div class="copy"><div class="edition">${ic('GraduationCap',17)}2027 考纲版 · V3.0</div>
+ <img src="${img('sat.webp')}" decoding="async" alt=""></div><div class="copy"><div class="edition">${ic('GraduationCap',17)}2027 考纲版 · V3.0</div>
  <h1>AP Physics 1 <span>复习指南</span></h1><div class="meta"><span>8 个单元</span><i></i><span>43 个核心考点</span><i></i><span>${M.length} 个重点模型</span><i></i><span>${PRACTICE.length} 道专项练习题</span></div>
  <div class="actions">${btn('practice',nav.practice,'NotebookPen')}${btn(t?t.id:'concepts',!t?'回顾考点':state.last?'继续复习':'开始复习','BookOpen','ghost')}${btn('guide','考试指南','CalendarDays','ghost')}</div></div>${stamp}</section>
  ${reviewHandbook()}${classicMenu()}
  <a class="pathEntry studyEntry" href="#dashboard">${ic("ChartPie")} ${study.title} <span>练习达标 ${practiceUI.masteredCount()} / ${practiceUI.capacity()} →</span></a><div class="titlebar"><h2>单元复习</h2><div class="prog"><span>复习进度</span><progress value="${state.done.length}" max="43" aria-label="已掌握的考点数"></progress><span><b>${state.done.length}</b> / 43</span></div><div class="views">${['grid','list'].map((k,j)=>`<button data-view="${k}" aria-label="${j?'列表':'网格'}视图" aria-pressed="${state.view===k}">${ic(j?'List':'LayoutGrid')}</button>`).join('')}</div></div>
  <section class="units ${state.view}">${U.map(u=>`<a href="#${u.id}" class="unit c${u.n}"><div class="cardtop">${tag(u)}<span class="weight" title="选择题权重">${ic('ChartPie',15)}${u.weight}</span></div>
  <div class="title"><h3>${u.name}</h3><p>${u.en}</p></div><div class="info">${ic(count(u)===u.topics.length?'CircleCheck':'Layers',16)}${count(u)?count(u)+' / '+u.topics.length+' 已掌握':u.topics.length+' 个考点'}</div>
- <div class="art"><img src="${img(u.n+'.webp')}" alt=""></div></a>`).join('')}</section><div class="below"><span>${ic('ChartPie',16)} 单元占比为选择题（MCQ）考查权重。</span><a href="#guide/sources">查看官方考纲</a></div>`
+ <div class="art"><img loading="lazy" decoding="async" src="${img(u.n+'.webp')}" alt=""></div></a>`).join('')}</section><div class="below"><span>${ic('ChartPie',16)} 单元占比为选择题（MCQ）考查权重。</span><a href="#guide/sources">查看官方考纲</a></div>`
 }
 const heading=(h,p,act='')=>`<div class="heading"><div><h1>${h}</h1><p>${p}</p></div><div>${act}${stamp}</div></div>`;
 const crumb=arr=>`<div class="crumb"><a href="#home">复习总览</a>${arr.map(([url,label])=>ic('ChevronRight',14)+(url?`<a href="#${url}">${label}</a>`:label)).join('')}${stamp}</div>`;

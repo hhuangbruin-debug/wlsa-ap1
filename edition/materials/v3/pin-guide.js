@@ -102,8 +102,14 @@ const pinGuide=(()=>{
   dialog.querySelector('#pg-steps').innerHTML=steps.map(step=>`<span>${step}</span>`).join('');
 
  }
- function open(){
-  if(page!=='home'||dlg.open||$('.pin-guide[open]'))return;
+ function open(reminder=false){
+  if(page!=='home'||dlg.open||$('.course-picker-list[open]'))return;
+  const previous=$('.pin-guide[open]');
+  if(previous){
+   if(reminder||!previous.classList.contains('pg-intro'))return;
+   previous.close();
+   previous.remove();
+  }
   const dialog=document.createElement('dialog');
   dialog.className='pin-guide';
   dialog.setAttribute('aria-labelledby','pg-title');
@@ -122,14 +128,31 @@ const pinGuide=(()=>{
    close();
   };
   dialog.onclick=e=>{if(e.target===dialog)close()};
-  dialog.onkeydown=e=>e.stopPropagation();
+  const dismiss=e=>{
+   if(e.type==='keydown'){
+    if(e.key==='Escape'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'))close();
+   }else if(!dialog.contains(e.target)&&!e.target.closest('.pin-launch'))close();
+  };
+  // Only a deliberate replay is modal. The introductory reminder must not
+  // swallow site shortcuts, even when focus is on one of its buttons.
+  if(!reminder)dialog.onkeydown=e=>e.stopPropagation();
   dialog.onclose=()=>{
    window.removeEventListener('hashchange',close);
+   document.removeEventListener('pointerdown',dismiss,true);
+   document.removeEventListener('click',dismiss,true);
+   document.removeEventListener('keydown',dismiss,true);
    dialog.remove();
   };
   draw(dialog,browser());
   document.body.append(dialog);
-  dialog.showModal();
+  if(reminder){
+   // The automatic reminder must leave the course switcher and navigation usable.
+   dialog.classList.add('pg-intro');
+   dialog.show();
+   document.addEventListener('pointerdown',dismiss,true);
+   document.addEventListener('click',dismiss,true);
+   document.addEventListener('keydown',dismiss,true);
+  }else dialog.showModal();
   window.addEventListener('hashchange',close);
   // A dismissal defers the next reminder for a week. Confirmation is permanent on this device.
   try{if(localStorage.getItem(seenKey)!=='pinned')localStorage.setItem(seenKey,String(Date.now()+7*86400000))}catch{}
@@ -138,7 +161,8 @@ const pinGuide=(()=>{
   // Only on initial overview loads, never on a return from a lesson or a timed exam.
   if(page!=='home'||!available()||finalExam?.blocksAI()||mockExam?.blocksAI())return;
   const url=new URL(location.href);
-  if(url.searchParams.get('pin')==='1'){
+  const demo=url.searchParams.get('pin')==='1';
+  if(demo){
    // A shared demo link should not keep reopening on reload or language changes.
    url.searchParams.delete('pin');
    try{history.replaceState(history.state,'',url)}catch{}
@@ -148,7 +172,7 @@ const pinGuide=(()=>{
     if(reminder==='pinned'||Number(reminder)>Date.now())return;
    }catch{return}
   }
-  open();
+  open(!demo);
  }
  return {button,open,welcome};
 })();

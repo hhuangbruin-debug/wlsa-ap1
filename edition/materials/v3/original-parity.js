@@ -1208,7 +1208,7 @@ const hoops=(()=>{
 
 // Course navigation, learning shortcuts and interactive illustrations.
 const campus=(()=>{
- const tr=trLevel;
+ const tr=courses.translate;
  const glyph=(paths,n=20)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
  const arrow=glyph('<path d="M4 12h16m-6-6 6 6-6 6"/>',17);
  const logo=`<svg width="35" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><g transform="rotate(-36 20 20)" stroke="var(--wlsa)" stroke-width="2.1"><ellipse cx="20" cy="20" rx="20" ry="9.4"/><ellipse cx="20" cy="20" rx="9.4" ry="19.6"/></g><circle cx="20" cy="20" r="4" fill="var(--wlsa)"/><circle cx="33.4" cy="9.2" r="3.7" fill="var(--accent)" stroke="white" stroke-width="1.2"/></svg>`;
@@ -1219,7 +1219,6 @@ const campus=(()=>{
   mock:glyph('<circle cx="12" cy="14" r="8.25"/><path d="M12 10v4l3 2M9 2h6m-3 0v3m7 3 1.6-1.7"/>'),
   guide:ic('CalendarDays',19), practice:ic('NotebookPen',19), formulas:ic('Sigma',20), concepts:ic('BookOpen',19),revision:ic('BookOpen',19),saved:ic('Bookmark',19),'practice/wrong':ic('History',19)
  };
- const brand=`<a class="course-brand" href="#home" aria-label="AP Physics 1">${logo}<span>AP Physics 1</span></a>`;
  function dueCount(){
   const now=Date.now();
   return new Set(study.mistakes().filter(e=>e.due<=now).map(e=>e.key)).size;
@@ -1234,29 +1233,31 @@ const campus=(()=>{
    <a class="course-btn" href="#practice">${tr('Practice','专项练习')}${arrow}</a></section>`
  }
  function navigation(active){
-  const due=dueCount();
+  const brand=courses.brand(logo),separate=courses.separate();
+  const searchKey=/Mac|iPhone|iPad/.test(globalThis.navigator?.platform||'')?'⌘ K':'Ctrl K';
+  const due=separate?0:dueCount();
   const here=active==='practice'&&route[1]==='wrong'?'practice/wrong':active;
   const labels={...nav,home:tr('Overview','复习总览'),revision:tr('Textbook notes','教材原文笔记'),practice:tr('Practice','专项练习'),mock:tr('Mock exam','模拟考试'),guide:tr('Exam guide','考试指南'),saved:tr('Bookmarks','我的收藏'),dashboard:study.title,'practice/wrong':tr('Review','错题本')};
   const link=k=>k==='mock'&&!mockExam?unavailable(labels.mock):`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span>${k==='practice/wrong'&&due?`<b class="due-badge" aria-label="${tr(due+' due today','今日到期 '+due+' 道')}">${due}</b>`:''}</a>`;
   const menu=`<button class="course-menu" data-do="menu" aria-label="${tr('Menu','菜单')}" aria-expanded="false" aria-controls="courseNav">${ic('Menu',22)}</button>`;
-  return `<div class="mobile-head">${menu}${brand}<a href="#practice" class="mob-practice">${labels.practice}</a>${mockExam?`<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a>`:unavailable(tr('Mock','模考'),true)}<button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
+  return `<div class="mobile-head">${menu}${brand}${separate?'':`<a href="#practice" class="mob-practice">${labels.practice}</a>${mockExam?`<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a>`:unavailable(tr('Mock','模考'),true)}`}<button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
    <button class="rail-shade" tabindex="-1" data-do="menu" aria-label="${tr('Close','关闭')}"></button>
    <div class="course-rail" id="courseNav">
     <div class="rail-name">${brand}<button data-do="menu" aria-label="${tr('Close','关闭')}">${ic('X')}</button></div>
-    <button class="course-search" data-do="search">${ic('Search',17)}${tr('Search topics','搜索考点')}<kbd>⌘ K</kbd></button>
+    <button class="course-search" data-do="search" aria-keyshortcuts="Meta+K Control+K">${ic('Search',17)}${tr('Search topics','搜索考点')}<kbd>${searchKey}</kbd></button>
     <nav class="course-nav" aria-label="${tr('Course','课程')}">
-     ${g10 ? g10.links(here) : ''}
+     ${separate?courses.nav(symbols):`<div>${tr('Course','课程')}</div>
      ${['home','concepts','revision','models','formulas'].map(link).join('')}
      <div>${tr('Practice','训练')}</div>${['practice','mock','practice/wrong'].map(link).join('')}
-     <div>${tr('My study','学习')}</div>${['dashboard','saved','guide'].map(link).join('')}
+     <div>${tr('My study','学习')}</div>${['dashboard','saved','guide'].map(link).join('')}`}
     </nav>
     <div class="rail-bottom"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="92">${lang(true)}</div>
-   </div>`
+   </div>${courses.picker()}`
  }
  function menu(){
   const open=$('.course-rail').classList.toggle('open');
   $('.course-menu').setAttribute('aria-expanded',String(open));
-  $(open?'.rail-name button':'.course-menu').focus({preventScroll:true});
+  $(open?'.rail-name [data-do=menu]':'.course-menu').focus({preventScroll:true});
  }
  // Small chapter plates share an ink line and two spot colours.
  const plates=[
@@ -1327,6 +1328,12 @@ const campus=(()=>{
   document.body.dataset.screen=page;
   const reader=!!root.querySelector('.pt-work');
   document.body.classList.toggle('full-reader',reader);
+  // Scroll the index itself, leaving the page and saved reading position alone.
+  const rail=$('.course-nav'),selected=rail?.querySelector?.('[aria-current="page"]');
+  if(selected&&rail.scrollHeight>rail.clientHeight){
+   const overflow=selected.getBoundingClientRect().bottom-rail.getBoundingClientRect().bottom;
+   if(overflow>0)rail.scrollTop=overflow+12;
+  }
   hoops.mount(page==='home'?root.querySelector('.hoop-slot'):null);
   if(stay||reader||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
   root.animate?.([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:225,easing:'ease-out'});

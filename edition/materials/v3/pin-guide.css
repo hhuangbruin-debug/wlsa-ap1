@@ -271,3 +271,19 @@ dialog.pin-guide{--demo:7.6s;width:min(550px,94vw);max-width:none;max-height:92d
  .pg-scene .pg-menu{background:#333337f5;color:#eee}
  .pg-scene .pg-current img{background:#eeeef1}
 }
+
+/* First visit only. A deliberate replay still uses the centered modal. */
+dialog.pin-guide.pg-intro{
+ position:fixed;inset:auto max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) auto;
+ width:min(414px,calc(100vw - 36px));margin:0;max-height:calc(100dvh - 86px);
+ border:1px solid #8394ae41;border-radius:21px;z-index:38;
+ box-shadow:0 16px 60px -9px #15295340,0 3px 10px #17254610
+}
+.pg-intro .pg-body{padding:17px 18px 18px}
+.pg-intro #pg-title{font-size:1.32rem;margin:0}
+.pg-intro .pg-stage{margin-top:13px}
+.pg-intro .pg-actions{margin-top:12px}
+@media(max-width:540px){
+ dialog.pin-guide.pg-intro{right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 20px)}
+ .pg-intro .pg-body{padding:14px}
+}

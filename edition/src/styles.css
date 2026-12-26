@@ -8,7 +8,7 @@
 :root{--ink:#111d33;--text:#34435c;--sub:#5b6a82;--muted:#748298;--line:#dfe5ef;--bg:#f6f8fc;--accent:#235fea;--pale:#eaf1ff;--nav:74px;--rad:16px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.62;overflow-wrap:break-word}
-body:has(dialog[open]){overflow:hidden}
+body:has(dialog[open]:not(.pg-intro)){overflow:hidden}
 button,select,input{font:inherit;color:inherit}button,a,summary,input,select{-webkit-tap-highlight-color:transparent}button,a,summary,select{cursor:pointer}
 button,a{border:0;color:inherit;outline-offset:3px;transition:color .17s,background .17s,border-color .17s,box-shadow .17s,transform .17s}
 button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;padding:0}a{text-decoration:none}

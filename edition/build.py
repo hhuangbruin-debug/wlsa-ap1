@@ -310,9 +310,20 @@ def uri(p):
     return "data:" + t + ";base64," + base64.b64encode(p.read_bytes()).decode()
 
 
+# The course illustrations are local, versioned assets. Keep them out of the
+# existing classic edition and include the exact same images in the offline HTML.
+instruments = Path("materials/v3/instruments")
+instrument_files = sorted(instruments.glob("*.webp"))
+expected = {name + "-small" for name in ["home", "ap2", "mechanics", "em", "g10"]}
+expected.update(["ap2", "mechanics", "em", "g10"])
+assert {p.stem for p in instrument_files} == expected
+(P / "instruments").mkdir(exist_ok=True)
+for image in instrument_files:
+    shutil.copyfile(image, P / "instruments" / image.name)
+
 assets = {
     str(p.relative_to(P)): uri(p)
-    for s in ["art", "fonts"]
+    for s in ["art", "fonts", "instruments"]
     for p in (P / s).glob("*")
     if p.suffix in [".svg", ".webp", ".otf", ".woff2"]
 }
@@ -333,6 +344,7 @@ html = html.replace(
     + Path("materials/v3/lessons.css").read_text()
     + Path("materials/v3/original-parity.css").read_text()
     + Path("materials/v3/pin-guide.css").read_text()
+    + Path("materials/v3/courses.css").read_text()
     + (Path("materials/v3/mock-closed.css").read_text() if student_site else "")
     + (Path("materials/v3/final-exam.css").read_text() if include_final else "")
     + Path("materials/v3/revision.css").read_text()
@@ -355,6 +367,7 @@ def bilingual(target, names):
                   "v3/revision-questions", "v3/revision", "ai-study", "v3/pin-guide")
         modules = [Path("materials/" + s + ".js").read_text() for s in shared]
         modules.append(Path("materials/g10.js").read_text() if os.getenv("AP1_G10") != "0" else "const g10=null;")
+        modules += [Path("materials/v3/" + name + ".js").read_text() for name in ("course-units", "courses")]
         parity = Path("materials/v3/original-parity.js").read_text()
         if student_site:
             # Practice review also uses the annotation tools in this file.
@@ -406,6 +419,7 @@ startup = Path("materials/startup.html").read_text()
 version = hashlib.sha256(
     Path(__file__).read_bytes() + startup.encode() + visits.encode() + html.encode() + b"".join((P / name).read_bytes() for name in files)
     + b"".join(str(p.relative_to(P)).encode() + p.read_bytes() for p in sorted((P / "revision-notes").rglob("*")) if p.is_file())
+    + b"".join(p.name.encode() + p.read_bytes() for p in instrument_files)
     + b"".join(p.name.encode() + p.read_bytes() for p in sorted(mathlive_fonts.iterdir()) if p.is_file())
     + (b"".join(p.name.encode() + p.read_bytes() for p in sorted(teacher_dir.iterdir()) if p.is_file()) if teacher_api else b"")
 ).hexdigest()[:16]
@@ -496,7 +510,7 @@ html = html.replace('<script src="local-exam-library/questions.js"></script>', '
 html = html.replace(
     "<body>",
     "<body><script>const embedded="
-    + json.dumps({k: v for k, v in assets.items() if k.startswith("art/")})
+    + json.dumps({k: v for k, v in assets.items() if k.startswith(("art/", "instruments/"))})
     + ";</script>",
 )
 for script in ["icons", "data", "equations", "runtime"]:

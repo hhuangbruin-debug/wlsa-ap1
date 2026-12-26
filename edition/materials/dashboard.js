@@ -57,7 +57,8 @@ const study = (()=>{
  let start=Date.now(),last=start,active=0;
  function tick(){
   const now=Date.now(),dt=Math.min(20,Math.floor((now-start)/1000));
-  if(dt>0&&now-last<=90000&&!document.hidden&&document.hasFocus()){
+  // The AP1 log must not accumulate placement or other courses' study time.
+  if(dt>0&&!courses.separate()&&now-last<=90000&&!document.hidden&&document.hasFocus()){
    log.seconds[today()]=(log.seconds[today()]||0)+dt;active+=dt;saveLog()
   }
   if(dt>0)start=now

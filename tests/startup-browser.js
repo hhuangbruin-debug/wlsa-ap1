@@ -18,8 +18,11 @@ async function check(browser,lang){
  await reload.waitFor({timeout:12000});
  assert.match(await panel.innerText(),lang==='zh'?/仍在加载/:/Still loading/);
  unblock();
- await p.waitForLoadState('domcontentloaded');
- assert.match(await panel.innerText(),lang==='zh'?/失败/:/could not start/);
+ // The language bundle is loaded dynamically. DOMContentLoaded can precede
+ // its error event, particularly in WebKit. Wait for the visible error itself.
+ const failure=lang==='zh'?/失败/:/could not start/;
+ await panel.locator('[role=status]').filter({hasText:failure}).waitFor({timeout:4000});
+ assert.match(await panel.innerText(),failure);
  await reload.click();
  await guide.waitFor();
  assert.equal(await panel.count(),0);

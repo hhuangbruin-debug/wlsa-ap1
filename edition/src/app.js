@@ -10,7 +10,9 @@ const groups={MR:['数学推导','Mathematical Routines','从物理定律出发�
 const nav={home:'复习总览',concepts:'核心概念',revision:'教材原文笔记',models:'重点模型',practice:'专项练习',mock:'Mock Exam',formulas:'公式速查'},kind={t:'考点',m:'模型',u:'单元'};
 const DB=[...U,...T,...M],id=k=>DB.find(t=>t.id===k),unit=x=>U[+(x.n||x.ref[0])-1],topic=x=>T.find(t=>t.ref===x.ref),name=x=>x.name||topic(x).name+' · '+x.type;
 const wm='Henry Huang · WLSA Shanghai Academy',students=`<span class="studentByline" lang="en">Student Collaborators: <span>Victor Dong</span>, <span>Kenneth Yao</span>, <span>Silas Hao</span></span>`,stamp=`<span class="wm">${wm}${students}</span>`,official='https://apcentral.collegeboard.org/courses/ap-physics-1',pdf='https://apcentral.collegeboard.org/media/pdf/ap-physics-1-';
-const img=s=>typeof embedded==='undefined'?'art/'+s:embedded['art/'+s],download=typeof embedded==='undefined'?`<a href="offline-parts.json?v=${release||'2'}" data-do="download">下载离线版</a>`:'';
+const img=s=>typeof embedded==='undefined'?'art/'+s:embedded['art/'+s];
+const offlineLink=label=>typeof embedded==='undefined'?`<a href="offline-parts.json?v=${release||'2'}" data-do="download">${label}</a>`:'';
+const download=offlineLink('下载离线版');
 let downloading=false;
 async function downloadOffline(link){
  if(downloading)return;
@@ -54,6 +56,10 @@ const tag=u=>`<span class="tag c${u.n}">UNIT ${u.n}</span>`;
 function frame(){
  const active=({t:'concepts',u:'concepts',m:'models'})[id(page)?.id[0]]||page;
  $('header').innerHTML=campus.navigation(active);
+ if(courses.separate()){
+  $('footer').innerHTML=courses.footer();
+  return;
+ }
  $('footer').innerHTML=`<div><b>${wm} · V3.0</b>${students}<p>${temporary?'浏览器存储不可用，进度仅在本次访问中保留。':'复习进度、收藏和答题记录仅保存在当前浏览器。'}</p></div><div class="links"><a href="#guide">考试指南</a><a href="#guide/sources">考纲来源</a><a href="#practice/wrong">错题本</a><a href="#ai">AI study</a>${download}</div>`
 }
 function home(){
@@ -125,7 +131,7 @@ function render(stay=false){
  }
  if(page!=='practice')practiceUI.leave();
  let x=id(page),k=x?.id[0];
- let fn={g10:g10?.view,mock:mockExam?.view??campus.mockClosed,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
+ let fn={ap2:courses.view,mechanics:courses.view,em:courses.view,g10:g10?.view,mock:mockExam?.view??campus.mockClosed,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
  examTools.unmount();
  finalExam?.unmount();
@@ -138,14 +144,15 @@ function render(stay=false){
  finalExam?.mount();
  aiStudy.sync();
  const reader=practiceUI.inReader()||mockExam?.testing()||!!$('.fe-reader');
- document.documentElement.lang=reader||isEnglish?'en':'zh-CN';
- dlg.setAttribute('aria-label',reader?'Practice tools':searchLabel);
- document.title=(page==='g10'&&g10?g10.title():page==='mock'?'Mock Exam':reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
+ document.documentElement.lang=reader||courses.english()?'en':'zh-CN';
+ dlg.setAttribute('aria-label',reader?'Practice tools':courses.separate()?courses.searchLabel():searchLabel);
+ document.title=courses.separate()?courses.title()+' | Henry Huang':(page==='mock'?'Mock Exam':reader?'Practice':x?name(x):nav[page]||({guide:'考试指南',saved:'我的收藏'})[page]||'复习指南')+' · AP Physics 1 | Henry Huang';
  if($('#lab'))createLab(unit(x).n,x.id);
  // Wait for the textbook script before consuming a deep link or a saved position.
  if(page==='revision'&&!revisionUI.mount(position))return;
  if(pageHistory)pageHistory.restoring=null;
  if(!stay&&page!=='revision'){
+  const reviewed=page==='g10'&&root.querySelector?.('.prep-review[data-reviewed]');
   root.focus({preventScroll:true});
   if(position){
    const search=$('#bookSearch');
@@ -154,6 +161,9 @@ function render(stay=false){
     search.dispatchEvent(new Event('input',{bubbles:true}))
    }
    window.scrollTo(0,position.y)
+  }else if(reviewed){
+   reviewed.querySelector('summary').focus({preventScroll:true});
+   reviewed.scrollIntoView({block:'nearest'});
   }else if(page==='guide'&&route[1]==='sources')$('#sources').scrollIntoView();
   else if(previous===page&&['concepts','models','formulas'].includes(page)){
    const list=$('#bookResults')||$('.group');
@@ -167,11 +177,14 @@ const norm=s=>String(s).toLowerCase().replace(/<[^>]+>/g,'').replace(/[\s–-]/g
 /*STUDY*/
 const idx=DB.map(x=>({x,key:norm(name(x)+' '+(x.en||'')+' '+(x.ref||'')+' unit '+unit(x).n),body:norm([kind[x.id[0]],x.idea,x.use,x.ask,x.note,x.math,x.id,LESSONS[x.id]?.hook,lessons.keywords(x),TOPIC_NAMES[x.ref],aliases[x.ref],searchTerms(x.ref)].filter(Boolean).join(' '))}));
 function search(term){
+ if(courses.separate())return courses.search(term);
  let s=norm(term),hits=idx.filter(i=>i.key.includes(s)||i.body.includes(s)).sort((a,b)=>Number(b.key.includes(s))-Number(a.key.includes(s)));
  $('#results').innerHTML=s?`<small>${hits.length?'找到 '+hits.length+' 项':'没有找到相关内容，试试“单摆”或“能量”。'}</small>${hits.map(({x})=>`<a href="#${x.id}" class="result">${tag(unit(x))}<strong>${name(x)}</strong><small>${kind[x.id[0]]} ${x.ref||''}</small></a>`).join('')}`:`<small>常用搜索</small><div class="actions">${['抛体运动','受力图','机械能','冲量','转动惯量','简谐运动','浮力','牛顿第二定律'].map(t=>`<button class="btn quiet" data-term="${t}">${t}</button>`).join('')}</div>`
 }
 function openSearch(){
- dlg.innerHTML=`<div class="searchline">${ic('Search',21)}<input type="search" aria-label="搜索关键词" id="term" placeholder="搜索知识点、模型或考点编号" autocomplete="off"><button data-do="close" aria-label="关闭搜索">${ic('X',20)}</button></div><div id="results"></div>`;dlg.showModal();$('#term').focus();search('')
+ dlg.innerHTML=`<div class="searchline">${ic('Search',21)}<input type="search" aria-label="搜索关键词" id="term" placeholder="搜索知识点、模型或考点编号" autocomplete="off"><button data-do="close" aria-label="关闭搜索">${ic('X',20)}</button></div><div id="results"></div>`;
+ if(courses.separate())courses.setupSearch();
+ dlg.showModal();$('#term').focus();search('')
 }
 document.addEventListener('click',e=>{
  if(e.target===dlg){dlg.close();return}
@@ -199,6 +212,8 @@ document.addEventListener('click',e=>{
  }
  let d=b.dataset;
  if(page==='g10'&&g10?.handle(d))return;
+ if(d.do==='courses')return courses.open(b);
+ if(d.courseAnswer!==undefined)return courses.respond(d.courseAnswer);
  if(d.do==='menu')campus.menu();
  if(d.do==='pin-guide')pinGuide.open();
  if(d.do==='search')openSearch();

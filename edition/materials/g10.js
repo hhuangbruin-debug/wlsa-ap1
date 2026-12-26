@@ -1,12 +1,11 @@
 const g10=(()=>{
  const key='wlsa-g10-prep-v1';
- let en=isEnglish, save=true, answers={}, page="map", retry=[], warning=false;
+ let en=isEnglish, save=true, answers={}, step=-1, warning=false, damaged=false, reviewed=-1;
  const t=(zh,english)=>en?english:zh;
- const title=()=>t('入学准备','Incoming Grade 10 · Placement Prep');
- const links=here=>`<div>${t('新生专区','Incoming Grade 10')}</div>
- <a href="#g10" ${here==='g10'?'aria-current="page"':''}>${ic('BookOpen',17)}<span>${t('入学准备','Placement Prep')}</span></a>
- <div>${t('正式课程','Course')} · AP Physics 1</div>`;
- const questions=[
+ const title=()=>t('新十年级分班考准备','Incoming Grade 10 · Placement Prep');
+ let page='map', retry=[], pending=false;
+ const slugs={M:'math',K:'kinematics',F:'forces',W:'energy',P:'momentum',E:'electricity'};
+ const questionBank=[
   ['E1','6 V 理想电源接一个 3 Ω 电阻，电流多大？','An ideal 6 V supply powers a 3 Ω resistor. What is the current?',
    ['0.5 A','2 A','18 A'],1,'由欧姆定律，I = 6/3 = 2 A。','By Ohm’s law, I = 6/3 = 2 A.'],
   ['E2','保持 6 V 电压不变，在 3 Ω 电阻旁并联一个 6 Ω 电阻。原支路电流和总电流分别是多少？','A 6 Ω resistor is added in parallel with the 3 Ω resistor across 6 V. Find the original branch current and the total current, in order.',
@@ -57,7 +56,7 @@ const g10=(()=>{
    ['3 A','2 A','1.5 A'],2,'并联等效 3 Ω，总电阻 4 Ω，总电流 3 A 在相同支路平分。','The pair gives 3 Ω, so total resistance is 4 Ω. The 3 A total splits equally.']
  ];
  const options=q=>[...(Array.isArray(q[3][0])?q[3][+en]:q[3]),t('不确定','Not sure')];
- const button=(action,label,primary=false)=>`<button data-prep="${action}" class="${primary?'btn':'btn quiet'}">${label}</button>`;
+ const button=(action,label,primary=false)=>`<button data-prep="${action}" class="${primary?'btn blue':'btn quiet'}">${label}</button>`;
  const graph=`<svg viewBox="0 0 290 144" width="290" style="max-width:100%" aria-label="v (m/s), t (s)" role="img">
  <path d="M36 6V136 M30 92H270" fill="none" stroke="currentColor"/>
  <path d="M36 12L246 132" stroke="#2463ce" stroke-width="3"/>
@@ -127,7 +126,7 @@ const g10=(()=>{
    <g fill="currentColor" font-size="13">${labels.map(([x,y,s])=>`<text x="${x}" y="${y}">${s}</text>`).join('')}</g></svg>`;
  }
  const modules=Object.keys(lessons);
- const bank=new Map(questions.map(q=>[q[0],q]));
+ const bank=new Map(questionBank.map(q=>[q[0],q]));
  const ids=m=>[1,2,3,4].map(n=>m+n);
  const all=modules.flatMap(ids);
  const answered=id=>id in answers;
@@ -137,27 +136,236 @@ const g10=(()=>{
  const cardLabel=()=>t('学习卡','Study card');
  const resultsLabel=()=>t('查看结果','View results');
  const mapLabel=()=>t('模块地图','Module map');
- // Legacy numeric step referred to the eight-question sequence. Only IDs are stable.
- let pending=false;
+
+ // These are the same questions as in the six-module bank. Share answers by ID.
+ const quickModules=['E','K','F','W'];
+ const topicNames=quickModules.map(m=>slugs[m]);
+ const quick=quickModules.flatMap(m=>ids(m).slice(0,2)).map(id=>bank.get(id));
+ const quickCount=()=>quick.filter(([id])=>answered(id)).length;
+ const topics=[
+  ['基础电学','Electricity','标出各支路电压，用 I = V/R 分别算电流再相加。','Label each branch voltage, use I = V/R, then add the currents.'],
+  ['运动学','Kinematics','圈出速度变号点，分别算出时间轴上下的面积。','Mark the sign change and calculate the areas above and below the time axis.'],
+  ['受力与动力学','Forces','画出撤力前后的受力图，用合力判断加速度方向。','Draw force diagrams before and after the pull stops. Use net force to find the acceleration direction.'],
+  ['功与能量','Energy','列出各力做的功，再用合功求动能变化。','List the work by each force and sum it to find the change in kinetic energy.']
+ ];
+ const end=quick.length;
+ // Address what differs in each distractor, without inferring a student's reasoning.
+ // The "Not sure" option goes straight to the worked solution.
+ const feedback={
+  E1:{
+   0:['注意除法顺序。电压除以电阻，单位才是安培。','Check the order of division. Volts divided by ohms give amperes.'],
+   2:['把 6 和 3 相乘会得到 18，但电阻越大，同一电压下的电流越小。','Multiplying gives 18, but at a fixed voltage, increasing resistance reduces current.']
+  },
+  E2:{
+   1:['1 A 流过新增的 6 Ω 支路。题目先问原来的 3 Ω 支路。','The 1 A current flows through the new 6 Ω branch. The first value is for the original 3 Ω branch.'],
+   2:['原支路电流没变，电源还要为新支路供电。','The original branch still carries 2 A. The supply must also feed the new branch.']
+  },
+  K1:{
+   0:['第 1 秒末速度仍为 +2 m/s，小车还在向正方向运动。','At 1 s the velocity is still +2 m/s, so the cart is still moving in the positive direction.'],
+   1:['第 3 秒末速度已经是负值。沿图线往回找它穿过时间轴的时刻。','At 3 s the velocity is already negative. Trace the line back to where it crosses the time axis.']
+  },
+  K2:{
+   0:['最后 1 秒小车在往回走。返程会减小位移。','The cart moves back during the last second. That return trip reduces the displacement.'],
+   2:['最后 1 秒往回走的路程也要计入总路程。','The return trip in the last second still counts toward total distance.']
+  },
+  F1:{
+   1:['拉力和摩擦力方向相反，不能把两个力的大小直接相加。','The pull and friction point in opposite directions. Their magnitudes must be subtracted.'],
+   2:['−2 m/s² 是只有摩擦力作用时的水平加速度。此时拉力仍在。','Friction alone would give −2 m/s². The pull is still acting here.']
+  },
+  F2:{
+   0:['撤去拉力的瞬间，箱子仍然有向右的速度。','The box still has a rightward velocity just after the pull stops.'],
+   1:['箱子向右滑动时，摩擦力向左，箱子正在减速。','As the box slides right, friction acts left and slows it down.']
+  },
+  W1:{
+   0:['物块下降时重力势能减少，重力做正功。','Gravitational potential energy decreases during the descent, so gravity does positive work.'],
+   2:['5 m 的落差对应每千克 50 J，这个物块有 2 kg。','A 5 m drop gives 50 J per kilogram. The block has a mass of 2 kg.']
+  },
+  W2:{
+   1:['10 m/s 是忽略摩擦力时的结果。摩擦力使末动能减小。','A final speed of 10 m/s would require a frictionless ramp. Friction reduces the final kinetic energy.'],
+   2:['36 J 是克服摩擦损失的机械能。末动能要由所有力的总功求得。','The 36 J is the energy lost to friction. Use the work of all forces to find the final kinetic energy.']
+  }
+ };
+
+ // Legacy numeric steps have no meaning in the 24-question map. Only restore
+ // a quick quiz cursor when its record explicitly identifies that flow.
  try{
-  const data=JSON.parse(localStorage.getItem(key));
-  if(data){
-   for(const id of all)if([0,1,2,3].includes(data.answers?.[id]))answers[id]=data.answers[id];
-   if(bank.has(data.page)||data.page==='results'||modules.includes(data.page))page=data.page;
-   if(Array.isArray(data.retry)&&data.retry[0]===page&&data.retry.every(id=>bank.has(id)&&answered(id))){
-    retry=data.retry;
-    pending=data.pending===true;
-   }
+  const raw=localStorage.getItem(key);
+  if(raw!==null){
+   // Keep an unreadable record intact until the student explicitly replaces or clears it.
+   let data;
+   try{data=JSON.parse(raw)}catch{}
+   if(data?.answers&&typeof data.answers==='object'&&!Array.isArray(data.answers)&&
+      Object.entries(data.answers).every(([id,value])=>bank.has(id)&&[0,1,2,3].includes(value))){
+    answers=data.answers;
+    if(data.page==='quick'&&Number.isInteger(data.step)&&data.step>=0&&data.step<=end){
+     page='quick';step=data.step;
+    }else if(bank.has(data.page)||data.page==='results'||modules.includes(data.page))page=data.page;
+    if(Array.isArray(data.retry)&&data.retry[0]===page&&data.retry.every(id=>bank.has(id)&&answered(id))){
+     retry=data.retry;
+     pending=data.pending===true;
+    }
+   }else{save=false;damaged=true}
   }
  }catch{save=false;warning=true}
+ const topic=i=>topics[Math.floor(i/2)];
+
+ function current(){
+  if(!route[1])return page;
+  if(route[1]==='quiz'||route[1]==='review')return 'quick';
+  if(route[1]==='results')return 'results';
+  const m=modules.find(id=>slugs[id]===route[1]);
+  if(!m)return 'map';
+  return bank.has(m+route[2])?m+route[2]:route[2]==='review'?'results':m;
+ }
+ function links(symbols){
+  const active=current();
+  const reviewing=active==='quick'&&(route[1]==='review'||(!route[1]&&step===end));
+  const row=(href,label,icon,active)=>`<a href="#g10${href}" ${active?'aria-current="page"':''}>${icon}<span>${label}</span></a>`;
+  return `<div>${t('分班考准备','Placement prep')}</div>
+   ${row('/overview',t('备考总览','Overview'),symbols.home,active==='map')}
+   ${row('/quiz',t('8 题自测','8-question quiz'),symbols.practice,active==='quick'&&!reviewing)}
+   ${row('/review',t('自测回顾','Quiz review'),symbols['practice/wrong'],reviewing)}
+   ${row('/results',t('全部成绩','All results'),symbols.dashboard,active==='results')}
+   <div>${t('专题复习','Study topics')}</div>
+   ${modules.map(m=>row('/'+slugs[m],name(m),ic('BookOpen',17),active[0]===m)).join('')}`;
+ }
+ const searchRows=()=>modules.map(m=>['#g10/'+slugs[m],name(m),lessons[m][2]]);
+ // Keep the same physical values as the eight original prompts. The circuit and
+ // force diagrams change between the two questions in each of those pairs.
+ function questionDiagram(index){
+  const first=index%2===0;
+  let caption,plot;
+  if(index<2){
+   caption=first?t('6 V 电源接 3 Ω 电阻','6 V supply with one 3 Ω resistor'):
+    t('3 Ω 和 6 Ω 电阻并联在 6 V 电源上','3 Ω and 6 Ω branches in parallel across 6 V');
+   const source=first?78:62,load=first?222:162;
+   const branch=(x,r)=>`<path d="M${x} 24v30m0 40v30"/><rect class="component" x="${x-9}" y="54" width="18" height="40" rx="1.4"/>
+    <text x="${x+19}" y="80">${r} Ω</text>`;
+   plot=`<path d="M${source} 68V24H${first?load:268} M${source} 80v44H${first?load:268} M${source-19} 68h38M${source-9} 80h18"/>
+    <text x="${source-26}" text-anchor="end" y="80">6 V</text><text x="${source-21}" y="60">+</text>
+    ${branch(load,3)}
+    ${first?'':branch(268,6)+'<circle class="node" cx="162" cy="24" r="3.4"/><circle class="node" cx="162" cy="124" r="3.4"/>'}`;
+  }else if(index<4){
+   caption=t('速度从零秒时的 4 m/s 匀减至三秒时的 −2 m/s','Velocity decreases linearly from 4 m/s at 0 s to −2 m/s at 3 s');
+   plot=`<path class="guide" d="M56 23H287V125H56 M133 23V125 M210 23V125"/>
+    <path d="M56 135V10m-5 7 5-7 5 7 M42 91H317m-7-5 7 5-7 5"/>
+    <path class="accent" d="M56 23 287 125"/>
+    <circle class="node" cx="56" cy="23" r="3.7"/><circle class="node" cx="287" cy="125" r="3.7"/>
+    <text x="19" y="28">4</text><text x="10" y="131">−2</text>
+    <text x="35" y="109">0</text><text x="129" y="110">1</text>
+    <text x="194" y="110">2</text><text x="283" y="110">3</text>
+    <text x="73" y="17">v (m/s)</text><text x="290" y="80">t (s)</text>`;
+  }else if(index<6){
+   caption=first?t('箱子向右滑动，拉力向右 10 N，摩擦力向左 4 N','Box sliding right with a 10 N pull to the right and 4 N friction to the left'):
+    t('箱子仍向右滑动，撤去拉力后仅剩向左 4 N 的水平摩擦力','The box still slides right. Only 4 N friction to the left acts horizontally.');
+   plot=`<path d="M22 111H315"/><path class="guide" d="M38 120H305"/>
+    <rect class="component" x="98" y="55" width="89" height="55" rx="4"/>
+    <text x="142.5" y="88" text-anchor="middle">2 kg</text>
+    <path class="drag-force" d="M98 83H54m8-6-8 6 8 6"/><text x="59" y="68">4 N</text>
+    ${first?'<path class="accent" d="M187 83H297m-8-6 8 6-8 6"/><text x="224" y="68">10 N</text>':''}
+    <path d="M136 29H191m-7-5 7 5-7 5"/><text x="118" y="33" font-style="italic">v</text>`;
+  }else{
+   caption=t('2 kg 物块沿斜面向下滑动，竖直高度减小 5 m','A 2 kg block slides down an incline with a vertical drop of 5 m');
+   // Half unit slope, with the block's lower face touching the incline.
+   plot=`<path fill="#e3ecfa" d="M95 30 287 126H95Z"/>
+    <path class="guide" d="M50 30H95 M50 126H95"/>
+    <path d="M60 30v96m-5-7 5 7 5-7 M55 37l5-7 5 7"/>
+    <text x="12" y="84">5 m</text>
+    <g transform="translate(95 30) rotate(26.565)">
+     <rect class="component" x="0" y="-31" width="50" height="31" rx="3"/>
+     <text x="25" y="-10" text-anchor="middle">2 kg</text>
+     <path class="accent" d="M75-15h68m-8-5 8 5-8 5"/>
+    </g>`;
+  }
+  return `<svg class="prep-diagram" viewBox="0 0 336 148" aria-label="${caption}" role="img">${plot}</svg>`;
+ }
+ function choices(q,selected){
+  return `<div class="prep-options">${options(q).map((label,k)=>`<button data-prep="a${k}" aria-pressed="${selected===k}" class="btn ${selected===k?'blue':'quiet'}"><span>${k===3?'?':'ABC'[k]}</span>${label}</button>`).join('')}</div>`;
+ }
+ function question(index,redo=false){
+  const q=quick[index],num=index+1,n=end;
+  const number=t('第 '+num+' 题，共 '+n+' 题','Question '+num+' of '+n);
+  const picker=redo?'':`<div class="prep-steps" role="group" aria-label="${t('选择题目','Go to question')}">
+   ${quick.map(([id],j)=>{
+    const label=t('第 '+(j+1)+' 题','Question '+(j+1))+' · '+topic(j)[+en]+' · '+
+     (id in answers?t('已作答','Answered'):t('未作答','Not answered'));
+    return `<button type="button" data-prep="${j}" class="${id in answers?'answered':''}" ${index===j?'aria-current="step"':''} aria-label="${label}" title="${label}">${j+1}</button>`;
+   }).join('')}</div>`;
+  const back=redo?'review':'overview';
+  const backLabel=redo?t('自测回顾','Quiz review'):t('分班考准备','Placement prep');
+  return `<a class="course-back" href="#g10/${back}">← ${backLabel}</a>
+   <div class="course-section-title"><h1>${topic(index)[+en]}</h1><span class="course-count">${number}</span></div>
+   ${picker}
+   <div class="check-card prep-question" data-question-id="${q[0]}">
+    <h2>${q[1+Number(en)]}</h2>
+    <div class="prep-task">${questionDiagram(index)}${choices(q,redo?undefined:answers[q[0]])}</div>
+    ${redo?'':`<div class="prep-controls">
+     ${num>1?button(index-1,t('← 上一题','← Previous')):''}
+     ${button('results',t('暂停并回顾','Pause and review'))}
+    </div>`}</div>`;
+ }
+ function reviewItem(q,j){
+  const a=answers[q[0]],opts=options(q);
+  const ok=a===q[4],num=j+1;
+  const selected=reviewed===j,explanation=feedback[q[0]][a]?.[+en];
+  const practice=a==null?t('去答题','Answer question'):t('重做本题','Try again');
+  const target='review/'+num;
+  const result=a==null?t('尚未尝试','Not attempted'):a===3?opts[a]:a===q[4]?t('正确','Correct'):t('答错','Incorrect');
+  const status=ok?'right':a==null?'empty':'missed';
+  const title=t('第 '+num+' 题','Question '+num)+' · '+topic(j)[+en];
+  return `<article class="prep-review" data-result="${status}" ${selected?'data-reviewed':''}>
+   <details ${selected||status==='missed'?'open':''}>
+    <summary>${a==null?campus.glyph('<circle cx="12" cy="12" r="9"/>',19):ic(ok?'CircleCheck':'RotateCcw',19)}<strong>${title} · ${result}</strong>${ic('ChevronRight',18)}</summary>
+    <p>${q[1+Number(en)]}</p>
+    ${a==null?'':`<div class="prep-compare">
+     ${ok?'':`<span>${t('你的选择','Your choice')} <b>${opts[a]}</b></span>`}
+     <span>${t('正确答案','Answer')} <b>${opts[q[4]]}</b></span></div>
+     <p>${explanation?`<span class="prep-reason">${explanation}</span> `:''}${q[5+Number(en)]}</p>`}
+    <div class="check-actions"><a class="btn quiet" href="#g10/${target}">${practice}</a>
+    ${ok||a==null?'':`<a href="#g10/${topicNames[Math.floor(j/2)]}">${t('复习专题','Review topic')} ${campus.arrow}</a>`}</div>
+   </details></article>`;
+ }
+ function quickResults(){
+  if(!quickCount())return `<p>${t('答完第一题后，可以在这里查看解析。','Answer a question to see its solution here.')}</p>${button('resume',t('开始自测','Start quiz'),true)}`;
+  const missed=quick.findIndex(q=>q[0] in answers&&answers[q[0]]!==q[4]);
+  const next=quick.findIndex(q=>!(q[0] in answers));
+  const i=next>=0?next:missed;
+  const action=next>=0?t('继续自测','Resume quiz'):missed>=0?t('从第 '+(i+1)+' 题练起','Practice from question '+(i+1)):t('再练一次','Practice again');
+  return `<h2>${t('下一步','Next step')}</h2><p>${i<0?t('任选一题，遮住答案，口述推理过程。','Cover one answer and explain your reasoning aloud.') : topic(i)[+en]+' · '+topic(i)[2+Number(en)]}</p>
+  <div class="check-actions">${button('resume',action,true)}
+  ${i<0?'':`<a href="#g10/${topicNames[Math.floor(i/2)]}">${t('复习专题','Review topic')} ${campus.arrow}</a>`}</div>
+  ${quick.map(reviewItem).join('')}`;
+ }
+ const refreshers=()=>[
+  [t('并联电路中，每条支路两端的电压都等于电源电压。先计算每条支路的电流，再把它们相加。','Parallel branches share the supply voltage. Divide that voltage by each branch resistance, then add the currents.'),
+   t('两个电阻分别为 4 Ω 和 12 Ω，并联接在 12 V 的电源上。电源提供多大的电流？','A 4 Ω resistor and a 12 Ω resistor are in parallel across 12 V. How much current leaves the supply?'),
+   t('两条支路的电流分别为 12/4 = 3 A 和 12/12 = 1 A，所以电源提供 4 A。','The branches carry 12/4 = 3 A and 12/12 = 1 A. Together they draw 4 A.')],
+  [t('在速度与时间图上，图线下的带符号面积是位移。求路程时，把时间轴下方的面积也取正。','On a velocity–time graph, signed area gives displacement. To find distance, count areas below the time axis as positive too.'),
+   t('物体向右以 3 m/s 运动 2 s，接着向左以 2 m/s 运动 1 s。位移与路程各是多少？','A cart moves right at 3 m/s for 2 s, then left at 2 m/s for 1 s. What are its displacement and distance?'),
+   t('向右为正。先向右 6 m，然后向左 2 m。位移为 +4 m，路程为 8 m。','Choose right as positive. The two signed areas are +6 m and −2 m. Displacement is +4 m and distance is 8 m.')],
+  [t('先规定正方向，然后把各个力带符号相加。加速度与合力方向相同，速度可以与加速度方向相反。','Choose a positive direction and add the forces with their signs. Acceleration follows the net force, even when velocity points the other way.'),
+   t('一辆 4 kg 小车向右行驶，受到 5 N 向右的推力和 9 N 向左的阻力。它的加速度是多少？','A 4 kg cart rolls right. A 5 N push acts right and a 9 N resistance acts left. What is the acceleration?'),
+   t('取向右为正。合力为 5 − 9 = −4 N，加速度为 −4/4 = −1 m/s²。此时车仍向右运动，但正在减速。','Take right as positive. Net force is 5 − 9 = −4 N, so a = −4/4 = −1 m/s². The cart is moving right and slowing down.')],
+  [t('先列出各个力做的功。与运动方向相反的力做负功，合功等于动能的变化。','Add the work done by each force. A force opposing the motion does negative work. The total work equals the change in kinetic energy.'),
+   t('箱子初动能为 12 J。拉力做功 25 J，摩擦力做功 −9 J，其他力不做功。末动能是多少？','A box starts with 12 J of kinetic energy. A pull does 25 J of work and friction does −9 J. No other force does work. Find the final kinetic energy.'),
+   t('合功为 25 − 9 = 16 J。加上初动能，得到末动能 12 + 16 = 28 J。','The net work is 25 − 9 = 16 J. Add that change to the initial kinetic energy to get 12 + 16 = 28 J.')]
+ ];
  function lesson(m){
   const [,concept,formula,example,first,second,trap]=lessons[m];
-  return `<h2>${name(m)} · ${cardLabel()}</h2><p>${concept[+en]}</p>
-   <strong>${t('关键公式','Key formulas')} · ${formula}</strong>
-   <h3>${t('例题','Worked example')}</h3>${example[+en]}${diagram(m)}
-   <ol><li>${first[+en]}</li><li>${second[+en]}</li></ol>
-   <p><strong>${t('常见坑','Common pitfall')}</strong> · ${trap[+en]}</p>
-   ${button('start'+m,t('进入练习','Practice'),true)}`;
+  const extra=refreshers()[quickModules.indexOf(m)];
+  return `<a class="course-back" href="#g10/overview">← ${mapLabel()}</a>
+   <h1>${name(m)}</h1>
+   <div class="check-card prep-lesson">
+    <div class="course-kicker">${cardLabel()}</div>
+    <p>${concept[+en]}</p>
+    <div class="course-formula"><strong>${t('关键公式','Key formulas')}</strong> · ${formula}</div>
+    <h2>${t('例题','Worked example')}</h2><p>${example[+en]}</p>${diagram(m)}
+    <ol><li>${first[+en]}</li><li>${second[+en]}</li></ol>
+    <p><strong>${t('常见坑','Common pitfall')}</strong> · ${trap[+en]}</p>
+    ${extra?`<details class="check-hint"><summary>${t('再看一道例题','Another worked example')}</summary>
+     <p>${extra[1]}</p><p>${extra[0]} ${extra[2]}</p></details>`:''}
+    <div class="check-actions">${button('start'+m,t('进入练习','Practice'),true)}${button('map',mapLabel())}</div>
+   </div>`;
  }
  function score(m){
   const count=ids(m).filter(answered).length, right=ids(m).filter(correct).length;
@@ -165,13 +373,40 @@ const g10=(()=>{
    right===4?t('已掌握','Mastered'):t('需复习','Needs review');
   return {m,count,right,status};
  }
+ function progress(){
+  return all.filter(answered).length+' / '+all.length+' · '+t('答对','Correct')+' '+all.filter(correct).length;
+ }
+ function questionLinks(m,answeredOnly=false){
+  const list=ids(m).filter(id=>!answeredOnly||answered(id));
+  return `<div class="prep-history">${list.map(id=>{
+   const state=!answered(id)?'empty':correct(id)?'right':'missed';
+   const result=!answered(id)?t('未作答','Not answered'):correct(id)?t('正确','Correct'):t('需复习','Needs review');
+   const label=name(m)+' · '+t('第 '+id[1]+' 题','Question '+id[1])+' · '+result;
+   return `<button data-prep="${id}" title="${label}" aria-label="${label}" class="${state}">${id[1]}${!answered(id)?'':correct(id)?' ✓':' ↺'}</button>`;
+  }).join('')}</div>`;
+ }
  function mapView(){
-  return `<h2>${mapLabel()}</h2><div class="prep-grid">${modules.map(m=>{
-   const {count,status}=score(m);
-   return `<div class="prep-card"><h3>${name(m)}</h3><p>${count} / 4 · ${status}</p>
-    ${button(m,cardLabel(),true)} ${button('start'+m,count===4?t('回看','Review'):t('直接做题','Skip to quiz'))}
-    <div>${ids(m).filter(answered).map(id=>button(id,id+(correct(id)?' ✓':' ↺'))).join(' ')}</div></div>`;
-  }).join('')}</div>${button('results',resultsLabel())}`;
+  const n=quickCount();
+  const label=!n?t('8 题自测','8-question quiz'):n===end?t('自测回顾','Quiz review'):t('继续自测','Resume quiz');
+  const body=t('无需登录，练习结果不参与分班。','No login needed. Practice results do not affect placement.');
+  return `${courses.hero({eyebrow:t('新十年级','Incoming Grade 10'),title:t('分班考准备','Placement prep'),body,
+    action:`<button class="btn blue" data-prep="${n===end?'review':'resume'}">${label}${campus.arrow}</button>`,
+    meta:n?t('自测已答 ','Quiz · ')+n+' / '+end:t('4 个专题','4 topics')})}
+   <div class="course-section-title"><h2>${mapLabel()}</h2>
+    <button class="course-all" data-prep="results">${resultsLabel()}${campus.arrow}</button></div>
+   <div class="prep-total"><span>${t('全部练习','All questions')} · ${progress()}</span>
+    <progress aria-label="${t('总进度','Overall progress')}" max="${all.length}" value="${all.filter(answered).length}"></progress></div>
+   <div class="course-rows topic-rows">${modules.map((m,i)=>{
+    const {count,status,right}=score(m);
+    const action=count===4?t('回看','Review'):count?t('继续','Continue'):t('练习','Practice');
+    return `<div class="prep-module" data-module="${m}" data-count="${count}">
+     <div class="prep-subject"><span class="course-index">0${i+1}</span>
+      <span><strong>${name(m)}</strong><span class="topic-focus ${count===4?(right===4?'course-ok':'course-review'):''}">${count} / 4 · ${status}</span></span>
+     </div>
+     ${questionLinks(m,true)}
+     <div class="prep-links">${button(m,cardLabel())}${button('start'+m,action)}</div>
+    </div>`;
+   }).join('')}</div>`;
  }
  function results(){
   const ranked=modules.map(score).sort((a,b)=>a.right-b.right);
@@ -181,69 +416,142 @@ const g10=(()=>{
    <p>${weak.length?t('最弱模块（已完成）','Weakest completed modules')+' · '+weak.map(s=>name(s.m)).join(' / '):
     complete.length===6?t('全部已掌握','All mastered'):t('完成模块后可比较薄弱项。','Finish modules to compare weak areas.')}</p>
    ${missed().length?button('retry',t('只重做错题（含不确定）','Retry mistakes and unsure answers'),true):''}
-   ${ranked.map(({m,right,count,status})=>`<article><strong>${name(m)} · ${right} / 4</strong>
-    <p>${status} · ${t('已作答','Answered')} ${count} / 4</p>
-    ${button(m,cardLabel())} ${ids(m).map(id=>button(id,id+(!answered(id)?'':correct(id)?' ✓':' ↺'))).join(' ')}</article>`).join('')}`;
+   ${ranked.map(({m,right,count,status})=>`<article class="prep-result">
+    <div><strong>${name(m)} · ${right} / 4</strong>
+     <span class="topic-focus">${status} · ${t('已作答','Answered')} ${count} / 4</span></div>
+    ${questionLinks(m)}${button(m,cardLabel())}
+   </article>`).join('')}`;
  }
- function quiz(){
-  const q=bank.get(page),opts=options(q), a=pending?undefined:answers[page];
-  const last=retry.length?retry.length===1:page[1]==='4';
-  const nextLabel=!last?t('下一题','Next question'):retry.length||all.every(answered)?resultsLabel():mapLabel();
-  const verdict=a===3?opts[3]:correct(page)?t('正确','Correct'):t('答错','Incorrect');
-  return `<p>${name(page[0])} · ${page} · ${+page[1]<3?t('基础','Basics'):t('综合','Application')}</p>
-   <h2>${q[1+Number(en)]}</h2>${['K1','K2'].includes(page)?graph:''}
-   ${a===undefined?`<div class="prep-options">${opts.map((s,i)=>button('a'+i,s)).join('')}</div>`:
-    `<div class="prep-feedback" role="status"><strong>${verdict}</strong>
-     <p>${t('你的选择','Your choice')} · ${opts[a]}<br>${t('正确答案','Correct answer')} · ${opts[q[4]]}</p>
-     <p>${q[5+Number(en)]}</p></div>
-     ${button('next',nextLabel,true)}`}
-   ${a===undefined||nextLabel!==resultsLabel()?button('results',resultsLabel()):''}
-   ${a===undefined||nextLabel!==mapLabel()?button('map',mapLabel()):''}`;
+ function quiz(id){
+  const q=bank.get(id),opts=options(q),m=id[0],index=quick.indexOf(q);
+  const retrying=!route[1]&&retry.length>0;
+  const a=retrying&&pending?undefined:answers[id];
+  const last=retrying?retry.length===1:id[1]==='4';
+  const nextLabel=!last?t('下一题','Next question'):retrying||all.every(answered)?resultsLabel():mapLabel();
+  const verdict=a===3?opts[3]:correct(id)?t('正确','Correct'):t('答错','Incorrect');
+  const reason=feedback[id]?.[a]?.[+en];
+  const picker=retrying?'':`<div class="prep-steps prep-four" role="group" aria-label="${t('选择题目','Go to question')}">
+    ${ids(m).map(item=>`<button data-prep="${item}" class="${answered(item)?'answered':''}" ${item===id?'aria-current="step"':''}
+     aria-label="${t('第 '+item[1]+' 题','Question '+item[1])} · ${answered(item)?t('已作答','Answered'):t('未作答','Not answered')}">${item[1]}</button>`).join('')}</div>`;
+  const optionsOrFeedback=a===undefined?choices(q):
+   `<div class="prep-feedback" role="status"><strong>${verdict}</strong>
+    <p>${t('你的选择','Your choice')} · ${opts[a]}<br>${t('正确答案','Correct answer')} · ${opts[q[4]]}</p>
+    <p>${reason?`<span class="prep-reason">${reason}</span> `:''}${q[5+Number(en)]}</p></div>`;
+  return `<a class="course-back" href="#g10/overview">← ${mapLabel()}</a>
+   <div class="course-section-title"><h1>${name(m)}</h1><span class="course-count">${retrying?t('剩余错题 ','Retry · ')+retry.length:
+    id[1]+' / 4 · '+(+id[1]<3?t('基础','Basics'):t('综合','Application'))}</span></div>
+   ${picker}
+   <div class="check-card prep-question" data-question-id="${id}">
+    <h2>${q[1+Number(en)]}</h2>
+    ${index>=0?`<div class="prep-task">${questionDiagram(index)}${optionsOrFeedback}</div>`:optionsOrFeedback}
+    <div class="check-actions">
+     ${a===undefined?'':button('next',nextLabel,true)}
+     ${a===undefined||nextLabel!==resultsLabel()?button('results',resultsLabel()):''}
+     ${a===undefined||nextLabel!==mapLabel()?button('map',mapLabel()):''}
+    </div>
+   </div>`;
+ }
+ function retryStep(){
+  return route[1]==='review'?quick.findIndex((_,i)=>String(i+1)===route[2]):-1;
+ }
+ function quickView(){
+  if(retryStep()>=0)return question(retryStep(),true);
+  if(route[1]==='review'||(!route[1]&&step===end)){
+   const right=quick.filter(([id])=>correct(id)).length;
+   return `<a class="course-back" href="#g10/overview">← ${mapLabel()}</a><h1>${t('自测回顾','Quiz review')}</h1>
+    <p class="course-sub">${quickCount()} / ${end} ${t('已作答','answered')} · ${right} ${t('题正确','correct')}</p>
+    <div class="check-card">${quickResults()}</div>`;
+  }
+  if(!quick[step]||page!=='quick')step=resumeIndex();
+  return question(step);
  }
  function view(){
-  const body=page==='map'?mapView():page==='results'?results():modules.includes(page)?lesson(page):quiz();
-  return `<section class="prep" lang="${en?'en':'zh-CN'}"><h1>${title()}</h1>
-   <p>${t('无需登录，练习结果不参与分班','No login needed. Practice results do not affect placement.')}</p>
-   <small>${t('已作答','Answered')} · ${all.filter(answered).length} / ${all.length} · ${t('答对','Correct')} ${all.filter(correct).length}</small>
-   <progress aria-label="${t('总进度','Overall progress')}" max="${all.length}" value="${all.filter(answered).length}"></progress>
-   ${page==='map'?body:`<div class="prep-card">${body} ${bank.has(page)?'':button('map',mapLabel())}</div>`}
+  const active=current();
+  const body=active==='map'?mapView():active==='quick'?quickView():active==='results'?
+   `<a class="course-back" href="#g10/overview">← ${mapLabel()}</a><h1>${t('全部成绩','All results')}</h1>
+    <p class="course-sub">${progress()}</p><div class="check-card">${results()}<div class="check-actions">${button('map',mapLabel())}</div></div>`:
+    modules.includes(active)?lesson(active):quiz(active);
+  reviewed=-1;
+  return `<section class="prep course-study" lang="${en?'en':'zh-CN'}">${body}
+   <details class="prep-privacy" ${save?'':'open'}><summary>${ic('SlidersHorizontal',17)}${t('进度设置','Progress settings')}</summary>
    ${button('save',save?t('关闭本机保存并移除已存记录','Stop saving and remove saved progress'):t('当前不保存，开启本机保存','Saving off · Enable local saving'))}
-   ${button('clear',t('清除记录','Clear progress'))}
-   ${warning?t('无法访问本机记录，请检查浏览器设置。','Cannot access local records. Check browser settings.'):''}</section>`;
+   ${button('clear',t('清除记录','Clear progress'))}</details>
+   ${damaged?`<p role="status">${t('原记录无法读取，已暂停保存。重新开启保存会覆盖原记录。','Unable to read saved progress. Saving is paused. Enabling it will replace the old record.')}</p>`:
+     warning?`<p role="status">${t('无法访问本机记录，请检查浏览器设置。','Cannot access local records. Check browser settings.')}</p>`:''}</section>`;
+ }
+ function resumeIndex(){
+  const pending=quick.findIndex(q=>!(q[0] in answers));
+  return pending>=0?pending:Math.max(0,quick.findIndex(q=>answers[q[0]]!==q[4]));
  }
  function handle(d){
   const action=d.prep;
   // The site language switch reloads the document. Keep private attempts in memory.
-  if(d.do==='language'&&!save){en=!en;render();return true}
+  if(d.do==='language'&&(!save||en!==isEnglish)){en=!en;render();return true}
   if(!action)return false;
-  if(action==='save')save=!save;
-  else if(/^a[0-3]$/.test(action)){
-   if(!bank.has(page)||(!pending&&answered(page)))return true;
-   answers[page]=Number(action[1]);
-   pending=false;
-  }else if(action==='next'){
-   if(retry.length){
-    retry.shift();
-    pending=retry.length>0;
-    page=retry[0]||'results';
-   }else page=ids(page[0])[Number(page[1])]||(all.every(answered)?'results':'map');
-  }else{
-   retry=[];
-   pending=false;
-   if(action==='clear'){answers={};page='map'}
-   else if(action==='retry'){retry=missed();page=retry[0];pending=true}
-   else if(action.startsWith('start')){
-    const list=ids(action.slice(5));
-    page=list.find(id=>!answered(id))||list[0];
-   }else page=action;
+  if(action==='clear'&&(damaged||Object.keys(answers).length)&&window.confirm&&!window.confirm(t('清除分班考的练习记录？','Clear your placement practice answers?')))return true;
+  if(action==='save'&&damaged&&window.confirm&&!window.confirm(t('用当前答案替换无法读取的旧记录？','Replace unreadable progress with your current answers?')))return true;
+  if(action==='save'&&save&&Object.keys(answers).length&&window.confirm&&!window.confirm(t('移除本机保存的分班考记录？','Remove the saved placement answers from this browser?')))return true;
+  let destination='g10';
+  if(action==='clear'){
+   answers={};step=-1;page='map';retry=[];pending=false;
+  }else if(action==='save')save=!save;
+  else{
+   // Deep links select a view without discarding a student's saved retry queue.
+   // Once they start working there, keep that view as their new resume point.
+   if(route[1]){
+    page=current();retry=[];pending=false;
+    if(route[1]==='review')step=end;
+   }
+   if(action==='resume'||action==='review'){
+    page='quick';retry=[];pending=false;
+    step=action==='review'?end:resumeIndex();
+   }else if(page==='quick'){
+    if(action==='results')step=end;
+    else if(/^a[0-3]$/.test(action)){
+     if(retryStep()>=0){
+      reviewed=retryStep();
+      answers[quick[reviewed][0]]=Number(action[1]);
+      destination='g10/review';
+     }else{
+      const wasComplete=quickCount()===end;
+      answers[quick[step][0]]=Number(action[1]);
+      // Include skipped items after a jump to the last question.
+      if(wasComplete)step++;
+      else if(quickCount()===end)step=end;
+      else{
+       const next=quick.findIndex(([id],i)=>i>step&&!answered(id));
+       step=next>=0?next:resumeIndex();
+      }
+     }
+    }else if(quick[action])step=Number(action);
+   }else if(/^a[0-3]$/.test(action)){
+    if(!bank.has(page)||(!pending&&answered(page)))return true;
+    answers[page]=Number(action[1]);
+    pending=false;
+   }else if(action==='next'){
+    if(retry.length){
+     retry.shift();
+     pending=retry.length>0;
+     page=retry[0]||'results';
+    }else page=ids(page[0])[Number(page[1])]||(all.every(answered)?'results':'map');
+   }else{
+    retry=[];
+    pending=false;
+    if(action==='retry'){retry=missed();page=retry[0]||'results';pending=retry.length>0}
+    else if(action.startsWith('start')){
+     const list=ids(action.slice(5));
+     page=list.find(id=>!answered(id))||list[0];
+    }else page=action;
+   }
   }
   try{
    if(action==='clear'||(action==='save'&&!save))localStorage.removeItem(key);
-   else if(save)localStorage.setItem(key,JSON.stringify({page,answers,retry,pending}));
-   if(save||action==='clear'||action==='save')warning=false;
+   else if(save)localStorage.setItem(key,JSON.stringify({page,step,answers,retry,pending}));
+   if(save||action==='clear'||action==='save'){warning=false;damaged=false}
   }catch{save=false;warning=true}
-  render();
+  if(route[1]&&action!=='save')location.hash=destination;
+  else render();
   return true;
  }
- return {view,handle,links,title};
+ return {view,handle,links,title,searchRows,english:()=>en};
 })();

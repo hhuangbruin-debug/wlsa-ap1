@@ -111,3 +111,45 @@ for(const [m,solution] of Object.entries(solutions)){
 assert.match(app.root.innerHTML,/全部已掌握/);
 app.click('clear');
 console.log('G10 bilingual placement prep passed');
+
+// All sixteen distractors have specific explanations. A student who abstains
+// should see the worked solution without a guess about their misconception.
+const ids=['E1','E2','K1','K2','F1','F2','W1','W2'];
+const correct=[1,0,2,1,0,2,1,0];
+for(const lang of ['en','zh']){
+ const reasons=new Set();
+ for(const pick of [0,1,2,3]){
+  const answers=Object.fromEntries(ids.map((id,i)=>[id,pick<2?[0,1,2].filter(c=>c!==correct[i])[pick]:pick===2?correct[i]:3]));
+  data.set(key,JSON.stringify({page:'quick',step:8,answers}));
+  const html=open(lang).root.innerHTML;
+  const matches=[...html.matchAll(/<span class="prep-reason">([^<]+)<\/span>/g)];
+  assert.equal(matches.length,pick<2?8:0);
+  assert.doesNotMatch(html,/undefined|NaN/);
+  assert.equal((html.match(/<details open>/g)||[]).length,pick===2?0:8);
+  for(const [,text] of matches){
+   assert.equal(/[\u4e00-\u9fff]/.test(text),lang==='zh');
+   reasons.add(text);
+  }
+ }
+ assert.equal(reasons.size,16);
+}
+console.log('G10 review verified for every option in both languages');
+
+// Enter a module after the quick quiz, then resume with no duplicate questions.
+data.clear();
+app=open('en');
+app.click('resume');
+app.click('a1');
+app.click('a0');
+assert.match(app.click('results'),/2 \/ 8 answered/);
+assert.match(open('zh').root.innerHTML,/2 \/ 8 已作答/);
+data.set(key,JSON.stringify({...JSON.parse(data.get(key)),page:'map'}));
+app=open('en');
+assert.match(app.root.innerHTML,/2 \/ 24 · Correct 2/);
+assert.match(app.click('startE'),/data-question-id="E3"/);
+app.click('a0');
+app.click('map');
+assert.match(app.click('resume'),/data-question-id="K1"/);
+assert.deepEqual(JSON.parse(data.get(key)).answers,{E1:1,E2:0,E3:0});
+app.click('clear');
+console.log('G10 shared progress across the quick quiz and full bank passed');

@@ -11,6 +11,24 @@ assert.equal(unitTypography('<p><em>v</em> = <em>12 m</em>/<em>s</em>; accelerat
 assert.equal(unitTypography('<p>mass <em>m</em>; period <em>T</em>; in <em>m</em></p>'),
  '<p>mass <em>m</em>; period <em>T</em>; in m</p>');
 const {motionTex,searchNotation,solutionText}=require('../edition/tools/revision_notation.cjs');
+// Formula option labels have multiple spellings in the archived notes.
+const choices={};
+vm.runInNewContext(fs.readFileSync('edition/materials/v3/revision-questions.js','utf8'),choices);
+for(const [source,letter,tex] of [
+ [String.raw`\mathrm{A.}|\Delta x_1|`,'A',String.raw`|\Delta x_1|`],
+ [String.raw`\mathbf{B.}\,|\Delta x_2|`,'B',String.raw`|\Delta x_2|`],
+ [String.raw`\mathrm{A}{\cdot}{\frac12}`,'A',String.raw`{\frac12}`],
+ [String.raw`\mathrm{D.{\frac{2}{3}}}`,'D',String.raw`{\frac{2}{3}}`],
+ [String.raw`\mathbf{D.}\frac{1}{12}ML^2`,'D',String.raw`\frac{1}{12}ML^2`],
+ [String.raw`\mathbf{A}.\ {\frac K2}`,'A',String.raw`{\frac K2}`],
+ [String.raw`\text{C.}\quad L=MRv`,'C','L=MRv'],
+ [String.raw`{\bf C}.\tau_B=\frac12\tau_A`,'C',String.raw`\tau_B=\frac12\tau_A`],
+]){
+ const parsed=choices.revisionChoiceFormula(source);
+ assert.equal(parsed?.letter,letter,source);
+ assert.equal(parsed?.tex,tex,source);
+}
+for(const source of [String.raw`\mathbf{A}`,String.raw`\mathrm{B}=2`,'A+B','D.'])assert.equal(choices.revisionChoiceFormula(source),null,source);
 const formulaSource=(tex,{displayMode})=>JSON.stringify([tex,displayMode]);
 const original={};
 vm.runInNewContext(fs.readFileSync('revision-notes/book-data.js','utf8')

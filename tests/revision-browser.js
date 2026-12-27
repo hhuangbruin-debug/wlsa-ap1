@@ -133,6 +133,40 @@ async function checkReadingTips(p){
   assert(before-after>50,title+' should move when the page scrolls');
  }
 }
+
+async function checkWorkedChoiceLayout(p){
+ // Formula-only, mixed prose/formula and imported colored formula choices.
+ const ids=['example-1-2','example-4-17','example-5-8','example-6-1',
+  'example-6-4','example-6-6','example-6-10','example-7-1'];
+ for(const id of ids){
+  const target=await p.evaluate(id=>{
+   for(const chapter of window.REVISION_CHAPTERS){
+    const page=chapter.pages.find(page=>page.html.includes('id="'+id+'"'));
+    if(page)return '#revision/'+chapter.id+'/'+page.section;
+   }
+  },id);
+  assert(target,id);
+  await p.evaluate(hash=>{location.hash=hash},target);
+  const quiz=p.locator('#'+id+' .rev-example-quiz');
+  await quiz.waitFor();
+  assert.equal(await quiz.locator('label').count(),4,id);
+  assert(!await quiz.evaluate(q=>q.classList.contains('rev-letter-options')),id+' should use full choice rows');
+  assert.deepEqual(await quiz.locator('label > b').allTextContents(),['A','B','C','D']);
+  assert(await quiz.locator('label').evaluateAll(rows=>rows.every((row,i)=>
+   row.querySelector('span').textContent.trim()&&(!i||row.getBoundingClientRect().top>=rows[i-1].getBoundingClientRect().bottom))),id);
+  const annotations=await quiz.locator('label annotation').allTextContents();
+  assert(annotations.length>=3,id);
+  assert(annotations.some(tex=>tex.startsWith('\\displaystyle '))&&annotations.every(tex=>! /^(?:\\displaystyle\s+)?\\(?:mathbf|mathrm|text)\{[A-D]\.\}/.test(tex)),id);
+  if(id==='example-1-2'){
+   const key=Number(await quiz.getAttribute('data-answer'));
+   assert.equal(key,3);
+   await quiz.locator('label').nth(key).click();
+   await quiz.locator('button.check').click();
+   assert(await quiz.locator('label').nth(key).evaluate(row=>row.classList.contains('rev-right')));
+  }
+ }
+}
+
 async function checkFormulaLayout(p){
  await p.evaluate(()=>{location.hash='#revision/1/1.1'});
  const vectors=p.locator('#rev-source-5 .katex .accent-body svg path');
@@ -242,7 +276,7 @@ for(const [lang,width] of [['en',1440],['zh',390]]){
  assert.deepEqual(after,before,'Reading notes must not modify old saved data');
  assert.equal(await p.evaluate(async()=>{const db=await new Promise(r=>{const q=indexedDB.open('wlsa-ap1-frq-images',1);q.onsuccess=()=>r(q.result)});return new Promise(r=>{const q=db.transaction('images').objectStore('images').get('existing-photo');q.onsuccess=()=>{db.close();r(q.result)}})}),'data:image/png;base64,cHJlc2VydmVk');
  assert.equal(await l('#revisionChapter option').count(),10);
- await checkConceptReview(p,lang);await checkChapters(p);await checkReadingTips(p);await checkFormulaLayout(p);
+ await checkConceptReview(p,lang);await checkChapters(p);await checkReadingTips(p);await checkFormulaLayout(p);await checkWorkedChoiceLayout(p);
  const next=l('.rev-tools a').last();const previous=p.url();await next.click();assert.notEqual(p.url(),previous);await l('.rev-paper').waitFor();
  await l('.rev-contents-panel summary').click();await l('.rev-layout.is-folded').waitFor();
  await l('#revisionSearch').fill('momentum');await l('#revisionSearchResults a').first().waitFor();
@@ -271,7 +305,7 @@ for(const lang of offline?['en','zh']:[]){
  const p=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(require('node:url').pathToFileURL(offline).href+'?lang='+lang+'#revision');
  await p.locator('.rev-paper').waitFor();await p.locator('#revisionSearch').fill('force');await p.locator('#revisionSearchResults a').first().waitFor();
- assert.equal(await p.locator('#revisionChapter option').count(),10);await checkConceptReview(p,lang);await checkChapters(p);await checkReadingTips(p);await checkFormulaLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
+ assert.equal(await p.locator('#revisionChapter option').count(),10);await checkConceptReview(p,lang);await checkChapters(p);await checkReadingTips(p);await checkFormulaLayout(p);await checkWorkedChoiceLayout(p);assert.deepEqual(errors,[]);await p.close();console.log(lang,'offline revision reader/search passed');
 }
 } finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

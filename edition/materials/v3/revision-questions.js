@@ -1,3 +1,14 @@
+function revisionChoiceFormula(source){
+ // One imported fraction includes its answer inside the \mathrm group.
+ const wrapped=source.match(/^\\(?:mathrm|mathbf)\{([A-D])\.(\{.+\})\}$/s);
+ const prefix=source.match(/^(?:\\(?:mathrm|mathbf|text|textbf|mathit)\{([A-D])\.\}|\\(?:mathrm|mathbf|text|textbf|mathit)\{([A-D])\}(?:\.|\{\\cdot\}|\\cdot)|\{\\bf\s+([A-D])\}\.|([A-D])\.)/);
+ if(!wrapped&&!prefix)return null;
+ const letter=wrapped?.[1]||prefix.slice(1).find(Boolean);
+ const tex=(wrapped?.[2]||source.slice(prefix[0].length))
+  .replace(/^(?:\s|\\[,;:!]|\\ |\\quad\b|\\qquad\b)+/,'');
+ if(!tex)return null;
+ return {letter,tex};
+}
 // Adapt the textbook's different source formats in a detached document.
 // Move rich nodes intact so math, linked figures and screen-reader text survive.
 function revisionQuestions(label,prepareQuiz){
@@ -81,8 +92,32 @@ function revisionQuestions(label,prepareQuiz){
   quiz.append(check,feedback,why);
   return quiz;
  }
- // Some worked examples embed the choice letters inside a diagram or
- // display equation. Keep that art and put a letter selector beneath it.
+ // Recognize text and formula choice rows together. The archived notes use
+ // several LaTeX spellings of A–D; render only the expression inside the
+ // ordinary selectable row, with one shared letter and no duplicate selector.
+ function choiceRow(node){
+  if(node.matches('p')){
+   const copy=node.cloneNode(true),first=copy.firstChild;
+   const marker=first?.nodeType===3?first.data.match(/^\s*([A-D])\.\s*/):
+    first?.matches?.('strong,b')?first.textContent.match(/^\s*([A-D])\.\s*$/):null;
+   if(!marker)return null;
+   if(first.nodeType===3)first.data=first.data.slice(marker[0].length);
+   else first.remove();
+   return {letter:marker[1],node,item:copy};
+  }
+  if(!window.katex||!node.matches('.katex-display,.formula'))return null;
+  const annotations=node.querySelectorAll('annotation[encoding="application/x-tex"]');
+  if(annotations.length!==1)return null;
+  const source=annotations[0].textContent;
+  const parsed=revisionChoiceFormula(source);
+  if(!parsed)return null;
+  const {letter,tex}=parsed;
+  const item=el('span');
+  try{katex.render('\\displaystyle '+tex,item,{throwOnError:true});}
+  catch{return null;}
+  return {letter,node,item};
+ }
+ // Diagram-embedded choices retain the original art and letter selector.
  function workedQuiz(example,answer){
   const question=example.querySelector('.example-question');
   const listed=question.querySelector('ol.mcq-options');
@@ -90,14 +125,11 @@ function revisionQuestions(label,prepareQuiz){
   const key=answer.textContent.match(/The correct answer is\s*([A-D])/)?.[1]||
    (example.id==='example-2-18'&&listed?.children.length===4?'D':null);
   if(!key)return false;
-  const options=[...question.querySelectorAll(':scope > p')].filter(p=>/^[A-D]\./.test(p.firstChild?.data?.trim()||''));
-  const rows=options.map(p=>p.firstChild.data.trim()[0]).join('')==='ABCD';
+  const options=listed?[]:[...question.children].map(choiceRow).filter(Boolean);
+  const rows=options.map(option=>option.letter).join('')==='ABCD';
   const letters=!listed&&!rows;
-  const choices=listed?[...listed.children]:rows?options:Array.from('ABCD',()=>el('span'));
-  if(rows)for(const p of options){
-   p.firstChild.data=p.firstChild.data.replace(/^\s*[A-D]\.\s*/,'');
-   p.remove();
-  }
+  const choices=listed?[...listed.children]:rows?options.map(option=>option.item):Array.from('ABCD',()=>el('span'));
+  if(rows)for(const option of options)option.node.remove();
   listed?.remove();
   const stem=el('span','',label('Choose one answer','请选择一个选项'));
   const quiz=makeQuiz(key,stem,choices,answer);

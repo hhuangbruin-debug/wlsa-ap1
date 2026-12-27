@@ -3,7 +3,8 @@ const read=p=>fs.readFileSync(p,'utf8'),src=read('edition/materials/demo.js');
 const storage=new Map(),noop=()=>{};
 const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
 const runNow=f=>f();
-const api=vm.runInNewContext(src.replace('return {links:css','return {api,links:css')+'\ndemo.api',{
+storage.set('wlsa-demo-v1',JSON.stringify({user:'guest',attempt:{}}));
+const {api,csv,learn:studentView,reflect}=vm.runInNewContext(src.replace('return {links:css','return {api,csv,learn,reflect,links:css')+'\ndemo',{
  isEnglish:false,localStorage,document:{addEventListener:noop},setTimeout:runNow
 });
 const call=(method,path,b)=>api.request(method,'/api/v1'+path,b);
@@ -20,6 +21,8 @@ function fails(res,code){
  return res.error;
 }
 async function rehearsal(){
+ assert.equal(JSON.parse(storage.get('wlsa-demo-v1')).version,2);
+ assert.equal((await learn()).attempt,null);
  api.switchUser('guest');
  fails(await learn(),401);
  api.switchUser('T01');
@@ -61,6 +64,42 @@ async function rehearsal(){
  assert.equal((await learn()).attempt,null);
  assert.deepEqual([...storage.keys()],['wlsa-demo-v1']);
 }
+async function v2(){
+ api.switchUser('T01',true);
+ const s=await summary();
+ assert.equal(s.students.length,24);
+ assert.equal(s.topics.length,8);
+ assert.ok(s.topics.every(x=>x.focus.length&&x.stable.length&&x.unknown.length&&s.errorTags[x.tag]));
+ assert.ok(s.alerts.length>1&&s.reviewQueue.length>=4);
+ for(const list of [s.alerts,s.reviewQueue])assert.ok(list.every((x,i)=>!i||list[i-1].priority>=x.priority));
+ assert.match(csv(s,'class'),/^学生,K2,完成数\r\nS01,/);
+ assert.match(csv(s,'errors'),/^错因,人数,已答人数\r\n混淆路程与位移,\d+,20/);
+ await call('POST','/nudges',{target:'S07'});
+ await call('POST','/assignments',{target:'S07',topic:1});
+ assert.equal((await summary()).log.length,2);
+ api.switchUser('S07');
+ const d=await learn(),html=studentView(d);
+ assert.equal(d.todos.map(x=>x.kind).join(),'due,due,week,extra');
+ assert.match(html,/个性化巩固任务/);
+ assert.doesNotMatch(html,/薄弱|学情预警|S01/);
+ assert.match(html,/待突破 2\/5/);
+ assert.match(html,/圆周运动<br>记录不足（2道）</);
+ assert.equal((await call('POST','/variants',{id:'A2',answer:'12'})).correct,false);
+ assert.equal((await call('POST','/variants',{id:'A2',answer:'3'})).correct,true);
+ assert.ok(!(await learn()).todos.some(x=>x.kind==='extra'));
+ api.switchUser('S07');
+ await post();
+ assert.equal((await learn()).todos.at(-1).kind,'reflect');
+ await put(0);
+ api.switchUser('T01');
+ await call('POST','/assignments',{target:'group',tag:0,topic:3});
+ await call('POST','/assignments',{target:'group',tag:1,topic:4});
+ await call('POST','/reviews',{reflection_id:'R07',decision:'return',reason:'sign',field:'where'});
+ api.switchUser('S07');
+ assert.deepEqual(Array.from((await learn()).tasks,x=>x.topic),[1,3]);
+ assert.match(reflect((await learn()).reflection),/class="demo-revise" autofocus id="demo-where"/);
+ api.switchUser('S07',true);
+}
 async function built(file,on){
  const js=read(file);
  assert.equal(js.includes('wlsa-demo-v1'),on);
@@ -98,6 +137,17 @@ async function built(file,on){
    await go('#teach');
    await click('user:T01');
    assert.match(body.innerHTML,/21\/24/);
+   const shortcut=handlers.find(([k,f])=>k==='keydown'&&String(f).includes('snapshot.reviewQueue'))[1];
+   const key=async k=>{shortcut({key:k,target:{tagName:'BODY'},preventDefault:noop});await tick()};
+   shortcut({key:'a',target:{tagName:'TEXTAREA'},preventDefault:assert.fail});
+   await key('j');
+   assert.match(body.innerHTML,/✓ S02/);
+   await key('k');
+   assert.match(body.innerHTML,/✓ S07/);
+   let focused=false;
+   el.focus=()=>{focused=true};
+   await key('r');
+   assert.ok(focused);
    await click('return');
    await click('user:S07');
    await go('#reflect/R07');
@@ -119,6 +169,7 @@ async function built(file,on){
 }
 (async()=>{
  await rehearsal();
+ await v2();
  if(process.env.DEMO_OFF_RUNTIME)await built(process.env.DEMO_OFF_RUNTIME,false);
  await built('dist/runtime.js',process.env.AP1_DEMO!==undefined?process.env.AP1_DEMO==='1':read('dist/runtime.js').includes('wlsa-demo-v1'));
  console.log('demo OK');

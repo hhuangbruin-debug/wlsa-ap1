@@ -2,6 +2,13 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-27 10:20 · mirror 师生 DEMO v2（未发布）
+
+- 新增 AP1-A 24 人、8 考点及多周虚构记录。学生端增加排序待办、考点地图、错题变式、趋势与考前清单，K2 退回可定位到指定反思问题。教师端增加热力图、帮扶队列、多卷对比、快捷键、派题与提醒日志、CSV 导出和个人报告。
+- 沿用 wlsa-demo-v1，首次读取无版本的 v1 演示数据时重置为 v2 种子。保留 S07 的 queue 接口，新增 reviewQueue 返回班级复核队列。默认关闭演示。
+- 在仓库外临时副本运行默认及 AP1_DEMO=1 的 python3 build.py，使用临时 Node 预加载脚本将 Pandoc 3.6.4 输入经文件重定向。两版构建、dist JavaScript 语法、离线分片重组与 ZIP 完整性检查通过。默认 runtime.js 演示键出现 0 次。全部 13 个 tests/*.cjs 通过，含中英文 VM 彩排、权限、分组派题、快捷键、CSV 内容及反思高亮。
+- Chromium 启动缺少 Hatch WebGL 域策略，未验证浏览器实际下载、焦点、窄屏布局、真机触控及读屏。Muse 独立复验（两版构建、默认构建演示键 0 次、13 项测试全绿、dist 语法、diff --check）后仅推 mirror，未合并 main、未发布。
+
 ## 2026-12-27 09:50 · mirror 本地账号与师生后台 DEMO（未发布）
 
 - 仅 AP1_DEMO=1 启用。新增双语学生任务、四问反思与修订时间线、复测占位、上海周目标、教师复核及错因下钻。虚构会话与模拟接口独立使用 wlsa-demo-v1。原互动实验判断函数改名以避免冲突。

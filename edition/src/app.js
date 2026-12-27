@@ -79,7 +79,7 @@ const heading=(h,p,act='')=>`<div class="heading"><div><h1>${h}</h1><p>${p}</p><
 const crumb=arr=>`<div class="crumb"><a href="#home">复习总览</a>${arr.map(([url,label])=>ic('ChevronRight',14)+(url?`<a href="#${url}">${label}</a>`:label)).join('')}${stamp}</div>`;
 const eq=t=>`<div class="equations">${t.math.split(';</math>').join('').split(/;(?=<(?:math|span)\b)/).map(m=>'<span>'+m+'</span>').join('')}</div>`;
 const per=(arr,x)=>arr.filter(t=>unit(t)===unit(x)),rel=(arr,x)=>per(arr,x).sort((a,b)=>Number(b.ref===x.ref)-Number(a.ref===x.ref));
-const demo=x=>['m1','m4','m7','m10','m13','m16','m19','m22','m25'].includes(x.id);
+const modelDemo=x=>['m1','m4','m7','m10','m13','m16','m19','m22','m25'].includes(x.id);
 function tabs(items,active,fn){return `<div class="tabs">${Object.entries(items).map(([k,t])=>`<a class="${k==active?'on':''}" href="#${fn(k)}">${t}</a>`).join('')}</div>`}
 function row(t){
  return `<div class="row paper"><a href="#${t.id}">${t.id[0]==='t'?'<b>'+t.ref+'</b>':tag(unit(t))}<div><strong>${name(t)}</strong><small>${t.en||kind[t.id[0]]+' · '+t.ref}</small></div>${done(t)?ic('CircleCheck'):''}</a>${mark(t)}</div>`
@@ -118,12 +118,14 @@ function guide(){
  ${download?`<div class="tip"><b>${download}</b>　解压后用浏览器打开 HTML 文件即可复习。离线版不自动更新，请在题库更新后重新下载。下载包不含个人进度，官方资料链接需要联网。</div>`:''}`
 }
 function render(stay=false){
+ demo?.leave();
  const previous=page;
  const position=pageHistory?.restoring;
  // Cancel a transition still moving the old screen before measuring its replacement.
  root.getAnimations?.().forEach(animation=>animation.cancel());
  if(dlg.open)dlg.close();stopLab();
  route=location.hash.slice(1).split('/');page=route[0]||'home';
+ if(!demo&&['learn','teach','reflect'].includes(page))page='home';
  if(page==='levels'||page==='drill'||/^[qf]\d+$/.test(page)){
   location.replace((typeof embedded==='undefined'?'classic/':'classic/AP_Physics_1_Henry_Huang.html')+'?lang='+(isEnglish?'en':'zh')+location.hash);return;
 
@@ -131,12 +133,13 @@ function render(stay=false){
  }
  if(page!=='practice')practiceUI.leave();
  let x=id(page),k=x?.id[0];
- let fn={ap2:courses.view,mechanics:courses.view,em:courses.view,g10:g10?.view,mock:mockExam?.view??campus.mockClosed,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
+ let fn={ap2:courses.view,mechanics:courses.view,em:courses.view,g10:g10?.view,learn:demo?.view,teach:demo?.view,reflect:demo?.view,mock:mockExam?.view??campus.mockClosed,dashboard:study.dashboard,home:campus.home,guide,concepts:list,revision:revisionUI.view,formulas:list,models:list,practice:practiceUI.view,saved,ai:aiStudy.view}[page];
  if(x)fn=()=>({t:lessons.page,u:unitPage,m:lessons.page}[k])(x);
  examTools.unmount();
  finalExam?.unmount();
  mockExam?.unmount();
  frame();
+ if(demo)$("footer").innerHTML+=demo.links;
  root.innerHTML=(typeof fn==='function'?fn:home)();
  if(page==='mock')mockExam?.mount();
  if(page==='practice')practiceUI.mountReview();
@@ -212,6 +215,7 @@ document.addEventListener('click',e=>{
  }
  let d=b.dataset;
  if(page==='g10'&&g10?.handle(d))return;
+ if(demo?.handle(d))return;
  if(d.do==='courses')return courses.open(b);
  if(d.courseAnswer!==undefined)return courses.respond(d.courseAnswer);
  if(d.do==='menu')campus.menu();

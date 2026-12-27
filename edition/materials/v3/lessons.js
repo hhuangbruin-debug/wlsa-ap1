@@ -27,7 +27,7 @@ const lessons = (() => {
      <div><strong>${model?`<span class="book-ref">${x.ref}</span>`:''}${x.name}</strong>
      <span class="book-prompt">${lesson.hook}</span></div>
      ${done(x)?`<span class="book-done" aria-label="${tr('Mastered','已掌握')}">${ic('CircleCheck',21)}</span>`:''}
-     ${model&&demo(x)?`<span class="book-lab">${ic('SlidersHorizontal',17)}${tr('Interactive','互动演示')}</span>`:''}
+     ${model&&modelDemo(x)?`<span class="book-lab">${ic('SlidersHorizontal',17)}${tr('Interactive','互动演示')}</span>`:''}
     </a>${mark(x)}</div>`;
  }
  function listing(input=''){
@@ -36,7 +36,7 @@ const lessons = (() => {
    const shown=U.filter(u=>!unitFilter||unitFilter===u||q);
    const html=shown.map(u=>{
       const matches=(model?models(u):u.topics).filter(x=>{
-        if(lab&&!demo(x))return false;
+        if(lab&&!modelDemo(x))return false;
         if(!q)return true;
         const words=[x.name,x.en,x.ref,LESSONS[x.id].hook,TOPIC_NAMES[x.ref],u.name,titles[u.n-1],
                      'Unit '+u.n,aliases[x.ref],searchTerms(x.ref),keywords(x)];
@@ -158,7 +158,7 @@ const lessons = (() => {
          ${working(l)}
         </div>
         <details class="book-transfer"><summary><span>${l.ask}</span></summary><p>${l.predict}</p></details>
-        ${demo(x)?'<div id="lab"></div>':''}`:
+        ${modelDemo(x)?'<div id="lab"></div>':''}`:
        `<div class="book-core">
          ${lead}
          <div class="book-panel">

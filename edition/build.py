@@ -367,6 +367,7 @@ def bilingual(target, names):
                   "v3/revision-questions", "v3/revision", "ai-study", "v3/pin-guide")
         modules = [Path("materials/" + s + ".js").read_text() for s in shared]
         modules.append(Path("materials/g10.js").read_text() if os.getenv("AP1_G10") != "0" else "const g10=null;")
+        modules.append(Path("materials/demo.js").read_text() if os.getenv("AP1_DEMO") == "1" else "const demo=null;")
         modules += [Path("materials/v3/" + name + ".js").read_text() for name in ("course-units", "courses")]
         parity = Path("materials/v3/original-parity.js").read_text()
         if student_site:

@@ -2,6 +2,11 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-27 16:27 · 精简模拟考 FRQ 标题与评分指南
+
+- 模拟考评分指南、学生作答回顾和成绩报告仅显示 FRQ 1–4 编号，隐藏题目名称及评分指南中的外部来源说明。题库中的原始来源与标题信息、题目内容、评分标准及历史作答数据保持不变。
+- 基于远端 main 95fb2a3 增量修改；三份修改后的 JavaScript 文件已通过 `node --check`，同步更新浏览器回归断言。本地 GitHub 网络解析受阻且旧工作树与远端相差 93 个提交，完整构建、离线包与中英文浏览器验证尚待 CI 或可联网环境执行。
+
 ## 2026-12-24 13:19 · 核验固定标签页引导上线与考试避让
 
 - [GitHub Actions 51505468088](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/51505468088) 已成功将 `76af8b0` 发布到 Henry 的 GitHub Pages，版本 `30c644bc12c84e0c`。线上引导样式与脚本和本地源文件一致，离线包清单版本匹配。两个 Vercel 部署未改动。

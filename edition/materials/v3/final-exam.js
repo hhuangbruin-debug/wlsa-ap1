@@ -92,7 +92,7 @@ const finalExam=(()=>{
    bar(350,y-7,subset.filter(x=>s.answers[x.j]===x.q.key).length/subset.length);rule(y+7)});
   rule(335,1);text(t('Free Response  |  Self-Grading','简答题  |  自评成绩'),48,353,13,true);
   text(t('QUESTION','题目'),48,370,8,true,gray);right(t('SCORE','得分'),564,370,8,true,gray);rule(376);
-  score.forEach((value,i)=>{const y=390+i*19;text('FRQ '+(i+1),48,y,9,true,gray);text(question(s,20+i).title||bank.frq[i].title,94,y,10,false,ink,360);right(value+' / 15',564,y,10,true);rule(y+6)});
+  score.forEach((value,i)=>{const y=390+i*19;text('FRQ '+(i+1),48,y,9,true,gray);right(value+' / 15',564,y,10,true);rule(y+6)});
   rule(461,1);text(t('Free Response  |  Knowledge and Skills','简答题  |  知识与技能'),48,479,13,true);
   text(t('SKILL AREA','技能领域'),48,496,8,true,gray);text(t('Less evidence','表现较少'),350,496,8,false,gray);right(t('More evidence','表现较多'),560,496,8,false,gray);rule(502);
   // Group related self-scored rubric parts. Older numeric guides lack criterion-level
@@ -416,7 +416,7 @@ const finalExam=(()=>{
   return graded(s,i)?'Self-check saved':hasMark(s,s.grades,i)?'In progress':'Not self-checked';
  }
  function feedback(q,i,s){
-  const a=s.answers[i],title=`FRQ ${i-19} · ${q.title}`;
+  const a=s.answers[i],title=`FRQ ${i-19}`;
   const score=`<output class="fe-score" aria-live="polite">${scoreText(s,i)}</output>`;
   const finish=`<button type="button" class="btn blue" data-fe="finish-check" ${graded(s,i)?'disabled':''}>${graded(s,i)?'Self-check saved':'Finish self-check'}</button>`;
   const response=`<div class="pt-self-check-heading"><h2>Your response</h2><span>${title}</span></div>
@@ -444,7 +444,6 @@ const finalExam=(()=>{
    <div class="sg-header"><div class="sg-heading"><span class="sg-brand"><b>WLSA</b>AP Physics 1</span><span>Scoring Guide</span></div>
     <div class="sg-title"><h2>${title}</h2><span class="sg-source">Final Exam Mock · 15 points</span></div></div>
    <div class="sg-body">${sections}</div>
-    ${q.source&&q.figure==='hoist'?`<p class="sg-note fe-source">The pulley arrangement and velocity question are adapted from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">published solution</a>. This version uses a separate pull cord and adds original follow-up tasks.</p>`:q.source?`<p class="sg-note fe-source">Parts A and B adapt the vertical launch experiment from <a href="${q.source.question}" target="_blank" rel="noopener noreferrer">${q.source.label}</a> and its <a href="${q.source.guide}" target="_blank" rel="noopener noreferrer">mark scheme</a>. Parts C and D use a separate WLSA experiment with simulated data.</p>`:''}
    <div class="sg-finish">${score}${finish}</div></article></section>`;
   return P.selfCheckGrid(response,guide);
  }

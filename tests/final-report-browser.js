@@ -58,7 +58,8 @@ async function test(browser,lang,width,legacy){
   const pdf=await fs.readFile(await dl.path());assert.equal(pdf.subarray(0,8).toString(),'%PDF-1.4');assert(pdf.includes(Buffer.from('/Count 1')));
   const lines=await page.evaluate(()=>window.reportLines);
   for(const value of ['Alex Chen','22 / 40','4 / 60','26 / 100','1 / 15'])assert(lines.includes(value),value);
-  const expected=legacy?'Designing a two-drum lift':'A differential hoist';assert(lines.includes(expected),expected);
+  for(let i=1;i<=4;i++)assert(lines.includes('FRQ '+i));
+  for(const title of ['Designing a two-drum lift','A differential hoist'])assert(!lines.includes(title),title);
   const bars=await page.evaluate(()=>window.reportRects);
   assert.equal(bars.filter(r=>r.y===511&&r.color==='#171717').length,0);
   assert.equal(bars.filter(r=>r.y===611&&r.color==='#171717').length,1);

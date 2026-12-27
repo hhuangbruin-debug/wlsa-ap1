@@ -162,6 +162,9 @@ async function test(browser,lang,width){
   await l('.pt-navigator').click();await l('[data-fe=go][data-index="'+i+'"]').click();
   assert.equal(await l('.fe-answer').first().innerText(),'Work <b> & '+i);
   const scores=l('[data-guide-part]');
+  assert.equal(await l('.pt-self-check-heading span').innerText(),'FRQ '+(i-19));
+  assert.equal(await l('.fe-guide .sg-title h2').innerText(),'FRQ '+(i-19));
+  assert.equal(await l('.fe-source').count(),0);
   assert(!(await l('.fe-delivery').isVisible()));
   assert.equal(await l('.pt-doc .fe-guide [data-criterion]').count(),15);
   assert.equal(await l('.pt-controls .fe-answer').count(),1);
@@ -177,7 +180,6 @@ async function test(browser,lang,width){
   if(i===22)await l('.fe-guide .sg-example figure img').waitFor({state:'attached'});
   if(i===23){
    assert.equal(await scores.count(),4);
-   assert.match(await l('.fe-source a').first().getAttribute('href'),/BPhO_R1_2013_Q1/);
    assert.match(await l('.fe-guide').innerText(),/power argument/);
   }
   let maximum=0;

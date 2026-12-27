@@ -6,6 +6,7 @@
 
 - 模拟考评分指南、学生作答回顾和成绩报告仅显示 FRQ 1–4 编号，隐藏题目名称及评分指南中的外部来源说明。题库中的原始来源与标题信息、题目内容、评分标准及历史作答数据保持不变。
 - 基于远端 main 95fb2a3 增量修改；三份修改后的 JavaScript 文件已通过 `node --check`，同步更新浏览器回归断言。本地 GitHub 网络解析受阻且旧工作树与远端相差 93 个提交，完整构建、离线包与中英文浏览器验证尚待 CI 或可联网环境执行。
+- 16:30 更新：GitHub Actions [#99](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/52081522582) 与 [#100](https://github.com/hhuangbruin-debug/wlsa-ap1/actions/runs/52081615958) 完整构建、Node 测试、dist JavaScript 语法、离线 ZIP 完整性及分片一致性验证均成功；#100 发布 Pages 成功。线上以现有已交卷作答记录只读核验，中英文模式全部四题评分指南均只显示 FRQ 编号且无来源段落。未更改答案、自评或提交记录；成绩报告 PDF 的重新下载及全套浏览器测试未执行。两个 Vercel 站点未主动发布。
 
 ## 2026-12-24 13:19 · 核验固定标签页引导上线与考试避让
 

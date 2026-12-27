@@ -6,10 +6,42 @@ const lessons = (() => {
  const models = u => per(M,u).sort((a,b) => a.ref.localeCompare(b.ref,'en',{numeric:true}));
  // Use one set of links for discovery in both directions. A model can use multiple topics.
  const modelTopics=new Map(M.map(m=>[m.id,T.filter(t=>relationships[t.ref].models.includes(m.id))]));
+ // Alternative names used in class. The two titles come directly from the lessons.
+ const modelAliases={
+   m5:'阿特伍德机 阿特伍德滑轮 等加速度连接体',
+   m7:'竖直圆周 松绳 水桶 vertical circle bucket roller coaster',
+   m25:'铰链 墙 斜绳 横梁 拉力 torque cable beam hinge tension equilibrium',
+   m26:'超重 失重 视重 apparent weight',
+   m29:'向量合成 合矢量 components resultant',
+   m31:'制动 跑道 起飞 braking runway takeoff',
+   m34:'horizontal projectile 平抛运动',
+   m42:'桌边滑轮 pulley',
+   m43:'斜面连接体 inclined plane',
+   m45:'板块模型 木板 stacked blocks',
+   m46:'弯道倾角 弯道超高 banked turn',
+   m48:'拱桥 过桥 hill valley',
+   m50:'双星系统 binary star system',
+   m51:'近日点 远日点 perihelion aphelion',
+   m57:'水柱 水流冲击 water jet',
+   m59:'弹性碰撞 head-on collision',
+   m61:'斜碰 二维碰撞 oblique collision',
+   m62:'完全非弹性碰撞 inelastic collision',
+   m69:'平行轴定理 parallel axis theorem',
+   m70:'阿特伍德机 重滑轮 pulley inertia',
+   m71:'悠悠球 溜溜球 yo-yo',
+   m72:'无滑动滚动 pure rolling rolling without slipping',
+   m74:'球壳 shell theorem',
+   m78:'弹簧秤 dynamometer',
+   m80:'压墙 靠墙 静摩擦 wall friction',
+   m83:'转动惯量实验 moment of inertia',
+   m86:'一半时间 一半路程 中间时刻 匀变速',
+   m87:'圆周运动一周 uniform circular motion ucm laps',
+   m88:'保守力 路径无关 重力势能 energy bar chart conservative force'
+ };
  function keywords(x){
    const linked=isModel(x)?modelTopics.get(x.id):x.ref?[x]:[];
    const tags=linked.map(t=>`${t.ref} ${t.name} ${t.ref} ${TOPIC_NAMES[t.ref]}`);
-   if(x.id==='m25')tags.push('铰链 墙 斜绳 横梁 拉力 torque cable beam hinge tension equilibrium');
+   if(isModel(x))tags.push(x.zh||'',modelAliases[x.id]||'');
    return tags.join(' ');
  }
  const picture = (x,i) => DIAGRAMS[x.id][i];

@@ -61,7 +61,7 @@ def raw_lessons(topics):
         definitions.update(src)
     assert definitions.keys() == {t["ref"] for t in topics}
     models = json.loads((ROOT / "models.json").read_text())
-    assert list(models) == [f"m{i}" for i in range(1, 29)]
+    assert list(models) == [f"m{i}" for i in range(1, len(models) + 1)]
     extensions = {"m25": "5.5", "m26": "2.4", "m27": "3.5", "m28": "6.2"}
     figures = model_drawings()
     assert figures.keys() == models.keys()
@@ -74,7 +74,7 @@ def raw_lessons(topics):
         assert model["ref"] in definitions
         if k in extensions:
             assert model["ref"] == extensions[k]
-        else:
+        elif int(k[1:]) <= 24:  # Original three per unit. Later additions keep independent IDs.
             assert int(model["ref"][0]) == (int(k[1:]) - 1) // 3 + 1
         res[k] = model
     return res, figures
@@ -157,6 +157,7 @@ def read_trials(refs, book, eq):
     assert trials.keys() == set(refs)
     for ref, trial in trials.items():
         assert trial["models"] and all(k in book and k.startswith("m") for k in trial["models"])
+        assert len(set(trial["models"])) == len(trial["models"]), (ref, "duplicate model link")
         low, high, step = trial["range"]
         assert 0 <= low <= 1 <= high and step > 0 and trial["x0"] > 0
         for v in (1, high):
@@ -194,6 +195,7 @@ def directory(book, lessons, lang):
             ref=value["ref"],
             name=lessons[k]["name"],
             en=escape(value["en"]["name"]) if lang == "zh" else "",
+            zh=escape(value["zh"]["name"]) if lang == "en" else "",
             idea=lessons[k]["hook"],
             ask=lessons[k]["example"],
             note=lessons[k]["ask"],

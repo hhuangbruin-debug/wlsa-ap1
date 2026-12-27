@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
 const bilingual=['icons','data','runtime'].map(x=>fs.readFileSync('dist/'+x+'.js','utf8')).join('\n');
 assert(!/AP Classroom|Progress Checks?|raw\.githubusercontent\.com/i.test(bilingual));
+const models=JSON.parse(fs.readFileSync('edition/materials/v3/models.json','utf8'));
 const noop=()=>{};
 for(const lang of ['zh','en'])for(const src of [
  bilingual,fs.readFileSync(lang==='en'?'dist/startup-en.js':'dist/startup.js','utf8')
@@ -21,7 +22,19 @@ for(const lang of ['zh','en'])for(const src of [
  assert(root.innerHTML.includes('V3.0'));
  function visit(hash){location.hash='#'+hash;render();assert(root.innerHTML.length>50,hash);return root.innerHTML}
  for(const hash of ['practice','dashboard','concepts','models','saved','guide','formulas','practice/wrong','mock']) visit(hash);
- for(const [key,n] of [['u',8],['t',43],['m',28]])for(let i=1;i<=n;i++)visit(key+i);
+ for(const [key,n] of [['u',8],['t',43]])for(let i=1;i<=n;i++)visit(key+i);
+ const listing=visit('models');
+ assert.equal((listing.match(/class="book-row model-row"/g)||[]).length,Object.keys(models).length);
+ for(const [id,model] of Object.entries(models)){
+  assert(listing.includes('href="#'+id+'"'),id+' missing from directory');
+  const lesson=visit(id);
+  const title=model[lang].name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    .replaceAll('"','&quot;').replaceAll("'","&#x27;");
+  assert(lesson.includes('class="book-lesson is-model"')&&lesson.includes(title),id+' wrong lesson');
+  assert.equal((lesson.match(/data-illustration="/g)||[]).length,2,id+' diagram pair');
+  assert.equal((lesson.match(/class="book-result"/g)||[]).length,model[lang].steps.filter(s=>s.result).length,id+' worked steps');
+  assert(lesson.includes('class="book-transfer"'),id+' follow-up');
+ }
  for(const q of questions){
   const html=visit('practice/item/'+q.id);
   assert.doesNotMatch(html,/\p{Script=Han}/u,q.id+' localized reader text under '+lang);

@@ -327,7 +327,11 @@ assets = {
     for p in (P / s).glob("*")
     if p.suffix in [".svg", ".webp", ".otf", ".woff2"]
 }
-html = Path("materials/index.html").read_text().replace("{{COUNT}}", str(len(practice)))
+html = (
+    Path("materials/index.html").read_text()
+    .replace("{{COUNT}}", str(len(practice)))
+    .replace("{{MODEL_COUNT}}", str(len(data["models"])))
+)
 html = html.replace(
     "</head>",
     '<link rel="preload" as="font" type="font/woff2" href="fonts/NotoSerif-Regular.woff2" crossorigin>'

@@ -373,6 +373,28 @@ async function check(browser,width,height,lang,url){
   await by('[data-act=responses]').click();
   await by('.pt-response').waitFor();
   assert.match(await by('.pt-response').innerText(),/Correct answer/);
+  // The submitted wrong answer is red, never the pre-submission blue.
+  await by('.pt-navigator').click();
+  await page.mouse.move(0,0);
+  assert.equal(await by('.bb-nav-popover .bb-square.is-incorrect').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(182, 37, 63)');
+  // A new, correct attempt is blue until it has actually been graded.
+  await page.goto(url+'?lang='+lang+'#practice/item/WK-12');
+  await by('[data-option=B]').click();
+  await by('.pt-strip .pt-star').click();
+  await by('.pt-navigator').click();
+  assert.equal(await by('.bb-nav-popover .bb-square.is-correct').count(),0);
+  assert.equal(await by('.bb-nav-popover .bb-square.is-answered').count(),1);
+  await page.keyboard.press('Escape');
+  for(const act of ['forward','requestSubmit','submit'])await by('[data-act='+act+']').click();
+  await by('[data-act=responses]').click();
+  await by('.pt-response').waitFor();
+  await by('.pt-navigator').click();
+  await page.mouse.move(0,0);
+  const correctTile=by('.bb-nav-popover .bb-square.is-correct');
+  assert.equal(await correctTile.evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(33, 99, 64)');
+  assert.equal(await by('.bb-legend-result.is-correct').evaluate(b=>getComputedStyle(b).backgroundColor),'rgb(33, 99, 64)');
+  assert.equal(await correctTile.locator('.bb-corner-flag').count(),1);
+  assert.equal(await correctTile.getAttribute('aria-current'),'step');
   await page.goto(url+'?lang='+lang+'#practice/item/WFK-1');
   await by('#ptDraft').fill('A written response');
   await tool.click();

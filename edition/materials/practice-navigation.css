@@ -326,3 +326,22 @@
 .pt-work .pt-nav-anchor .bb-nav-toggle{transition:none}
 .pt-work .bb-nav-popover button,.pt-work .bb-review-grid button{transition:none}
 @media(max-width:650px){.pt-work .pt-bottom .pt-actions{gap:3px}}
+
+/* A verified correct answer is distinct from an answer saved before submission.
+   Keep the current pin, review flag and other grading states unchanged. */
+.bb-legend-result.is-correct,
+.bb-nav-popover .bb-square.is-correct,
+.bb-review-grid .bb-square.is-correct,
+.bb-section-review .bb-review-grid .bb-square.is-correct {
+  background: #216340;
+  border-color: #216340;
+  color: #fff;
+}
+@media (hover: hover) {
+  .bb-nav-popover .bb-square.is-correct:hover,
+  .bb-review-grid .bb-square.is-correct:hover,
+  .bb-section-review .bb-review-grid .bb-square.is-correct:hover {
+    background: #174b31;
+    border-color: #174b31;
+  }
+}

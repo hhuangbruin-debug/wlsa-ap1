@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-27 22:57 · mirror 首页小游戏原型（未发布）
+
+- 在 edition/materials/v3/original-parity.js 和 original-parity.css 增加双语游戏切换、五发抛体打靶与卫星入轨。保留投篮工具栏，分开保存游戏进度，仅用 wlsa-home-game-v1 及其前缀键记忆选择与两项最佳成绩。新增 tests/home-games.cjs。
+- 默认及 AP1_DEMO=1 的 python3 build.py 均通过。Node 到 Pandoc 3.6.4 的输入管道阻塞，使用仓库外临时预加载脚本将原输入经文件描述符传入。两版 dist JavaScript 语法、离线 ZIP 完整性与分片重组逐字节比对通过。默认版全部 14 个 tests/*.cjs 通过，DEMO 版另跑 demo.cjs 通过。恢复原 dist，git diff --check 通过。
+- 中英文模拟 DOM 验证了切换、五发结算、重玩、入轨和重置。Chromium 缺少启动所需域策略，未验证真实浏览器手感、窄屏布局及真机触控。仅改本地 mirror。
+
 ## 2026-12-27 12:59 · mirror 期末复习重点模型（未发布）
 
 - 依照桌面 10 份课件（555 页）整理第 1–6 单元。新增 m29–m88 共 60 个模型和 120 幅作图，补充 m1–m18、m25–m28 共 22 个原模型。保留 m19–m24、原有 9 个互动演示、收藏与学习记录。共 88 个模型，沿用中英文题设、双图、关键方程、分步解答及变式自测。详见[课件页码与模型对照](docs/final-review-models.md)。

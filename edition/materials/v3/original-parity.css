@@ -623,3 +623,20 @@ span.et-ink{position:absolute;mix-blend-mode:multiply;opacity:.7}
  .mobile-head .course-brand span{display:none}
  .mobile-head .course-brand{margin-right:0}
 }
+
+.home-games{min-width:0;color:#193877;font-size:14px;font-variant-numeric:tabular-nums}
+.home-games [hidden]{display:none!important}
+.game-tabs,.game-actions{display:flex;gap:4px;padding:4px 8px}
+.game-tabs button,.game-actions button,.game-actions label{flex:1;min-width:0;min-height:44px;border:none;border-radius:9px;background:#ffffffa8;color:#193877;font:inherit;font-weight:650;cursor:pointer;padding:2px}
+.game-tabs button[aria-pressed=true],.game-actions button:last-child{background:#245bd5;color:white}
+.game-actions button:disabled{opacity:.65}
+.game-lab{display:flex;flex-direction:column;padding:0 12px 5px;text-align:center;box-sizing:border-box}
+.game-lab canvas{display:block;flex:1 1 90px;min-height:72px;width:100%;height:0;background:linear-gradient(#ffffff80,transparent)}
+.game-lab label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.game-lab input{accent-color:#245bd5}
+.game-lab input[type=range]{flex:1;width:0;min-width:0;height:44px;margin:0}
+.game-lab output{width:6em;text-align:right}
+.game-score{font-weight:650;white-space:pre;line-height:24px}
+.game-read,.game-tip{font-size:12px;line-height:16px}
+.game-tip{min-height:32px;color:#455d83}
+@media(max-width:480px){.home-games{font-size:12px}.game-lab{padding-inline:6px}.game-tabs button{font-size:12px}}

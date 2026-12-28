@@ -895,7 +895,7 @@ const hoops=(()=>{
    paint();
    if(phase==='live'||phase==='held')wake()
   }
-  const active=()=>!document.hidden&&(visible||zoomed())&&scene.isConnected;
+  const active=()=>!document.hidden&&(visible||zoomed())&&!slot.hidden&&scene.isConnected;
   function wake(){if(!frame&&active())frame=requestAnimationFrame(animate)}
   function resume(){last=performance.now();wake()}
   function play(){
@@ -1206,6 +1206,202 @@ const hoops=(()=>{
  return {html,mount}
 })();
 
+// Test extraction start (tests/home-games.cjs).
+const homeGames=(()=>{
+ const key='wlsa-home-game-v1',ids=['hoop','target','orbit'];
+ function read(k){try{return localStorage.getItem(k)}catch{return null}}
+ function write(k,v){try{localStorage.setItem(k,String(v))}catch{}}
+ function session(){
+  const saved=read(key),states={hoop:{},target:{},orbit:{}};
+  let current=ids.includes(saved)?saved:'hoop';
+  return {
+   get current(){return current},
+   select(id){if(ids.includes(id)){current=id;write(key,id)}},
+   state(){return states[current]}
+  }
+ }
+ function best(id,score=0){
+  const k=key+'-'+id,old=Number(read(k))||0;
+  if(score>old)write(k,score);
+  return Math.max(old,score)
+ }
+ function shot(speed,angle){
+  const a=angle*Math.PI/180,vy=speed*Math.sin(a),time=2*vy/9.8;
+  const range=speed*Math.cos(a)*time;
+  return Array.from({length:101},(_,i)=>[range*i/100,vy*time*(i/100)*(1-i/100)])
+ }
+ function rings(x,target){
+  const d=Math.abs(x-target);
+  return d<=.5?10:d<=1?6:d<=2?3:d<=3?1:0
+ }
+ // GM and launch radius are both one. Kick-drift-kick with shorter steps near Earth.
+ function orbit(speed){
+  let x=1,y=0,vx=0,vy=speed,r=1,near=1,far=1,angle=0;
+  const path=[[x,y,speed]];
+  for(let i=0;i<2000;i++){
+   const dt=.012*r**1.5,k=dt/(2*r**3);
+   vx-=x*k;vy-=y*k;
+   const a=x,b=y;
+   x+=vx*dt;y+=vy*dt;r=Math.hypot(x,y);
+   vx-=x*dt/(2*r**3);vy-=y*dt/(2*r**3);
+   path.push([x,y,Math.hypot(vx,vy)]);
+   near=Math.min(near,r);far=Math.max(far,r);
+   angle+=Math.atan2(a*y-b*x,a*x+b*y);
+   if(r<=.55)return {path,result:'crash',score:0};
+   if(r>4&&x*vx+y*vy>0&&speed>=Math.SQRT2)return {path,result:'escape',score:0};
+   if(angle>=2*Math.PI)return {path,result:'success',
+    score:Math.round(100*(1-(far-near)/(far+near))*(1-Math.abs(speed-1)))}
+  }
+  throw Error('Orbit did not finish')
+ }
+ return {ids,session,best,shot,rings,orbit}
+})();
+// Test extraction end.
+const gameCard=(()=>{
+ const t=trLevel,G=homeGames,game=G.session();
+ const labels=[t('Basketball','投篮'),t('Target','打靶'),t('Orbit','入轨')];
+ function html(){
+  return `<div class="home-games"><div class="game-tabs" role="group" aria-label="${t('Games','小游戏')}">${G.ids.map((id,i)=>`<button type="button" data-game="${id}" aria-pressed="${game.current===id}">${labels[i]}</button>`).join('')}</div>${hoops.html()}<div class="game-lab hoop-slot" hidden></div></div>`
+ }
+ let stop;
+ function mount(card){
+  stop?.();hoops.mount(null);
+  if(!card)return;
+  const court=card.querySelector('.hoop-slot'),lab=card.querySelector('.game-lab');
+  let started=false;
+  function show(){
+   stop?.();stop=null;
+   court.hidden=game.current!=='hoop';lab.hidden=!court.hidden;
+   for(const b of card.querySelectorAll('[data-game]'))b.setAttribute('aria-pressed',String(b.dataset.game===game.current));
+   if(!lab.hidden)stop=play(lab,game.current,game.state());
+   else if(!started){hoops.mount(court);started=true}
+  }
+  for(const b of card.querySelectorAll('[data-game]'))b.onclick=()=>{
+   if(game.current!==b.dataset.game){game.select(b.dataset.game);show()}
+  };
+  show()
+ }
+ function play(box,id,s){
+  const space=id==='orbit',distance=n=>12+n*5+Math.round(Math.random()*3);
+  const tips=space?[
+   t('v₀ = √(GM/r₀) at launch.','v₀ 为发射高度的圆轨道速度 √(GM/r₀)。'),
+   t('Escape speed is √2 times circular speed.','逃逸速度是圆轨道速度的 √2 倍。'),
+   t('A satellite moves faster near Earth.','卫星越靠近地球，速度越快。')
+  ]:[
+   t('On level ground, 45° gives maximum range.','同高度起落时，45° 射程最远。'),
+   t('Complementary angles give equal range.','同速发射，互余角的射程相同。'),
+   t('Vertical launch speed sets flight time.','竖直初速度决定滞空时间。'),
+   t('Horizontal speed stays constant without drag.','忽略空气阻力，水平速度不变。')
+  ];
+  function reset(){
+   Object.assign(s,{speed:space ? .85:16,angle:45,count:0,total:0,target:distance(0),
+    best:Math.max(s.best||0,G.best(id)),path:null,running:false,message:'',index:0})
+  }
+  if(!s.speed)reset();
+  const slider=(name,label,min,max,step)=>`<label>${label}<input type="range" name="${name}" min="${min}" max="${max}" step="${step}" value="${s[name]}"><output></output></label>`;
+  box.innerHTML=`<div class="game-score" role="status"></div><canvas></canvas><div class="game-read"></div>
+   ${space?slider('speed',t('Launch','初速'),.5,1.5,.05):
+    slider('speed',t('Speed','初速'),8,22,.1)+slider('angle',t('Angle','角度'),10,80,1)}
+   <div class="game-actions">${space?`<button type="button">${t('Reset','重置')}</button>`:`<label><input type="checkbox" ${s.predict?'checked':''}>${t('Predict','预测轨迹')}</label>`}<button type="button"></button></div><div class="game-tip"></div>`;
+  const find=q=>box.querySelector(q),canvas=find('canvas'),c=canvas.getContext('2d');
+  const fire=find('button:last-child'),inputs=box.querySelectorAll('input');
+  let frame,last,timer;
+  function update(){
+   find('.game-score').textContent=(space?t('Orbits ','入轨 ')+s.total+'/'+s.count:
+    t('Shots ','已发 ')+s.count+'/5 · '+t('Score ','得分 ')+s.total)+' · '+t('Best ','最佳 ')+s.best+'   '+s.message;
+   find('.game-tip').textContent=tips[s.count%tips.length];
+   clearTimeout(timer);
+   const waiting=!space&&s.path&&!s.running&&s.count<5;
+   if(waiting)timer=setTimeout(()=>{advance();update()},1200);
+   fire.disabled=s.running||!!waiting;
+   fire.textContent=!space&&s.count===5?t('Play again','再来一局'):t('Launch','发射');
+   for(const el of inputs)if(el.name){
+    el.disabled=s.running;el.value=s[el.name];
+    el.nextElementSibling.textContent=space?s.speed.toFixed(2)+' × v₀':el.name==='angle'?s.angle+'°':s.speed.toFixed(1)+' m/s'
+   }
+   draw()
+  }
+  function draw(){
+   const w=canvas.clientWidth,h=canvas.clientHeight;
+   if(!w||!h)return;
+   const d=Math.min(devicePixelRatio,2);
+   if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+   }
+   c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+   const end=Math.floor(s.index),p=s.path?.[end]||(space?[1,0,s.speed]:[0,0]);
+   const preview=!space&&s.predict&&!s.running&&s.count<5?G.shot(s.speed,s.angle):null;
+   const scale=space ? .45*Math.min(w,h)/Math.max(1.4,Math.hypot(...p.slice(0,2)),s.extent||0):0;
+   const X=x=>space?w/2+x*scale:12+x*(w-24)/50;
+   const Y=y=>space?h/2-y*scale:h-13-y*(h-24)/25;
+   function dot(x,y,r,color){
+    c.fillStyle=color;c.beginPath();c.arc(X(x),Y(y),r,0,2*Math.PI);c.fill()
+   }
+   function line(path,n,dashed){
+    c.beginPath();c.setLineDash(dashed?[4,5]:[]);c.strokeStyle=dashed?'#6287bf':'#245bd5';c.lineWidth=2;
+    for(let i=0;i<=n;i++)c.lineTo(X(path[i][0]),Y(path[i][1]));
+    c.stroke();c.setLineDash([])
+   }
+   let info;
+   if(space){
+    dot(0,0,scale*.55,'#245bd5');dot(-.14,.14,scale*.28,'#528df1');
+    info='v = '+p[2].toFixed(2)+' × v₀ · '+t('Circular','圆轨道')+' = '+(1/Math.sqrt(Math.hypot(p[0],p[1]))).toFixed(2)+' × v₀'
+   }else{
+    line([[0,0],[50,0]],1,false);
+    [3,2,1,.5].forEach((r,i)=>{
+     c.fillStyle=['#acc9ff','#4778ca','#fff','#de5521'][i];
+     c.fillRect(X(s.target-r),Y(0)-5,X(2*r)-X(0),10)
+    });
+    if(preview)line(preview,100,true);
+    info=t('Target ','靶心 ')+s.target+' m · x = '+p[0].toFixed(1)+' m'
+   }
+   if(s.path)line(s.path,end,false);
+   dot(p[0],p[1],5,'#c54a17');
+   find('.game-read').textContent=info
+  }
+  function tick(now){
+   const n=s.path.length-1;
+   s.index=matchMedia('(prefers-reduced-motion: reduce)').matches?n:
+    Math.min(n,s.index+(last?Math.min(60,now-last):0)*n/(space?3400:1600));
+   last=now;
+   if(s.index<n){draw();frame=requestAnimationFrame(tick);return}
+   s.running=false;s.count++;
+   if(space){
+    if(s.result==='success')s.total++;
+    s.message={success:'+'+s.points,crash:t('Crash','坠毁'),escape:t('Escape','逃逸')}[s.result]
+   }else{
+    s.total+=s.points;s.message='+'+s.points
+   }
+   if(space||s.count===5)s.best=Math.max(s.best,G.best(id,space?s.points:s.total));
+   update()
+  }
+  function advance(){
+   if(!space&&s.path&&!s.running&&s.count<5){s.target=distance(s.count);s.path=null;s.index=0}
+  }
+  for(const el of inputs)el.oninput=()=>{
+   if(el.name){advance();s[el.name]=+el.value;if(space){s.path=null;s.extent=0}}
+   else s.predict=el.checked;
+   update()
+  };
+  if(space)find('button').onclick=()=>{cancelAnimationFrame(frame);reset();s.extent=0;update()};
+  fire.onclick=()=>{
+   if(!space&&s.count===5){reset();update();return}
+   advance();
+   if(space){
+    const {path,result,score}=G.orbit(s.speed);
+    Object.assign(s,{path,result,points:score,extent:Math.max(...path.map(([x,y])=>Math.hypot(x,y)))})
+   }else{
+    s.path=G.shot(s.speed,s.angle);s.points=G.rings(s.path[100][0],s.target)
+   }
+   s.message='';s.index=0;s.running=true;last=0;update();tick(performance.now())
+  };
+  const observer=new ResizeObserver(draw);observer.observe(canvas);
+  update();if(s.running)tick(performance.now());
+  return ()=>{clearTimeout(timer);observer.disconnect();cancelAnimationFrame(frame)}
+ }
+ return {html,mount}
+})();
+
 // Course navigation, learning shortcuts and interactive illustrations.
 const campus=(()=>{
  const tr=courses.translate;
@@ -1297,7 +1493,7 @@ const campus=(()=>{
      <p>${tr('Topic','考点')} ${next.ref} <i></i> ${tr('Chapter progress','单元进度')} ${count(u)}/${u.topics.length}</p>
      <div class="resume-actions"><a href="#${next.id}">${last||progress?tr('Continue','继续复习'):tr('Start learning','开始复习')}${arrow}</a>
       <a href="#practice/topic/${next.id}">${ic('NotebookPen',16)}${tr('Practice','专项练习')}</a></div>
-    </div>${hoops.html()}
+    </div>${gameCard.html()}
    </section>
    <div class="overview-review">
    <a href="#dashboard">${tr('Weak areas','我的弱项')}${arrow}</a>
@@ -1334,7 +1530,7 @@ const campus=(()=>{
    const overflow=selected.getBoundingClientRect().bottom-rail.getBoundingClientRect().bottom;
    if(overflow>0)rail.scrollTop=overflow+12;
   }
-  hoops.mount(page==='home'?root.querySelector('.hoop-slot'):null);
+  gameCard.mount(page==='home'?root.querySelector('.home-games'):null);
   if(stay||reader||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
   root.animate?.([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:225,easing:'ease-out'});
   if(page==='home'){

@@ -126,8 +126,8 @@ function render(stay=false){
  if(dlg.open)dlg.close();stopLab();
  route=location.hash.slice(1).split('/');page=route[0]||'home';
  if(!demo&&['learn','teach','reflect'].includes(page))page='home';
- if(page==='levels'||page==='drill'||/^[qf]\d+$/.test(page)){
-  location.replace((typeof embedded==='undefined'?'classic/':'classic/AP_Physics_1_Henry_Huang.html')+'?lang='+(isEnglish?'en':'zh')+location.hash);return;
+ if(page==='classic'||page==='levels'||page==='drill'||/^[qf]\d+$/.test(page)){
+  location.replace((typeof embedded==='undefined'?'classic/':'classic/AP_Physics_1_Henry_Huang.html')+'?lang='+(isEnglish?'en':'zh')+(page==='classic'?'#practice':location.hash));return;
 
 
  }
@@ -140,7 +140,7 @@ function render(stay=false){
  mockExam?.unmount();
  frame();
  if(demo)$("footer").innerHTML+=demo.links;
- root.innerHTML=(typeof fn==='function'?fn:home)();
+ root.innerHTML=campus.shortcuts()+(typeof fn==='function'?fn:home)();
  if(page==='mock')mockExam?.mount();
  if(page==='practice')practiceUI.mountReview();
  campus.mount(stay||page==='revision'||!!position||(page==='mock'&&route[1]==='final'));

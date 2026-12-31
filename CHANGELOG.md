@@ -2,6 +2,12 @@
 
 按开发完成时间倒序排列，使用北京时间（UTC+8）。上线状态请查阅 [GitHub Actions](https://github.com/hhuangbruin-debug/wlsa-ap1/actions)。
 
+## 2026-12-31 14:43 · mirror 四组导航原型（未发布）
+
+- 保留首页与课程切换器，桌面和移动菜单改为学、练、考、我的。知识点顶部提供模型、公式和教材笔记，模考顶部提供指南，学习进度顶部提供收藏。沿用练习页错题本，侧栏以本地已掌握考点数展示累计进度。补充 #classic 到旧版练习的双语跳转，保留 #ai 和原存档。
+- 新增 tests/nav-groups.cjs，更新课程切换浏览器测试的指南路径。普通版及 AP1_DEMO=1 均通过 python3 build.py、全部 15 个 tests/*.cjs、中英文模拟 DOM、关键 JS 语法及离线 ZIP 完整性检查。沿用临时 Node 预加载脚本通过文件描述符向 Pandoc 3.6.4 传入原输入，避免管道阻塞。git diff --check 通过。
+- Chromium 缺少启动所需域策略，未实测浏览器布局、触控与离线交互。仅本地修改，未推送或发布。
+
 ## 2026-12-27 22:57 · mirror 首页小游戏原型（未发布）
 
 - 在 edition/materials/v3/original-parity.js 和 original-parity.css 增加双语游戏切换、五发抛体打靶与卫星入轨。保留投篮工具栏，分开保存游戏进度，仅用 wlsa-home-game-v1 及其前缀键记忆选择与两项最佳成绩。新增 tests/home-games.cjs。

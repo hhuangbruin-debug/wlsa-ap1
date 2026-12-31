@@ -55,8 +55,9 @@ async function firstVisit(browser){
   assert.equal(await loc('.prep-module[data-count="2"]').count(),4);
   await click(trigger);
   await click(panel+' a[href="#home"]');
-  await click('.course-nav a[href="#guide"]');
-  await loc('.course-nav [aria-current][href="#guide"]').waitFor();
+  await click('.course-nav a[href="#mock"]');
+  await click('.group-links a[href="#guide"]');
+  await loc('.course-nav [aria-current][href="#mock"]').waitFor();
   assert(await loc('.course-nav').evaluate(nav=>{
    const box=nav.getBoundingClientRect(),item=nav.querySelector('[aria-current]').getBoundingClientRect();
    return item.y>=box.y-1&&item.bottom<=box.bottom+1;

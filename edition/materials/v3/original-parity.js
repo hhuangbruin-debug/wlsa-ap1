@@ -1428,13 +1428,22 @@ const campus=(()=>{
    <p lang="en">Coming Soon</p>
    <a class="course-btn" href="#practice">${tr('Practice','专项练习')}${arrow}</a></section>`
  }
+ function shortcuts(){
+  if(route[1]||courses.separate())return '';
+  const items={
+   concepts:[['models',tr('Physics models','物理模型')],['formulas',tr('Formulas','公式速查')],['revision',tr('Textbook notes','教材原文笔记')]],
+   mock:[['guide',tr('Exam guide','考试指南')]],
+   dashboard:[['saved',tr('Bookmarks','我的收藏')]]
+  }[page];
+  return items?`<div class="actions group-links">${items.map(([key,label])=>`<a class="btn quiet" href="#${key}">${symbols[key]}${label}</a>`).join('')}</div>`:'';
+ }
  function navigation(active){
   const brand=courses.brand(logo),separate=courses.separate();
   const searchKey=/Mac|iPhone|iPad/.test(globalThis.navigator?.platform||'')?'⌘ K':'Ctrl K';
-  const due=separate?0:dueCount();
-  const here=active==='practice'&&route[1]==='wrong'?'practice/wrong':active;
-  const labels={...nav,home:tr('Overview','复习总览'),revision:tr('Textbook notes','教材原文笔记'),practice:tr('Practice','专项练习'),mock:tr('Mock exam','模拟考试'),guide:tr('Exam guide','考试指南'),saved:tr('Bookmarks','我的收藏'),dashboard:study.title,'practice/wrong':tr('Review','错题本')};
-  const link=k=>k==='mock'&&!mockExam?unavailable(labels.mock):`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span>${k==='practice/wrong'&&due?`<b class="due-badge" aria-label="${tr(due+' due today','今日到期 '+due+' 道')}">${due}</b>`:''}</a>`;
+  const here=({models:'concepts',formulas:'concepts',revision:'concepts',guide:'mock',saved:'dashboard'})[active]||active;
+  const labels={home:tr('Overview','复习总览'),concepts:tr('Learn','学'),practice:tr('Practice','练'),mock:tr('Exam','考'),dashboard:tr('Mine','我的')};
+  const link=k=>k==='mock'&&!mockExam?unavailable(labels.mock):`<a href="#${k}" ${here===k?'aria-current="page"':''}>${symbols[k]}<span>${labels[k]}</span></a>`;
+  const progress=separate?0:T.filter(done).length;
   const menu=`<button class="course-menu" data-do="menu" aria-label="${tr('Menu','菜单')}" aria-expanded="false" aria-controls="courseNav">${ic('Menu',22)}</button>`;
   return `<div class="mobile-head">${menu}${brand}${separate?'':`<a href="#practice" class="mob-practice">${labels.practice}</a>${mockExam?`<a href="#mock" class="mob-mock">${tr('Mock','模考')}</a>`:unavailable(tr('Mock','模考'),true)}`}<button data-do="search" aria-label="${tr('Search','搜索')}">${ic('Search',20)}</button>${lang()}</div>
    <button class="rail-shade" tabindex="-1" data-do="menu" aria-label="${tr('Close','关闭')}"></button>
@@ -1442,11 +1451,11 @@ const campus=(()=>{
     <div class="rail-name">${brand}<button data-do="menu" aria-label="${tr('Close','关闭')}">${ic('X')}</button></div>
     <button class="course-search" data-do="search" aria-keyshortcuts="Meta+K Control+K">${ic('Search',17)}${tr('Search topics','搜索考点')}<kbd>${searchKey}</kbd></button>
     <nav class="course-nav" aria-label="${tr('Course','课程')}">
-     ${separate?courses.nav(symbols):`<div>${tr('Course','课程')}</div>
-     ${['home','concepts','revision','models','formulas'].map(link).join('')}
-     <div>${tr('Practice','训练')}</div>${['practice','mock','practice/wrong'].map(link).join('')}
-     <div>${tr('My study','学习')}</div>${['dashboard','saved','guide'].map(link).join('')}`}
+     ${separate?courses.nav(symbols):Object.keys(labels).map(link).join('')}
     </nav>
+    ${separate?'':`<a class="rail-progress" href="#dashboard">${tr('Study progress','学习进度')}
+     <span>${tr('Mastered','已掌握')} ${progress} / ${T.length}</span>
+     <progress value="${progress}" max="${T.length}" aria-label="${tr('Mastered','已掌握')}"></progress></a>`}
     <div class="rail-bottom"><img src="${img('wlsa.webp')}" alt="WLSA Shanghai Academy" width="92">${lang(true)}</div>
    </div>${courses.picker()}`
  }
@@ -1537,7 +1546,7 @@ const campus=(()=>{
    $$('.chapter').forEach((node,i)=>node.animate?.([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:335,delay:30+i*32,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}));
   }
  }
- return {home,navigation,layout,mount,menu,arrow,glyph,plate,mockClosed};
+ return {home,shortcuts,navigation,layout,mount,menu,arrow,glyph,plate,mockClosed};
 })();
 
 // Practice forms assembled for the 2027 format. These are mixed-source sets.

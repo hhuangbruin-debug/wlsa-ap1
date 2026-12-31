@@ -359,3 +359,11 @@ html[lang^=zh] .course-study h1{letter-spacing:-.028em}
  .prep-total{flex-wrap:wrap;gap:4px}
  .prep-total progress{flex-basis:100%;margin:0}
 }
+
+header .course-rail .course-nav a{min-height:44px}
+.rail-progress{display:grid;gap:8px;padding:16px;margin:12px 0;border-radius:14px;background:#edf4ff;color:#234779;font-weight:650;text-decoration:none}
+.rail-progress span{font-size:.88rem;font-weight:500}
+.rail-progress progress{width:100%;height:8px;accent-color:#315da5}
+.actions.group-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.group-links .btn{min-height:44px}
+.mobile-head :is(.mob-practice,.mob-mock){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}

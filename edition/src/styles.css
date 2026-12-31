@@ -10,7 +10,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.62;overflow-wrap:break-word}
 body:has(dialog[open]){overflow:hidden}
 button,select,input{font:inherit;color:inherit}button,a,summary,input,select{-webkit-tap-highlight-color:transparent}button,a,summary,select{cursor:pointer}
-button,a{border:0;color:inherit;outline-offset:3px;transition:color .17s,background .17s,border-color .17s,box-shadow .17s,transform .17s}
+button,a{border:0;color:inherit;outline-offset:3px;transition:color .17s,background .17s,border-color .17s,box-shadow .17s,transform 100ms ease-out}
+@media(prefers-reduced-motion:no-preference){
+ :is(button,a):not(:disabled,[aria-disabled=true],.hoop-grab,.rail-shade,.bb-square,.pt-choice *,.mx-work .pt-tools>button,[id="newRelease"]):active{transform:scale(.97)}
+}
 button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;padding:0}a{text-decoration:none}
 button:disabled{cursor:default}:focus-visible{outline:3px solid #80b2ff;outline-offset:3px}
 h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{font-weight:680}h1,h2,h3{line-height:1.34;letter-spacing:-.02em;text-wrap:pretty}

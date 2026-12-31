@@ -94,3 +94,17 @@ for(const lang of ['zh','en']){
  visit('levels/t1/2');assert(location.target.endsWith('#levels/t1/2'));
  console.log(lang,'V3 public routes passed')
 }
+
+const styles=fs.readFileSync('edition/src/styles.css','utf8');
+const parity=fs.readFileSync('edition/materials/v3/original-parity.css','utf8');
+const practice=fs.readFileSync('edition/materials/practice.css','utf8');
+assert.match(styles,/transform 100ms ease-out/);
+assert.match(styles,/prefers-reduced-motion:no-preference\)\{\s*[^{}]*:disabled[^{}]*\.hoop-grab[^{}]*\.pt-choice[^{}]*:active\{transform:scale\(\.97\)/);
+assert.match(parity,/\.mx-work \.pt-choice button:active\{transform:none/);
+assert.match(practice,/button\[data-option\]:enabled:not\(\.right,\.wrong,\[aria-checked=true\][^)]*\):active\{background:/);
+for(const selector of ['.course-rail','body>header::before']){
+ const block=parity.split(selector+'{')[1].split('}')[0];
+ assert(block.includes('background:rgba(255,255,255,.72)'));
+ for(const prefix of ['-webkit-',''])assert(block.includes(';'+prefix+'backdrop-filter:blur(20px) saturate(180%)'));
+}
+assert.match(parity,/prefers-reduced-transparency:reduce\),\(prefers-contrast:more\)\{\s*\.course-rail,body>header::before\{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none/);

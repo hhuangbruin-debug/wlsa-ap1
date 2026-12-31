@@ -18,6 +18,12 @@ const hoopPhysics = (() => {
   const clearance = r + rim.tube, exit = rim.y - 0.45 - r;
   const settleSpeed = Math.sqrt(2 * g * 0.003);
   const dragK = 0.5 * 1.2 * 0.5 * Math.PI * r * r;
+  // Use the full court span in metres on each axis, independent of canvas zoom.
+  function rubberband(value, lo, hi, dimension) {
+    const edge = limit(value, lo, hi);
+    const overshoot = value - edge;
+    return edge + overshoot * dimension * 0.55 / (dimension + 0.55 * Math.abs(overshoot));
+  }
   const limit = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
   const eps = 1e-10;
   // Normal restitution and Coulomb friction are model parameters.
@@ -265,7 +271,7 @@ const hoopPhysics = (() => {
     return s;
   }
 
-  return {dt, g, m, r, inertia, bounds, rim, arcX, glass, create, step};
+  return {dt, g, m, r, inertia, bounds, rim, arcX, glass, create, step, rubberband};
 })();
 
 // Pointer velocity stays independent of the camera, a blocked grip and the
@@ -953,8 +959,8 @@ const hoops=(()=>{
     status.textContent=throwing?t('Release to throw','松手投篮'):t('Release to drop','松手下落')
    }
    const decay=clamp((75-(now-last.time))/45,0,1);
-   grip.x=clamp(pointer.originX+(last.x-motion.x)/motion.scale,bounds.left+P.r,bounds.right-P.r);
-   grip.y=clamp(pointer.originY+(last.y-motion.y)/motion.scale,P.r,bounds.top-P.r);
+   grip.x=P.rubberband(pointer.originX+(last.x-motion.x)/motion.scale,bounds.left+P.r,bounds.right-P.r,bounds.right-bounds.left);
+   grip.y=P.rubberband(pointer.originY+(last.y-motion.y)/motion.scale,P.r,bounds.top-P.r,bounds.top);
    grip.vx=motion.vx*decay;grip.vy=motion.vy*decay;
    if(grip.y<=P.r&&grip.vy<0||grip.y>=bounds.top-P.r&&grip.vy>0)grip.vy=0;
    if(grip.x<=bounds.left+P.r&&grip.vx<0||grip.x>=bounds.right-P.r&&grip.vx>0)grip.vx=0;

@@ -754,6 +754,8 @@ dialog.pt-viewer{width:min(96vw,1500px);max-width:96vw;margin:auto;max-height:92
 math mo.pt-vector{font-size:.72em}
 .pt-work .pt-grid.pt-single:not(.pt-frq)>.pt-controls{width:min(100%,752px);margin-inline:auto}
 .pt-work .pt-choice button[data-option]:not(.right,.wrong){color:#1f1f1f;font-size:15px;transition:none}
+.pt-work .pt-choice button[data-option]:enabled:not(.right,.wrong,[aria-checked=true],[aria-disabled=true]):active{background:#edf3ff}
+.pt-work button.bb-square:enabled:active{background-image:linear-gradient(#15296418,#15296418)}
 .pt-strip .pt-eliminate{font-family:"Practice Roboto",Arial,sans-serif}
 .pt-work .pt-bottom .pt-exit{color:#1f1f1f}
 .pt-top .pt-section-info .csa-directions-trigger{color:#202124}

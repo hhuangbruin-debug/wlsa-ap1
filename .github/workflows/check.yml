@@ -55,17 +55,17 @@ jobs:
           path: ${{ runner.temp }}/practice-preview
           retention-days: 7
       - name: Prepare static Pages files
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.pages_commit == github.sha
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.pages_commit == github.sha))
         run: |
           rm -r dist/api
           rm dist/package.json dist/package-lock.json dist/vercel.json dist/.vercelignore
       - uses: actions/upload-pages-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.pages_commit == github.sha
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.pages_commit == github.sha))
         with:
           path: dist
   publish:
     needs: check
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.pages_commit == github.sha
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.pages_commit == github.sha))
     permissions:
       pages: write
       id-token: write
